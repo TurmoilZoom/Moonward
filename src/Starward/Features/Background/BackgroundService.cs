@@ -223,6 +223,11 @@ public partial class BackgroundService
     /// <returns></returns>
     public async Task<List<GameBackground>> GetGameBackgroundsAsync(GameId gameId, CancellationToken cancellationToken = default)
     {
+        // 自定义游戏没有接口背景，图廊里只放用户设的那一张（添加时选的、或之后在设置里换的）
+        if (gameId is null || gameId.GameBiz.IsCustom)
+        {
+            return TryGetCustomBgFilePath(gameId!, out string? customPath) ? [GameBackground.FromCustomFile(customPath)] : [];
+        }
         GameBackgroundInfo backgroundInfo = await _hoYoPlayService.GetGameBackgroundAsync(gameId, cancellationToken);
         List<GameBackground> backgrounds = backgroundInfo?.Backgrounds?.ToList() ?? [];
         GameInfo gameInfo = await _hoYoPlayService.GetGameInfoAsync(gameId, cancellationToken);
@@ -241,6 +246,11 @@ public partial class BackgroundService
 
     public async Task<GameBackground?> GetSuggestedGameBackgroundAsync(GameId gameId, CancellationToken cancellationToken = default)
     {
+        // 自定义游戏只有自定义背景可用，不需要联网也不需要「上次是哪张」的判断
+        if (gameId is null || gameId.GameBiz.IsCustom)
+        {
+            return TryGetCustomBgFilePath(gameId!, out string? customPath) ? GameBackground.FromCustomFile(customPath) : null;
+        }
         string? lastBg = AppConfig.GetBg(gameId.GameBiz);
         string? customBg = AppConfig.GetCustomBg(gameId.GameBiz);
         // 上次使用的是自定义背景（或刚启用自定义背景尚未记录），直接返回，无需联网。
@@ -395,6 +405,22 @@ public partial class BackgroundService
             name = await ImportBackgroundFileAsync(name, fs);
         }
         return name;
+    }
+
+
+
+    /// <summary>
+    /// 把指定路径的背景文件复制进 bg 目录，返回保存后的文件名。用于「添加自定义游戏」时从其他启动器的
+    /// 缓存里挑来的背景：那条链路拿到的只是路径，不经过文件选择器。
+    /// </summary>
+    /// <param name="file">源文件完整路径。</param>
+    /// <returns>bg 目录中的文件名。</returns>
+    /// <exception cref="IOException">读取或复制失败。</exception>
+    public static async Task<string> ImportBackgroundFileFromPathAsync(string file)
+    {
+        await CheckBackgroundFileAvailableAsync(file);
+        await using var fs = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 16, FileOptions.Asynchronous | FileOptions.SequentialScan);
+        return await ImportBackgroundFileAsync(Path.GetFileName(file), fs);
     }
 
 

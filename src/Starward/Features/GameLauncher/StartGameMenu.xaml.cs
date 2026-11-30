@@ -117,6 +117,12 @@ public sealed partial class StartGameMenu : UserControl
 
 
     /// <summary>
+    /// 是否显示启动参数配置 / 选择启动方式。自定义游戏的参数由添加时填写，不走这套配置。
+    /// </summary>
+    public bool ShowLaunchProfileOptions => !CurrentGameBiz.IsCustom;
+
+
+    /// <summary>
     /// 「选择启动方式」下拉：首项为「无」，其后为 config1… 对应配置文件（不含「无」以外的虚拟项）。
     /// </summary>
     public ObservableCollection<GameLaunchProfile> Profiles { get; } = new();
@@ -359,6 +365,7 @@ public sealed partial class StartGameMenu : UserControl
             return;
         }
         CurrentGameBiz = CurrentGameId.GameBiz;
+        OnPropertyChanged(nameof(ShowLaunchProfileOptions));
 
         Profiles.Clear();
         // 「无」：不在启动参数配置中管理，默认启动方式。

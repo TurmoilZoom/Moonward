@@ -18,6 +18,7 @@ using Starward.Core;
 using Starward.Core.HoYoPlay;
 using Starward.Features.Background;
 using Starward.Features.CloudGame;
+using Starward.Features.CustomGame;
 using Starward.Features.GameInstall;
 using Starward.Features.HoYoPlay;
 using Starward.Features.Overlay;
@@ -387,6 +388,13 @@ public sealed partial class GameLauncherPage : PageBase
     {
         try
         {
+            // 自定义游戏没有 config.ini、没有接口版本，也没有安装/更新流程：exe 在就是可以开始游戏
+            if (CurrentGameBiz.IsCustom)
+            {
+                CheckCustomGameState();
+                await CheckGameRunningAsync();
+                return;
+            }
             GameInstallPath = GameLauncherService.GetGameInstallPath(CurrentGameId, out bool storageRemoved);
             IsInstallPathRemovableTipEnabled = storageRemoved;
             if (GameInstallPath is null || storageRemoved)
@@ -423,6 +431,32 @@ public sealed partial class GameLauncherPage : PageBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Check game version");
+        }
+    }
+
+
+
+    /// <summary>
+    /// 自定义游戏的按钮状态：exe 还在就是「开始游戏」，被删或移动了就退回「安装游戏」位置并提示重新定位。
+    /// </summary>
+    private void CheckCustomGameState()
+    {
+        try
+        {
+            CustomGameInfo? info = CustomGameService.Get(CurrentGameBiz);
+            GameInstallPath = GameLauncherService.GetGameInstallPath(CurrentGameId);
+            IsInstallPathRemovableTipEnabled = false;
+            isGameExeExists = info is not null && File.Exists(info.ExePath);
+            GameState = isGameExeExists ? GameState.StartGame : GameState.InstallGame;
+            if (info is not null)
+            {
+                // 允许的自定义背景由用户设置，这里只需保证路径还在
+                IsPredownloadButtonEnabled = false;
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Check custom game state ({biz})", CurrentGameBiz);
         }
     }
 
@@ -502,6 +536,12 @@ public sealed partial class GameLauncherPage : PageBase
     {
         try
         {
+            // 自定义游戏定位的是 exe（目录由它决定），不是安装目录
+            if (CurrentGameBiz.IsCustom)
+            {
+                await RelocateCustomGameAsync();
+                return;
+            }
             string? folder = await FileDialogHelper.PickFolderAsync(this.XamlRoot);
             if (!string.IsNullOrWhiteSpace(folder))
             {
@@ -520,6 +560,38 @@ public sealed partial class GameLauncherPage : PageBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Locate game");
+        }
+    }
+
+
+
+    /// <summary>
+    /// 重新选定自定义游戏的可执行文件：游戏被移动或删掉后，从「定位游戏」重新指到新的 exe。
+    /// </summary>
+    /// <returns></returns>
+    private async Task RelocateCustomGameAsync()
+    {
+        try
+        {
+            CustomGameInfo? info = CustomGameService.Get(CurrentGameBiz);
+            if (info is null)
+            {
+                return;
+            }
+            string? file = await FileDialogHelper.PickSingleFileAsync(this.XamlRoot, ("Program", ".exe"));
+            if (string.IsNullOrWhiteSpace(file) || !File.Exists(file))
+            {
+                return;
+            }
+            info.ExePath = Path.GetFullPath(file);
+            List<CustomGameInfo> list = CustomGameService.GetAll();
+            CustomGameService.Save(list);
+            GameLauncherService.ChangeGameInstallPath(CurrentGameBiz, Path.GetDirectoryName(info.ExePath));
+            CheckGameVersion();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Relocate custom game ({biz})", CurrentGameBiz);
         }
     }
 
@@ -807,6 +879,12 @@ public sealed partial class GameLauncherPage : PageBase
     {
         try
         {
+            // 自定义游戏没有安装流程：未安装状态下的按钮只用来重新定位 exe
+            if (CurrentGameBiz.IsCustom)
+            {
+                await RelocateCustomGameAsync();
+                return;
+            }
             if (_gameInstallTask is null)
             {
                 TrackDownloadClick("install");

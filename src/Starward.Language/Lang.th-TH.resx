@@ -4928,4 +4928,88 @@ You are welcome to submit exported data to:</value>
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>มี {0} + สังเคราะห์ {1}</value>
   </data>
+  <data name="CustomGame_Add" xml:space="preserve">
+    <value>เพิ่มเกมที่กำหนดเอง</value>
+  </data>
+  <data name="CustomGame_AddConfirm" xml:space="preserve">
+    <value>เพิ่ม</value>
+  </data>
+  <data name="CustomGame_AddFailed" xml:space="preserve">
+    <value>เพิ่มเกมไม่สำเร็จ โปรดตรวจสอบบันทึก</value>
+  </data>
+  <data name="CustomGame_Arguments" xml:space="preserve">
+    <value>พารามิเตอร์การเปิดเกม</value>
+  </data>
+  <data name="CustomGame_ArgumentsPlaceholder" xml:space="preserve">
+    <value>ไม่บังคับ เช่น -windowed</value>
+  </data>
+  <data name="CustomGame_Background" xml:space="preserve">
+    <value>ภาพพื้นหลัง</value>
+  </data>
+  <data name="CustomGame_BackgroundFailed" xml:space="preserve">
+    <value>ใช้ไฟล์นี้เป็นภาพพื้นหลังไม่ได้ ลองรูปภาพหรือวิดีโออื่น</value>
+  </data>
+  <data name="CustomGame_BackgroundPlaceholder" xml:space="preserve">
+    <value>ยังไม่ได้ตั้งค่า</value>
+  </data>
+  <data name="CustomGame_BackgroundTip" xml:space="preserve">
+    <value>รองรับรูปภาพและวิดีโอ ไฟล์จะถูกคัดลอกไปยังโฟลเดอร์ข้อมูลของ Moonward</value>
+  </data>
+  <data name="CustomGame_ExeNotFound" xml:space="preserve">
+    <value>ไม่พบไฟล์เรียกทำงานของเกม โปรดเลือกอีกครั้ง</value>
+  </data>
+  <data name="CustomGame_ExePath" xml:space="preserve">
+    <value>ไฟล์เรียกทำงานของเกม</value>
+  </data>
+  <data name="CustomGame_ExePathPlaceholder" xml:space="preserve">
+    <value>เลือกไฟล์ .exe ของเกม</value>
+  </data>
+  <data name="CustomGame_ExePathTip" xml:space="preserve">
+    <value>Moonward จะเปิดไฟล์นี้โดยตรง และใช้โฟลเดอร์ของไฟล์เป็นไดเรกทอรีทำงาน</value>
+  </data>
+  <data name="CustomGame_Icon" xml:space="preserve">
+    <value>ไอคอน</value>
+  </data>
+  <data name="CustomGame_IconFromExe" xml:space="preserve">
+    <value>ดึงจากไฟล์เรียกทำงาน</value>
+  </data>
+  <data name="CustomGame_IconTip" xml:space="preserve">
+    <value>รองรับ PNG, JPG, WEBP, BMP ถ้าเว้นว่างจะใช้ไอคอนของไฟล์เรียกทำงาน</value>
+  </data>
+  <data name="CustomGame_ImportFromLauncher" xml:space="preserve">
+    <value>นำเข้าจากตัวเปิดเกม</value>
+  </data>
+  <data name="CustomGame_Name" xml:space="preserve">
+    <value>ชื่อ</value>
+  </data>
+  <data name="CustomGame_NamePlaceholder" xml:space="preserve">
+    <value>ชื่อเกม</value>
+  </data>
+  <data name="CustomGame_NoLauncherBackground" xml:space="preserve">
+    <value>ไม่พบภาพพื้นหลังในแคชของตัวเปิดเกมอื่น</value>
+  </data>
+  <data name="CustomGame_Remove" xml:space="preserve">
+    <value>ลบเกมที่กำหนดเอง</value>
+  </data>
+  <data name="CustomGame_RemoveConfirm" xml:space="preserve">
+    <value>นำ "{0}" ออกจากรายการหรือไม่ ไฟล์เกมจะไม่ถูกลบ</value>
+  </data>
+  <data name="CustomGame_ScanLaunchers" xml:space="preserve">
+    <value>สแกนตัวเปิดเกมอื่น</value>
+  </data>
+  <data name="CustomGame_ScannedBackgrounds" xml:space="preserve">
+    <value>พบ {0} รูปจากตัวเปิดเกม {1} ตัว</value>
+  </data>
+  <data name="CustomGame_Scanning" xml:space="preserve">
+    <value>กำลังสแกน…</value>
+  </data>
+  <data name="CustomGame_DynamicCover" xml:space="preserve">
+    <value>ไดนามิก</value>
+  </data>
+  <data name="CustomGame_ScannedBackgroundsWithVideo" xml:space="preserve">
+    <value>พบภาพปก {0} ภาพจากตัวเปิดเกม {1} ตัว โดยเป็นภาพเคลื่อนไหว {2} ภาพ</value>
+  </data>
+  <data name="CustomGame_SelectExeFirst" xml:space="preserve">
+    <value>โปรดเลือกไฟล์เรียกทำงานของเกมก่อน จากนั้นจะสแกนภาพปกจากโฟลเดอร์ของตัวเปิดเกมนั้น</value>
+  </data>
 </root>

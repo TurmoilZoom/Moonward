@@ -7,8 +7,11 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
 using Starward.Core;
 using Starward.Core.HoYoPlay;
+using Starward.Features.Background;
+using Starward.Features.CustomGame;
 using Starward.Features.GameLauncher;
 using Starward.Features.HoYoPlay;
 using Starward.Features.Setting;
@@ -113,10 +116,47 @@ public sealed partial class GameSelector : UserControl
     public ObservableCollection<GameBizIcon> GameBizIcons { get; set => SetProperty(ref field, value); } = new();
 
 
-    public GameBizIcon? CurrentGameBizIcon { get; set => SetProperty(ref field, value); }
+    public GameBizIcon? CurrentGameBizIcon
+    {
+        get;
+        set
+        {
+            if (SetProperty(ref field, value))
+            {
+                OnPropertyChanged(nameof(ShowCachedCurrentIcon));
+                OnPropertyChanged(nameof(ShowLocalCurrentIcon));
+            }
+        }
+    }
 
 
-    public bool IsPinned { get; set => SetProperty(ref field, value); }
+    /// <summary>
+    /// 左上角当前游戏图标：官方游戏走 <c>CachedImage</c>。
+    /// </summary>
+    public bool ShowCachedCurrentIcon => !IsPinned && CurrentGameBizIcon is { IsCustom: false };
+
+
+    /// <summary>
+    /// 左上角当前游戏图标：自定义游戏走本地 <see cref="Microsoft.UI.Xaml.Media.Imaging.BitmapImage"/>。
+    /// </summary>
+    public bool ShowLocalCurrentIcon => !IsPinned && CurrentGameBizIcon is { IsCustom: true };
+
+
+    /// <summary>
+    /// 待选图标栏是否固定。固定时左上角显示箭头图标而不是当前游戏图标，两个图标属性要一起刷新。
+    /// </summary>
+    public bool IsPinned
+    {
+        get;
+        set
+        {
+            if (SetProperty(ref field, value))
+            {
+                OnPropertyChanged(nameof(ShowCachedCurrentIcon));
+                OnPropertyChanged(nameof(ShowLocalCurrentIcon));
+            }
+        }
+    }
 
 
     private bool ignoreDpiChanged = false;
@@ -497,23 +537,7 @@ public sealed partial class GameSelector : UserControl
     {
         if (sender is FrameworkElement fe && fe.DataContext is GameBizIcon icon)
         {
-            if (SelectIfCurrentGame(icon))
-            {
-                return;
-            }
-
-            if (CurrentGameBizIcon is not null)
-            {
-                CurrentGameBizIcon.IsSelected = false;
-            }
-
-            CurrentGameBizIcon = icon;
-            CurrentGameBiz = icon.GameBiz;
-            CurrentGameId = icon.GameId;
-            icon.IsSelected = true;
-
-            CurrentGameChanged?.Invoke(this, (icon.GameId, false));
-            AppConfig.CurrentGameBiz = icon.GameBiz;
+            SwitchToIcon(icon, false);
         }
     }
 
@@ -534,21 +558,34 @@ public sealed partial class GameSelector : UserControl
                 HideFullBackground();
                 return;
             }
-
-            if (CurrentGameBizIcon is not null)
-            {
-                CurrentGameBizIcon.IsSelected = false;
-            }
-
-            CurrentGameBizIcon = icon;
-            CurrentGameBiz = icon.GameBiz;
-            CurrentGameId = icon.GameId;
-            icon.IsSelected = true;
+            SwitchToIcon(icon, true);
             HideFullBackground();
-
-            CurrentGameChanged?.Invoke(this, (icon.GameId, true));
-            AppConfig.CurrentGameBiz = icon.GameBiz;
         }
+    }
+
+
+
+    /// <summary>
+    /// 切换到指定游戏图标：同步选中态、当前游戏与配置。点到的若是当前游戏则只同步选中态。
+    /// </summary>
+    /// <param name="icon">目标游戏图标。</param>
+    /// <param name="doubleTapped">是否由双击触发（决定是否收起全屏选择层，由调用方处理）。</param>
+    private void SwitchToIcon(GameBizIcon icon, bool doubleTapped)
+    {
+        if (SelectIfCurrentGame(icon))
+        {
+            return;
+        }
+        if (CurrentGameBizIcon is not null)
+        {
+            CurrentGameBizIcon.IsSelected = false;
+        }
+        CurrentGameBizIcon = icon;
+        CurrentGameBiz = icon.GameBiz;
+        CurrentGameId = icon.GameId;
+        icon.IsSelected = true;
+        CurrentGameChanged?.Invoke(this, (icon.GameId, doubleTapped));
+        AppConfig.CurrentGameBiz = icon.GameBiz;
     }
 
 
@@ -753,12 +790,12 @@ public sealed partial class GameSelector : UserControl
 
 
     /// <summary>
-    /// 显示或隐藏图标栏右侧随游戏选择面板出现的按钮（固定、自动查找）
+    /// 显示或隐藏图标栏右侧随游戏选择面板出现的按钮（固定、自动查找、添加自定义游戏）
     /// </summary>
     /// <param name="visible">是否显示。</param>
     private void SetPanelActionsVisible(bool visible)
     {
-        foreach (Border border in (Border[])[Border_Pin, Border_AutoSearch])
+        foreach (Border border in (Border[])[Border_Pin, Border_AutoSearch, Border_AddCustomGame])
         {
             border.Opacity = visible ? 1 : 0;
             border.IsHitTestVisible = visible;
@@ -933,9 +970,81 @@ public sealed partial class GameSelector : UserControl
                 }
             }
             // 预约中的游戏排在已上线游戏后面，其余保持接口返回的顺序（OrderBy 是稳定排序）
-            GameBizDisplays = list.OrderBy(x => x.IsReservation).ToList();
+            // 自定义游戏排在最后：它们不在接口列表里，位置也该与官方游戏分开
+            GameBizDisplays = [.. list.OrderBy(x => x.IsReservation), .. GetCustomGameDisplays()];
         }
         catch { }
+    }
+
+
+
+    /// <summary>
+    /// 为每个自定义游戏造一张卡片。封面用用户设的背景：图片直接铺，视频用首帧（异步生成）。
+    /// </summary>
+    /// <returns>自定义游戏卡片列表。</returns>
+    private List<GameBizDisplay> GetCustomGameDisplays()
+    {
+        List<GameBizDisplay> list = new();
+        foreach (CustomGameInfo info in CustomGameService.GetAll())
+        {
+            try
+            {
+                GameBizIcon icon = new(info.GameBiz);
+                // 与 GetCachedBackgroundFile 一致的取法：启用自定义背景且文件还在才算数
+                string? coverFile = null;
+                if (AppConfig.GetEnableCustomBg(info.GameBiz)
+                    && BackgroundService.ResolveBackgroundFile(BackgroundService.GetBgFilePath(AppConfig.GetCustomBg(info.GameBiz))) is string file)
+                {
+                    coverFile = file;
+                }
+                // 卡片是图片控件：视频只能用首帧。图片直接给，视频留给异步回填补上
+                ImageSource? cover = coverFile is not null && !BackgroundService.FileIsSupportedVideo(coverFile) ? CreateBitmap(coverFile) : null;
+                GameBizDisplay display = GameBizDisplay.FromCustomGame(icon, coverFile, cover);
+                if (coverFile is not null && cover is null)
+                {
+                    string video = coverFile;
+                    // 控件构造函数里调用时 DispatcherQueue 还是 null，取当前线程的队列兜底
+                    Microsoft.UI.Dispatching.DispatcherQueue? dispatcher = DispatcherQueue
+                        ?? Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+                    // 首帧取图要读盘 + 解码，放到后台；出图后必须回 UI 线程再赋值
+                    // （x:Bind 属性跨线程写会抛 COMException 0x8001010E，而且异常容易从 catch 逃逸）
+                    _ = Task.Run(async () =>
+                    {
+                        string? thumb = await CustomGameService.GetVideoCoverAsync(video);
+                        if (thumb is null || dispatcher is null)
+                        {
+                            return;
+                        }
+                        dispatcher.TryEnqueue(() => display.LocalCoverSource = CreateBitmap(thumb));
+                    });
+                }
+                list.Add(display);
+            }
+            catch
+            {
+                // 单个游戏数据坏掉不影响其他卡片
+            }
+        }
+        return list;
+    }
+
+
+
+    /// <summary>
+    /// 用绝对路径建 <see cref="BitmapImage"/>。不要传 <c>file:///</c>：中文路径转义后 WinUI 解不出来。
+    /// </summary>
+    /// <param name="file">图片文件完整路径。</param>
+    /// <returns>图片源；路径无效时为 <see langword="null"/>。</returns>
+    private static ImageSource? CreateBitmap(string file)
+    {
+        try
+        {
+            return new BitmapImage(new Uri(file));
+        }
+        catch
+        {
+            return null;
+        }
     }
 
 
@@ -954,7 +1063,12 @@ public sealed partial class GameSelector : UserControl
             InitializeGameServerArea(gameInfos);
             foreach (GameBizIcon icon in GameBizIcons)
             {
-                if (icon.GameBiz.IsKnown())
+                if (icon.GameBiz.IsCustom)
+                {
+                    // 自定义游戏的名称、图标都来自本地数据，切换语言时只需重读一次
+                    icon.UpdateInfo();
+                }
+                else if (icon.GameBiz.IsKnown())
                 {
                     icon.UpdateInfo();
                 }
@@ -989,6 +1103,15 @@ public sealed partial class GameSelector : UserControl
             e.Handled = true;
             _isGameBizDisplayPressed = false;
             OpenReservationView(display);
+            return;
+        }
+        // 自定义游戏只有一个「区服」，没有区服菜单：直接切过去
+        if (sender is FrameworkElement { DataContext: GameBizDisplay { IsCustom: true } custom } && custom.Servers.FirstOrDefault() is GameBizIcon customIcon)
+        {
+            e.Handled = true;
+            _isGameBizDisplayPressed = false;
+            SwitchToIcon(GameBizIcons.FirstOrDefault(x => x.GameBiz == customIcon.GameBiz) ?? customIcon, false);
+            HideFullBackground();
             return;
         }
         if (sender is FrameworkElement ele)
@@ -1091,8 +1214,14 @@ public sealed partial class GameSelector : UserControl
     /// </summary>
     private void SelectCurrentGameCard()
     {
-        string game = CurrentGameBiz.Game;
-        _gameCardSwitchAnimator.SelectByData(data => data is GameBizDisplay display && !string.IsNullOrEmpty(game) && display.GameInfo?.GameBiz.Game == game);
+        GameBiz current = CurrentGameBiz;
+        // 自定义游戏的 Game 都是 custom，必须按完整区服值匹配，否则会选中另一个自定义游戏
+        if (current.IsCustom)
+        {
+            _gameCardSwitchAnimator.SelectByData(data => data is GameBizDisplay display && display.GameBiz == current);
+            return;
+        }
+        _gameCardSwitchAnimator.SelectByData(data => data is GameBizDisplay display && !string.IsNullOrEmpty(current.Game) && display.GameInfo?.GameBiz.Game == current.Game);
     }
 
 
@@ -1175,7 +1304,6 @@ public sealed partial class GameSelector : UserControl
 
 
 
-
     /// <summary>
     /// 自动搜索已安装的游戏，找到的追加到待选游戏，没找到的不会从待选游戏中移除。
     /// 第一轮见 <see cref="GameLauncherService.FindGameInstallPath"/>；
@@ -1239,6 +1367,95 @@ public sealed partial class GameSelector : UserControl
         catch (Exception ex)
         {
             Debug.WriteLine(ex);
+        }
+    }
+
+
+
+    #endregion
+
+
+
+
+    #region Custom Game 自定义游戏
+
+
+    /// <summary>
+    /// 打开「添加自定义游戏」对话框。添加成功后待选游戏与图标栏立即刷新，并切到新游戏。
+    /// </summary>
+    [RelayCommand]
+    private async Task AddCustomGameAsync()
+    {
+        try
+        {
+            AddCustomGameDialog dialog = new()
+            {
+                XamlRoot = this.XamlRoot,
+            };
+            ContentDialogResult result = await dialog.ShowAsync();
+            if (result is not ContentDialogResult.Primary || dialog.AddedGame is not CustomGameInfo added)
+            {
+                return;
+            }
+            InitializeGameSelector();
+            if (GameBizIcons.FirstOrDefault(x => x.GameBiz == added.GameBiz) is GameBizIcon icon)
+            {
+                SwitchToIcon(icon, false);
+            }
+            if (!IsPinned)
+            {
+                Pin();
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Add custom game");
+        }
+    }
+
+
+
+    /// <summary>
+    /// 右键菜单删除自定义游戏：二次确认后移除记录、图标与待选列表项。只删记录，不动游戏文件。
+    /// </summary>
+    /// <param name="sender">菜单项，DataContext 为对应的游戏图标。</param>
+    /// <param name="e">事件参数（未使用）。</param>
+    private async void MenuFlyoutItem_RemoveCustomGame_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (sender is not FrameworkElement { DataContext: GameBizIcon icon } || !icon.IsCustom)
+            {
+                return;
+            }
+            ContentDialogResult result = await new ContentDialog
+            {
+                XamlRoot = this.XamlRoot,
+                Title = Lang.CustomGame_Remove,
+                Content = string.Format(Lang.CustomGame_RemoveConfirm, icon.GameName),
+                PrimaryButtonText = Lang.Common_Delete,
+                CloseButtonText = Lang.Common_Cancel,
+                DefaultButton = ContentDialogButton.Close,
+            }.ShowAsync();
+            if (result is not ContentDialogResult.Primary)
+            {
+                return;
+            }
+            bool wasCurrent = icon.GameBiz == CurrentGameBiz;
+            // 先记下退路：删掉的若是当前游戏，CurrentGameBiz 会指向一个已不存在的区服，
+            // InitializeGameSelector 按它重建图标时会造出一个没有数据的空图标
+            GameBiz fallback = GameBizIcons.FirstOrDefault(x => x.GameBiz != icon.GameBiz)?.GameBiz ?? GameBiz.None;
+            CustomGameService.Remove(icon.GameBiz.CustomGameId);
+            if (wasCurrent)
+            {
+                AppConfig.CurrentGameBiz = fallback;
+            }
+            // 整体重建（图标栏 + 下方卡片）：只移除图标的话，下方那张自定义游戏卡片会留在列表里
+            InitializeGameSelector();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Remove custom game");
         }
     }
 

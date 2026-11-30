@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog x:Class="Starward.Features.GameSelector.AddCustomGameDialog"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:custom="using:Starward.Features.CustomGame"
+               xmlns:cwc="using:CommunityToolkit.WinUI.Controls"
+               xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+               xmlns:lang="using:Starward.Language"
+               xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+               xmlns:sc="using:Starward.Controls"
+               xmlns:sh="using:Starward.Helpers"
+               x:DefaultBindMode="OneWay"
+               Background="{ThemeResource CustomAcrylicBrush}"
+               BorderThickness="0"
+               CloseButtonText="{x:Bind lang:Lang.Common_Cancel}"
+               CornerRadius="8"
+               DefaultButton="Primary"
+               IsPrimaryButtonEnabled="{x:Bind CanAdd}"
+               PrimaryButtonClick="ContentDialog_PrimaryButtonClick"
+               PrimaryButtonText="{x:Bind lang:Lang.CustomGame_AddConfirm}"
+               Style="{ThemeResource DefaultContentDialogStyle}"
+               mc:Ignorable="d">
+
+    <ContentDialog.Resources>
+        <Thickness x:Key="ContentDialogPadding">0</Thickness>
+        <x:Double x:Key="ContentDialogMaxWidth">720</x:Double>
+        <x:Double x:Key="ContentDialogMaxHeight">860</x:Double>
+        <Thickness x:Key="ContentDialogTitleMargin">0</Thickness>
+        <StaticResource x:Key="ContentDialogSmokeFill" ResourceKey="ControlFillColorTransparentBrush" />
+        <StaticResource x:Key="ContentDialogTopOverlay" ResourceKey="ControlFillColorTransparentBrush" />
+
+        <!--  字段标题：与 StartGameMenu 的小节标题同款  -->
+        <Style x:Key="CustomGameCaptionStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+        </Style>
+    </ContentDialog.Resources>
+
+
+    <!--
+      外框宽 640，Padding 24 后内容区 592。
+      自上而下：标题行 → 游戏名 + 可执行文件 → 图标 → 背景 → 启动参数。
+      确定按钮在主按钮点击时做导入（图标 / 背景都要落盘），失败就拦下对话框。
+    -->
+    <Grid Width="640"
+          Padding="24"
+          RowSpacing="12">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  标题行  -->
+        <TextBlock FontSize="20"
+                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                   Text="{x:Bind lang:Lang.CustomGame_Add}"
+                   TextTrimming="CharacterEllipsis" />
+
+
+        <!--  游戏名 + 可执行文件  -->
+        <StackPanel Grid.Row="1"
+                    Padding="0,4"
+                    Spacing="12">
+            <StackPanel Spacing="6">
+                <TextBlock Style="{StaticResource CustomGameCaptionStyle}" Text="{x:Bind lang:Lang.CustomGame_Name}" />
+                <TextBox PlaceholderText="{x:Bind lang:Lang.CustomGame_NamePlaceholder}" Text="{x:Bind GameName, Mode=TwoWay}" />
+            </StackPanel>
+            <StackPanel Spacing="6">
+                <TextBlock Style="{StaticResource CustomGameCaptionStyle}" Text="{x:Bind lang:Lang.CustomGame_ExePath}" />
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox IsReadOnly="True"
+                             PlaceholderText="{x:Bind lang:Lang.CustomGame_ExePathPlaceholder}"
+                             Text="{x:Bind ExePath}" />
+                    <Button Grid.Column="1"
+                            Command="{x:Bind PickExeCommand}"
+                            Content="{x:Bind lang:Lang.Common_Select}" />
+                </Grid>
+                <!--  从 exe 提取到的名称作为默认值，用户改过就不再覆盖  -->
+                <TextBlock FontSize="12"
+                           Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                           Text="{x:Bind lang:Lang.CustomGame_ExePathTip}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </StackPanel>
+
+
+        <!--  图标  -->
+        <StackPanel Grid.Row="2"
+                    Padding="0,4"
+                    Spacing="6">
+            <TextBlock Style="{StaticResource CustomGameCaptionStyle}" Text="{x:Bind lang:Lang.CustomGame_Icon}" />
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <!--  预览：圆角 8，与顶部图标栏一致；预览图已裁剪成方形，非方形图标不会变形  -->
+                <Border Width="64"
+                        Height="64"
+                        Background="{ThemeResource ControlFillColorSecondaryBrush}"
+                        CornerRadius="8">
+                    <Grid>
+                        <FontIcon FontSize="24"
+                                  Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                  Glyph="&#xE7FC;" />
+                        <Image Width="64"
+                               Height="64"
+                               Source="{x:Bind IconPreview, Mode=OneWay, FallbackValue={x:Null}}"
+                               Stretch="UniformToFill">
+                            <Image.Clip>
+                                <RectangleGeometry Rect="0,0,64,64" />
+                            </Image.Clip>
+                        </Image>
+                    </Grid>
+                </Border>
+                <StackPanel Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+                    <TextBlock Text="{x:Bind IconName}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock FontSize="12"
+                               Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                               Text="{x:Bind lang:Lang.CustomGame_IconTip}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel Grid.Column="2"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="8">
+                    <Button Command="{x:Bind PickIconCommand}" Content="{x:Bind lang:Lang.Common_Select}" />
+                    <Button Command="{x:Bind ClearIconCommand}"
+                            Content="{x:Bind lang:Lang.Common_Clear}"
+                            Visibility="{x:Bind IconPreview, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+
+
+        <!--  背景  -->
+        <StackPanel Grid.Row="3"
+                    Padding="0,4"
+                    Spacing="6">
+            <TextBlock Style="{StaticResource CustomGameCaptionStyle}" Text="{x:Bind lang:Lang.CustomGame_Background}" />
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox IsReadOnly="True"
+                         PlaceholderText="{x:Bind lang:Lang.CustomGame_BackgroundPlaceholder}"
+                         Text="{x:Bind BackgroundName}" />
+                <Button Grid.Column="1"
+                        Command="{x:Bind PickBackgroundCommand}"
+                        Content="{x:Bind lang:Lang.Common_Select}" />
+                <!--  从其他启动器缓存里挑  -->
+                <DropDownButton Grid.Column="2" Content="{x:Bind lang:Lang.CustomGame_ImportFromLauncher}">
+                    <DropDownButton.Flyout>
+                        <MenuFlyout Placement="BottomEdgeAlignedRight">
+                            <MenuFlyoutItem Click="MenuFlyoutItem_ScanLauncherBackgrounds_Click"
+                                            Text="{x:Bind lang:Lang.CustomGame_ScanLaunchers}">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE773;" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                        </MenuFlyout>
+                    </DropDownButton.Flyout>
+                </DropDownButton>            </Grid>
+            <!--  扫描结果：直接铺缩略图，点一张即选中  -->
+            <Border Padding="8"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Visibility="{x:Bind ShowLauncherBackgrounds, Converter={StaticResource BoolToVisibilityConverter}}">
+                <StackPanel Spacing="8">
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center"
+                                   FontSize="12"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Text="{x:Bind LauncherBackgroundsHint}"
+                                   TextTrimming="CharacterEllipsis" />
+                        <Button Grid.Column="1"
+                                Padding="8,2"
+                                Click="Button_CloseLauncherBackgrounds_Click"
+                                Content="{x:Bind lang:Lang.Common_Close}" />
+                    </Grid>
+                    <ScrollViewer MaxHeight="188" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{x:Bind LauncherBackgrounds}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <cwc:WrapPanel HorizontalSpacing="8" Orientation="Horizontal" VerticalSpacing="8" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="custom:LauncherBackgroundCandidate">
+                                    <Button Width="96"
+                                            Height="68"
+                                            Padding="0"
+                                            Click="Button_LauncherBackground_Click"
+                                            CornerRadius="6"
+                                            Tag="{x:Bind FilePath}"
+                                            ToolTipService.ToolTip="{x:Bind LauncherName}">
+                                        <!--  静态图与视频首帧都直接给 ImageSource（绝对路径），不吃 file:/// 的转义  -->
+                                        <Grid>
+                                            <Image Width="96"
+                                                   Height="68"
+                                                   Source="{x:Bind PreviewImage, Mode=OneWay, FallbackValue={x:Null}}"
+                                                   Stretch="UniformToFill">
+                                                <Image.Clip>
+                                                    <RectangleGeometry Rect="0,0,96,68" />
+                                                </Image.Clip>
+                                            </Image>
+                                            <!--  首帧还没生成 / 解码失败时的占位  -->
+                                            <FontIcon HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"
+                                                      FontSize="16"
+                                                      Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                                      Glyph="&#xE768;"
+                                                      IsTextScaleFactorEnabled="False"
+                                                      Visibility="{x:Bind PreviewImage, Mode=OneWay, Converter={StaticResource ObjectToVisibilityReversedConverter}, FallbackValue=Visible}" />
+                                            <!--  动态封面角标  -->
+                                            <Border Margin="4"
+                                                    Padding="4,1,4,2"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Bottom"
+                                                    Background="#A0000000"
+                                                    CornerRadius="4"
+                                                    Visibility="{x:Bind ShowVideoBadge, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                                    <FontIcon FontSize="10"
+                                                              Foreground="White"
+                                                              Glyph="&#xE768;"
+                                                              IsTextScaleFactorEnabled="False" />
+                                                    <TextBlock FontSize="10"
+                                                               Foreground="White"
+                                                               IsTextScaleFactorEnabled="False"
+                                                               Text="{x:Bind lang:Lang.CustomGame_DynamicCover}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+            <TextBlock FontSize="12"
+                       Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                       Text="{x:Bind lang:Lang.CustomGame_BackgroundTip}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+
+        <!--  启动参数  -->
+        <StackPanel Grid.Row="4"
+                    Padding="0,4"
+                    Spacing="6">
+            <TextBlock Style="{StaticResource CustomGameCaptionStyle}" Text="{x:Bind lang:Lang.CustomGame_Arguments}" />
+            <TextBox PlaceholderText="{x:Bind lang:Lang.CustomGame_ArgumentsPlaceholder}" Text="{x:Bind Arguments, Mode=TwoWay}" />
+            <!--  错误提示  -->
+            <TextBlock Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                       Text="{x:Bind ErrorMessage}"
+                       TextWrapping="Wrap"
+                       Visibility="{x:Bind ErrorMessage, Converter={StaticResource ObjectToVisibilityConverter}}" />
+        </StackPanel>
+
+    </Grid>
+
+</ContentDialog>

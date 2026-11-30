@@ -3,6 +3,7 @@ using Microsoft.Win32;
 using Starward.Core;
 using Starward.Core.GameRecord;
 using Starward.Core.HoYoPlay;
+using Starward.Features.CustomGame;
 using Starward.Features.GameInstall;
 using Starward.Features.GameRecord;
 using Starward.Features.GameSetting;
@@ -521,6 +522,11 @@ internal partial class GameLauncherService
     /// <returns></returns>
     public static string? GetGameExeName(GameBiz gameBiz)
     {
+        // 自定义游戏的进程名取自用户选的 exe
+        if (gameBiz.IsCustom)
+        {
+            return CustomGameService.GetExeName(gameBiz);
+        }
         string? name = gameBiz.Value switch
         {
             GameBiz.hk4e_cn or GameBiz.hk4e_bilibili => "YuanShen.exe",
@@ -765,6 +771,12 @@ internal partial class GameLauncherService
             {
                 throw new GameRunningException(existingProcess.ProcessName, existingProcess.Id);
             }
+            // 用户自行添加的游戏：没有登录票据、DX12、启动参数配置这些米哈游专有的东西，
+            // 直接按登记的 exe + 参数启动，再交给时长记录跟随进程
+            if (gameId.GameBiz.IsCustom)
+            {
+                return await StartCustomGameAsync(gameId);
+            }
             // 「无」：不依赖启动参数配置；否则 profile 非空用其数据，null 用 config1（legacy 键）。
             bool enableThirdPartyTool;
             string? thirdPartyToolPath;
@@ -956,8 +968,25 @@ internal partial class GameLauncherService
 
 
     /// <summary>
-    /// 把启动参数里的 <c>login_auth_ticket</c> 打码后再写日志。
-    /// 票据能直接登录游戏账号，而用户报问题时常整份贴出日志，故记录的一律是掩码值。
+    /// 启动用户自行添加的游戏：没有登录票据、DX12、启动方式配置，只按登记的 exe 与参数启动，
+    /// 之后交给 <see cref="PlayTimeRecordService"/> 按进程名跟随并记录时长。
+    /// </summary>
+    /// <param name="gameId">自定义游戏对应的 <see cref="GameId"/>。</param>
+    /// <returns>游戏进程；拿不到进程时为 <see langword="null"/>。</returns>
+    /// <exception cref="FileNotFoundException">登记的 exe 已被删除或移动。</exception>
+    private async Task<Process?> StartCustomGameAsync(GameId gameId)
+    {
+        CustomGameInfo info = CustomGameService.Get(gameId.GameBiz)
+                              ?? throw new FileNotFoundException("Custom game not found", gameId.GameBiz.Value);
+        Process? process = CustomGameService.Start(info);
+        // exe 直接由 ShellExecute 拉起的场景拿不到进程，按进程名再等一会儿，时长照常记录
+        return await _playTimeRecorderService.StartProcessToLogAsync(gameId, process);
+    }
+
+
+
+    /// <summary>
+    /// 把启动参数里的 <c>login_auth_ticket</c> 打码后再写日志。    /// 票据能直接登录游戏账号，而用户报问题时常整份贴出日志，故记录的一律是掩码值。
     /// </summary>
     /// <param name="arg">实际传给游戏的启动参数。</param>
     /// <returns>票据值替换为 <c>***</c> 后的参数；无票据时原样返回。</returns>

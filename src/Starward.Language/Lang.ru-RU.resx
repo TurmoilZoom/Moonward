@@ -4954,4 +4954,88 @@ ChatGPT может допускать ошибки. Проверьте важн�
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>Есть {0} + {1} из синтеза</value>
   </data>
+  <data name="CustomGame_Add" xml:space="preserve">
+    <value>Добавить свою игру</value>
+  </data>
+  <data name="CustomGame_AddConfirm" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="CustomGame_AddFailed" xml:space="preserve">
+    <value>Не удалось добавить игру. Проверьте журнал.</value>
+  </data>
+  <data name="CustomGame_Arguments" xml:space="preserve">
+    <value>Аргументы запуска</value>
+  </data>
+  <data name="CustomGame_ArgumentsPlaceholder" xml:space="preserve">
+    <value>Необязательно, например -windowed</value>
+  </data>
+  <data name="CustomGame_Background" xml:space="preserve">
+    <value>Фон</value>
+  </data>
+  <data name="CustomGame_BackgroundFailed" xml:space="preserve">
+    <value>Этот файл нельзя использовать как фон. Выберите другое изображение или видео.</value>
+  </data>
+  <data name="CustomGame_BackgroundPlaceholder" xml:space="preserve">
+    <value>Не задано</value>
+  </data>
+  <data name="CustomGame_BackgroundTip" xml:space="preserve">
+    <value>Поддерживаются изображения и видео. Файл копируется в папку данных Moonward.</value>
+  </data>
+  <data name="CustomGame_ExeNotFound" xml:space="preserve">
+    <value>Исполняемый файл игры не найден. Выберите его снова.</value>
+  </data>
+  <data name="CustomGame_ExePath" xml:space="preserve">
+    <value>Исполняемый файл игры</value>
+  </data>
+  <data name="CustomGame_ExePathPlaceholder" xml:space="preserve">
+    <value>Выберите .exe игры</value>
+  </data>
+  <data name="CustomGame_ExePathTip" xml:space="preserve">
+    <value>Moonward запускает этот файл напрямую, а его папка используется как рабочий каталог.</value>
+  </data>
+  <data name="CustomGame_Icon" xml:space="preserve">
+    <value>Значок</value>
+  </data>
+  <data name="CustomGame_IconFromExe" xml:space="preserve">
+    <value>Извлечён из исполняемого файла</value>
+  </data>
+  <data name="CustomGame_IconTip" xml:space="preserve">
+    <value>PNG, JPG, WEBP или BMP. Оставьте пустым, чтобы использовать значок исполняемого файла.</value>
+  </data>
+  <data name="CustomGame_ImportFromLauncher" xml:space="preserve">
+    <value>Импорт из лаунчера</value>
+  </data>
+  <data name="CustomGame_Name" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="CustomGame_NamePlaceholder" xml:space="preserve">
+    <value>Название игры</value>
+  </data>
+  <data name="CustomGame_NoLauncherBackground" xml:space="preserve">
+    <value>В кэше других лаунчеров не найдено фоновых изображений.</value>
+  </data>
+  <data name="CustomGame_Remove" xml:space="preserve">
+    <value>Удалить свою игру</value>
+  </data>
+  <data name="CustomGame_RemoveConfirm" xml:space="preserve">
+    <value>Убрать «{0}» из списка? Файлы игры не удаляются.</value>
+  </data>
+  <data name="CustomGame_ScanLaunchers" xml:space="preserve">
+    <value>Поиск в других лаунчерах</value>
+  </data>
+  <data name="CustomGame_ScannedBackgrounds" xml:space="preserve">
+    <value>Найдено изображений: {0} в лаунчерах ({1}).</value>
+  </data>
+  <data name="CustomGame_Scanning" xml:space="preserve">
+    <value>Поиск…</value>
+  </data>
+  <data name="CustomGame_DynamicCover" xml:space="preserve">
+    <value>Видео</value>
+  </data>
+  <data name="CustomGame_ScannedBackgroundsWithVideo" xml:space="preserve">
+    <value>Найдено обложек: {0} в лаунчерах ({1}), из них видео: {2}.</value>
+  </data>
+  <data name="CustomGame_SelectExeFirst" xml:space="preserve">
+    <value>Сначала выберите исполняемый файл игры — затем обложки будут искаться в папке её лаунчера.</value>
+  </data>
 </root>

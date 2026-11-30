@@ -402,6 +402,17 @@ public static partial class AppConfig
         set => SetValue(value);
     }
 
+
+    /// <summary>
+    /// 用户自行添加的游戏列表（<see cref="Starward.Features.CustomGame.CustomGameInfo"/> 的 JSON 数组）。
+    /// 每个自定义游戏占用一个 <c>custom_{id}</c> 区服，安装目录、背景等仍走按区服保存的设置。
+    /// </summary>
+    public static string? CustomGames
+    {
+        get => GetValue<string>();
+        set => SetValue(value);
+    }
+
     /// <summary>
     /// 固定待选择的游戏区服图标
     /// </summary>

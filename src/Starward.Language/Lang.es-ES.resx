@@ -4934,4 +4934,88 @@ You are welcome to submit exported data to:</value>
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>Tienes {0} + {1} sintetizados</value>
   </data>
+  <data name="CustomGame_Add" xml:space="preserve">
+    <value>Añadir juego personalizado</value>
+  </data>
+  <data name="CustomGame_AddConfirm" xml:space="preserve">
+    <value>Añadir</value>
+  </data>
+  <data name="CustomGame_AddFailed" xml:space="preserve">
+    <value>No se pudo añadir el juego. Revisa el registro.</value>
+  </data>
+  <data name="CustomGame_Arguments" xml:space="preserve">
+    <value>Argumentos de inicio</value>
+  </data>
+  <data name="CustomGame_ArgumentsPlaceholder" xml:space="preserve">
+    <value>Opcional, por ejemplo -windowed</value>
+  </data>
+  <data name="CustomGame_Background" xml:space="preserve">
+    <value>Fondo</value>
+  </data>
+  <data name="CustomGame_BackgroundFailed" xml:space="preserve">
+    <value>Este archivo no sirve como fondo. Prueba con otra imagen o vídeo.</value>
+  </data>
+  <data name="CustomGame_BackgroundPlaceholder" xml:space="preserve">
+    <value>Sin definir</value>
+  </data>
+  <data name="CustomGame_BackgroundTip" xml:space="preserve">
+    <value>Admite imágenes y vídeos. El archivo se copia en la carpeta de datos de Moonward.</value>
+  </data>
+  <data name="CustomGame_ExeNotFound" xml:space="preserve">
+    <value>No se encontró el ejecutable del juego. Vuelve a seleccionarlo.</value>
+  </data>
+  <data name="CustomGame_ExePath" xml:space="preserve">
+    <value>Ejecutable del juego</value>
+  </data>
+  <data name="CustomGame_ExePathPlaceholder" xml:space="preserve">
+    <value>Selecciona el .exe del juego</value>
+  </data>
+  <data name="CustomGame_ExePathTip" xml:space="preserve">
+    <value>Moonward inicia este archivo directamente y usa su carpeta como directorio de trabajo.</value>
+  </data>
+  <data name="CustomGame_Icon" xml:space="preserve">
+    <value>Icono</value>
+  </data>
+  <data name="CustomGame_IconFromExe" xml:space="preserve">
+    <value>Extraído del ejecutable</value>
+  </data>
+  <data name="CustomGame_IconTip" xml:space="preserve">
+    <value>PNG, JPG, WEBP o BMP. Déjalo vacío para usar el icono del ejecutable.</value>
+  </data>
+  <data name="CustomGame_ImportFromLauncher" xml:space="preserve">
+    <value>Importar del launcher</value>
+  </data>
+  <data name="CustomGame_Name" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="CustomGame_NamePlaceholder" xml:space="preserve">
+    <value>Nombre del juego</value>
+  </data>
+  <data name="CustomGame_NoLauncherBackground" xml:space="preserve">
+    <value>No se encontró ninguna imagen de fondo en la caché de otros launchers.</value>
+  </data>
+  <data name="CustomGame_Remove" xml:space="preserve">
+    <value>Quitar juego personalizado</value>
+  </data>
+  <data name="CustomGame_RemoveConfirm" xml:space="preserve">
+    <value>¿Quitar «{0}» de la lista? Los archivos del juego no se borran.</value>
+  </data>
+  <data name="CustomGame_ScanLaunchers" xml:space="preserve">
+    <value>Buscar en otros launchers</value>
+  </data>
+  <data name="CustomGame_ScannedBackgrounds" xml:space="preserve">
+    <value>Se encontraron {0} imágenes en {1} launchers.</value>
+  </data>
+  <data name="CustomGame_Scanning" xml:space="preserve">
+    <value>Buscando…</value>
+  </data>
+  <data name="CustomGame_DynamicCover" xml:space="preserve">
+    <value>Dinámico</value>
+  </data>
+  <data name="CustomGame_ScannedBackgroundsWithVideo" xml:space="preserve">
+    <value>Se encontraron {0} portadas en {1} launchers, {2} de ellas dinámicas.</value>
+  </data>
+  <data name="CustomGame_SelectExeFirst" xml:space="preserve">
+    <value>Selecciona primero el ejecutable del juego; después se buscarán portadas en la carpeta de su launcher.</value>
+  </data>
 </root>

@@ -20,6 +20,12 @@ public class GameId : IEquatable<GameId>
 
     public static GameId? FromGameBiz(GameBiz gameBiz)
     {
+        // 用户自行添加的游戏没有接口 id，用区服值本身当 id：页面导航、URL 协议、命令行启动都按 GameId 传参，
+        // 合成一个可以让这些链路不必为自定义游戏单独分支
+        if (gameBiz.IsCustom && gameBiz.Value.Length > GameBiz.CustomPrefix.Length)
+        {
+            return new GameId { Id = gameBiz.Value, GameBiz = gameBiz };
+        }
         return gameBiz.Value switch
         {
             GameBiz.bh3_cn => new GameId { Id = "osvnlOc0S8", GameBiz = "bh3_cn" },

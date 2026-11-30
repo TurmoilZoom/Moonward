@@ -4934,4 +4934,88 @@
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>持有 {0} + 合成 {1}</value>
   </data>
+  <data name="CustomGame_Add" xml:space="preserve">
+    <value>新增自訂遊戲</value>
+  </data>
+  <data name="CustomGame_AddConfirm" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="CustomGame_AddFailed" xml:space="preserve">
+    <value>新增遊戲失敗，請查看日誌。</value>
+  </data>
+  <data name="CustomGame_Arguments" xml:space="preserve">
+    <value>啟動參數</value>
+  </data>
+  <data name="CustomGame_ArgumentsPlaceholder" xml:space="preserve">
+    <value>選填，例如 -windowed</value>
+  </data>
+  <data name="CustomGame_Background" xml:space="preserve">
+    <value>背景</value>
+  </data>
+  <data name="CustomGame_BackgroundFailed" xml:space="preserve">
+    <value>無法將這個檔案用作背景，換一張圖片或影片試試。</value>
+  </data>
+  <data name="CustomGame_BackgroundPlaceholder" xml:space="preserve">
+    <value>未設定</value>
+  </data>
+  <data name="CustomGame_BackgroundTip" xml:space="preserve">
+    <value>支援圖片與影片，檔案會複製到 Moonward 的資料目錄。</value>
+  </data>
+  <data name="CustomGame_ExeNotFound" xml:space="preserve">
+    <value>找不到遊戲執行檔，請重新選擇。</value>
+  </data>
+  <data name="CustomGame_ExePath" xml:space="preserve">
+    <value>遊戲執行檔</value>
+  </data>
+  <data name="CustomGame_ExePathPlaceholder" xml:space="preserve">
+    <value>選擇遊戲的 .exe</value>
+  </data>
+  <data name="CustomGame_ExePathTip" xml:space="preserve">
+    <value>Moonward 直接啟動這個檔案，所在目錄作為工作目錄。</value>
+  </data>
+  <data name="CustomGame_Icon" xml:space="preserve">
+    <value>圖示</value>
+  </data>
+  <data name="CustomGame_IconFromExe" xml:space="preserve">
+    <value>從執行檔擷取</value>
+  </data>
+  <data name="CustomGame_IconTip" xml:space="preserve">
+    <value>支援 PNG、JPG、WEBP、BMP。留空則使用執行檔的圖示。</value>
+  </data>
+  <data name="CustomGame_ImportFromLauncher" xml:space="preserve">
+    <value>從啟動器匯入</value>
+  </data>
+  <data name="CustomGame_Name" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="CustomGame_NamePlaceholder" xml:space="preserve">
+    <value>遊戲名稱</value>
+  </data>
+  <data name="CustomGame_NoLauncherBackground" xml:space="preserve">
+    <value>其他啟動器的快取裡沒有找到背景圖。</value>
+  </data>
+  <data name="CustomGame_Remove" xml:space="preserve">
+    <value>刪除自訂遊戲</value>
+  </data>
+  <data name="CustomGame_RemoveConfirm" xml:space="preserve">
+    <value>從列表裡移除「{0}」？不會刪除遊戲檔案。</value>
+  </data>
+  <data name="CustomGame_ScanLaunchers" xml:space="preserve">
+    <value>掃描其他啟動器</value>
+  </data>
+  <data name="CustomGame_ScannedBackgrounds" xml:space="preserve">
+    <value>從 {1} 個啟動器找到 {0} 張圖片。</value>
+  </data>
+  <data name="CustomGame_Scanning" xml:space="preserve">
+    <value>正在掃描…</value>
+  </data>
+  <data name="CustomGame_DynamicCover" xml:space="preserve">
+    <value>動態</value>
+  </data>
+  <data name="CustomGame_ScannedBackgroundsWithVideo" xml:space="preserve">
+    <value>從 {1} 個啟動器找到 {0} 張封面，其中 {2} 個是動態的。</value>
+  </data>
+  <data name="CustomGame_SelectExeFirst" xml:space="preserve">
+    <value>請先選擇遊戲執行檔，之後會從它所在啟動器的目錄裡掃描封面。</value>
+  </data>
 </root>
