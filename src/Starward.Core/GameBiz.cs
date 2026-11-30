@@ -1,3 +1,4 @@
+using System;
 using System.Collections.ObjectModel;
 
 namespace Starward.Core;
@@ -56,6 +57,25 @@ public record struct GameBiz
     public const string None = "";
 
 
+    /// <summary>
+    /// 用户自行添加的游戏区服前缀，完整值形如 <c>custom_{32 位十六进制 id}</c>。
+    /// 这类区服由本地数据定义，没有接口信息、也不能安装和更新，只支持启动与自定义背景。
+    /// </summary>
+    public const string CustomPrefix = "custom_";
+
+
+    /// <summary>
+    /// 是否为用户自行添加的游戏。
+    /// </summary>
+    public bool IsCustom => Value.StartsWith(CustomPrefix, StringComparison.Ordinal);
+
+
+    /// <summary>
+    /// 用户自行添加的游戏的内部 id；不是自定义游戏时为空字符串。
+    /// </summary>
+    public string CustomGameId => IsCustom ? Value[CustomPrefix.Length..] : "";
+
+
 
     public static ReadOnlyCollection<GameBiz> AllGameBizs { get; private set; } = new List<GameBiz>
     {
@@ -105,7 +125,7 @@ public record struct GameBiz
         //clgm_cn or clgm_global => true,
         hkrpg_cn or hkrpg_global or hkrpg_bilibili => true,
         nap_cn or nap_global or nap_bilibili => true,
-        _ => false,
+        _ => IsCustom,
     };
 
 

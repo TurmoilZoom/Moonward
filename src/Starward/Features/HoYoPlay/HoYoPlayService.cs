@@ -46,6 +46,11 @@ public class HoYoPlayService
 
     public async Task<GameInfo> GetGameInfoAsync(GameId gameId, CancellationToken cancellationToken = default)
     {
+        // 用户自行添加的游戏不在任何启动器的接口里，请求会拿到 null launcherId
+        if (gameId is null || gameId.GameBiz.IsCustom)
+        {
+            return null!;
+        }
         if (!_memoryCache.TryGetValue($"{nameof(GameInfo)}_{gameId.Id}", out GameInfo? info))
         {
             string lang = CultureInfo.CurrentUICulture.Name;
@@ -173,6 +178,11 @@ public class HoYoPlayService
 
     public async Task<GameBackgroundInfo> GetGameBackgroundAsync(GameId gameId, CancellationToken cancellationToken = default)
     {
+        // 自定义游戏没有接口背景，背景全部来自用户在添加/切换时选的文件
+        if (gameId is null || gameId.GameBiz.IsCustom)
+        {
+            return null!;
+        }
         if (!_memoryCache.TryGetValue($"{nameof(GameBackgroundInfo)}_{gameId.Id}", out GameBackgroundInfo? background))
         {
             string lang = CultureInfo.CurrentUICulture.Name;
@@ -190,6 +200,11 @@ public class HoYoPlayService
 
     public async Task<GameContent> GetGameContentAsync(GameId gameId, CancellationToken cancellationToken = default)
     {
+        // 自定义游戏没有接口内容
+        if (gameId is null || gameId.GameBiz.IsCustom)
+        {
+            return null!;
+        }
         if (!_memoryCache.TryGetValue($"{nameof(GameContent)}_{gameId.Id}", out GameContent? content))
         {
             string lang = CultureInfo.CurrentUICulture.Name;
@@ -233,6 +248,11 @@ public class HoYoPlayService
     /// <returns>尚未发布安装包的游戏（如已在启动器中展示但未上线的新游戏）不在接口返回中，此时为 null</returns>
     public async Task<GamePackage?> GetGamePackageAsync(GameId gameId, CancellationToken cancellationToken = default)
     {
+        // 自定义游戏没有安装包
+        if (gameId is null || gameId.GameBiz.IsCustom)
+        {
+            return null;
+        }
         if (!_memoryCache.TryGetValue($"{nameof(GamePackage)}_{gameId.Id}", out GamePackage? package))
         {
             string lang = CultureInfo.CurrentUICulture.Name;
@@ -250,6 +270,11 @@ public class HoYoPlayService
 
     public async Task<GameConfig?> GetGameConfigAsync(GameId gameId, CancellationToken cancellationToken = default)
     {
+        // 自定义游戏没有配置文件：安装、修复、DX12 等流程据此判断「无接口信息」
+        if (gameId is null || gameId.GameBiz.IsCustom)
+        {
+            return null;
+        }
         if (!_memoryCache.TryGetValue($"{nameof(GameConfig)}_{gameId.Id}", out GameConfig? config))
         {
             string lang = CultureInfo.CurrentUICulture.Name;
@@ -288,6 +313,10 @@ public class HoYoPlayService
 
     public async Task<GameChannelSDK?> GetGameChannelSDKAsync(GameId gameId, CancellationToken cancellationToken = default)
     {
+        if (gameId is null || gameId.GameBiz.IsCustom)
+        {
+            return null;
+        }
         if (!_memoryCache.TryGetValue($"{nameof(GameChannelSDK)}_{gameId.Id}", out GameChannelSDK? sdk))
         {
             string lang = CultureInfo.CurrentUICulture.Name;
@@ -305,6 +334,10 @@ public class HoYoPlayService
 
     public async Task<GameBranch?> GetGameBranchAsync(GameId gameId, CancellationToken cancellationToken = default)
     {
+        if (gameId is null || gameId.GameBiz.IsCustom)
+        {
+            return null;
+        }
         if (!_memoryCache.TryGetValue($"{nameof(GameBranch)}_{gameId.Id}", out GameBranch? branch))
         {
             string lang = CultureInfo.CurrentUICulture.Name;
@@ -328,6 +361,10 @@ public class HoYoPlayService
     /// <returns>各版本主程序 MD5；接口没有该游戏的条目时（如崩坏3）返回 <see langword="null"/></returns>
     public async Task<GameScanInfo?> GetGameScanInfoAsync(GameId gameId, CancellationToken cancellationToken = default)
     {
+        if (gameId is null || gameId.GameBiz.IsCustom)
+        {
+            return null;
+        }
         string key = $"{nameof(GameScanInfo)}_{gameId.Id}";
         if (!_memoryCache.TryGetValue(key, out GameScanInfo? info))
         {
@@ -353,6 +390,10 @@ public class HoYoPlayService
     /// <returns>WPF 包；该游戏没有时（目前除原神外都没有）返回 <see langword="null"/></returns>
     public async Task<WPFPackage?> GetWPFPackageAsync(GameId gameId, CancellationToken cancellationToken = default)
     {
+        if (gameId is null || gameId.GameBiz.IsCustom)
+        {
+            return null;
+        }
         string launcherId = LauncherId.FromGameId(gameId)!;
         string key = $"{nameof(WPFPackageInfo)}_{launcherId}";
         // 按启动器缓存整张列表：大多数游戏没有 WPF 包，按游戏缓存的话查不到的游戏每次都要重新请求
@@ -457,6 +498,11 @@ public class HoYoPlayService
 
     public async Task<List<GameDXConfig>> GetGameDXConfigsAsync(IEnumerable<GameId> gameIds, CancellationToken cancellationToken = default)
     {
+        // 自定义游戏没有 DX12 开关
+        if (gameIds is null || gameIds.Any(x => x is null || x.GameBiz.IsCustom))
+        {
+            return [];
+        }
         string key = $"{nameof(GameDXConfig)}_{string.Join(',', gameIds.Select(x => x.Id))}";
         if (!_memoryCache.TryGetValue(key, out List<GameDXConfig>? dxConfigs))
         {

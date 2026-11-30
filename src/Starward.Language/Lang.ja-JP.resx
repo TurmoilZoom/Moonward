@@ -4933,4 +4933,88 @@
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>所持 {0} + 合成 {1}</value>
   </data>
+  <data name="CustomGame_Add" xml:space="preserve">
+    <value>カスタムゲームを追加</value>
+  </data>
+  <data name="CustomGame_AddConfirm" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="CustomGame_AddFailed" xml:space="preserve">
+    <value>ゲームを追加できませんでした。ログを確認してください。</value>
+  </data>
+  <data name="CustomGame_Arguments" xml:space="preserve">
+    <value>起動引数</value>
+  </data>
+  <data name="CustomGame_ArgumentsPlaceholder" xml:space="preserve">
+    <value>任意、例: -windowed</value>
+  </data>
+  <data name="CustomGame_Background" xml:space="preserve">
+    <value>背景</value>
+  </data>
+  <data name="CustomGame_BackgroundFailed" xml:space="preserve">
+    <value>このファイルを背景に使えません。別の画像か動画を選んでください。</value>
+  </data>
+  <data name="CustomGame_BackgroundPlaceholder" xml:space="preserve">
+    <value>未設定</value>
+  </data>
+  <data name="CustomGame_BackgroundTip" xml:space="preserve">
+    <value>画像と動画に対応しています。ファイルは Moonward のデータフォルダーにコピーされます。</value>
+  </data>
+  <data name="CustomGame_ExeNotFound" xml:space="preserve">
+    <value>ゲームの実行ファイルが見つかりません。選び直してください。</value>
+  </data>
+  <data name="CustomGame_ExePath" xml:space="preserve">
+    <value>ゲームの実行ファイル</value>
+  </data>
+  <data name="CustomGame_ExePathPlaceholder" xml:space="preserve">
+    <value>ゲームの .exe を選択</value>
+  </data>
+  <data name="CustomGame_ExePathTip" xml:space="preserve">
+    <value>Moonward はこのファイルを直接起動し、そのフォルダーを作業ディレクトリにします。</value>
+  </data>
+  <data name="CustomGame_Icon" xml:space="preserve">
+    <value>アイコン</value>
+  </data>
+  <data name="CustomGame_IconFromExe" xml:space="preserve">
+    <value>実行ファイルから抽出</value>
+  </data>
+  <data name="CustomGame_IconTip" xml:space="preserve">
+    <value>PNG、JPG、WEBP、BMP に対応。空欄なら実行ファイルのアイコンを使います。</value>
+  </data>
+  <data name="CustomGame_ImportFromLauncher" xml:space="preserve">
+    <value>ランチャーから取り込む</value>
+  </data>
+  <data name="CustomGame_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="CustomGame_NamePlaceholder" xml:space="preserve">
+    <value>ゲーム名</value>
+  </data>
+  <data name="CustomGame_NoLauncherBackground" xml:space="preserve">
+    <value>他のランチャーのキャッシュに背景画像が見つかりませんでした。</value>
+  </data>
+  <data name="CustomGame_Remove" xml:space="preserve">
+    <value>カスタムゲームを削除</value>
+  </data>
+  <data name="CustomGame_RemoveConfirm" xml:space="preserve">
+    <value>「{0}」を一覧から削除しますか？ゲームのファイルは削除されません。</value>
+  </data>
+  <data name="CustomGame_ScanLaunchers" xml:space="preserve">
+    <value>他のランチャーを検索</value>
+  </data>
+  <data name="CustomGame_ScannedBackgrounds" xml:space="preserve">
+    <value>{1} 個のランチャーから {0} 枚の画像が見つかりました。</value>
+  </data>
+  <data name="CustomGame_Scanning" xml:space="preserve">
+    <value>検索中…</value>
+  </data>
+  <data name="CustomGame_DynamicCover" xml:space="preserve">
+    <value>動画</value>
+  </data>
+  <data name="CustomGame_ScannedBackgroundsWithVideo" xml:space="preserve">
+    <value>{1} 個のランチャーから {0} 枚のカバーが見つかりました（うち {2} 枚は動画）。</value>
+  </data>
+  <data name="CustomGame_SelectExeFirst" xml:space="preserve">
+    <value>先にゲームの実行ファイルを選択してください。その後、そのランチャーのフォルダーからカバーを検索します。</value>
+  </data>
 </root>

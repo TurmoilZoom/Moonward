@@ -4934,4 +4934,88 @@ You are welcome to submit exported data to:</value>
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>Có {0} + {1} hợp thành</value>
   </data>
+  <data name="CustomGame_Add" xml:space="preserve">
+    <value>Thêm game tuỳ chỉnh</value>
+  </data>
+  <data name="CustomGame_AddConfirm" xml:space="preserve">
+    <value>Thêm</value>
+  </data>
+  <data name="CustomGame_AddFailed" xml:space="preserve">
+    <value>Không thêm được game. Vui lòng xem nhật ký.</value>
+  </data>
+  <data name="CustomGame_Arguments" xml:space="preserve">
+    <value>Tham số khởi chạy</value>
+  </data>
+  <data name="CustomGame_ArgumentsPlaceholder" xml:space="preserve">
+    <value>Không bắt buộc, ví dụ -windowed</value>
+  </data>
+  <data name="CustomGame_Background" xml:space="preserve">
+    <value>Nền</value>
+  </data>
+  <data name="CustomGame_BackgroundFailed" xml:space="preserve">
+    <value>Không dùng được tệp này làm nền. Hãy chọn ảnh hoặc video khác.</value>
+  </data>
+  <data name="CustomGame_BackgroundPlaceholder" xml:space="preserve">
+    <value>Chưa đặt</value>
+  </data>
+  <data name="CustomGame_BackgroundTip" xml:space="preserve">
+    <value>Hỗ trợ ảnh và video. Tệp sẽ được sao chép vào thư mục dữ liệu của Moonward.</value>
+  </data>
+  <data name="CustomGame_ExeNotFound" xml:space="preserve">
+    <value>Không tìm thấy tệp thực thi của game. Vui lòng chọn lại.</value>
+  </data>
+  <data name="CustomGame_ExePath" xml:space="preserve">
+    <value>Tệp thực thi của game</value>
+  </data>
+  <data name="CustomGame_ExePathPlaceholder" xml:space="preserve">
+    <value>Chọn tệp .exe của game</value>
+  </data>
+  <data name="CustomGame_ExePathTip" xml:space="preserve">
+    <value>Moonward khởi chạy trực tiếp tệp này và dùng thư mục chứa nó làm thư mục làm việc.</value>
+  </data>
+  <data name="CustomGame_Icon" xml:space="preserve">
+    <value>Biểu tượng</value>
+  </data>
+  <data name="CustomGame_IconFromExe" xml:space="preserve">
+    <value>Trích xuất từ tệp thực thi</value>
+  </data>
+  <data name="CustomGame_IconTip" xml:space="preserve">
+    <value>Hỗ trợ PNG, JPG, WEBP, BMP. Để trống để dùng biểu tượng của tệp thực thi.</value>
+  </data>
+  <data name="CustomGame_ImportFromLauncher" xml:space="preserve">
+    <value>Nhập từ trình khởi chạy</value>
+  </data>
+  <data name="CustomGame_Name" xml:space="preserve">
+    <value>Tên</value>
+  </data>
+  <data name="CustomGame_NamePlaceholder" xml:space="preserve">
+    <value>Tên game</value>
+  </data>
+  <data name="CustomGame_NoLauncherBackground" xml:space="preserve">
+    <value>Không tìm thấy ảnh nền nào trong bộ nhớ đệm của trình khởi chạy khác.</value>
+  </data>
+  <data name="CustomGame_Remove" xml:space="preserve">
+    <value>Xoá game tuỳ chỉnh</value>
+  </data>
+  <data name="CustomGame_RemoveConfirm" xml:space="preserve">
+    <value>Xoá "{0}" khỏi danh sách? Tệp game sẽ không bị xoá.</value>
+  </data>
+  <data name="CustomGame_ScanLaunchers" xml:space="preserve">
+    <value>Quét trình khởi chạy khác</value>
+  </data>
+  <data name="CustomGame_ScannedBackgrounds" xml:space="preserve">
+    <value>Tìm thấy {0} ảnh từ {1} trình khởi chạy.</value>
+  </data>
+  <data name="CustomGame_Scanning" xml:space="preserve">
+    <value>Đang quét…</value>
+  </data>
+  <data name="CustomGame_DynamicCover" xml:space="preserve">
+    <value>Động</value>
+  </data>
+  <data name="CustomGame_ScannedBackgroundsWithVideo" xml:space="preserve">
+    <value>Tìm thấy {0} ảnh bìa từ {1} trình khởi chạy, {2} ảnh động.</value>
+  </data>
+  <data name="CustomGame_SelectExeFirst" xml:space="preserve">
+    <value>Hãy chọn tệp thực thi của game trước, sau đó ảnh bìa sẽ được quét từ thư mục trình khởi chạy của nó.</value>
+  </data>
 </root>

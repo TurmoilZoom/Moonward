@@ -56,15 +56,25 @@
                                     Height="40"
                                     Source="{x:Bind CurrentGameBizIcon.GameIcon, FallbackValue={x:Null}}"
                                     Style="{ThemeResource NoAnimationImageExStyle}"
-                                    Visibility="{x:Bind IsPinned, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
-                    <!--  服务器图标  -->
+                                    Visibility="{x:Bind ShowCachedCurrentIcon, Mode=OneWay, FallbackValue=Collapsed}" />
+                    <!--  自定义游戏的图标是本地文件，用 BitmapImage 绝对路径（file:/// 遇中文路径解不出来）  -->
+                    <Border Width="40"
+                            Height="40"
+                            CornerRadius="8"
+                            Visibility="{x:Bind ShowLocalCurrentIcon, Mode=OneWay, FallbackValue=Collapsed}">
+                        <Border.Clip>
+                            <RectangleGeometry Rect="0,0,40,40" />
+                        </Border.Clip>
+                        <Image Source="{x:Bind CurrentGameBizIcon.GameIconSource, Mode=OneWay, FallbackValue={x:Null}}" Stretch="UniformToFill" />
+                    </Border>
+                    <!--  服务器图标：自定义游戏没有区服  -->
                     <sc:CachedImage Width="20"
                                     Height="20"
                                     HorizontalAlignment="Right"
                                     VerticalAlignment="Bottom"
                                     Source="{x:Bind CurrentGameBizIcon.ServerIcon, FallbackValue={x:Null}}"
                                     Style="{ThemeResource NoAnimationImageExStyle}"
-                                    Visibility="{x:Bind IsPinned, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
+                                    Visibility="{x:Bind ShowCachedCurrentIcon, Mode=OneWay, FallbackValue=Collapsed}" />
                 </Grid>
             </Button>
         </Border>
@@ -148,7 +158,31 @@
                                                             CornerRadius="8"
                                                             Source="{x:Bind GameInfo.Display.Thumbnail.Url}"
                                                             Stretch="UniformToFill"
-                                                            Style="{StaticResource NoAnimationImageExStyle}" />
+                                                            Style="{StaticResource NoAnimationImageExStyle}"
+                                                            Visibility="{x:Bind UseLocalImages, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
+                                            <!--  自定义游戏：背景是本地文件（图或视频首帧），直接给 BitmapImage 绝对路径。
+                                                  尺寸必须与卡片一致（144×108）：只给 Stretch 不给尺寸时，元素会按图片原始宽高比撑开，
+                                                  结果是右侧留白、视频首帧看着像被截断  -->
+                                            <Border Width="144"
+                                                    Height="108"
+                                                    CornerRadius="8"
+                                                    Visibility="{x:Bind UseLocalImages}">
+                                                <Border.Clip>
+                                                    <RectangleGeometry Rect="0,0,144,108" />
+                                                </Border.Clip>
+                                                <Image Width="144"
+                                                       Height="108"
+                                                       Source="{x:Bind LocalCoverSource, Mode=OneWay, FallbackValue={x:Null}}"
+                                                       Stretch="UniformToFill" />
+                                            </Border>
+                                            <!--  自定义游戏还没设背景：用图标本身铺底，避免整块空白  -->
+                                            <Image Width="144"
+                                                   Height="108"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   Source="{x:Bind LocalIconSource, Mode=OneWay, FallbackValue={x:Null}}"
+                                                   Stretch="Uniform"
+                                                   Visibility="{x:Bind ShowIconAsCover}" />
                                             <!--  Logo：与背景图同为 16:9 画布，同样裁掉两侧，Logo 保持原大小  -->
                                             <sc:CachedImage Name="Grid_GameBizDisplay_Logo"
                                                             HorizontalAlignment="Center"
@@ -156,7 +190,8 @@
                                                             Background="#60000000"
                                                             Source="{x:Bind GameInfo.Display.Logo.Url}"
                                                             Stretch="UniformToFill"
-                                                            Style="{StaticResource NoAnimationImageExStyle}" />
+                                                            Style="{StaticResource NoAnimationImageExStyle}"
+                                                            Visibility="{x:Bind UseLocalImages, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
                                             <!--  未选中时压暗  -->
                                             <Border Name="Border_GameBizDisplay_Dim"
                                                     Background="Black"
@@ -174,7 +209,19 @@
                                                                     HorizontalAlignment="Center"
                                                                     CornerRadius="8"
                                                                     Source="{x:Bind GameInfo.Display.Icon.Url}"
-                                                                    Style="{StaticResource NoAnimationImageExStyle}" />
+                                                                    Style="{StaticResource NoAnimationImageExStyle}"
+                                                                    Visibility="{x:Bind UseLocalImages, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
+                                                    <!--  自定义游戏：图标是本地文件，用 BitmapImage 直接加载（见 GameBizDisplay.LocalIconSource）  -->
+                                                    <Border Width="40"
+                                                            Height="40"
+                                                            HorizontalAlignment="Center"
+                                                            CornerRadius="8"
+                                                            Visibility="{x:Bind UseLocalImages}">
+                                                        <Border.Clip>
+                                                            <RectangleGeometry Rect="0,0,40,40" />
+                                                        </Border.Clip>
+                                                        <Image Source="{x:Bind LocalIconSource, Mode=OneWay, FallbackValue={x:Null}}" Stretch="UniformToFill" />
+                                                    </Border>
                                                     <TextBlock MaxWidth="128"
                                                                HorizontalAlignment="Center"
                                                                FontSize="13"
@@ -182,7 +229,7 @@
                                                                Text="{x:Bind lang:Lang.SelectGamePage_SelectGameServer}"
                                                                TextAlignment="Center"
                                                                TextWrapping="Wrap"
-                                                               Visibility="{x:Bind IsReservation, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
+                                                               Visibility="{x:Bind ShowServerHint}" />
                                                     <!--  预约中的游戏没有区服可选，点击打开详情页  -->
                                                     <TextBlock MaxWidth="128"
                                                                HorizontalAlignment="Center"
@@ -352,6 +399,7 @@
                 <ColumnDefinition />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
             <!--  游戏图标  -->
@@ -445,7 +493,18 @@
                               Translation="0,0,16">
                             <sc:CachedImage Width="40"
                                             Height="40"
-                                            Source="{x:Bind GameIcon}" />
+                                            Source="{x:Bind GameIcon}"
+                                            Visibility="{x:Bind IsCustom, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
+                            <!--  自定义游戏的图标是本地文件，直接给 BitmapImage：数据目录含非 ASCII 字符时 CachedImage 的 file:// 通道解不出来  -->
+                            <Border Width="40"
+                                    Height="40"
+                                    CornerRadius="8"
+                                    Visibility="{x:Bind IsCustom}">
+                                <Border.Clip>
+                                    <RectangleGeometry Rect="0,0,40,40" />
+                                </Border.Clip>
+                                <Image Source="{x:Bind GameIconSource, Mode=OneWay, FallbackValue={x:Null}}" Stretch="UniformToFill" />
+                            </Border>
                             <Image Width="20"
                                    Height="20"
                                    HorizontalAlignment="Right"
@@ -462,6 +521,18 @@
                                     <ScalarTransition />
                                 </Border.OpacityTransition>
                             </Border>
+                            <!--  右键：只对用户自行添加的游戏提供删除入口  -->
+                            <Grid.ContextFlyout>
+                                <MenuFlyout>
+                                    <MenuFlyoutItem Click="MenuFlyoutItem_RemoveCustomGame_Click"
+                                                    Text="{x:Bind lang:Lang.CustomGame_Remove}"
+                                                    Visibility="{x:Bind IsCustom}">
+                                        <MenuFlyoutItem.Icon>
+                                            <FontIcon Glyph="&#xE74D;" />
+                                        </MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                </MenuFlyout>
+                            </Grid.ContextFlyout>
                         </Grid>
                     </DataTemplate>
                 </ListView.ItemTemplate>
@@ -541,6 +612,41 @@
                                       Height="18"
                                       IsActive="{x:Bind AutoSearchInstalledGamesCommand.IsRunning}"
                                       Visibility="{x:Bind AutoSearchInstalledGamesCommand.IsRunning}" />
+                    </Grid>
+                </Button>
+            </Border>
+
+            <!--  添加自定义游戏：与自动查找一起随游戏选择面板显示  -->
+            <Border Name="Border_AddCustomGame"
+                    Grid.Column="3"
+                    Width="40"
+                    Height="40"
+                    Margin="6,0,0,0"
+                    sh:PointerCursor.CursorShape="Hand"
+                    Background="{ThemeResource CustomAcrylicBrush}"
+                    CornerRadius="8"
+                    IsHitTestVisible="False"
+                    Opacity="0"
+                    Shadow="{ThemeResource ThemeShadow}"
+                    Translation="0,0,16">
+                <Border.OpacityTransition>
+                    <ScalarTransition />
+                </Border.OpacityTransition>
+                <Button x:Name="Button_AddCustomGame"
+                        Padding="0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Command="{x:Bind AddCustomGameCommand}"
+                        Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
+                        sc:InstantTooltip.Placement="Bottom"
+                        sc:InstantTooltip.Text="{x:Bind lang:Lang.CustomGame_Add}">
+                    <Grid>
+                        <FontIcon HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  FontSize="16"
+                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                  Glyph="&#xE710;"
+                                  IsTextScaleFactorEnabled="False" />
                     </Grid>
                 </Button>
             </Border>

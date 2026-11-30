@@ -124,6 +124,18 @@ internal static class ImageThumbnail
     }
 
 
+    /// <summary>
+    /// 视频首帧缩略图的缓存文件完整路径（尚未生成时也可能存在残留，用前先判断文件是否存在）。
+    /// 供需要按路径取首帧的调用方（如自定义游戏背景列表）复用同一套缓存命名。
+    /// </summary>
+    /// <param name="path">视频文件路径。</param>
+    /// <returns>缩略图缓存路径。</returns>
+    public static string GetVideoThumbnailCachePath(string path)
+    {
+        return Path.Combine(CacheFolder, GetCachedThumbnailName(path));
+    }
+
+
 
     /// <summary>
     /// 用自带解码器（与查看器相同的 <see cref="ImageLoader"/>）生成 AVIF / JPEG XL 缩略图：转换到 sRGB 色域，HDR 色调映射到 SDR。

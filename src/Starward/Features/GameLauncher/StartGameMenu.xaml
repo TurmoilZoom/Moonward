@@ -61,12 +61,13 @@
             </Grid>
         </Button>
 
-        <!--  启动参数配置（悬停时文字右移）  -->
+        <!--  启动参数配置（悬停时文字右移）：自定义游戏的参数在添加时登记，不走启动参数配置  -->
         <Button x:Name="Button_LaunchProfileConfig"
                 Click="Button_LaunchProfileConfig_Click"
                 PointerEntered="MenuRow_PointerEntered"
                 PointerExited="MenuRow_PointerExited"
-                Style="{StaticResource MenuRowButtonStyle}">
+                Style="{StaticResource MenuRowButtonStyle}"
+                Visibility="{x:Bind ShowLaunchProfileOptions, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
             <Grid ColumnSpacing="12">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
@@ -84,8 +85,10 @@
 
         <MenuFlyoutSeparator Margin="12,6" />
 
-        <!--  选择启动方式：选中配置 + 应用  -->
-        <StackPanel Padding="12,0" Spacing="6">
+        <!--  选择启动方式：选中配置 + 应用（自定义游戏没有启动参数配置，整块隐藏）  -->
+        <StackPanel Padding="12,0"
+                    Spacing="6"
+                    Visibility="{x:Bind ShowLaunchProfileOptions, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
             <TextBlock Style="{StaticResource MenuCaptionStyle}" Text="{x:Bind lang:Lang.StartGameMenu_SelectLaunchMethod}" />
             <Grid ColumnSpacing="8">
                 <Grid.ColumnDefinitions>

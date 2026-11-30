@@ -161,7 +161,8 @@ public sealed partial class GameLauncherSettingDialog : ContentDialog
             GameSize = GetSize(InstallPath);
             if (await _gameLauncherService.GetGameProcessAsync(CurrentGameId) is null)
             {
-                UninstallAndRepairEnabled = InstallPath != null && !storageRemoved;
+                // 自定义游戏没有官方卸载与修复流程，两项都不提供
+                UninstallAndRepairEnabled = InstallPath != null && !storageRemoved && !CurrentGameBiz.IsCustom;
             }
             else
             {
@@ -571,6 +572,13 @@ public sealed partial class GameLauncherSettingDialog : ContentDialog
         _exeCheckText = null;
         _exeCheckWarning = false;
         _fullResourceText = null;
+
+        // 自定义游戏没有接口版本、没有主程序校验，任何版本请求都会落空
+        if (CurrentGameBiz.IsCustom)
+        {
+            RefreshVersionInfoRows();
+            return;
+        }
 
         Version? localVersion = null;
         GameBranch? branch = null;
