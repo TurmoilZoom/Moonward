@@ -470,6 +470,14 @@
         "profession": 1
       },
       {
+        "id": 1601,
+        "name": "Рассвет",
+        "icon": "https://act-webstatic.hoyoverse.com/game_record/zzzv2/role_square_avatar/role_square_avatar_1601.png",
+        "rarity": 4,
+        "element_type": 201,
+        "profession": 7
+      },
+      {
         "id": 1611,
         "name": "Кларет",
         "icon": "https://act-webstatic.hoyoverse.com/game_record/zzzv2/role_square_avatar/role_square_avatar_1611.png",
@@ -502,9 +510,17 @@
         "profession": 3
       },
       {
+        "id": 1661,
+        "name": "Зарянка",
+        "icon": "https://act-webstatic.hoyoverse.com/game_record/zzzv2/role_square_avatar/role_square_avatar_1661.png",
+        "rarity": 4,
+        "element_type": 205,
+        "profession": 5
+      },
+      {
         "id": 12001,
         "name": "Фаза луны: Полнолуние",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/576d535913d8b26569d8088ff35be205.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/cef0de26d6109c2c50866018b43be69d.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 1
@@ -512,7 +528,7 @@
       {
         "id": 12002,
         "name": "Фаза луны: Убывающая",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/bb25a385d84ac204636dc3d0c1367135.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/94d3b47a96763f61743d3ae85bf5c56b.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 1
@@ -520,7 +536,7 @@
       {
         "id": 12003,
         "name": "Фаза луны: Новолуние",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/ceadca242d02ce3d723d47f6417283d9.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/77c3e1d12dcb4a43c8bef17d8ffe5585.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 1
@@ -528,7 +544,7 @@
       {
         "id": 12004,
         "name": "Ревербератор I",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/ae2c4de9abe1c6da6766e79e724d1ea2.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/d8fa687bddafab2762a9a5c1010a1d82.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 4
@@ -536,7 +552,7 @@
       {
         "id": 12005,
         "name": "Ревербератор II",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/eb2c72af4da874f15a1cdc95533bb0f9.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/028f761fcd566fd924d47d852f01e852.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 4
@@ -544,7 +560,7 @@
       {
         "id": 12006,
         "name": "Ревербератор III",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/e600c9afdb480230a7dc4c0ef3ea20b4.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/8f07d2fbf686ab1f10e59489680d0ad3.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 4
@@ -552,7 +568,7 @@
       {
         "id": 12007,
         "name": "Турбулентность: Револьвер",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/a6fa50d96152de591b8b5c71f2407831.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/23b56c4305d4e4871ec63fa78ff0af80.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 2
@@ -560,7 +576,7 @@
       {
         "id": 12008,
         "name": "Турбулентность: Стрела",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/93040418f3847686e80c5fed5898f0d2.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/ebc355f8ede74d09f3b16879172719bb.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 2
@@ -568,7 +584,7 @@
       {
         "id": 12009,
         "name": "Турбулентность: Топор",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/2c093bdd3041d7936a8256bc07eabb27.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/e7e1862d6c726648a1b1f573b0ecf627.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 2
@@ -576,7 +592,7 @@
       {
         "id": 12010,
         "name": "Магнитная буря: Альфа",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/6c1e9ad3d99ad9dbcd1d2bc1f2474f62.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c4d102db1bd69df0d8f3f09807133f2b.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 3
@@ -584,7 +600,7 @@
       {
         "id": 12011,
         "name": "Магнитная буря: Браво",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/47b48cb39f47b46da662c3e7326119d8.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/85c5da95f5c021eb7954f5f169e209ed.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 3
@@ -592,7 +608,7 @@
       {
         "id": 12012,
         "name": "Магнитная буря: Чарли",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/b75284a258146167dcbe01d50e8a6f9f.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/a282786a871ef1e233019f030d9c142e.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 3
@@ -600,7 +616,7 @@
       {
         "id": 12013,
         "name": "Идентичность: Постоянство",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/01ac925625f3e768f57a5014fc90eb22.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/242cf4bbd53e72f49b65233139418ea2.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 5
@@ -608,7 +624,7 @@
       {
         "id": 12014,
         "name": "Идентичность: Изменчивость",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/661f9708e296673050eea6934b107a1f.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/94966b12fc4302e938f84b664e61d782.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 5
@@ -616,7 +632,7 @@
       {
         "id": 12015,
         "name": "Пепел: Кобальт",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/b07624f6c5be891b7aedc386104980c6.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/8c118fb3d2731e14af9d900b555314f2.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 6
@@ -624,7 +640,7 @@
       {
         "id": 12016,
         "name": "Фаза луны: Полумесяц",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/7d4f33200dcc8a0d2d31b8477b771bc1.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/f8f4d79ee43a9e06fb027e10467ac7a6.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 7
@@ -632,7 +648,7 @@
       {
         "id": 13001,
         "name": "Звезда улиц",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/1dc372ece839cf9bd7555056058be71d.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/6d5d94d96f0362c6a146cb42b0a52074.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 1
@@ -640,7 +656,7 @@
       {
         "id": 13002,
         "name": "Кадр на память",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/168db39ce850d70b671654c6c21ef681.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/76b810c11616502cc8e4f8f763093a77.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 4
@@ -648,7 +664,7 @@
       {
         "id": 13003,
         "name": "Тропический гурман",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/594c4b3b2dc31da2b1b69ed8d1066075.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/abe4f4b87e0e4e1f09dbf51156efa802.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 3
@@ -656,7 +672,7 @@
       {
         "id": 13004,
         "name": "Звёздный двигатель",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/05d59bc3aee2569c3a7349b809a521f9.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/2f06acfbeda7126b07d856f4e3551388.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 1
@@ -664,7 +680,7 @@
       {
         "id": 13005,
         "name": "Пароварка",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/ac026a9804cd078b0005ffbfcd537b06.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/0996d9f6e36a60681097138a3e5bc0e9.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 2
@@ -672,7 +688,7 @@
       {
         "id": 13006,
         "name": "Драгоценная окаменелость",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/4dcd0eb79bcbd28a706b5564dbeb85f8.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/a49e3b2d1654f6b0af15c1d2cddb643e.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 2
@@ -680,7 +696,7 @@
       {
         "id": 13007,
         "name": "Оригинальный трансформатор",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/fa968058b1662c4d61b64f14d6a79023.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/3c27aed6ab84273cd1c828a9b24571dd.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 5
@@ -688,7 +704,7 @@
       {
         "id": 13008,
         "name": "Плачущие близнецы",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/a09ff8c70fcee887459f2eac51faebdd.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/7763cb6b1954e51c2d82e6797f92a3b4.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 3
@@ -696,7 +712,7 @@
       {
         "id": 13009,
         "name": "Электроблеск для губ",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/70fd3a13a78c7e04e39566dfbe0ade38.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/2d566459225fc4be3397b051977cf8d4.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 3
@@ -704,7 +720,7 @@
       {
         "id": 13010,
         "name": "Заячья корзинка",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/9a882f54123b8905350ea2585d08cbc6.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/0175b2afe063667fe98c8eab9f8df6bb.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 5
@@ -712,7 +728,7 @@
       {
         "id": 13011,
         "name": "Весеннее тепло",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/0155e9dc4b3ea88b7f8edb8b61314949.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/bceff7b23c0d488bff34e26bced0a7ec.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 5
@@ -720,7 +736,7 @@
       {
         "id": 13012,
         "name": "Шар-головоломка",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/53da15477bde3c661ecf893020ee3cdc.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c9326fcc20b2244fb760cadd4bcb195b.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 6
@@ -728,7 +744,7 @@
       {
         "id": 13013,
         "name": "Златоцвет",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/23bf5fe2f1b20c39567f8a43ec9e86d8.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/b3dab5bc99f593fad8b14d5298fd7067.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 1
@@ -736,7 +752,7 @@
       {
         "id": 13014,
         "name": "Радиопрогулка",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/8bdfe054109336c4e62ae5e81df10275.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/7c13c3ee46abb55c361cbefb30d79bb8.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 6
@@ -744,7 +760,7 @@
       {
         "id": 13015,
         "name": "Маркато-реверб",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/0e48bd881078bcd12cb9da7c560249d2.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/8080c416c337a503e08a978119ab4555.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 1
@@ -752,7 +768,7 @@
       {
         "id": 13016,
         "name": "Кинопроектор",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/a878f88b99e48a954db2e5aa15417ce1.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/12b816d2cacfc7b3a43f4ea1335b8104.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 5
@@ -760,7 +776,7 @@
       {
         "id": 13017,
         "name": "Котик удачи",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/2c9c05d6cbf20b0002f991d6bcff8e65.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/e5e99ebf84d7206b79357be151a70363.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 7
@@ -768,7 +784,7 @@
       {
         "id": 13018,
         "name": "Тадам-барабан",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/02b461cab8d6a9903f9849b00e495e89.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/33c9a959e397889083ea404b5a2d1604.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 3
@@ -776,7 +792,7 @@
       {
         "id": 13019,
         "name": "Треножник поднебесья",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/b46e4de69b2bf96ccf8ca0af04e1b493.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/931674c456afa1b6ede35c4ed4096e7c.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 6
@@ -784,7 +800,7 @@
       {
         "id": 13020,
         "name": "Клокочущий котелок",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/f96253d7e96057f5461d89a8bfab65c5.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/a383c61ad2e30f84015a79ebe184d9ad.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 2
@@ -792,7 +808,7 @@
       {
         "id": 13021,
         "name": "Кроветворный ларец",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/2b0fa5eaf8059b543e63734b0dcd74f1.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/59fc2def741b186e5fb444099101704b.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 7
@@ -800,7 +816,7 @@
       {
         "id": 13022,
         "name": "Шалость при свечах",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/12cb8f9d78a7b6b939b46d2252c4a478.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/f816f5421b8d09a3d75e54419ec42e1f.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 7
@@ -808,7 +824,7 @@
       {
         "id": 13101,
         "name": "Аккумулятор Демары II",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/7166806a191d019336886174f3c0e5d0.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/ca5070cb3ddb7fbd748953fb1abe8ca5.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 2
@@ -816,7 +832,7 @@
       {
         "id": 13103,
         "name": "Сундук сокровищ",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/1e4319111db586105e69691ade46c0d1.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/5830d7dfd541b31438d038c301dbccb7.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 4
@@ -824,7 +840,7 @@
       {
         "id": 13106,
         "name": "Домработница",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/1e9511ee33adc96c4018e0991988bcfc.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/6ca64e77fab040b08868634a264c401c.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 1
@@ -832,7 +848,7 @@
       {
         "id": 13108,
         "name": "Реплика Звёздного двигателя",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/8767978bba9796020b17f2e178185fda.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/ac3b5a9cc2549c02101ec6766c58f7bc.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 1
@@ -840,7 +856,7 @@
       {
         "id": 13111,
         "name": "Бур — красная ось",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/1ceec044e8b1ebe86ca7a57953076ee1.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/3208a69ca154578f7fabc8291b5b4130.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 1
@@ -848,7 +864,7 @@
       {
         "id": 13112,
         "name": "Большой цилиндр",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/0e179018de301ce7072cddc20207b119.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/7329589ffec2aa57d29fbf82e5ad4dae.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 5
@@ -856,7 +872,7 @@
       {
         "id": 13113,
         "name": "Застенчивый монстр",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/12e35d2ad548c152b4675e77afcb0a2a.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/b99eb90d9a60c7ca064249ee1f999731.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 4
@@ -864,7 +880,7 @@
       {
         "id": 13115,
         "name": "Бум-пушка",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/81491f719b0b7c7c59eee8daa19810c9.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/ab56fffbecf61f94bde99fcb714778f2.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 4
@@ -872,7 +888,7 @@
       {
         "id": 13127,
         "name": "Миротворец — специализированный",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/8f8e41cd78e7a2d988c36b8e0a38e173.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/e44cf99a0ba766de7e1074a374563c5b.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 5
@@ -880,7 +896,7 @@
       {
         "id": 13128,
         "name": "Ревущая тачка",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/25a5a87c0317f5baaadc99fd29c9e04a.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/42862d25c38652b4b5217a7db27f4327.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 3
@@ -888,7 +904,7 @@
       {
         "id": 13135,
         "name": "Бумагорезка",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/f719078d9e9b1d37215f2139d3d8a0e1.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/962e8dd4be66f143a4730511326df167.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 2
@@ -896,7 +912,7 @@
       {
         "id": 13142,
         "name": "Триграмма Гром",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/dbd592bc5cdd7eb9f73689a7af198ede.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/6f0aabd58a6f4363906869d9d1f57cf9.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 5
@@ -904,7 +920,7 @@
       {
         "id": 13144,
         "name": "Жарево заката",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/b44c970c22dcdaac12ed6a5c1c76e30f.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/961709749a073e8da3a3033d0008d02c.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 6
@@ -912,7 +928,7 @@
       {
         "id": 14001,
         "name": "Артиллерийский ротор",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/cd132c9626c81facf0213ca4b3a9e840.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/95be8ac075fbab2a42c4deec8e03c5b9.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 1
@@ -920,7 +936,7 @@
       {
         "id": 14002,
         "name": "Мяч для игры без правил",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/6e744532c01ff112252b0fec0f764528.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/efeab3cf06d1aaeeccda76f06eb7fe81.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 4
@@ -928,7 +944,7 @@
       {
         "id": 14003,
         "name": "Шестизарядник",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/8796f2aa02c5f7e5bda1c70f7531359b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/3db1c2313986327df3281e7b5a20d569.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 2
@@ -936,7 +952,7 @@
       {
         "id": 14102,
         "name": "Стальная лапа",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/e7e7fb8091ba845623cebde44a221bca.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c3aa9901c88b9a2fdf51b9e669344d0c.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -944,7 +960,7 @@
       {
         "id": 14104,
         "name": "Сера",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/5401033b46f120a988e3e3edd5e8be81.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/2a72f68090bf8b98f2064ac8165ea558.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -952,7 +968,7 @@
       {
         "id": 14105,
         "name": "Колыбель кракена",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/aa2b7c2217fa5e417045ff5f96d08ace.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/d0ccecc7869373b8a3e5fcb2fc2046ec.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 6
@@ -960,7 +976,7 @@
       {
         "id": 14107,
         "name": "Клыки ярости",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/4ef2a285f4b6c670ff8fe4a9639a193b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/b8455e4879a88eaf489a422fdb2ed6e7.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 5
@@ -968,7 +984,7 @@
       {
         "id": 14109,
         "name": "Храм вьюги",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/26dbdb3bf90052f3d94138062eb86fc5.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/d18141630af05fa544a34bbc1542bb10.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -976,7 +992,7 @@
       {
         "id": 14110,
         "name": "Шестерни адского пламени",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/7e492e113ba6ae39725e6e9876bf55c4.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/61224aa0dd9902ce422f62ed6994fca4.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -984,7 +1000,7 @@
       {
         "id": 14114,
         "name": "Сдержанность",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/63fa95fc651002fde0a8edc535eb915a.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/2bef62fbadec56b60971034c554b95f1.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -992,7 +1008,7 @@
       {
         "id": 14116,
         "name": "Пламенный венец",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/19ce2cc52ad10c9993aa98139dcc7a93.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/707a942f904836fbe0605b074526f8d9.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1000,7 +1016,7 @@
       {
         "id": 14117,
         "name": "Шейкер-огнемейкер",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/f78242f3eeb0cddc9845251720486fc9.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/8e6807cd2a80848c49c180fb94634317.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1008,7 +1024,7 @@
       {
         "id": 14118,
         "name": "Встроенный компилятор",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/15a128be97f0d8a1a16d5ddbfe8d0bd2.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/d73e042904684b4f20e4870826a90c6a.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1016,7 +1032,7 @@
       {
         "id": 14119,
         "name": "Гость из глубин",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/1a0eb59078b49d6d6210a85dcd4fddc9.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/93814f6c8621365e054193e2fed9e7ed.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1024,7 +1040,7 @@
       {
         "id": 14120,
         "name": "Аптечка дзансин",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/978586bc377c482c2a0f125338ca73f0.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/380ee7019dc57474d0a2a7e710715bc3.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1032,7 +1048,7 @@
       {
         "id": 14121,
         "name": "Колыбель плача",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/344b06003c40f533430d260964f371cd.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/f50a5c00ad21a0254cb6f78d3f6fee21.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 4
@@ -1040,7 +1056,7 @@
       {
         "id": 14122,
         "name": "Ткач времени",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/a6d05fb01ed20afc5171669b68919e7d.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c085abb10fc65f3ece7e5a8d9392e45e.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1048,7 +1064,7 @@
       {
         "id": 14124,
         "name": "Усмиритель беспорядков VI",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/a04d183d02f694318e5177468d8dcedb.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/9300522b048b16e0d6bd4b082e9eddf7.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1056,7 +1072,7 @@
       {
         "id": 14125,
         "name": "Чайник нефритовой чистоты",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/91fa0d588270c331982ec1ed401c3985.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c971f96db17ebbb1b8b1eecb41fdff62.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1064,7 +1080,7 @@
       {
         "id": 14126,
         "name": "Заострённые шипы",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/52065a95d76fe955332eb8b62b53fcb6.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/fde487cc40ecf732eeccedf1b0fd9528.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1072,7 +1088,7 @@
       {
         "id": 14129,
         "name": "Тысяча затмений",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/8b7e0ef75c3755df61874a78ae09e230.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/46ff6cf6fee620e61a01bf5806e64e81.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1080,7 +1096,7 @@
       {
         "id": 14130,
         "name": "Пламя брани",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/4c2c2f265c3d17e5f0cdc504ec42abd5.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/d53f56d7e66f22cc40f8d92acd5169d7.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1088,7 +1104,7 @@
       {
         "id": 14131,
         "name": "Стильная штучка",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/55b98391c464d881173c490db4188323.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/7ed01b95d1b88eef653e580f72b19de5.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 4
@@ -1096,7 +1112,7 @@
       {
         "id": 14132,
         "name": "Струны ночи",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/9d8f0d8b6e575a3236f26c27e348a328.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/f6f1845a1727a89aa62a32f3ba5717c5.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1104,7 +1120,7 @@
       {
         "id": 14133,
         "name": "Полёт среди грёз",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/000bb30dcb9ab9f78403815c7a76db7a.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/95c26ef31a2ec961d0a06a0b0aa35b8e.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1112,7 +1128,7 @@
       {
         "id": 14134,
         "name": "Сладковатая зайка",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/ae0e81760dbba96861814512161155f2.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/972f876b129d77a2ca4a7a1dbad423bd.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 5
@@ -1120,7 +1136,7 @@
       {
         "id": 14136,
         "name": "Призрачный взор",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/4e5e9409e1049aed47f0918dcffe78c6.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/8afa236027f4bd34ce0beab6b258b1e0.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1128,7 +1144,7 @@
       {
         "id": 14137,
         "name": "Клетка Небесной птицы",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/1ae82c91e2309d3eb123ab52f66af32e.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/7c8cf51071897b97425799d74aa1731f.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 6
@@ -1136,7 +1152,7 @@
       {
         "id": 14138,
         "name": "Чистота утраты",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/8599e4fc49a939a2a9b116a6a2993df5.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/20be346a3bfe4d2658ca403333ea9f25.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1144,7 +1160,7 @@
       {
         "id": 14139,
         "name": "Вместилище фурчаний",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/d54925ac2c7dcd33946fba247f65c6be.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/750badcfed606a9dc0b1f3f5f315f7d2.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1152,7 +1168,7 @@
       {
         "id": 14140,
         "name": "Всесторонняя отточенность",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/398480ab3aa99c62ab3c5ea1ea911514.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c80ec48e6ef90f81dac4e5dd2c61a736.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1160,7 +1176,7 @@
       {
         "id": 14141,
         "name": "Семь уловок тануки",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/aa10571df27cd8a5543ced7b00057be9.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/2375d03400c2b21e354161e6fa3952f5.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 4
@@ -1168,7 +1184,7 @@
       {
         "id": 14143,
         "name": "Проблеск в облаках",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/8ef0425e4e1efe2918ded32c54b53723.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/d2fb16ad82c29944942621d7538deb1e.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1176,7 +1192,7 @@
       {
         "id": 14145,
         "name": "Очаг грёз",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/177b3d2a547f3c95f68d82514198db95.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/2d99ad1ed6f5ae6d4ec66c4d0f1b1ab0.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 4
@@ -1184,7 +1200,7 @@
       {
         "id": 14146,
         "name": "Рукотворное сердце",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/6dc780446ee031410aab7548e8ad4059.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/ebc6acb358d9187505e2205bc43740b2.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1192,7 +1208,7 @@
       {
         "id": 14147,
         "name": "Грозный страж",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/6a540225445ee7e93773ef3aec2876d5.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/6657ff8562c2c57ae227ea6955b71b01.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 6
@@ -1200,7 +1216,7 @@
       {
         "id": 14148,
         "name": "Звонок из прошлого",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/c778416e6c32123f051664d038bb21c6.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/74d758e1c8cd5e38e7584a84d2002d0b.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1208,7 +1224,7 @@
       {
         "id": 14149,
         "name": "Мысли в бит",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/f05f8b052227fa104bd24ee1f1c7ca3a.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/2191c1bbd4876727cb2f59353f0b4d52.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 4
@@ -1216,7 +1232,7 @@
       {
         "id": 14150,
         "name": "Душа в доспехах",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/7a1b37d78a350ab78af9df19947a9943.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/9316c6edaf6afa81030f5cc69a0232a4.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1224,7 +1240,7 @@
       {
         "id": 14151,
         "name": "Неоновое наваждение",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/9963ccaa852822f438421bec381a25c7.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/fd9a07f03cb7e29a1556b6d421e40fdb.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1232,7 +1248,7 @@
       {
         "id": 14152,
         "name": "Рептилокатор",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/c620f51a8e14c3598b6f611233da0768.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/9c8897de6a1c38ce2924e958f497b0e6.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1240,7 +1256,7 @@
       {
         "id": 14153,
         "name": "Звёздное забрало",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/772f076b12522d980d7c231d079d7ca3.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/326772ac53709ad59bc165523af9e18c.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 6
@@ -1248,7 +1264,7 @@
       {
         "id": 14154,
         "name": "Ледяное новолуние",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/90effafdbe81502513b56a023bafc910.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/654e28f60bec83d922c3285519753f16.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1256,7 +1272,7 @@
       {
         "id": 14155,
         "name": "Солярный экзувий",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/d191839a3280960d17d27bcbc0a60a38.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/1c393b5e010666f23bf6314f5ca883f6.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1264,7 +1280,7 @@
       {
         "id": 14156,
         "name": "Драгоценная прохлада",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/2015cb82cddc3fc8470ded17f8f4f61e.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/81e1b210ee71119565a24c26ffc1a8b6.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1272,7 +1288,7 @@
       {
         "id": 14157,
         "name": "Старший ассистент",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/a14f530d78c5d823211c6c96639b2206.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/a7ea6bc18bf4aa59890d7dc48a962f0d.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1280,7 +1296,7 @@
       {
         "id": 14158,
         "name": "Ода о возвращении крыльев",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/0a06c2b3af6562c0fd91198f20120a11.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/294ac1f3cec7ca20eb714d39d6c3e795.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1288,15 +1304,23 @@
       {
         "id": 14159,
         "name": "Ход конём",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/0a1e6575b6ad96043c0dd44461ecd062.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/7d7562e74ba62dc83d7ae7d3878c2dbe.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
       },
       {
+        "id": 14160,
+        "name": "Огнедышащий мираж",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/3f12c075cc4e1bcb9ba936e7d6134d55.png",
+        "rarity": 4,
+        "element_type": 0,
+        "profession": 7
+      },
+      {
         "id": 14161,
         "name": "Алая жажда",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/6b9fb9acb9d84a5e993371f0b6f458a6.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/5ff227aeac2d05b49eef75ffeff49610.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 7
@@ -1304,7 +1328,7 @@
       {
         "id": 14162,
         "name": "Багряный гроб",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/1a7409f56940c3b43f0291b81d692b95.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/34ecadbc60bc50717b08dc051241cb7b.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1312,7 +1336,7 @@
       {
         "id": 14163,
         "name": "Карательный захват",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/5fb81fcd1a978cd674adec4ede12ab3b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/1516802248273b38dba8265afa4b01d4.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1320,15 +1344,31 @@
       {
         "id": 14164,
         "name": "Перо перерождения",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/144a82db949d37e40991ac2c52ffeb3b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/7ec1b2b17907af6fee2d83ba54c54b68.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
       },
       {
+        "id": 14165,
+        "name": "Реквием прядильщика",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/e4264bb9ba07b5d040967168edb81d17.png",
+        "rarity": 4,
+        "element_type": 0,
+        "profession": 3
+      },
+      {
+        "id": 14166,
+        "name": "Звёздные переливы",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/968c75109ee1d58fa2f8f62a1690b406.png",
+        "rarity": 4,
+        "element_type": 0,
+        "profession": 5
+      },
+      {
         "id": 53001,
         "name": "Пингвибу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/1cb338e10b492ad3185d4e380cd5575d.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/78bb38ff7026c7c3203088e9475f8856.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1336,7 +1376,7 @@
       {
         "id": 53002,
         "name": "Счастливчик",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/4bbc517fa8095b41a0286372af35817e.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/d226cc779f136a7b791039431980deb5.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1344,7 +1384,7 @@
       {
         "id": 53003,
         "name": "Искатель",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/2b5494d179321f54774c0ccee8a7c481.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c2234d8d66ee763d085daf91b3e9396b.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1352,7 +1392,7 @@
       {
         "id": 53004,
         "name": "Сумобу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/2e793f324a54ae7fb7e975a296856f7b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/99bbcfed981036977f98a09e9b045fb4.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1360,7 +1400,7 @@
       {
         "id": 53005,
         "name": "Бумабу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/379d8b6e5cf501e6e1f1739801019649.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/d34504f0351093b2351d360a1af7e7c5.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1368,7 +1408,7 @@
       {
         "id": 53006,
         "name": "Пакетник",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/eeda26235ee0b8e1fea462734220223b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/1eb56b4d4a04019aaf4fc03578e40418.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1376,7 +1416,7 @@
       {
         "id": 53007,
         "name": "Плаксабу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/7294643b8524f3f1d517607458c597ac.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/74703b65666cae530fec71a6d7d0fc88.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1384,7 +1424,7 @@
       {
         "id": 53008,
         "name": "Авокабу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/cf16dd32c040e8be1d16ad823d3881f7.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/3fda98764b380694b0dd8ce77ab3bdfc.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1392,7 +1432,7 @@
       {
         "id": 53009,
         "name": "Яблочкобу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/b61cb40cb8bf162bdbab83274c01dab0.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/5eb66dd6dd1dd3f60c804318bac7d89e.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1400,7 +1440,7 @@
       {
         "id": 53010,
         "name": "Электробу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/8c5d64dbb6d0fbc37403df36b90970a3.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/61a86d6d26a46b52faa197c1dcaac558.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1408,7 +1448,7 @@
       {
         "id": 53011,
         "name": "Магнитобу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/afdf8a473f95350027f603c8c0b1c339.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/8600e619c6c311e2a14fbf1a4dc4a1cb.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1416,7 +1456,7 @@
       {
         "id": 53012,
         "name": "Баробу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/87640f115cac1f37152524dd5cab494a.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/58b4a68b17899c5fd75241881187e2ea.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1424,7 +1464,7 @@
       {
         "id": 53013,
         "name": "Злобнобу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/04024f89590103570efb225a3d356af0.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/fd3e73e6d9dd98c53c0db21812ee0e9e.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1432,7 +1472,7 @@
       {
         "id": 53014,
         "name": "Перерабу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/5f40c074c779d3a562dbe3e1903bec7b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c3f5f47a74597b720344e81f8b09c10b.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1440,7 +1480,7 @@
       {
         "id": 53015,
         "name": "Борьбу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/7c1d3eea537ad7cdea7a6dfc307f66bf.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/acbf5815153ba97a4942964fbc0df42b.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1448,7 +1488,7 @@
       {
         "id": 53016,
         "name": "Экскалибу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/7b4a162d2cc270348f154b99eeb75c1b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/b0f6464aaef2c05b1d29de260f10e7e0.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1456,7 +1496,7 @@
       {
         "id": 53017,
         "name": "Рыцарьбу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/886a6bc357411827f4b3fdde254e9da4.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/cf662a759c9f31fee20cbacb904fc3af.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1464,7 +1504,7 @@
       {
         "id": 53019,
         "name": "Деталькабу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/b037a608d95a14bc334bd6f8f468c1d9.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/58fd5e65b21f14ed318c057e33f760d2.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1472,7 +1512,7 @@
       {
         "id": 53021,
         "name": "Бурабашка",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/647473e6b17e2894585b2f66038bfec5.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/0769039aa38a83791df88d664477d080.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1480,7 +1520,7 @@
       {
         "id": 54001,
         "name": "Акулабу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/dc5ba4a037e27b5315299f534dbaa048.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/0687aa39475ecbc8ad4908b76b25bb59.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1488,7 +1528,7 @@
       {
         "id": 54002,
         "name": "Прорабу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/71f325cdba5c0bbe32fc1e2606aaba2f.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/438a7c8bbd8ba59e4b9a9e8ed1956c3a.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1496,7 +1536,7 @@
       {
         "id": 54003,
         "name": "Вельзебу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/de0bccb4241f6762bd4ce591d4152ab3.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/43312570c89d810885a12c1f673f0576.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1504,7 +1544,7 @@
       {
         "id": 54004,
         "name": "Мажордом",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/328be5f165f6d2ebe390ecfa72eda11b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/7a724b94395813af5dbc6d0ca665ff52.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1512,7 +1552,7 @@
       {
         "id": 54005,
         "name": "Амиллион",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/27633558bb627c021fe66359cb07dc8e.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/b9c00437c5b430b724298bab31526d73.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1520,7 +1560,7 @@
       {
         "id": 54006,
         "name": "Ракетабу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/ab79c6df356540ff6f2f2e3235e0cefd.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/0e65307b3d42106747f6dfa965015694.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1528,7 +1568,7 @@
       {
         "id": 54008,
         "name": "Штекербу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/b451cc5a5973df9d13a8e8308ff2d07b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/b7851527dbcf562caa472581aa820f59.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1536,7 +1576,7 @@
       {
         "id": 54009,
         "name": "Резонабу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/97c05a66e281e5553baf0ff2bbf6c316.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/a089c22817ca53e684196408d199a47a.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1544,7 +1584,7 @@
       {
         "id": 54010,
         "name": "Фанбу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/38a922a1c07622963654f53da234e15f.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/50cb38b51e686d5b716ec2dcf518afb2.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1552,7 +1592,7 @@
       {
         "id": 54011,
         "name": "Красный Моккус",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/3b617965ea09808963cbc9b1e3a3624f.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/845788027db780ad1033c657c5af00c8.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1560,7 +1600,7 @@
       {
         "id": 54012,
         "name": "Офицер Цуй",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/ffb718668e4060b30ff94288acac2c5a.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/9b42e8bc51be6e57aad47ea7c7df68e4.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1568,7 +1608,7 @@
       {
         "id": 54013,
         "name": "Револьвербу",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/dd75b8b83c7636d13c8f283472db0041.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/5063523ae9e13fedcd38b296d1ec3632.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1576,7 +1616,7 @@
       {
         "id": 54014,
         "name": "Агент Гулливер",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/7ac191333412238ea01bf1af6782b55f.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/92af32bc70eb1f1e37d44f52fd2ba734.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1584,7 +1624,7 @@
       {
         "id": 54015,
         "name": "Щелкун",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/7eafb28d0f66f68fc7f2ae0b9fb0cb7a.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/57a7903ec8ab96510ee4ebfec96aefa0.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1592,7 +1632,7 @@
       {
         "id": 54016,
         "name": "Робин",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/37f8894e41c737f2d71a8a5508075ff0.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/42b3ea56299e3e5075970bbacbabe9ba.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1600,7 +1640,7 @@
       {
         "id": 54017,
         "name": "Львец",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/17bdb82961a5cbbb027d7c79cc0be27f.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/3d2e4655df29bba96aded66eaddcbb94.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1608,7 +1648,7 @@
       {
         "id": 54018,
         "name": "Госпожа Эсме",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/378b0850adb26bd6e74a37c2f067eb66.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/93c7b095c2cd414f831517cdfc627c91.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1616,7 +1656,7 @@
       {
         "id": 54019,
         "name": "Меркурий",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/cf4655c10a3a500cfc7a5b08764673c5.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/f6f92cf8f6039eb7fab6b8af2a453c75.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1624,7 +1664,7 @@
       {
         "id": 54020,
         "name": "Биркблик",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/7c63f10eefe75205e34bb640c802575d.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/5aec0014061bd96d286f0738f35aff3d.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1632,7 +1672,7 @@
       {
         "id": 54021,
         "name": "Колосок",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/b890b313dd95c0b2b8dade2a5cd39501.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/48144d466577908dcc7ce9a4797a7632.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1640,7 +1680,7 @@
       {
         "id": 54022,
         "name": "Супер-Джейк",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/3c6fc8d5b1b5dfd9f9c714604dce3389.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/228d5ca8d35c2a04ddd6f1164f1cb982.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1648,8 +1688,24 @@
       {
         "id": 54023,
         "name": "Ариэль",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u2a7le/df9dc166ffffc8301ac3429016319f1f.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/556324d706783e10e4c2910ddd3a6446.png",
         "rarity": 4,
+        "element_type": 0,
+        "profession": 0
+      },
+      {
+        "id": 54024,
+        "name": "Сомнамбу",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/e64bac652a9ca9e4f813b2921050ce45.png",
+        "rarity": 4,
+        "element_type": 0,
+        "profession": 0
+      },
+      {
+        "id": 54025,
+        "name": "Пом-Пом",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/55ebfe50df821f3a246c405223c55266.png",
+        "rarity": 3,
         "element_type": 0,
         "profession": 0
       }
