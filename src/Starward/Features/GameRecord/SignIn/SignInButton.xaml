@@ -31,15 +31,23 @@
             Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
             Unloaded="SignInButton_Unloaded">
 
-        <!--  Lottie 勾选：统一图标，默认静止、悬浮播放  -->
-        <AnimatedVisualPlayer x:Name="Lottie_SignIn"
-                              Width="32"
-                              Height="32"
-                              Margin="4"
-                              AutoPlay="False"
-                              Stretch="Uniform">
-            <animatedvisuals:Wired_lineal_37_check_hover_wobble />
-        </AnimatedVisualPlayer>
+        <Grid>
+            <!--  Lottie 勾选：统一图标，默认静止、悬浮播放  -->
+            <AnimatedVisualPlayer x:Name="Lottie_SignIn"
+                                  Width="32"
+                                  Height="32"
+                                  Margin="4"
+                                  AutoPlay="False"
+                                  Stretch="Uniform"
+                                  Visibility="{x:Bind IsLottieIconVisible}">
+                <animatedvisuals:Wired_lineal_37_check_hover_wobble />
+            </AnimatedVisualPlayer>
+            <!--  星布谷地用米游社星布谷地页「签到」入口的图标，尺寸同云游戏按钮的图片图标  -->
+            <Image Width="28"
+                   Height="28"
+                   Source="ms-appx:///static/hyg_signin.png"
+                   Visibility="{x:Bind IsHygSignInIcon}" />
+        </Grid>
 
         <Button.Flyout>
             <!--  签到详情卡片，左侧对齐展开  -->
@@ -328,7 +336,9 @@
                             <ColumnDefinition />
                             <ColumnDefinition />
                         </Grid.ColumnDefinitions>
-                        <Button HorizontalAlignment="Stretch"
+                        <!--  不支持补签的活动（如星布谷地）隐藏补签按钮，签到按钮独占整行  -->
+                        <Button Grid.ColumnSpan="{x:Bind SignInButtonColumnSpan}"
+                                HorizontalAlignment="Stretch"
                                 Command="{x:Bind SignInCommand}"
                                 Content="{x:Bind lang:Lang.SignInButton_SignIn}"
                                 IsEnabled="{x:Bind IsTodaySigned, Converter={StaticResource BoolReversedConverter}}"
@@ -336,7 +346,8 @@
                         <Button Grid.Column="1"
                                 HorizontalAlignment="Stretch"
                                 Command="{x:Bind ReSignInCommand}"
-                                Content="{x:Bind lang:Lang.SignInButton_ReSign}" />
+                                Content="{x:Bind lang:Lang.SignInButton_ReSign}"
+                                Visibility="{x:Bind IsResignSupported}" />
                     </Grid>
 
                 </Grid>

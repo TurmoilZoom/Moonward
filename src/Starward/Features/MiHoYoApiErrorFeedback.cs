@@ -7,6 +7,7 @@ using System;
 using System.Globalization;
 using System.Net;
 using System.Net.Http;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace Starward.Features;
@@ -461,11 +462,24 @@ internal static class MiHoYoApiErrorFeedbackFactory
     private static MiHoYoApiErrorFeedback CreateUnknownFeedback(string? rawMessage, int? code)
     {
         string diagnostic = string.IsNullOrWhiteSpace(rawMessage) ? GetResource("MiHoYoApiError_NoDetails") : rawMessage;
-        if (code.HasValue)
+        if (code.HasValue && !ContainsCode(diagnostic, code.Value))
         {
             diagnostic = string.Format(CultureInfo.CurrentCulture, "{0} ({1})", diagnostic, code.Value);
         }
         return new MiHoYoApiErrorFeedback(InfoBarSeverity.Warning, string.Empty, string.Format(CultureInfo.CurrentCulture, GetResource("MiHoYoApiError_Unknown"), diagnostic), MiHoYoApiRecoveryAction.None);
+    }
+
+    /// <summary>
+    /// 服务端原文是否已经带上该状态码。部分接口会把 retcode 写进 message（如国服签到「暂时无法补签（-5004）」），
+    /// 再追加一次会显示成两个重复的状态码。
+    /// </summary>
+    /// <param name="message">服务端原文。</param>
+    /// <param name="code">retcode 或 HTTP 状态码。</param>
+    /// <returns>原文里已有完整的该数字（前后不紧挨数字或负号）时为 true。</returns>
+    private static bool ContainsCode(string message, int code)
+    {
+        string text = code.ToString(CultureInfo.InvariantCulture);
+        return Regex.IsMatch(message, $@"(?<![\d-]){Regex.Escape(text)}(?!\d)");
     }
 
     /// <summary>

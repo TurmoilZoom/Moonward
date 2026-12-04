@@ -364,8 +364,10 @@ internal partial class GameFeatureConfig
         SupportedPages =
         [
             nameof(GameLauncherPage),
+            nameof(GameRecordPage),
         ],
         SupportHardLink = true,
+        SupportSignIn = true,
     };
 
 
@@ -374,8 +376,10 @@ internal partial class GameFeatureConfig
         SupportedPages =
         [
             nameof(GameLauncherPage),
+            nameof(GameRecordPage),
         ],
         SupportHardLink = true,
+        SupportSignIn = true,
     };
 
 

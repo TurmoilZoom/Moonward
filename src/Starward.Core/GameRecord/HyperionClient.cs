@@ -103,7 +103,7 @@ public class HyperionClient : GameRecordClient
     {
         Lock @lock = new();
         var list = new List<GameRecordRole>();
-        await Parallel.ForEachAsync([GameBiz.bh3_cn, GameBiz.hk4e_cn, GameBiz.hkrpg_cn, GameBiz.nap_cn], cancellationToken, async (GameBiz gameBiz, CancellationToken token) =>
+        await Parallel.ForEachAsync([GameBiz.bh3_cn, GameBiz.hk4e_cn, GameBiz.hkrpg_cn, GameBiz.nap_cn, GameBiz.hyg_cn], cancellationToken, async (GameBiz gameBiz, CancellationToken token) =>
         {
             var roles = await GetGameRolesAsync(cookie, gameBiz, token);
             if (roles.Count > 0)
@@ -171,8 +171,14 @@ public class HyperionClient : GameRecordClient
             GameBiz.hk4e_cn => $"https://api-takumi-record.mihoyo.com/game_record/app/genshin/api/index?avatar_list_type=1&server={role.Region}&role_id={role.Uid}",
             GameBiz.hkrpg_cn => $"https://api-takumi-record.mihoyo.com/game_record/app/hkrpg/api/index?server={role.Region}&role_id={role.Uid}",
             GameBiz.nap_cn => $"https://api-takumi-record.mihoyo.com/event/game_record_zzz/api/zzz/index?server={role.Region}&role_id={role.Uid}",
+            // 星布谷地战绩 index 返回结构与其它游戏不同，头像字段未核对：暂不请求，UI 用默认图标
+            GameBiz.hyg_cn => "",
             _ => throw new ArgumentOutOfRangeException($"Unsupport GameBiz: {role.GameBiz}"),
         };
+        if (string.IsNullOrEmpty(url))
+        {
+            return "";
+        }
         var request = new HttpRequestMessage(HttpMethod.Get, url);
         if (role.GameBiz is GameBiz.nap_cn)
         {

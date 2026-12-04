@@ -1697,7 +1697,10 @@ public abstract class GameRecordClient
     private async Task<SignInResult> PostSignInAsync(GameRecordRole role, bool resign, CancellationToken cancellationToken)
     {
         SignInActivityConfig config = GetSignInConfigOrThrow(role);
-        var body = new SignInPostBody(config.ActId, role.Region, role.Uid.ToString());
+        // 星布谷地国际服等按 Cookie 识别的活动不带 region/uid（见 SignInActivityConfig.IdentifyByCookie）
+        var body = config.IdentifyByCookie
+            ? new SignInPostBody(config.ActId, null, null)
+            : new SignInPostBody(config.ActId, role.Region, role.Uid.ToString());
         string json = JsonSerializer.Serialize(body, typeof(SignInPostBody), GameRecordJsonContext.Default);
         string url = resign ? config.ResignUrl() : config.SignUrl();
         var request = new HttpRequestMessage(HttpMethod.Post, url)

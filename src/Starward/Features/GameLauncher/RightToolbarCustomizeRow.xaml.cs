@@ -22,9 +22,10 @@ public sealed partial class RightToolbarCustomizeRow : UserControl
     /// 创建一行。
     /// </summary>
     /// <param name="item">功能项。</param>
+    /// <param name="game">这一行所属的游戏，决定个别功能的图标。</param>
     /// <param name="subtitle">名称下方的说明（如「仅国服」），null 时不显示。</param>
     /// <param name="isShown">是否显示在功能栏里。</param>
-    public RightToolbarCustomizeRow(RightToolbarItem item, string? subtitle, bool isShown)
+    public RightToolbarCustomizeRow(RightToolbarItem item, string game, string? subtitle, bool isShown)
     {
         this.InitializeComponent();
         Item = item;
@@ -35,7 +36,7 @@ public sealed partial class RightToolbarCustomizeRow : UserControl
             TextBlock_Subtitle.Text = subtitle;
             TextBlock_Subtitle.Visibility = Visibility.Visible;
         }
-        Border_Icon.Child = RightToolbarItemCatalog.CreateIcon(item, out _player);
+        Border_Icon.Child = RightToolbarItemCatalog.CreateIcon(item, game, out _player);
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(ToggleSwitch_Shown, title);
         ToggleSwitch_Shown.IsOn = isShown;
         Loaded += RightToolbarCustomizeRow_Loaded;

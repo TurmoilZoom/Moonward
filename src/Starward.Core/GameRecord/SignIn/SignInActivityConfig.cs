@@ -8,6 +8,7 @@ namespace Starward.Core.GameRecord.SignIn;
 /// <item>原神 (hk4e)、星铁 (hkrpg) 的 act_id 已在本仓库代码 / 参考项目中验证；</item>
 /// <item>绝区零 (nap) OS 走 sg-act-nap-api（与 MihoyoBBSTools / SIMNet 等一致），勿用 sg-public-api；</item>
 /// <item>崩坏3 (bh3) act_id 仍可能需核对，届时仅改本文件即可。</item>
+/// <item>星布谷地 (hyg)：CN / OS 均按抓包核对；OS act_id 与国服不同，且 info / sign 不带 region、uid（按 Cookie 识别）。</item>
 /// </list>
 /// </para>
 /// </summary>
@@ -38,6 +39,13 @@ public sealed class SignInActivityConfig
     public string? Origin { get; init; }
 
 
+    /// <summary>
+    /// 是否仅按 Cookie 识别角色：为 true 时 info / resign_info / sign 请求不带 region 与 uid。
+    /// 星布谷地国际服官方页面即如此（抓包核对），其余游戏均为 false。
+    /// </summary>
+    public bool IdentifyByCookie { get; init; }
+
+
     /// <summary>本月奖励列表（home）接口 URL。</summary>
     /// <param name="lang">语言代码，如 zh-cn。</param>
     public string HomeUrl(string lang) => $"{BaseUrl}home?lang={lang}&act_id={ActId}";
@@ -46,13 +54,17 @@ public sealed class SignInActivityConfig
     /// <param name="lang">语言代码。</param>
     /// <param name="region">区服标识。</param>
     /// <param name="uid">角色 UID。</param>
-    public string InfoUrl(string lang, string region, long uid) => $"{BaseUrl}info?lang={lang}&act_id={ActId}&region={region}&uid={uid}";
+    public string InfoUrl(string lang, string region, long uid) => IdentifyByCookie
+        ? $"{BaseUrl}info?lang={lang}&act_id={ActId}"
+        : $"{BaseUrl}info?lang={lang}&act_id={ActId}&region={region}&uid={uid}";
 
     /// <summary>补签信息（resign_info）接口 URL。</summary>
     /// <param name="lang">语言代码。</param>
     /// <param name="region">区服标识。</param>
     /// <param name="uid">角色 UID。</param>
-    public string ResignInfoUrl(string lang, string region, long uid) => $"{BaseUrl}resign_info?lang={lang}&act_id={ActId}&region={region}&uid={uid}";
+    public string ResignInfoUrl(string lang, string region, long uid) => IdentifyByCookie
+        ? $"{BaseUrl}resign_info?lang={lang}&act_id={ActId}"
+        : $"{BaseUrl}resign_info?lang={lang}&act_id={ActId}&region={region}&uid={uid}";
 
     /// <summary>今日签到（sign）接口 URL。</summary>
     public string SignUrl() => $"{BaseUrl}sign";
@@ -86,6 +98,11 @@ public sealed class SignInActivityConfig
             // 崩坏3 —— 走通用 luna(CN) / mani(OS) 接口，仅 act_id 需校正
             (GameBiz.bh3, false) => new() { ActId = "e202306201626331", SignGame = "bh3", BaseUrl = "https://api-takumi.mihoyo.com/event/luna/" },
             (GameBiz.bh3, true) => new() { ActId = "e202110291205111", SignGame = "bh3", BaseUrl = "https://sg-public-api.hoyolab.com/event/mani/" },
+
+            // 星布谷地 —— CN：api-takumi /event/luna/hyg/，region=prod_gf_cn（抓包核对）；
+            // OS：sg-act-public-api /event/luna/hyg/os/，act_id 与国服不同，且请求不带 region/uid（按 Cookie 识别）
+            (GameBiz.hyg, false) => new() { ActId = "e202611241658231", SignGame = "hyg", BaseUrl = "https://api-takumi.mihoyo.com/event/luna/hyg/" },
+            (GameBiz.hyg, true) => new() { ActId = "e202611201450041", SignGame = "hyg", BaseUrl = "https://sg-act-public-api.hoyolab.com/event/luna/hyg/os/", IdentifyByCookie = true },
 
             _ => null,
         };

@@ -102,12 +102,20 @@ internal static class RightToolbarItemCatalog
     /// 创建与首页按钮相同的图标，放进 32×32 的格子；各图标之间的大小比例与首页 40 的按钮里一致。
     /// </summary>
     /// <param name="item">功能项。</param>
+    /// <param name="game">游戏（<see cref="GameBiz.Game"/>），少数功能按游戏换图标（星布谷地的签到）。</param>
     /// <param name="player">Lottie 图标的播放器（悬停时播放用）；图片图标为 null。</param>
     /// <returns>图标元素。</returns>
-    public static FrameworkElement CreateIcon(RightToolbarItem item, out AnimatedVisualPlayer? player)
+    public static FrameworkElement CreateIcon(RightToolbarItem item, string game, out AnimatedVisualPlayer? player)
     {
         player = null;
-        if (item is RightToolbarItem.CloudGame)
+        string? imageUri = (item, game) switch
+        {
+            (RightToolbarItem.CloudGame, _) => "ms-appx:///Assets/Image/icon_cloudgame.png",
+            // 与首页 SignInButton 一致：星布谷地用米游社星布谷地页「签到」入口的图标
+            (RightToolbarItem.SignIn, GameBiz.hyg) => "ms-appx:///static/hyg_signin.png",
+            _ => null,
+        };
+        if (imageUri is not null)
         {
             return new Image
             {
@@ -117,7 +125,7 @@ internal static class RightToolbarItemCatalog
                 {
                     DecodePixelHeight = 22,
                     DecodePixelType = DecodePixelType.Logical,
-                    UriSource = new Uri("ms-appx:///Assets/Image/icon_cloudgame.png"),
+                    UriSource = new Uri(imageUri),
                 },
             };
         }

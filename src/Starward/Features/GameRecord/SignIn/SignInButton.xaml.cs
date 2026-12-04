@@ -93,10 +93,8 @@ public sealed partial class SignInButton : UserControl
         {
             if (SetProperty(ref field, value))
             {
-                OnPropertyChanged(nameof(IsGenshinEnabled));
-                OnPropertyChanged(nameof(IsStarRailEnabled));
-                OnPropertyChanged(nameof(IsZZZEnabled));
-                OnPropertyChanged(nameof(IsBH3Enabled));
+                OnPropertyChanged(nameof(IsHygSignInIcon));
+                OnPropertyChanged(nameof(IsLottieIconVisible));
                 if (IsLoaded)
                 {
                     InitializeForCurrentGame();
@@ -106,20 +104,11 @@ public sealed partial class SignInButton : UserControl
     }
 
 
-    /// <summary>
-    /// 签到图标按当前游戏（<see cref="GameBiz.Game"/>）切换，x:Load 仅实例化命中那张（绝区零是动图，按需加载）。
-    /// </summary>
-    /// <summary>是否显示原神签到图标。</summary>
-    public bool IsGenshinEnabled => CurrentGameId?.GameBiz.Game is GameBiz.hk4e;
+    /// <summary>是否用星布谷地自己的签到图标（米游社星布谷地页「签到」入口）；其余游戏用统一的 Lottie 勾选图标。</summary>
+    public bool IsHygSignInIcon => CurrentGameId?.GameBiz.Game is GameBiz.hyg;
 
-    /// <summary>是否显示星铁签到图标。</summary>
-    public bool IsStarRailEnabled => CurrentGameId?.GameBiz.Game is GameBiz.hkrpg;
-
-    /// <summary>是否显示绝区零签到图标（动图，按需 x:Load）。</summary>
-    public bool IsZZZEnabled => CurrentGameId?.GameBiz.Game is GameBiz.nap;
-
-    /// <summary>是否显示崩坏3签到图标。</summary>
-    public bool IsBH3Enabled => CurrentGameId?.GameBiz.Game is GameBiz.bh3;
+    /// <summary>是否显示统一的 Lottie 勾选图标。</summary>
+    public bool IsLottieIconVisible => !IsHygSignInIcon;
 
 
     /// <summary>当前用于签到的游戏角色（最近选中或首个）。</summary>
@@ -136,6 +125,27 @@ public sealed partial class SignInButton : UserControl
 
     /// <summary>今日是否已签到，控制状态标签与签到按钮可用性。</summary>
     public bool IsTodaySigned { get; set => SetProperty(ref field, value); }
+
+
+    /// <summary>
+    /// 当前活动是否支持补签，控制补签按钮显隐；状态拉取成功前为 false。
+    /// 星布谷地等活动不开放补签（home 返回 resign=false，resign_info 返回 -5004），官方签到页同样不显示补签按钮。
+    /// </summary>
+    public bool IsResignSupported
+    {
+        get;
+        set
+        {
+            if (SetProperty(ref field, value))
+            {
+                OnPropertyChanged(nameof(SignInButtonColumnSpan));
+            }
+        }
+    }
+
+
+    /// <summary>签到按钮跨列数：不支持补签时独占整行。</summary>
+    public int SignInButtonColumnSpan => IsResignSupported ? 1 : 2;
 
 
     /// <summary>拉取状态失败时的错误提示。</summary>
@@ -255,6 +265,7 @@ public sealed partial class SignInButton : UserControl
         Lottie_SignIn.Stop();
         GameRecordRole = null;
         _resignInfo = null;
+        IsResignSupported = false;
         _statusLoaded = false;
         _statusRoleUid = 0;
         Awards.Clear();
@@ -268,7 +279,11 @@ public sealed partial class SignInButton : UserControl
     /// </summary>
     private void Button_SignIn_PointerEntered(object sender, PointerRoutedEventArgs e)
     {
-        _ = Lottie_SignIn.PlayAsync(fromProgress: 0, toProgress: 1, looped: false);
+        // 星布谷地显示的是静态图片，隐藏的 Lottie 不用播
+        if (IsLottieIconVisible)
+        {
+            _ = Lottie_SignIn.PlayAsync(fromProgress: 0, toProgress: 1, looped: false);
+        }
     }
 
 
@@ -457,6 +472,8 @@ public sealed partial class SignInButton : UserControl
                 return;
             }
             _resignInfo = status.ResignInfo;
+            // 两者任一成立即视为支持：home 没返回 resign 字段的活动，靠 resign_info 能拉到来兜底
+            IsResignSupported = status.Reward.Resign || status.ResignInfo is not null;
             IsTodaySigned = status.Info.IsSign;
             _totalSignDay = status.Info.TotalSignDay;
             TotalSignDaysHint = string.Format(Lang.SignInButton_SignedInForDays, _totalSignDay);
@@ -509,6 +526,7 @@ public sealed partial class SignInButton : UserControl
             return;
         }
         _resignInfo = null;
+        IsResignSupported = false;
         Awards.Clear();
         IsTodaySigned = false;
         TotalSignDaysHint = null;

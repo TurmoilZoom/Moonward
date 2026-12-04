@@ -13,23 +13,25 @@ public class SignInPostBody
     public string ActId { get; set; }
 
 
-    /// <summary>区服标识，如 cn_gf01。</summary>
+    /// <summary>区服标识，如 cn_gf01；按 Cookie 识别的活动为 null（不序列化）。</summary>
     [JsonPropertyName("region")]
-    public string Region { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Region { get; set; }
 
 
-    /// <summary>角色 UID 字符串。</summary>
+    /// <summary>角色 UID 字符串；按 Cookie 识别的活动为 null（不序列化）。</summary>
     [JsonPropertyName("uid")]
-    public string Uid { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Uid { get; set; }
 
 
     /// <summary>
     /// 构造签到 / 补签 POST 请求体。
     /// </summary>
     /// <param name="actId">活动 id。</param>
-    /// <param name="region">区服标识。</param>
-    /// <param name="uid">角色 UID。</param>
-    public SignInPostBody(string actId, string region, string uid)
+    /// <param name="region">区服标识；按 Cookie 识别的活动传 null。</param>
+    /// <param name="uid">角色 UID；按 Cookie 识别的活动传 null。</param>
+    public SignInPostBody(string actId, string? region, string? uid)
     {
         ActId = actId;
         Region = region;

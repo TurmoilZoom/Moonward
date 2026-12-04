@@ -105,7 +105,7 @@ public sealed partial class RightToolbarCustomizeDialog : ContentDialog
                 {
                     continue;
                 }
-                var row = new RightToolbarCustomizeRow(item, RightToolbarItemCatalog.GetServerLimitText(game, item), !_layout.IsHidden(item));
+                var row = new RightToolbarCustomizeRow(item, game, RightToolbarItemCatalog.GetServerLimitText(game, item), !_layout.IsHidden(item));
                 row.IsShownChanged += Row_IsShownChanged;
                 _dragReorder.Attach(row);
                 StackPanel_Items.Children.Add(row);
