@@ -1602,6 +1602,9 @@ Do you accept the risk and continue to use it?</value>
   <data name="HoyolabToolboxPage_BattleChronicle" xml:space="preserve">
     <value>Battle Chronicle</value>
   </data>
+  <data name="HoyolabToolboxPage_PlanetCard" xml:space="preserve">
+    <value>Planet Profile</value>
+  </data>
   <data name="CloudGameGachaWindow_OpenTheGachaRecordsPageInGameAndThenClickTheButtonOnTheRight" xml:space="preserve">
     <value>Open the gacha records page in game, and then click the button on the right.</value>
   </data>

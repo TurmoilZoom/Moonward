@@ -302,8 +302,9 @@
                             <Image x:Name="Image_BattleChronicle"
                                    Width="20"
                                    Source="ms-appx:///Assets/Image/ced4deac2162690105bbc8baad2b51a3_4109616186965788891.png" />
-                            <TextBlock Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_BattleChronicle}"
+                            <!--  文案按游戏区分（星布谷地叫星球名片），在 InitializeNavigationViewItemVisibility 里赋值  -->
+                            <TextBlock x:Name="TextBlock_BattleChronicle"
+                                       Grid.Column="1"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>

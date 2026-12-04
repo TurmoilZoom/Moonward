@@ -4,6 +4,7 @@ using Starward.Core.GameRecord.Genshin.ImaginariumTheater;
 using Starward.Core.GameRecord.Genshin.SpiralAbyss;
 using Starward.Core.GameRecord.Genshin.StygianOnslaught;
 using Starward.Core.GameRecord.Genshin.TravelersDiary;
+using Starward.Core.GameRecord.Hyg;
 using Starward.Core.GameRecord.StarRail.ApocalypticShadow;
 using Starward.Core.GameRecord.StarRail.ChallengePeak;
 using Starward.Core.GameRecord.StarRail.DailyNote;
@@ -191,20 +192,26 @@ public class HoyolabClient : GameRecordClient
     /// <returns></returns>
     protected override async Task<string> GetGameRoleHeadIconAsync(GameRecordRole role, CancellationToken cancellationToken = default)
     {
+        if (role.GameBiz is GameBiz.hyg_global)
+        {
+            try
+            {
+                return (await GetHygBasicInfoAsync(role, cancellationToken)).Avatar ?? "";
+            }
+            catch (Exception)
+            {
+                // 头像拉取失败不能炸掉角色列表（GetGameRolesAsync 只吞 miHoYoApiException）
+                return "";
+            }
+        }
         string url = role.GameBiz switch
         {
             GameBiz.bh3_global => $"https://bbs-api-os.hoyolab.com/game_record/app/honkai3rd/api/index?server={role.Region}&role_id={role.Uid}",
             GameBiz.hk4e_global => $"https://sg-public-api.hoyolab.com/event/game_record/app/genshin/api/index?avatar_list_type=1&server={role.Region}&role_id={role.Uid}",
             GameBiz.hkrpg_global => $"https://sg-public-api.hoyolab.com/event/game_record/app/hkrpg/api/index?server={role.Region}&role_id={role.Uid}",
             GameBiz.nap_global => $"https://sg-public-api.hoyolab.com/event/game_record_zzz/api/zzz/index?server={role.Region}&role_id={role.Uid}",
-            // 星布谷地战绩 index 返回结构与其它游戏不同，头像字段未核对：暂不请求，UI 用默认图标
-            GameBiz.hyg_global => "",
             _ => throw new ArgumentOutOfRangeException($"Unsupport GameBiz: {role.GameBiz}"),
         };
-        if (string.IsNullOrEmpty(url))
-        {
-            return "";
-        }
         var request = new HttpRequestMessage(HttpMethod.Get, url);
         if (role.GameBiz is GameBiz.nap_global)
         {
@@ -214,8 +221,8 @@ public class HoyolabClient : GameRecordClient
         {
             AddGameRecordAppHeaders(request, role.Cookie, url, "https://act.hoyolab.com/");
         }
-        var data = await CommonSendAsync<GameRecordIndex>(request, cancellationToken);
-        return data.HeadIcon;
+        var gameRecordIndex = await CommonSendAsync<GameRecordIndex>(request, cancellationToken);
+        return gameRecordIndex.HeadIcon;
     }
 
 
@@ -229,6 +236,31 @@ public class HoyolabClient : GameRecordClient
     {
         return await Task.FromResult(DeviceFp);
     }
+
+
+    #region Hyg 星球名片
+
+
+    /// <summary>
+    /// 星布谷地战绩接口的 OS 根地址：取自官方国际服战绩页（act.hoyolab.com/app/hyg-game-record）脚本，
+    /// 是 sg-act-public-api 而非其它游戏 OS 战绩常用的 sg-public-api。
+    /// </summary>
+    private const string HygGameRecordBaseUrl = "https://sg-act-public-api.hoyolab.com/event/game_record_hyg";
+
+
+    /// <summary>
+    /// 星布谷地角色基础信息（主机见 <see cref="HygGameRecordBaseUrl"/>）。
+    /// </summary>
+    public override async Task<HygRoleBasicInfo> GetHygBasicInfoAsync(GameRecordRole role, CancellationToken cancellationToken = default)
+    {
+        string url = $"{HygGameRecordBaseUrl}/api/hyg/role/basicInfo?uid={role.Uid}&region={role.Region}";
+        var request = new HttpRequestMessage(HttpMethod.Get, url);
+        AddHygGameRecordH5Headers(request, role);
+        return await CommonSendAsync<HygRoleBasicInfo>(request, cancellationToken);
+    }
+
+
+    #endregion
 
 
 

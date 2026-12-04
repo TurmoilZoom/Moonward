@@ -1602,6 +1602,9 @@
   <data name="HoyolabToolboxPage_BattleChronicle" xml:space="preserve">
     <value>战绩</value>
   </data>
+  <data name="HoyolabToolboxPage_PlanetCard" xml:space="preserve">
+    <value>星球名片</value>
+  </data>
   <data name="CloudGameGachaWindow_OpenTheGachaRecordsPageInGameAndThenClickTheButtonOnTheRight" xml:space="preserve">
     <value>在游戏中打开抽卡记录页面，然后点击右边的按键。</value>
   </data>

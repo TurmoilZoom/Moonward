@@ -1542,6 +1542,9 @@ Wenn Sie das Programm während der Dekomprimierung schließen, wird die Spieldat
   <data name="HoyolabToolboxPage_BattleChronicle" xml:space="preserve">
     <value>Kampfchronik</value>
   </data>
+  <data name="HoyolabToolboxPage_PlanetCard" xml:space="preserve">
+    <value>Planet Profile</value>
+  </data>
   <data name="CloudGameGachaWindow_OpenTheGachaRecordsPageInGameAndThenClickTheButtonOnTheRight" xml:space="preserve">
     <value>Öffnen Sie die Gacha-Aufzeichnungsseite im Spiel und klicken Sie dann auf den Button auf der rechten Seite.</value>
   </data>

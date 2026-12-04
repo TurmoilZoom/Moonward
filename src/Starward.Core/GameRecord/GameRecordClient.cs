@@ -22,6 +22,7 @@ using Starward.Core.GameRecord.ZZZ.ThresholdSimulation;
 using Starward.Core.GameRecord.StarRail.ChallengePeak;
 using Starward.Core.GameRecord.ZZZ.GachaRecord;
 using Starward.Core.GameRecord.ZZZ.GachaStat;
+using Starward.Core.GameRecord.Hyg;
 using Starward.Core.GameRecord.Passport;
 
 
@@ -81,6 +82,12 @@ public abstract class GameRecordClient
 
     /// <summary>绝区零在米游社的 gameId（战绩 H5 / <c>x-rpc-geetest_ext</c>）。</summary>
     protected const int ZzzGameId = 8;
+
+    /// <summary>星布谷地战绩 H5 的 <c>x-rpc-page</c>（按抓包）。</summary>
+    public const string HygGameRecordH5Page = "v1.0.6_/app/hyg-game-record/index.html";
+
+    /// <summary>星布谷地在米游社的 gameId（战绩 H5 / <c>x-rpc-geetest_ext</c>，按抓包）。</summary>
+    protected const int HygGameId = 10;
 
     /// <summary>与 <see cref="UAContent"/> 中 Pixel 5 / Android 13 对齐，供战绩 H5 头使用。</summary>
     public const string RpcDeviceName = "Pixel 5";
@@ -404,6 +411,60 @@ public abstract class GameRecordClient
 
 
     /// <summary>
+    /// 对齐米游社星布谷地战绩 H5（<c>act.mihoyo.com/app/hyg-game-record</c>）WebView 注入的请求头。
+    /// 与绝区零同属新壳，官方请求不带 DS / <c>x-rpc-client_type</c>；缺 <c>x-rpc-geetest_ext</c> 时服务端易返回 10041。
+    /// </summary>
+    /// <param name="request">待发送的 HTTP 请求。</param>
+    /// <param name="role">当前游戏角色（Cookie、区服用于 geetest_ext）。</param>
+    protected void AddHygGameRecordH5Headers(HttpRequestMessage request, GameRecordRole role)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ArgumentNullException.ThrowIfNull(role);
+        request.Headers.TryAddWithoutValidation(Cookie, MergeDeviceFpCookies(role.Cookie));
+        foreach (var header in GetHygGameRecordH5InjectHeaders(role))
+        {
+            request.Headers.TryAddWithoutValidation(header.Key, header.Value);
+        }
+    }
+
+
+    /// <summary>
+    /// 星布谷地战绩 H5 由米游社客户端注入的请求头（不含 Cookie，Cookie 由调用方或 WebView 携带）。
+    /// </summary>
+    /// <param name="role">当前游戏角色。</param>
+    /// <returns>按官方抓包顺序的请求头。</returns>
+    public IReadOnlyList<KeyValuePair<string, string>> GetHygGameRecordH5InjectHeaders(GameRecordRole role)
+    {
+        ArgumentNullException.ThrowIfNull(role);
+        string referer = ActOrigin.TrimEnd('/') + "/";
+        string origin = Uri.TryCreate(referer, UriKind.Absolute, out Uri? uri)
+            ? uri.GetLeftPart(UriPartial.Authority)
+            : ActOrigin;
+        // 抓包：uid 与 viewUid 均为游戏 UID，viewAccountId 为空
+        string uid = role.Uid.ToString();
+        string server = role.Region ?? "";
+        string geetestExt = $$"""{"actionSource":173,"gameId":{{HygGameId}},"isHost":1,"page":"{{JsonEscapeHeaderValue(HygGameRecordH5Page)}}","server":"{{JsonEscapeHeaderValue(server)}}","uid":"{{uid}}","viewAccountId":"","viewSource":3,"viewUid":"{{uid}}"}""";
+        return
+        [
+            new(Referer, referer),
+            new(Origin, origin),
+            new(x_rpc_app_version, AppVersion),
+            new(x_rpc_device_id, DeviceId),
+            new(x_rpc_device_fp, DeviceFp),
+            new(x_rpc_device_name, Uri.EscapeDataString(RpcDeviceName)),
+            new(x_rpc_sys_version, RpcSysVersion),
+            new(x_rpc_platform, "2"),
+            new(x_rpc_page, HygGameRecordH5Page),
+            new(x_rpc_lang, RpcLanguage),
+            new(x_rpc_language, RpcLanguage),
+            new(x_rpc_lrsag, ""),
+            new(X_Request_With, XRequestedWithValue),
+            new(x_rpc_geetest_ext, geetestExt),
+        ];
+    }
+
+
+    /// <summary>
     /// 绳网月报走 notebook 页；其余绝区零战绩接口走首页。
     /// </summary>
     private static string ResolveZZZGameRecordH5Page(string? url)
@@ -417,9 +478,9 @@ public abstract class GameRecordClient
 
 
     /// <summary>
-    /// 从 Cookie 取米游社通行证 UID，供 <c>x-rpc-geetest_ext.viewUid</c> 使用；缺失时与官方 notebook 请求一致填 <c>0</c>。
+    /// 从 Cookie 取米游社通行证 UID，供 <c>x-rpc-geetest_ext.viewUid</c> 与名片接口使用；缺失时与官方 notebook 请求一致填 <c>0</c>。
     /// </summary>
-    private static string GetBbsUidFromCookie(string? cookie)
+    protected static string GetBbsUidFromCookie(string? cookie)
     {
         if (string.IsNullOrWhiteSpace(cookie))
         {
@@ -1576,6 +1637,21 @@ public abstract class GameRecordClient
     #endregion
 
 
+
+
+    #region Hyg 星球名片
+
+
+    /// <summary>
+    /// 星布谷地角色基础信息（头像、露卡树、星系等），用作角色列表头像；星球名片本身走官方 H5 窗口。
+    /// </summary>
+    /// <param name="role">游戏角色。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>角色基础信息。</returns>
+    public abstract Task<HygRoleBasicInfo> GetHygBasicInfoAsync(GameRecordRole role, CancellationToken cancellationToken = default);
+
+
+    #endregion
 
 
     #region SignIn

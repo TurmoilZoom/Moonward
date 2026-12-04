@@ -169,6 +169,8 @@ public sealed partial class BBSWebBridge : UserControl
             coreWebView2.AddWebResourceRequestedFilter("https://api-takumi-record.mihoyo.com/*", CoreWebView2WebResourceContext.All);
             coreWebView2.AddWebResourceRequestedFilter("https://api-takumi.mihoyo.com/*", CoreWebView2WebResourceContext.All);
             coreWebView2.AddWebResourceRequestedFilter("https://sg-public-api.hoyolab.com/*", CoreWebView2WebResourceContext.All);
+            // 星布谷地国际服战绩接口在 sg-act-public-api（官方页面脚本），不在 sg-public-api
+            coreWebView2.AddWebResourceRequestedFilter("https://sg-act-public-api.hoyolab.com/*", CoreWebView2WebResourceContext.All);
             coreWebView2.WebResourceRequested -= CoreWebView2_WebResourceRequested;
             coreWebView2.WebResourceRequested += CoreWebView2_WebResourceRequested;
 
@@ -220,11 +222,15 @@ public sealed partial class BBSWebBridge : UserControl
                     (true, GameBiz.hk4e) => "https://act.hoyolab.com/app/community-game-records-sea/m.html?gid=2",
                     (true, GameBiz.hkrpg) => "https://act.hoyolab.com/app/community-game-records-sea/m.html?gid=6",
                     (true, GameBiz.nap) => "https://act.hoyolab.com/app/zzz-game-record/m.html?gid=8",
+                    // 星布谷地国际服战绩页：抓包里 HoYoLAB App 打开的就是这个地址（官方不带参数，game_id 多带无害）
+                    (true, GameBiz.hyg) => "https://act.hoyolab.com/app/hyg-game-record/index.html?game_id=10",
                     (false, GameBiz.bh3) => "https://act.mihoyo.com/app/mihoyo-bh3-game-record/index.html?game_id=1",
                     // 旧 ?game_id= 入口已换成 v7 壳；原神走 index.html，星铁走官方现用的 rpg/index.html
                     (false, GameBiz.hk4e) => "https://webstatic.mihoyo.com/app/community-game-records/index.html?mhy_presentation_style=fullscreen&bbs_auth_required=true&game_id=2",
                     (false, GameBiz.hkrpg) => "https://webstatic.mihoyo.com/app/community-game-records/rpg/index.html?mhy_presentation_style=fullscreen&game_id=6",
                     (false, GameBiz.nap) => "https://act.mihoyo.com/app/mihoyo-zzz-game-record/m.html?game_id=8",
+                    // 星布谷地战绩页按抓包：act.mihoyo.com/app/hyg-game-record，game_id=10
+                    (false, GameBiz.hyg) => "https://act.mihoyo.com/app/hyg-game-record/index.html?mhy_presentation_style=fullscreen&game_id=10&mhy_bg_style=dark",
                     _ => null,
                 };
                 if (url is not null)
@@ -276,7 +282,7 @@ public sealed partial class BBSWebBridge : UserControl
             yield break;
         }
         yield return "https://webstatic.mihoyo.com";
-        if (CurrentGameBiz.Game is GameBiz.nap)
+        if (CurrentGameBiz.Game is GameBiz.nap or GameBiz.hyg)
         {
             yield return "https://act.mihoyo.com";
         }
@@ -374,24 +380,39 @@ public sealed partial class BBSWebBridge : UserControl
     {
         try
         {
-            if (CurrentGameBiz.Game is not GameBiz.nap || GameRecordRole is null || _gameRecordClient is null)
+            if (GameRecordRole is null || _gameRecordClient is null)
             {
                 return;
             }
             string uri = args.Request.Uri;
-            if (uri.IndexOf("game_record_zzz", StringComparison.OrdinalIgnoreCase) < 0
-                && uri.IndexOf("nap_ledger", StringComparison.OrdinalIgnoreCase) < 0)
+            if (CurrentGameBiz.Game is GameBiz.nap)
             {
-                return;
+                if (uri.IndexOf("game_record_zzz", StringComparison.OrdinalIgnoreCase) < 0
+                    && uri.IndexOf("nap_ledger", StringComparison.OrdinalIgnoreCase) < 0)
+                {
+                    return;
+                }
+                foreach (var header in _gameRecordClient.GetZZZGameRecordH5InjectHeaders(GameRecordRole, uri))
+                {
+                    args.Request.Headers.SetHeader(header.Key, header.Value);
+                }
             }
-            foreach (var header in _gameRecordClient.GetZZZGameRecordH5InjectHeaders(GameRecordRole, uri))
+            else if (CurrentGameBiz.Game is GameBiz.hyg)
             {
-                args.Request.Headers.SetHeader(header.Key, header.Value);
+                // 星布谷地战绩页的 game_record_hyg 接口同样需要官方注入头，否则易 10041
+                if (uri.IndexOf("game_record_hyg", StringComparison.OrdinalIgnoreCase) < 0)
+                {
+                    return;
+                }
+                foreach (var header in _gameRecordClient.GetHygGameRecordH5InjectHeaders(GameRecordRole))
+                {
+                    args.Request.Headers.SetHeader(header.Key, header.Value);
+                }
             }
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Inject ZZZ game record WebView headers.");
+            _logger.LogError(ex, "Inject game record WebView headers (biz {biz}).", CurrentGameBiz);
         }
     }
 

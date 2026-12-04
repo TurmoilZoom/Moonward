@@ -4,6 +4,7 @@ using Starward.Core.GameRecord.Genshin.ImaginariumTheater;
 using Starward.Core.GameRecord.Genshin.SpiralAbyss;
 using Starward.Core.GameRecord.Genshin.StygianOnslaught;
 using Starward.Core.GameRecord.Genshin.TravelersDiary;
+using Starward.Core.GameRecord.Hyg;
 using Starward.Core.GameRecord.StarRail.ApocalypticShadow;
 using Starward.Core.GameRecord.StarRail.ChallengePeak;
 using Starward.Core.GameRecord.StarRail.DailyNote;
@@ -74,6 +75,8 @@ namespace Starward.Core.GameRecord;
 [JsonSerializable(typeof(miHoYoApiWrapper<SignInResignInfo>))]
 [JsonSerializable(typeof(miHoYoApiWrapper<SignInResult>))]
 [JsonSerializable(typeof(SignInPostBody))]
+// 星布谷地战绩（game_record_hyg）
+[JsonSerializable(typeof(miHoYoApiWrapper<HygRoleBasicInfo>))]
 // 短信验证码登录（passport）
 [JsonSerializable(typeof(miHoYoApiWrapper<CreateLoginCaptchaResult>))]
 [JsonSerializable(typeof(miHoYoApiWrapper<LoginByMobileCaptchaResult>))]

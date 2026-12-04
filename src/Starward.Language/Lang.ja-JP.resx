@@ -1543,6 +1543,9 @@
   <data name="HoyolabToolboxPage_BattleChronicle" xml:space="preserve">
     <value>戦績</value>
   </data>
+  <data name="HoyolabToolboxPage_PlanetCard" xml:space="preserve">
+    <value>Planet Profile</value>
+  </data>
   <data name="CloudGameGachaWindow_OpenTheGachaRecordsPageInGameAndThenClickTheButtonOnTheRight" xml:space="preserve">
     <value>ゲーム内のガチャの記録ページを開き、右側のボタンをクリックします。</value>
   </data>

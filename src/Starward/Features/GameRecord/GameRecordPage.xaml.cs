@@ -308,6 +308,8 @@ public sealed partial class GameRecordPage : PageBase
     /// </summary>
     private void InitializeNavigationViewItemVisibility()
     {
+        // 战绩入口文案按游戏区分：星布谷地叫「星球名片」，其余游戏叫「战绩」
+        TextBlock_BattleChronicle.Text = CurrentGameBiz.Game is GameBiz.hyg ? Lang.HoyolabToolboxPage_PlanetCard : Lang.HoyolabToolboxPage_BattleChronicle;
         if (CurrentGameBiz.Game is GameBiz.bh3)
         {
             NavigationViewItem_BattleChronicle.Visibility = Visibility.Visible;
@@ -345,6 +347,12 @@ public sealed partial class GameRecordPage : PageBase
             NavigationViewItem_ZZZCultivate.Visibility = Visibility.Visible;
             // 绝区零战绩图片
             Image_BattleChronicle.Source = new BitmapImage(new("ms-appx:///Assets/Image/bc8f0b7384b306c80f2a1fcca9f3d14b_8590605504999484795.png"));
+        }
+        else if (CurrentGameBiz.Game is GameBiz.hyg)
+        {
+            NavigationViewItem_BattleChronicle.Visibility = Visibility.Visible;
+            // 米游社星布谷地页「星球名片」入口的图标
+            Image_BattleChronicle.Source = new BitmapImage(new("ms-appx:///static/hyg_planet_card.png"));
         }
     }
 
@@ -891,6 +899,7 @@ public sealed partial class GameRecordPage : PageBase
 
     private void NavigationViewItem_BattleChronicle_Tapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
     {
+        // 星布谷地的「星球名片」与其它游戏的战绩一样，弹出官方 H5 窗口（窗口标题按游戏区分）
         ShowBattleChronicleWindow();
     }
 

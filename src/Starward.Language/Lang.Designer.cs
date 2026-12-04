@@ -6402,6 +6402,15 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Planet Profile 的本地化字符串。
+        /// </summary>
+        public static string HoyolabToolboxPage_PlanetCard {
+            get {
+                return ResourceManager.GetString("HoyolabToolboxPage_PlanetCard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Copy Cookie 的本地化字符串。
         /// </summary>
         public static string HoyolabToolboxPage_CopyCookie {

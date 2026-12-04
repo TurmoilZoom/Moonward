@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Starward.Core;
 using Starward.Core.GameRecord;
 using Starward.Frameworks;
 using Windows.Graphics;
@@ -54,7 +55,19 @@ public sealed partial class BattleChronicleWindow : WindowEx
 
 
 
-    public GameRecordRole? CurrentRole { get; set => SetProperty(ref field, value); }
+    public GameRecordRole? CurrentRole
+    {
+        get;
+        set
+        {
+            if (SetProperty(ref field, value))
+            {
+                // 初始标题按游戏区分：星布谷地叫「星球名片」，其余游戏叫「战绩」；
+                // 网页加载完成后由 bbsWebBridge.DocumentTitle 接管
+                Title = value?.GameBiz is GameBiz.hyg_cn or GameBiz.hyg_global ? Lang.HoyolabToolboxPage_PlanetCard : Lang.HoyolabToolboxPage_BattleChronicle;
+            }
+        }
+    }
 
 
 
