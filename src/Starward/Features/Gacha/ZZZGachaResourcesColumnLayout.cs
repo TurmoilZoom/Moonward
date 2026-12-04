@@ -20,6 +20,12 @@ public sealed partial class ZZZGachaResourcesColumnLayout : ObservableObject
     /// <summary>列宽上限：外语表头过长时截断，不把名称列挤没。</summary>
     private const double MaxWidth = 96;
 
+    /// <summary>
+    /// 列宽安全余量：树外 TextBlock.Measure 与弹层内实际排版存在细微出入（字体回退度量、系统文本缩放、亚像素取整），
+    /// 列宽恰好等于表头文字宽时会把表头裁成省略号（「已垫」→「已…」）。
+    /// </summary>
+    private const double ColumnWidthPadding = 2;
+
     /// <summary>表头字号，与 XAML 里表头 TextBlock 一致。</summary>
     private const double HeaderFontSize = 12;
 
@@ -53,8 +59,8 @@ public sealed partial class ZZZGachaResourcesColumnLayout : ObservableObject
             pity = Math.Max(pity, MeasureTextWidth(progress.CurrentPity.ToString(), NumberFontSize));
             count = Math.Max(count, MeasureTextWidth(progress.RemainingToHardPity.ToString(), NumberFontSize));
         }
-        PityWidth = Math.Min(Math.Ceiling(pity), MaxWidth);
-        CountWidth = Math.Min(Math.Ceiling(count), MaxWidth);
+        PityWidth = Math.Min(Math.Ceiling(pity) + ColumnWidthPadding, MaxWidth);
+        CountWidth = Math.Min(Math.Ceiling(count) + ColumnWidthPadding, MaxWidth);
     }
 
 
