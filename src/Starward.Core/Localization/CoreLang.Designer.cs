@@ -286,6 +286,15 @@ namespace Starward.Core.Localization {
         }
         
         /// <summary>
+        ///   查找类似 Petit Planet 的本地化字符串。
+        /// </summary>
+        public static string Game_PetitPlanet {
+            get {
+                return ResourceManager.GetString("Game_PetitPlanet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Zenless Zone Zero 的本地化字符串。
         /// </summary>
         public static string Game_ZZZ {

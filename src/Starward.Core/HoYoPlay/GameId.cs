@@ -37,6 +37,8 @@ public class GameId : IEquatable<GameId>
             GameBiz.nap_cn => new GameId { Id = "x6znKlJ0xK", GameBiz = "nap_cn" },
             GameBiz.nap_global => new GameId { Id = "U5hbdsT9W7", GameBiz = "nap_global" },
             GameBiz.nap_bilibili => new GameId { Id = "HXAFlmYa17", GameBiz = "nap_bilibili" },
+            GameBiz.hyg_cn => new GameId { Id = "ERYDdvf0w8", GameBiz = "hyg_cn" },
+            GameBiz.hyg_global => new GameId { Id = "viiywh5G2H", GameBiz = "hyg_global" },
             _ => null,
         };
     }

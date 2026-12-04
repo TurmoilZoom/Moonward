@@ -156,8 +156,8 @@ public static class GameShortcutService
 
 
     /// <summary>
-    /// 该游戏快捷方式使用的 .ico 图标（<c>static\bh3/hk4e/hkrpg/nap.ico</c>，随程序部署在 exe 同目录 <c>static\</c> 下）。
-    /// 仅四个主要游戏有对应 .ico，其它返回 null（快捷方式回退到 Moonward 程序图标）。
+    /// 该游戏快捷方式使用的 .ico 图标（<c>static\bh3/hk4e/hkrpg/nap/hyg.ico</c>，随程序部署在 exe 同目录 <c>static\</c> 下）。
+    /// 仅这些游戏有对应 .ico，其它返回 null（快捷方式回退到 Moonward 程序图标）。
     /// </summary>
     public static IconSource? GetGameIconSource(GameBiz biz)
     {
@@ -167,6 +167,7 @@ public static class GameShortcutService
             GameBiz.hk4e => "hk4e.ico",
             GameBiz.hkrpg => "hkrpg.ico",
             GameBiz.nap => "nap.ico",
+            GameBiz.hyg => "hyg.ico",
             _ => null,
         };
         if (fileName is null)

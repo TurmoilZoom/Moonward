@@ -232,6 +232,9 @@
   <data name="Game_ZZZ" xml:space="preserve">
     <value>绝区零</value>
   </data>
+  <data name="Game_PetitPlanet" xml:space="preserve">
+    <value>星布谷地</value>
+  </data>
   <data name="GameServer_ZZZCBT3" xml:space="preserve">
     <value>喧响测试</value>
   </data>

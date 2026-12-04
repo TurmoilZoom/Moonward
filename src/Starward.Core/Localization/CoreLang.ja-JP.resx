@@ -232,6 +232,9 @@
   <data name="Game_ZZZ" xml:space="preserve">
     <value>ゼンレスゾーンゼロ</value>
   </data>
+  <data name="Game_PetitPlanet" xml:space="preserve">
+    <value>プチプラネット</value>
+  </data>
   <data name="GameServer_ZZZCBT3" xml:space="preserve">
     <value>CBT3</value>
   </data>

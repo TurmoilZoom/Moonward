@@ -530,6 +530,7 @@ internal partial class GameLauncherService
                 GameBiz.hkrpg => "StarRail.exe",
                 GameBiz.bh3 => "BH3.exe",
                 GameBiz.nap => "ZenlessZoneZero.exe",
+                GameBiz.hyg => "PetitPlanet.exe",
                 _ => null,
             },
         };

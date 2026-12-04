@@ -92,6 +92,7 @@ public partial class GameBizIcon : ObservableObject, IEquatable<GameBizIcon>
             GameBiz.hk4e => "ms-appx:///Assets/Image/icon_ys.jpg",
             GameBiz.hkrpg => "ms-appx:///Assets/Image/icon_sr.jpg",
             GameBiz.nap => "ms-appx:///Assets/Image/icon_zzz.jpg",
+            GameBiz.hyg => "ms-appx:///static/icon_hyg.png",
             _ => "ms-appx:///Assets/Image/Transparent.png",
         };
     }
