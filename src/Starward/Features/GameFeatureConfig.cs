@@ -113,6 +113,8 @@ internal partial class GameFeatureConfig
             GameBiz.nap_cn => nap_cn,
             GameBiz.nap_global => nap_global,
             GameBiz.nap_bilibili => nap_bilibili,
+            GameBiz.hyg_cn => hyg_cn,
+            GameBiz.hyg_global => hyg_global,
             _ => Default,
         };
         return config;
@@ -354,6 +356,26 @@ internal partial class GameFeatureConfig
         SupportTimeNode = true,
         SupportRedeemCode = true,
         SupportFavorWallpaper = true,
+    };
+
+
+    private static readonly GameFeatureConfig hyg_cn = new()
+    {
+        SupportedPages =
+        [
+            nameof(GameLauncherPage),
+        ],
+        SupportHardLink = true,
+    };
+
+
+    private static readonly GameFeatureConfig hyg_global = new()
+    {
+        SupportedPages =
+        [
+            nameof(GameLauncherPage),
+        ],
+        SupportHardLink = true,
     };
 
 
