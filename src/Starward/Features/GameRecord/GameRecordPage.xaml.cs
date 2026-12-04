@@ -132,8 +132,11 @@ public sealed partial class GameRecordPage : PageBase
         {
             LoadGameRoles();
             await UpdateDeviceInfoAsync();
-            await RefreshGameRoleHeadIconSilentlyAsync();
             NavigateToDefaultPage();
+            // 首次打开某游戏工具箱且无该游戏角色时，自动刷新一次已登录账号，补上之后才接入支持的游戏（如星布谷地）。
+            // 放在导航之后：要逐个账号请求，多账号或 Cookie 过期时可能耗时数秒，不能让右侧一直空白
+            await RefreshGameRolesOnFirstOpenIfNeededAsync();
+            await RefreshGameRoleHeadIconSilentlyAsync();
         }
 
         // 从抽卡页等非战绩页触发「重新登录」：新页 Loaded 后消费挂起标志并打开登录
@@ -406,6 +409,75 @@ public sealed partial class GameRecordPage : PageBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Load game roles ({gameBiz}).", CurrentGameBiz);
+        }
+    }
+
+
+    /// <summary>
+    /// 首次打开某游戏工具箱且本地没有该游戏角色时，用已登录账号逐个刷新角色列表，
+    /// 把之后才接入支持的游戏（如星布谷地）补进角色列表，避免用户误以为需要重新登录。
+    /// 在默认子页显示之后进行，不阻塞导航；补到角色后按切换角色的方式重新打开当前子页。
+    /// 后台静默进行：单个账号失败只记日志并继续下一个，不弹错误提示，也不弹人机验证；
+    /// 至少一个账号刷新成功才记为已尝试，全部失败（如离线、Cookie 全部过期）则下次打开再试。
+    /// </summary>
+    private async Task RefreshGameRolesOnFirstOpenIfNeededAsync()
+    {
+        try
+        {
+            if (CurrentRole is not null || AppConfig.GetGameRecordRolesAutoRefreshed(CurrentGameBiz))
+            {
+                return;
+            }
+            // 只刷新同区服的已登录账号：国服游戏用米游社账号，国际服游戏用 HoYoLAB 账号（不读共享的 IsHoyolab，避免被后台任务改动）
+            bool isHoyolab = CurrentGameBiz.IsGlobalServer();
+            var users = _gameRecordService.GetRecordUsers(isHoyolab);
+            if (users.Count == 0)
+            {
+                // 没有任何已登录账号，刷新也拉不到角色；不置位，等用户登录后自然走正常流程
+                return;
+            }
+            bool anySucceeded = false;
+            // 用户没有主动触发这次刷新，遇到风控时弹极验会很突兀；抑制后该账号按失败处理，下次打开再试
+            using (_gameRecordService.SuppressInteractiveRiskChallenge())
+            {
+                foreach (var user in users)
+                {
+                    try
+                    {
+                        await _gameRecordService.AddRecordUserAsync(user.Cookie!, isHoyolab);
+                        await _gameRecordService.AddGameRolesAsync(user.Cookie!, isHoyolab);
+                        anySucceeded = true;
+                    }
+                    catch (Exception ex)
+                    {
+                        // 不用 RefreshAllGameRolesInfoAsync：它遇到第一个失败账号就整体中止，后面的账号补不上。
+                        // 这是用户没有主动触发的后台行为，过期账号只记日志，由其它页面的错误提示或手动刷新引导重新登录
+                        _logger.LogWarning(ex, "Auto refresh game roles on first open ({gameBiz}, account {uid}).", CurrentGameBiz, user.Uid);
+                    }
+                }
+            }
+            if (anySucceeded)
+            {
+                // 有账号成功即置位：此后仍没有该游戏角色，说明这些账号确实没有，不必每次打开都请求
+                AppConfig.SetGameRecordRolesAutoRefreshed(CurrentGameBiz, true);
+                // 请求期间用户可能已离开工具箱（PageBase 卸载后不会再加载，这个实例已作废），只落库不碰界面
+                if (!IsLoaded)
+                {
+                    return;
+                }
+                // 请求期间右上角的登录按钮可以点，用户可能已手动登录：保留其选中的角色，只刷新列表
+                GameRecordRole? previousRole = CurrentRole;
+                LoadGameRoles(previousRole);
+                if (previousRole is null && CurrentRole is not null && frame.SourcePageType is { } pageType && pageType != typeof(BlankPage))
+                {
+                    // 子页只在导航时从参数拿一次角色，与切换角色一样重新打开当前子页（用户期间可能已切到别的子页）
+                    NavigateTo(pageType, force_navigate: true);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Auto refresh game roles on first open ({gameBiz}).", CurrentGameBiz);
         }
     }
 

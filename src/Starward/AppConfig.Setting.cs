@@ -887,6 +887,24 @@ public static partial class AppConfig
 
 
     /// <summary>
+    /// 是否已为该游戏首次打开米游社工具箱时自动刷新过已登录账号的角色列表。
+    /// 用于把之后才接入支持的游戏（如星布谷地）自动补进角色列表；至少一个账号刷新成功后置位，此后不再自动尝试。
+    /// </summary>
+    /// <param name="biz">游戏业务线。</param>
+    public static bool GetGameRecordRolesAutoRefreshed(GameBiz biz)
+    {
+        return GetValue<bool>(default, $"game_record_roles_auto_refreshed_{biz}");
+    }
+
+
+    /// <inheritdoc cref="GetGameRecordRolesAutoRefreshed"/>
+    public static void SetGameRecordRolesAutoRefreshed(GameBiz biz, bool value)
+    {
+        SetValue(value, $"game_record_roles_auto_refreshed_{biz}");
+    }
+
+
+    /// <summary>
     /// 自动签到结果的系统通知方式，对所有游戏生效。默认不通知，由用户在签到卡片的铃铛菜单里自行开启。
     /// </summary>
     public static AutoSignInNotifyMode AutoSignInNotifyMode
