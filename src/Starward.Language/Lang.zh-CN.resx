@@ -4740,6 +4740,9 @@
   <data name="GachaLogPage_CanReachHardPity" xml:space="preserve">
     <value>现有资源够抽到保底</value>
   </data>
+  <data name="GachaLogPage_CountMonochromeIntoPulls" xml:space="preserve">
+    <value>单色菲林计入抽数</value>
+  </data>
   <data name="SignInButton_Notify" xml:space="preserve">
     <value>签到通知</value>
   </data>

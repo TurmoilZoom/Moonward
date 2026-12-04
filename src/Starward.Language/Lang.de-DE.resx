@@ -4650,6 +4650,9 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="GachaLogPage_CanReachHardPity" xml:space="preserve">
     <value>Your current resources are enough to reach hard pity</value>
   </data>
+  <data name="GachaLogPage_CountMonochromeIntoPulls" xml:space="preserve">
+    <value>Monochrome als Ziehungen zählen</value>
+  </data>
   <data name="SignInButton_Notify" xml:space="preserve">
     <value>Notifications</value>
   </data>

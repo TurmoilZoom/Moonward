@@ -4652,6 +4652,9 @@
   <data name="GachaLogPage_CanReachHardPity" xml:space="preserve">
     <value>현재 재화로 천장까지 뽑을 수 있습니다</value>
   </data>
+  <data name="GachaLogPage_CountMonochromeIntoPulls" xml:space="preserve">
+    <value>모노크롬을 뽑기 횟수에 포함</value>
+  </data>
   <data name="SignInButton_Notify" xml:space="preserve">
     <value>Notifications</value>
   </data>

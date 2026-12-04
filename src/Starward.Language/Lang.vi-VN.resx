@@ -4652,6 +4652,9 @@ You are welcome to submit exported data to:</value>
   <data name="GachaLogPage_CanReachHardPity" xml:space="preserve">
     <value>Your current resources are enough to reach hard pity</value>
   </data>
+  <data name="GachaLogPage_CountMonochromeIntoPulls" xml:space="preserve">
+    <value>Count Monochrome as pulls</value>
+  </data>
   <data name="SignInButton_Notify" xml:space="preserve">
     <value>Notifications</value>
   </data>

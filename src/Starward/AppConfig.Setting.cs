@@ -135,6 +135,15 @@ public static partial class AppConfig
         set => SetValue(value);
     }
 
+    /// <summary>
+    /// 抽卡资源弹层是否把单色菲林（充值所得）换算进可抽数（绝区零），全局。默认是；关掉后只按菲林与母带 / 邦布券计数。
+    /// </summary>
+    public static bool GachaResourcesIncludeMonochrome
+    {
+        get => GetValue(true);
+        set => SetValue(value);
+    }
+
 
     /// <summary>
     /// 上次从 Moonward-Assets 取到的版本表（<c>版本=Unix秒;…</c>），是「按版本分组」唯一的版本数据，见 <see cref="Starward.Features.Gacha.GachaVersionTable"/>。

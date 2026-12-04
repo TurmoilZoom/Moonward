@@ -2,7 +2,9 @@ using Starward.Core.Gacha.ZZZ;
 using Starward.Core.GameRecord.ZZZ.GachaStat;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace Starward.Features.Gacha;
 
@@ -10,7 +12,7 @@ namespace Starward.Features.Gacha;
 /// 绝区零当前持有的抽卡资源与可抽数，由官方抽卡统计总览（<see cref="ZZZGachaStatIndex"/>）换算。
 /// 纯计算，不依赖数据库与 WinUI，单元测试直接链接本文件。
 /// </summary>
-public sealed class ZZZGachaResources
+public sealed class ZZZGachaResources : INotifyPropertyChanged
 {
 
     /// <summary>一抽所需的菲林数（菲林兑换加密母带 / 原装母带都是 160 换 1）。</summary>
@@ -33,8 +35,12 @@ public sealed class ZZZGachaResources
     public long Boopon { get; set; }
 
 
-    /// <summary>菲林与单色菲林合计能换几张母带；两种母带共用这部分，不能重复计算。</summary>
-    public long FilmPulls => (Math.Max(Polychrome, 0) + Math.Max(Monochrome, 0)) / PolychromePerPull;
+    /// <summary>是否把单色菲林（充值所得，可 1:1 兑换菲林）换算进可抽数；false 时只按菲林与母带 / 邦布券计数。</summary>
+    public bool IncludeMonochrome { get; private set; } = true;
+
+
+    /// <summary>菲林（按 <see cref="IncludeMonochrome"/> 可选含单色菲林）能换几张母带；两种母带共用这部分，不能重复计算。</summary>
+    public long FilmPulls => (Math.Max(Polychrome, 0) + (IncludeMonochrome ? Math.Max(Monochrome, 0) : 0)) / PolychromePerPull;
 
     /// <summary>限定频段可抽数：加密母带 + 菲林可换的母带。</summary>
     public long LimitedPulls => FilmPulls + Math.Max(EncryptedMasterTape, 0);
@@ -71,14 +77,15 @@ public sealed class ZZZGachaResources
     /// </summary>
     /// <param name="index">官方统计总览。</param>
     /// <param name="updateTime">拉取时间。</param>
+    /// <param name="includeMonochrome">是否把单色菲林换算进可抽数，默认 true。</param>
     /// <returns>换算结果；接口没有返回任何抽卡资源时返回 null（没有可显示的内容）。</returns>
-    public static ZZZGachaResources? FromIndex(ZZZGachaStatIndex? index, DateTimeOffset updateTime)
+    public static ZZZGachaResources? FromIndex(ZZZGachaStatIndex? index, DateTimeOffset updateTime, bool includeMonochrome = true)
     {
         if (index?.CurrentTickets is not { Count: > 0 } tickets)
         {
             return null;
         }
-        var result = new ZZZGachaResources { UpdateTime = updateTime };
+        var result = new ZZZGachaResources { UpdateTime = updateTime, IncludeMonochrome = includeMonochrome };
         foreach (var ticket in tickets)
         {
             switch (ticket.TicketType)
@@ -136,13 +143,44 @@ public sealed class ZZZGachaResources
         _ => 0,
     };
 
+
+    /// <summary>
+    /// 切换是否把单色菲林计入抽数，并在原实例上刷新派生的可抽数与各频段保底进度。
+    /// 不换实例、不换 <see cref="PityProgress"/> 列表元素，弹层绑定只收到属性变更通知，列表不重建、不闪烁。
+    /// </summary>
+    /// <param name="value">是否计入。</param>
+    public void SetIncludeMonochrome(bool value)
+    {
+        if (IncludeMonochrome == value)
+        {
+            return;
+        }
+        IncludeMonochrome = value;
+        OnPropertyChanged(nameof(FilmPulls));
+        OnPropertyChanged(nameof(LimitedPulls));
+        OnPropertyChanged(nameof(StandardPulls));
+        foreach (var progress in PityProgress)
+        {
+            progress.SetAvailablePulls(GetAvailablePulls(progress.GachaType));
+        }
+    }
+
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+
+    private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+
 }
 
 
 /// <summary>
 /// 单个频段的保底进度（来自官方统计，覆盖账号全部历史）。
 /// </summary>
-public sealed class ZZZGachaPityProgress
+public sealed class ZZZGachaPityProgress : INotifyPropertyChanged
 {
 
     /// <summary>ZZZGachaType 整数值。</summary>
@@ -170,5 +208,30 @@ public sealed class ZZZGachaPityProgress
 
     /// <summary>当前资源够不够抽到硬保底。</summary>
     public bool CanReachHardPity => RemainingToHardPity > 0 && AvailablePulls >= RemainingToHardPity;
+
+
+    /// <summary>
+    /// 在原实例上刷新可抽数并通知绑定（切换「单色菲林计入抽数」时由 <see cref="ZZZGachaResources.SetIncludeMonochrome"/> 调用）。
+    /// </summary>
+    /// <param name="value">新的可抽数。</param>
+    internal void SetAvailablePulls(long value)
+    {
+        if (AvailablePulls == value)
+        {
+            return;
+        }
+        AvailablePulls = value;
+        OnPropertyChanged(nameof(AvailablePulls));
+        OnPropertyChanged(nameof(CanReachHardPity));
+    }
+
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+
+    private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
 
 }

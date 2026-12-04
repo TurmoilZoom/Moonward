@@ -97,6 +97,15 @@ namespace Starward.Language {
         }
 
         /// <summary>
+        ///   查找类似 Count Monochrome as pulls 的本地化字符串。
+        /// </summary>
+        public static string GachaLogPage_CountMonochromeIntoPulls {
+            get {
+                return ResourceManager.GetString("GachaLogPage_CountMonochromeIntoPulls", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   查找类似 Encrypted Master Tape 的本地化字符串。
         /// </summary>
         public static string GachaLogPage_EncryptedMasterTape {

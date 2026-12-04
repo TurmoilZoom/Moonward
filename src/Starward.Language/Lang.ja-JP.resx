@@ -4651,6 +4651,9 @@
   <data name="GachaLogPage_CanReachHardPity" xml:space="preserve">
     <value>今の資源で天井まで引けます</value>
   </data>
+  <data name="GachaLogPage_CountMonochromeIntoPulls" xml:space="preserve">
+    <value>モノクロームを抽選回数に含める</value>
+  </data>
   <data name="SignInButton_Notify" xml:space="preserve">
     <value>Notifications</value>
   </data>

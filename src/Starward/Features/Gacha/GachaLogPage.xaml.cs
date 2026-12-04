@@ -13,6 +13,7 @@ using Starward.Controls;
 using Starward.Core;
 using Starward.Core.Gacha;
 using Starward.Core.GameRecord;
+using Starward.Core.GameRecord.ZZZ.GachaStat;
 using Starward.Features.Gacha.UIGF;
 using Starward.Features.Background;
 using Starward.Features.GameLauncher;
@@ -77,6 +78,7 @@ public sealed partial class GachaLogPage : PageBase
         // 设置里若存了未定义的数值，一律按列表处理。
         _recordViewMode = AppConfig.GachaRecordViewMode is GachaRecordViewMode.Compact ? GachaRecordViewMode.Compact : GachaRecordViewMode.List;
         _groupByVersion = AppConfig.GachaGroupByVersion;
+        IsMonochromeIncluded = AppConfig.GachaResourcesIncludeMonochrome;
         this.InitializeComponent();
         _dragReorder = new GachaStatsCardDragReorder(ScrollViewer_GachaStats, Grid_GachaStats, StackPanel_GachaStats, SaveGachaCardOrder);
         Segmented_RecordViewMode.SelectedIndex = (int)_recordViewMode;
@@ -193,10 +195,34 @@ public sealed partial class GachaLogPage : PageBase
     public partial string? GachaResourcesCapsuleText { get; set; }
 
 
+    /// <summary>抽卡资源弹层「单色菲林计入抽数」开关：是否把单色菲林（充值所得）换算进可抽数。全局持久化，切换时在原数据上重算。</summary>
+    [ObservableProperty]
+    public partial bool IsMonochromeIncluded { get; set; }
+
+    partial void OnIsMonochromeIncludedChanged(bool value)
+    {
+        if (AppConfig.GachaResourcesIncludeMonochrome != value)
+        {
+            AppConfig.GachaResourcesIncludeMonochrome = value;
+        }
+        // 弹层开关在 UI 线程触发；在原实例上重算可抽数，不换 PityProgress 列表，弹层列表不重建、不闪烁
+        if (CurrentGameBiz.Game == GameBiz.nap && GachaResources is not null)
+        {
+            GachaResources.SetIncludeMonochrome(value);
+            GachaResourcesCapsuleText = string.Format(Lang.GachaLogPage_ResourcePulls, GachaResources.LimitedPulls);
+        }
+    }
+
+
     /// <summary>
-    /// 抽卡资源缓存（按 UID，进程内）：页面每次导航都会重建，缓存避免短时间内反复请求官方接口。
+    /// 抽卡资源缓存（按 UID，进程内）：存官方统计总览，避免短时间内反复请求官方接口。
     /// </summary>
-    private static readonly Dictionary<long, ZZZGachaResources> _gachaResourcesCache = new();
+    private static readonly Dictionary<long, ZZZGachaResourcesCache> _gachaResourcesCache = new();
+
+    /// <summary>一份抽卡资源缓存：官方统计总览（index 接口原始数据）与拉取时间。</summary>
+    /// <param name="Index">官方统计总览。</param>
+    /// <param name="UpdateTime">拉取时间。</param>
+    private sealed record ZZZGachaResourcesCache(ZZZGachaStatIndex Index, DateTimeOffset UpdateTime);
 
     /// <summary>缓存有效期，过期后进页面或切 UID 时重新拉取。</summary>
     private static readonly TimeSpan GachaResourcesCacheDuration = TimeSpan.FromMinutes(10);
@@ -304,7 +330,7 @@ public sealed partial class GachaLogPage : PageBase
         }
         _gachaResourcesCache.TryGetValue(currentUid, out var cached);
         // 过期的缓存也先贴上，拉到新数据再换；没有缓存时先隐藏，免得显示上一个 UID 的数据
-        ApplyGachaResources(cached);
+        ApplyGachaResources(cached is null ? null : ZZZGachaResources.FromIndex(cached.Index, cached.UpdateTime, IsMonochromeIncluded));
         if (!force && cached is not null && DateTimeOffset.Now - cached.UpdateTime < GachaResourcesCacheDuration)
         {
             return true;
@@ -318,14 +344,15 @@ public sealed partial class GachaLogPage : PageBase
             {
                 return false;
             }
-            var resources = ZZZGachaResources.FromIndex(index, DateTimeOffset.Now);
+            DateTimeOffset updateTime = DateTimeOffset.Now;
+            var resources = ZZZGachaResources.FromIndex(index, updateTime, IsMonochromeIncluded);
             if (resources is null)
             {
                 _gachaResourcesCache.Remove(currentUid);
             }
             else
             {
-                _gachaResourcesCache[currentUid] = resources;
+                _gachaResourcesCache[currentUid] = new ZZZGachaResourcesCache(index, updateTime);
             }
             ApplyGachaResources(resources);
             return resources is not null;

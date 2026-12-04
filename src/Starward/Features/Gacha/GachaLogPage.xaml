@@ -353,6 +353,36 @@
                                                Text="{x:Bind GachaResources.Boopon}" />
                                 </Grid>
 
+                                <!--  单色菲林计入抽数：想把充值得的单色菲林留着不换的用户可关掉；切换在原数据上重算，列表不重建  -->
+                                <Grid ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="20" />
+                                        <ColumnDefinition />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Image Width="20"
+                                           Height="20"
+                                           VerticalAlignment="Center">
+                                        <Image.Source>
+                                            <BitmapImage DecodePixelWidth="40" UriSource="ms-appx:///Assets/Image/IconCurrency02.png" />
+                                        </Image.Source>
+                                    </Image>
+                                    <TextBlock Grid.Column="1"
+                                               VerticalAlignment="Center"
+                                               FontSize="12"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                               Text="{x:Bind lang:Lang.GachaLogPage_CountMonochromeIntoPulls}"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <!--  负边距抑掉 ToggleSwitch 模板自带的上下空白与右侧 On/OffContent 占位列（同 CloudGameButton），轨道右缘与上方数字右缘对齐  -->
+                                    <ToggleSwitch Grid.Column="2"
+                                                  MinWidth="0"
+                                                  Margin="0,-10,-12,-10"
+                                                  VerticalAlignment="Center"
+                                                  IsOn="{x:Bind IsMonochromeIncluded, Mode=TwoWay}"
+                                                  OffContent=""
+                                                  OnContent="" />
+                                </Grid>
+
                                 <MenuFlyoutSeparator Margin="0,4" />
 
                                 <!--  各频段保底进度（官方统计覆盖全部历史）：频段 | 已垫 | 距保底（够到保底时数字前打勾）；表头与各行列宽一致，表头与数字都右对齐  -->
