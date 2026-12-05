@@ -56,6 +56,7 @@
 - 位移动 `Translation`（先 `ElementCompositionPreview.SetIsTranslationEnabled`），不要改 `Visual.Offset`：Offset 会覆盖布局给的位置。
 - `Forever` 循环动画会让合成器按刷新率持续出帧，哪怕关键帧大部分时间不动；`DropShadow` 动画每帧重绘，代价尤其大（开始按钮的呼吸光晕加流光实测约占单核 15%，已删）。确需常驻动画，要在最小化 / 托盘 / 锁屏时暂停，并跟随系统动画开关。
 - `Visual.Clip` 会把子树里 `ThemeShadow` 溢出边界的投影一起裁掉：贴边的揭示裁剪播完再卸下，投影会突然冒出来。用 `InsetClip` 做揭示时把不动的边设成负值外扩到投影之外，动的那边终点也越过边界（`GameLauncherPage.PlayTimeCardShadowExtent`）。
+- 揭示 / 卷起面板尺寸不要用浮层那条减速曲线 (0.1,0.9,0.2,1)：约 50ms 就长到九成，看起来像一下弹出。展开用 (0.2,0,0,1)；收起要播完才切换布局时用两头缓的 (0.4,0,0.6,1)，收尾慢的曲线会让面板早早缩到位、空停等内容（`InstalledGamesPanelMotion`，逐帧截图实测）。
 - 交互型动效先判 `EntranceAnimation.AnimationsEnabled()`（命名空间 `Starward.Controls`），关闭时直接落到终态。
 - 元素离开视觉树时，停掉它身上还在跑的 Composition 动画（`Unloaded` / `ElementClearing` 里 `StopAnimation`），以免合成器继续持有该视觉。
 - Storyboard 默认 `FillBehavior=HoldEnd` 会锁住属性值：动画结束后直接赋值不生效，要先 `Stop()` 再归位。
@@ -81,18 +82,22 @@
 - `FlyoutPresenter` 默认内边距是 `FlyoutContentPadding` = 16,15,16,17，最大宽 `FlyoutThemeMaxWidth` = 456；`ToggleSwitch` 上下各自带 10px 空行（`ToggleSwitchPreContentMargin` / `PostContentMargin`）。卡片底部留白偏大时，先查末元素自带的尾巴。
 - `ToggleSwitch` 模板在开关与内容之间写死了一列 12 宽，`OnContent` / `OffContent` 为空也照留，所以靠右放的开关会比同列其他控件往里缩 12。对齐用 `Margin="0,0,-12,0"`，同时把焦点框右边收回来 `FocusVisualMargin="-7,-3,5,-3"`（默认 -7,-3,-7,-3，焦点框按整个模板区域画，不收会伸出容器）（`SignInButton`）。
 - `TextLineBounds="Tight"` 的 `TextBlock` 行框只有字高，要显式 `VerticalAlignment="Center"`，否则贴顶。
+- 圆形或胶囊徽标里的数字用默认行框居中会偏下约 1 px（行框给下伸部分留了位置，数字没有）；加 `TextLineBounds="Tight"` 才视觉居中（`GameSelector` 已安装游戏的数量）。
 - 同一行里多个元素的 `Visibility` 必须来自同一个条件，否则会剩下半行孤儿元素。
 - 还没连进可视树的虚拟化 `ListView` 提前 `Measure` 会少算高度；需要提前测高时给它固定高度。
+- 动画前要量另一种状态下的尺寸：同一帧里切到该状态、`Measure(LayoutInformation.GetAvailableSize(el))` 取 `DesiredSize`、再切回，中间态不会渲染出来；不必 `UpdateLayout()`（`InstalledGamesPanelMotion.StartCollapse`）。
 
 ### x:Bind 与 XAML 编译
 
 - `x:Bind` 默认 `OneTime`，只在加载时求值一次；之后再改属性，要么用 `OneWay`，要么调 `Bindings.Update()`。
+- 页面的 `this.Bindings.Update()` 只刷新页面自己的绑定，管不到 `DataTemplate` 生成的各项：模板里的静态 `{x:Bind lang:Lang.Xxx}` 只在生成那一项时取一次，切换语言后不变。模板里的文案改绑数据项属性，在 `LanguageChangedMessage` 里逐项重算（`InstalledGameItem.UpdateTexts`）。
 - 函数绑定只能绑实例方法，写成 `static` 会报 `CS0176`。
 - 函数绑定返回 `bool` 再隐式转 `Visibility`，生成的代码编不过（`CS0103: 名称"obj"不存在`）；让函数直接返回 `Visibility`。属性路径绑定转 `Visibility` 没问题。
 - 函数绑定的引用类型参数变回 null 时不会重新调用函数：属性变化通知走 `Update_属性名(obj)`，里面是 `if (obj != null)` 才把函数排进队列；只有初次加载和 `Bindings.Update()` 会照常以 null 调用。所以 `sh:BindConverter.ObjectToVisibility(SomeText)` 从有值清空后不会收起（只剩空元素，仍占一行高），`ObjectToVisibilityReversed` 收起后回不来；值类型参数（`bool` 等）不受影响。可空值转 `Visibility` 用 `Converter={StaticResource ObjectToVisibilityConverter}`（转换器遇 null 也会调用），`Window` 根上改绑算好的 `bool` 属性（`RestoreBackupDialog`、`WelcomeWindow`）。
 - `Window` 根上的 `x:Bind` 不能用 `Converter={StaticResource …}`（`CS1503`）；改为在 code-behind 暴露算好的属性，或用函数绑定。
 - `x:Load` 控制的元素上不要用 `Mode=TwoWay`：卸载后生成代码把元素引用置空，值变化监听却还挂着；之后若元素属性仍变化（如清空 `ItemsSource` 让 `ComboBox.SelectedItem` 变 null），回写代码不判空直接空引用崩溃。改为 OneWay 加事件回写，事件里用 `sender`。
 - 被 XAML 实例化的数据类（`x:Bind` 集合元素、`DataTemplate` 的 `x:DataType`）不能用 `required` / `init`（`CS8852` / `CS9035`），用普通 `{ get; set; }`。
+- 同一元素上 `x:Bind` 两个同名属性（如 `TextBlock.Text` 与附加属性 `sc:InstantTooltip.Text`），生成代码字段重名，报 `CS0102`（`isobjNTextDisabled`）；把附加属性挂到外层透明 `Border` 上（`GameSelector` 已安装列表的安装位置）。
 - `ThemeResource` 键编译时不校验，写错要到运行时才崩。只用仓库里已有先例的键（先 `grep` 一下）。
 - 私用区图标字符在 C# 里写 `"\uXXXX"`，XAML 里写 `&#xXXXX;`，不要写字面量（跨工具编辑会被吞掉）。
 - ComboBox 折叠态显示的是缓存的 `SelectionBoxItem`，选中项 `Content` 的绑定更新后不会刷新（如切换语言后）；把 `SelectedIndex` 置 -1 再置回，`TwoWay` 绑定要防止中间值写进设置（`GeneralSetting`）。

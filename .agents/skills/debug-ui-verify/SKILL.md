@@ -39,6 +39,8 @@ description: >
 - 需要悬停效果时，把 Debug 窗口临时置顶：Claude 窗口挡在前面时，光标会落在 Claude 窗口上。
 - 拖动窗口时，终点不要落在没有授权的桌面上，否则会被拦下。
 - 截图分辨率不够看细节时，用 PowerShell `CopyFromScreen` 按窗口矩形截原尺寸，再裁剪放大。
+- Debug 窗口被别的窗口（常是 Claude 窗口）挡住时，`CopyFromScreen` 截到的是挡在前面的窗口。改用 `PrintWindow(hwnd, hdc, 2)`（`PW_RENDERFULLCONTENT`），被挡住也能截到 WinUI 窗口内容，而且不必把窗口拉到前台。
+- 用 UIA 点了会切换游戏、改设置的按钮后，看完要把开发库里对应的 `Setting` 改回去（如 `CurrentGameBiz`）。原值看 `data/log/Events_yyyyMMdd.log` 里最后一条 `launcher_button_state` 的 `biz`；那里也可能有用户自己运行 Debug 版留下的记录，要以测试前的最后一条为准。
 
 ## 4. 核对布局与交互
 
