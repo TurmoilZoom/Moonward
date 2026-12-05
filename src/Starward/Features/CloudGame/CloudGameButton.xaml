@@ -18,7 +18,9 @@
             CornerRadius="8"
             sc:InstantTooltip.Placement="Left"
             sc:InstantTooltip.Text="{x:Bind lang:Lang.CloudGameButton_CloudGame}"
-            Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
+            Loaded="Button_CloudGame_Loaded"
+            Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
+            Unloaded="Button_CloudGame_Unloaded">
         <Image Width="28"
                Height="28"
                Source="ms-appx:///Assets/Image/icon_cloudgame.png" />

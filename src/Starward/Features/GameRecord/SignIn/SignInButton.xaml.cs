@@ -61,7 +61,6 @@ public sealed partial class SignInButton : UserControl
     {
         this.InitializeComponent();
         this.Visibility = Visibility.Collapsed;
-        WeakReferenceMessenger.Default.Register<LanguageChangedMessage>(this, OnLanguageChanged);
         HomeRolePicker_SignIn.RoleSelected += HomeRolePicker_SignIn_RoleSelected;
         InstantTooltip.SetActionCallback(Border_AutoSignInHint, OpenStartAtLoginSetting);
         InstantTooltip.SetOpenChangedCallback(Border_AutoSignInHint, OnAutoSignInHintTooltipOpenChanged);
@@ -252,6 +251,11 @@ public sealed partial class SignInButton : UserControl
         {
             WeakReferenceMessenger.Default.Register<HomeGameRecordRoleChangedMessage>(this, OnHomeRoleChanged);
         }
+        // 语言切换消息同理；那边抛异常还会中断这次发送，排在后面的接收方都收不到
+        if (!WeakReferenceMessenger.Default.IsRegistered<LanguageChangedMessage>(this))
+        {
+            WeakReferenceMessenger.Default.Register<LanguageChangedMessage>(this, OnLanguageChanged);
+        }
         // 静止显示首帧，避免 AutoPlay 常驻动画
         Lottie_SignIn.SetProgress(0);
         InitializeForCurrentGame();
@@ -262,6 +266,7 @@ public sealed partial class SignInButton : UserControl
     private void SignInButton_Unloaded(object sender, RoutedEventArgs e)
     {
         WeakReferenceMessenger.Default.Unregister<HomeGameRecordRoleChangedMessage>(this);
+        WeakReferenceMessenger.Default.Unregister<LanguageChangedMessage>(this);
         Lottie_SignIn.Stop();
         GameRecordRole = null;
         _resignInfo = null;

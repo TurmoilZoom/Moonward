@@ -38,7 +38,29 @@ public sealed partial class CloudGameButton : UserControl
     public CloudGameButton()
     {
         this.InitializeComponent();
-        WeakReferenceMessenger.Default.Register<LanguageChangedMessage>(this, OnLanguageChanged);
+    }
+
+
+    /// <summary>
+    /// 控件加载时订阅语言切换消息。
+    /// </summary>
+    private void Button_CloudGame_Loaded(object sender, RoutedEventArgs e)
+    {
+        // 只在加载期间订阅：页面换掉（如打开设置、切换游戏）后旧按钮的原生对象会被释放，而构造函数里的订阅要等 GC 才失效，
+        // 消息一来就会在已释放的对象上刷新绑定，抛 ObjectDisposedException，并中断这次发送，排在后面的接收方都收不到
+        if (!WeakReferenceMessenger.Default.IsRegistered<LanguageChangedMessage>(this))
+        {
+            WeakReferenceMessenger.Default.Register<LanguageChangedMessage>(this, OnLanguageChanged);
+        }
+    }
+
+
+    /// <summary>
+    /// 控件卸载时退订语言切换消息。
+    /// </summary>
+    private void Button_CloudGame_Unloaded(object sender, RoutedEventArgs e)
+    {
+        WeakReferenceMessenger.Default.Unregister<LanguageChangedMessage>(this);
     }
 
 

@@ -39,7 +39,6 @@ public sealed partial class DailyNoteButton : UserControl
     {
         this.InitializeComponent();
         this.Visibility = Visibility.Collapsed;
-        WeakReferenceMessenger.Default.Register<LanguageChangedMessage>(this, OnLanguageChanged);
         HomeRolePicker_DailyNote.RoleSelected += HomeRolePicker_DailyNote_RoleSelected;
     }
 
@@ -135,6 +134,11 @@ public sealed partial class DailyNoteButton : UserControl
         {
             WeakReferenceMessenger.Default.Register<HomeGameRecordRoleChangedMessage>(this, OnHomeRoleChanged);
         }
+        // 语言切换消息同理；那边抛异常还会中断这次发送，排在后面的接收方都收不到
+        if (!WeakReferenceMessenger.Default.IsRegistered<LanguageChangedMessage>(this))
+        {
+            WeakReferenceMessenger.Default.Register<LanguageChangedMessage>(this, OnLanguageChanged);
+        }
         // 静止显示首帧，避免 AutoPlay 常驻动画
         Lottie_DailyNote.SetProgress(0);
         if (CurrentGameId is null)
@@ -153,6 +157,7 @@ public sealed partial class DailyNoteButton : UserControl
     private void Button_DailyNote_Unloaded(object sender, RoutedEventArgs e)
     {
         WeakReferenceMessenger.Default.Unregister<HomeGameRecordRoleChangedMessage>(this);
+        WeakReferenceMessenger.Default.Unregister<LanguageChangedMessage>(this);
         Lottie_DailyNote.Stop();
         GameRecordRole = null;
         BH3DailyNote = null!;

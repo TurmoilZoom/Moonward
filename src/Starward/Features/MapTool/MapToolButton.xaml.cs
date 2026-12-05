@@ -30,7 +30,6 @@ public sealed partial class MapToolButton : UserControl
     {
         this.InitializeComponent();
         this.Visibility = Visibility.Collapsed;
-        WeakReferenceMessenger.Default.Register<LanguageChangedMessage>(this, OnLanguageChanged);
     }
 
 
@@ -67,6 +66,12 @@ public sealed partial class MapToolButton : UserControl
 
     private void Button_MapTool_Loaded(object sender, RoutedEventArgs e)
     {
+        // 只在加载期间订阅：页面换掉（如切换游戏）后旧按钮的原生对象会被释放，而构造函数里的订阅要等 GC 才失效，
+        // 期间切换语言会在已释放的对象上刷新绑定，抛 ObjectDisposedException，并中断这次发送
+        if (!WeakReferenceMessenger.Default.IsRegistered<LanguageChangedMessage>(this))
+        {
+            WeakReferenceMessenger.Default.Register<LanguageChangedMessage>(this, OnLanguageChanged);
+        }
         Lottie_MapTool.SetProgress(0);
         InitializeForCurrentGame();
     }
@@ -74,6 +79,7 @@ public sealed partial class MapToolButton : UserControl
 
     private void Button_MapTool_Unloaded(object sender, RoutedEventArgs e)
     {
+        WeakReferenceMessenger.Default.Unregister<LanguageChangedMessage>(this);
         Lottie_MapTool.Stop();
         Options.Clear();
     }
