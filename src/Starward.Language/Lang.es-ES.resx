@@ -1803,6 +1803,9 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
   <data name="StartGameButton_ResumeDownload" xml:space="preserve">
     <value>Reanudar descarga</value>
   </data>
+  <data name="GameLauncherPage_UpdateGamePlugin" xml:space="preserve">
+    <value>Actualizar plugin</value>
+  </data>
   <data name="StartGameButton_Waiting" xml:space="preserve">
     <value>Esperando</value>
   </data>
@@ -3316,6 +3319,33 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
     <value>Descargar controlador</value>
+  </data>
+  <data name="GameLauncherPage_GamePlugin" xml:space="preserve">
+    <value>Plugin del juego</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateTitle" xml:space="preserve">
+    <value>Hay disponible el plugin del juego {0}</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFiles" xml:space="preserve">
+    <value>Reemplaza {0} en la carpeta del juego; descarga de {1}.</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginFileCount" xml:space="preserve">
+    <value>{0} archivos</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateReason" xml:space="preserve">
+    <value>El launcher oficial publica este tipo de correcciones (como hotfixes del motor) tras lanzar una versión del juego y las instala automáticamente. El juego se inicia igual sin ella, pero no incluirá la corrección.</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateAction" xml:space="preserve">
+    <value>Haz clic para actualizar en segundo plano. Suele tardar unos segundos.</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdated" xml:space="preserve">
+    <value>Plugin del juego actualizado</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFailed" xml:space="preserve">
+    <value>No se pudo actualizar el plugin del juego</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdatingWait" xml:space="preserve">
+    <value>El plugin del juego se está actualizando. Inicia el juego cuando termine.</value>
   </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>Detalles de efectos DX12</value>

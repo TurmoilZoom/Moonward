@@ -1804,6 +1804,9 @@
   <data name="StartGameButton_ResumeDownload" xml:space="preserve">
     <value>Возобновить загрузку</value>
   </data>
+  <data name="GameLauncherPage_UpdateGamePlugin" xml:space="preserve">
+    <value>Обновить плагин</value>
+  </data>
   <data name="StartGameButton_Waiting" xml:space="preserve">
     <value>Ожидание</value>
   </data>
@@ -3336,6 +3339,33 @@ ChatGPT может допускать ошибки. Проверьте важн�
   </data>
   <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
     <value>Скачать драйвер</value>
+  </data>
+  <data name="GameLauncherPage_GamePlugin" xml:space="preserve">
+    <value>Игровой плагин</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateTitle" xml:space="preserve">
+    <value>Доступен игровой плагин {0}</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFiles" xml:space="preserve">
+    <value>Заменяет {0} в папке игры, загрузка {1}.</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginFileCount" xml:space="preserve">
+    <value>файлы ({0})</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateReason" xml:space="preserve">
+    <value>Такие исправления (например, хотфиксы движка) официальный лаунчер выпускает после выхода версии игры и устанавливает автоматически. Игра запустится и без него, но без этого исправления.</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateAction" xml:space="preserve">
+    <value>Нажмите, чтобы обновить в фоне. Обычно это занимает несколько секунд.</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdated" xml:space="preserve">
+    <value>Игровой плагин обновлён</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFailed" xml:space="preserve">
+    <value>Не удалось обновить игровой плагин</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdatingWait" xml:space="preserve">
+    <value>Игровой плагин обновляется. Запустите игру после завершения.</value>
   </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>Описание эффектов DX12</value>

@@ -3,9 +3,11 @@ using SharpSevenZip;
 using SharpSevenZip.Exceptions;
 using Snap.HPatch;
 using Starward.Core;
+using Starward.Core.HoYoPlay;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -1538,6 +1540,210 @@ internal partial class GameInstallHelper
             }
         }
         return list;
+    }
+
+
+
+
+    /// <summary>
+    /// 按插件的文件清单核对游戏目录里的文件大小和 MD5；插件没有文件清单时只比较 config.ini 记录的版本
+    /// </summary>
+    /// <param name="context"></param>
+    /// <param name="plugin">插件</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>文件都与插件一致时为 <see langword="true"/></returns>
+    public async Task<bool> VerifyGamePluginAsync(GameInstallContext context, GamePlugin plugin, CancellationToken cancellationToken = default)
+    {
+        List<GamePluginValidationFile> files = plugin.PluginPackage.GetValidationFiles();
+        if (files.Count == 0)
+        {
+            return await GetLocalGamePluginVersionAsync(context.InstallPath, plugin, cancellationToken) == plugin.Version;
+        }
+        foreach (GamePluginValidationFile file in files)
+        {
+            if (!await CheckGamePluginFileAsync(context, file, cancellationToken))
+            {
+                _logger.LogInformation("GameInstallTask ({GameBiz}): Plugin {pluginId} file missing or different: {file}", context.GameId.GameBiz, plugin.PluginId, file.Path);
+                return false;
+            }
+        }
+        return true;
+    }
+
+
+
+    /// <summary>
+    /// 找出游戏目录里已经是当前插件版本的文件。插件会用自己的文件覆盖游戏清单里的同名文件（如绝区零的 UnityPlayer.dll），
+    /// 修复时要跳过这些文件，否则每次都会先还原成清单里的版本、再重新下载插件覆盖回来
+    /// </summary>
+    /// <param name="context"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>文件完整路径（不区分大小写）</returns>
+    public async Task<HashSet<string>> GetIntactGamePluginFilesAsync(GameInstallContext context, CancellationToken cancellationToken = default)
+    {
+        HashSet<string> result = new(StringComparer.OrdinalIgnoreCase);
+        foreach (GamePlugin plugin in context.GamePlugins ?? [])
+        {
+            foreach (GamePluginValidationFile file in plugin.PluginPackage.GetValidationFiles())
+            {
+                if (await CheckGamePluginFileAsync(context, file, cancellationToken))
+                {
+                    result.Add(GetGamePluginFilePath(context.InstallPath, file.Path));
+                }
+            }
+        }
+        return result;
+    }
+
+
+
+    /// <summary>
+    /// config.ini 记录的插件版本（<c>plugin_&lt;id&gt;_version</c>，与官方启动器一致）
+    /// </summary>
+    /// <param name="installPath">游戏安装目录</param>
+    /// <param name="plugin">插件</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>本地版本；没有 config.ini 或没有记录时返回 <see langword="null"/></returns>
+    public static async Task<string?> GetLocalGamePluginVersionAsync(string installPath, GamePlugin plugin, CancellationToken cancellationToken = default)
+    {
+        string config = Path.Combine(installPath, "config.ini");
+        if (!File.Exists(config))
+        {
+            return null;
+        }
+        string content = await File.ReadAllTextAsync(config, cancellationToken);
+        string version = Regex.Match(content, $@"^{Regex.Escape(plugin.ConfigIniKey)}=(.+)$", RegexOptions.Multiline).Groups[1].Value.Trim();
+        return string.IsNullOrEmpty(version) ? null : version;
+    }
+
+
+
+    /// <summary>
+    /// 下载插件压缩包到游戏目录，下载进度累加到 <see cref="GameInstallContext.Progress_DownloadFinishBytes"/>
+    /// </summary>
+    /// <param name="context"></param>
+    /// <param name="plugin">插件</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>压缩包的本地路径</returns>
+    /// <exception cref="Exception">MD5 不一致</exception>
+    public async Task<string> DownloadGamePluginFileAsync(GameInstallContext context, GamePlugin plugin, CancellationToken cancellationToken = default)
+    {
+        // 不用链接里的文件名：崩坏3 的插件名带中文和空格
+        string path = Path.Combine(context.InstallPath, $"plugin_{plugin.PluginId}.zip");
+        await DownloadToFileAsync(context, path, plugin.PluginPackage.Url, plugin.PluginPackage.Size, plugin.PluginPackage.MD5, cancellationToken);
+        return path;
+    }
+
+
+
+    /// <summary>
+    /// 把插件压缩包解压覆盖到游戏目录，解压完删除压缩包。解压进度写入 <see cref="GameInstallContext.Progress_Percent"/>
+    /// </summary>
+    /// <param name="context"></param>
+    /// <param name="path">压缩包的本地路径</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    public async Task ExtractGamePluginAsync(GameInstallContext context, string path, CancellationToken cancellationToken = default)
+    {
+        context.Progress_Percent = 0;
+        Interlocked.Increment(ref context._rewrittenFileCount);
+        await Task.Run(() =>
+        {
+            using ZipArchive archive = ZipFile.OpenRead(path);
+            List<ZipArchiveEntry> entries = archive.Entries.Where(x => !string.IsNullOrEmpty(x.Name)).ToList();
+            for (int i = 0; i < entries.Count; i++)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                string target = GetGamePluginFilePath(context.InstallPath, entries[i].FullName);
+                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                string tmp = target + "_tmp";
+                try
+                {
+                    entries[i].ExtractToFile(tmp, true);
+                    // 先解压到临时文件再替换目录项：替换会断开硬链接，不会改到共用这个文件的其他区服（国服与国际服的插件不同）
+                    ReplaceGamePluginFile(tmp, target, cancellationToken);
+                }
+                catch
+                {
+                    // 失败时不在游戏目录留下几十 MB 的临时文件；压缩包保留，下次直接复用
+                    try { File.Delete(tmp); } catch { }
+                    throw;
+                }
+                context.Progress_Percent = (double)(i + 1) / entries.Count;
+            }
+        }, cancellationToken);
+        context.Progress_Percent = 1;
+        File.Delete(path);
+    }
+
+
+
+    private const int HResultSharingViolation = unchecked((int)0x80070020);
+
+    private const int HResultLockViolation = unchecked((int)0x80070021);
+
+
+    /// <summary>
+    /// 用解压出的临时文件替换插件的目标文件，被占用时等一会儿重试，最多约 10 秒。
+    /// 杀毒软件会在 DLL 被改动几秒后扫描并占用它（2026-12 实测腾讯电脑管家实时防护占用约 1 秒），期间替换报拒绝访问或共享冲突
+    /// </summary>
+    /// <param name="tmp">解压出的临时文件</param>
+    /// <param name="target">要替换的目标文件</param>
+    /// <param name="cancellationToken"></param>
+    /// <exception cref="UnauthorizedAccessException">重试后仍被拒绝访问</exception>
+    /// <exception cref="IOException">重试后仍被占用，或其他 IO 错误</exception>
+    private static void ReplaceGamePluginFile(string tmp, string target, CancellationToken cancellationToken)
+    {
+        const int maxAttempts = 20;
+        for (int attempt = 1; ; attempt++)
+        {
+            try
+            {
+                File.Move(tmp, target, true);
+                return;
+            }
+            catch (Exception ex) when (attempt < maxAttempts && ex is UnauthorizedAccessException or IOException { HResult: HResultSharingViolation or HResultLockViolation })
+            {
+                cancellationToken.WaitHandle.WaitOne(500);
+                cancellationToken.ThrowIfCancellationRequested();
+            }
+        }
+    }
+
+
+
+    /// <summary>
+    /// 插件里文件的完整路径
+    /// </summary>
+    /// <param name="installPath">游戏安装目录</param>
+    /// <param name="relativePath">插件给出的相对路径</param>
+    /// <returns>完整路径</returns>
+    /// <exception cref="InvalidDataException">路径在游戏目录之外</exception>
+    private static string GetGamePluginFilePath(string installPath, string relativePath)
+    {
+        string root = Path.GetFullPath(installPath);
+        string path = Path.GetFullPath(Path.Join(root, relativePath));
+        if (!path.StartsWith(Path.TrimEndingDirectorySeparator(root) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidDataException($"Plugin file is outside the game folder: {relativePath}");
+        }
+        return path;
+    }
+
+
+
+    /// <summary>
+    /// 核对插件的单个文件：大小（清单提供时）与 MD5
+    /// </summary>
+    private async Task<bool> CheckGamePluginFileAsync(GameInstallContext context, GamePluginValidationFile file, CancellationToken cancellationToken)
+    {
+        string path = GetGamePluginFilePath(context.InstallPath, file.Path);
+        if (!File.Exists(path) || string.IsNullOrWhiteSpace(file.MD5))
+        {
+            return false;
+        }
+        long size = file.Size ?? new FileInfo(path).Length;
+        return await CheckFileMD5Async(context, path, size, file.MD5, cancellationToken);
     }
 
 

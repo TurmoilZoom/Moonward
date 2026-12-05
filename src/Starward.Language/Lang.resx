@@ -1861,6 +1861,9 @@ Do you accept the risk and continue to use it?</value>
   <data name="StartGameButton_ResumeDownload" xml:space="preserve">
     <value>Resume Download</value>
   </data>
+  <data name="GameLauncherPage_UpdateGamePlugin" xml:space="preserve">
+    <value>Update Plugin</value>
+  </data>
   <data name="StartGameButton_Waiting" xml:space="preserve">
     <value>Waiting</value>
   </data>
@@ -3374,6 +3377,33 @@ Repository:</value>
   </data>
   <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
     <value>Download driver</value>
+  </data>
+  <data name="GameLauncherPage_GamePlugin" xml:space="preserve">
+    <value>Game Plugin</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateTitle" xml:space="preserve">
+    <value>Game plugin {0} is available</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFiles" xml:space="preserve">
+    <value>Replaces {0} in the game folder, {1} to download.</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginFileCount" xml:space="preserve">
+    <value>{0} files</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateReason" xml:space="preserve">
+    <value>The official launcher delivers fixes like this after a game version is released (such as engine hotfixes) and installs them automatically. The game still starts without it, but won't include the fix.</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateAction" xml:space="preserve">
+    <value>Click to update in the background. It usually takes a few seconds.</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdated" xml:space="preserve">
+    <value>Game plugin updated</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFailed" xml:space="preserve">
+    <value>Failed to update game plugin</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdatingWait" xml:space="preserve">
+    <value>The game plugin is updating. Start the game after it finishes.</value>
   </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>DX12 Effect Details</value>

@@ -25,4 +25,10 @@ public enum GameInstallOperation
     /// 只修复 WPF 包（原神的千星沙箱），不动游戏资源
     /// </summary>
     RepairWPFPackage = 6,
+
+
+    /// <summary>
+    /// 只安装或更新游戏插件（如绝区零的 UnityPlayer.dll 热修复），不动游戏资源
+    /// </summary>
+    UpdatePlugin = 7,
 }

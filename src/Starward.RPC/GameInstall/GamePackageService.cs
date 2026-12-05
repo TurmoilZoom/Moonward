@@ -155,6 +155,12 @@ internal partial class GamePackageService
                 await PrepareForRepairWPFPackageAsync(context, cancellationToken);
                 return;
             }
+            if (context.Operation is GameInstallOperation.UpdatePlugin)
+            {
+                context.GamePlugins = await GetGamePluginsAsync(context.GameId, cancellationToken);
+                _logger.LogInformation("Prepare game plugins ({GameBiz}) finished: {Plugins}", context.GameId.GameBiz, string.Join(", ", context.GamePlugins.Select(x => $"{x.PluginId} {x.Version}")));
+                return;
+            }
             if (context.Operation is GameInstallOperation.Predownload or GameInstallOperation.Update)
             {
                 await PrepareForPredownloadOrUpdateAsync(context, cancellationToken);
@@ -182,6 +188,10 @@ internal partial class GamePackageService
             }
             context.GameChannelSDK = await GetGameChannelSDKAsync(context.GameId, cancellationToken);
             context.DeprecatedFileConfig = await GetGameDeprecatedFileAsync(context.GameId, cancellationToken);
+            if (context.Operation is not GameInstallOperation.Predownload)
+            {
+                context.GamePlugins = await GetGamePluginsAsync(context.GameId, cancellationToken);
+            }
 
             _logger.LogInformation("""
                 Prepare game package ({GameBiz}) finished:
@@ -199,6 +209,7 @@ internal partial class GamePackageService
                 TaskFiles: {TaskFiles}
                 DownloadMode: {DownloadMode}
                 WPFVersion: {WPFVersion}
+                GamePlugins: {GamePlugins}
                 """,
                 context.GameId.GameBiz,
                 context.Operation,
@@ -214,7 +225,8 @@ internal partial class GamePackageService
                 context.DeprecatedFileConfig?.DeprecatedFiles?.Count,
                 context.TaskFiles?.Count,
                 context.DownloadMode,
-                context.WPFPackage?.Version);
+                context.WPFPackage?.Version,
+                context.GamePlugins is null ? null : string.Join(", ", context.GamePlugins.Select(x => $"{x.PluginId} {x.Version}")));
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
@@ -1186,6 +1198,21 @@ internal partial class GamePackageService
     private async Task<GameDeprecatedFileConfig?> GetGameDeprecatedFileAsync(GameId gameId, CancellationToken cancellationToken = default)
     {
         return await _hoyoplayClient.GetGameDeprecatedFileConfigAsync(LauncherId.FromGameId(gameId)!, "en-us", gameId, cancellationToken);
+    }
+
+
+
+    /// <summary>
+    /// 获取要安装的游戏插件。要执行命令的插件（DirectX 运行库安装程序、崩坏3 的联动图标刷新工具）不装：
+    /// RPC 是提权进程，不在里面运行下载来的程序
+    /// </summary>
+    /// <param name="gameId">游戏</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>只需解压的插件；没有时为空列表</returns>
+    private async Task<List<GamePlugin>> GetGamePluginsAsync(GameId gameId, CancellationToken cancellationToken = default)
+    {
+        GamePluginRelease? release = await _hoyoplayClient.GetGamePluginAsync(LauncherId.FromGameId(gameId)!, "en-us", gameId, cancellationToken);
+        return release?.Plugins?.Where(x => x.PluginPackage is not null && !x.HasCommand).ToList() ?? [];
     }
 
 

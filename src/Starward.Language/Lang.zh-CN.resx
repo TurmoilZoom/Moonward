@@ -1861,6 +1861,9 @@
   <data name="StartGameButton_ResumeDownload" xml:space="preserve">
     <value>继续下载</value>
   </data>
+  <data name="GameLauncherPage_UpdateGamePlugin" xml:space="preserve">
+    <value>更新插件</value>
+  </data>
   <data name="StartGameButton_Waiting" xml:space="preserve">
     <value>等待中</value>
   </data>
@@ -3374,6 +3377,33 @@
   </data>
   <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
     <value>下载驱动</value>
+  </data>
+  <data name="GameLauncherPage_GamePlugin" xml:space="preserve">
+    <value>游戏插件</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateTitle" xml:space="preserve">
+    <value>游戏插件 {0} 可以更新</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFiles" xml:space="preserve">
+    <value>将替换游戏目录中的 {0}，需下载 {1}。</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginFileCount" xml:space="preserve">
+    <value>{0} 个文件</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateReason" xml:space="preserve">
+    <value>这是官方在游戏版本发布后通过启动器补发的修复（如引擎热修复），官方启动器会自动安装。不更新也能启动游戏，但不包含这次修复。</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateAction" xml:space="preserve">
+    <value>点击后在后台更新，通常几秒即可完成。</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdated" xml:space="preserve">
+    <value>游戏插件已更新</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFailed" xml:space="preserve">
+    <value>游戏插件更新失败</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdatingWait" xml:space="preserve">
+    <value>游戏插件正在更新，完成后再开始游戏。</value>
   </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>DX12 效果说明</value>

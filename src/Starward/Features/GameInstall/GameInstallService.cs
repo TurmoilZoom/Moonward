@@ -222,6 +222,10 @@ internal class GameInstallService
             {
                 OnWPFPackageRepairStateChanged(task);
             }
+            else if (task.Operation is GameInstallOperation.UpdatePlugin)
+            {
+                OnGamePluginUpdateStateChanged(task);
+            }
         }
         return task;
     }
@@ -270,18 +274,53 @@ internal class GameInstallService
                     _logger.LogError(ex, "Retry repair WPF package ({GameBiz})", gameId.GameBiz);
                 }
             }, duration: 10000);
-            _ = StopFailedWPFPackageRepairAsync(task);
+            _ = StopFailedBackgroundTaskAsync(task);
         }
     }
 
 
 
     /// <summary>
-    /// 停掉出错的千星沙箱修复任务，失败只记日志
+    /// 插件在后台更新（首页游戏时长左侧的按钮），不占用开始游戏按钮，结果用应用内提示告知，做法与千星沙箱修复相同
+    /// </summary>
+    /// <param name="task">插件更新任务，在读取进度的后台线程上调用</param>
+    private void OnGamePluginUpdateStateChanged(GameInstallContext task)
+    {
+        if (task.State is GameInstallState.Finish)
+        {
+            InAppToast.MainWindow?.Success(Lang.GameLauncherPage_GamePluginUpdated);
+        }
+        else if (task.State is GameInstallState.Error)
+        {
+            GameId gameId = task.GameId;
+            string installPath = task.InstallPath;
+            InAppToast.MainWindow?.ShowWithButton(Microsoft.UI.Xaml.Controls.InfoBarSeverity.Error, Lang.GameLauncherPage_GamePluginUpdateFailed, task.ErrorMessage, Lang.DownloadGamePage_Retry, async () =>
+            {
+                try
+                {
+                    GameInstallContext? retry = await StartUpdatePluginAsync(gameId, installPath);
+                    if (retry is not null)
+                    {
+                        WeakReferenceMessenger.Default.Send(new GameInstallTaskStartedMessage(retry));
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Retry update game plugin ({GameBiz})", gameId.GameBiz);
+                }
+            }, duration: 10000);
+            _ = StopFailedBackgroundTaskAsync(task);
+        }
+    }
+
+
+
+    /// <summary>
+    /// 停掉出错的后台任务（千星沙箱修复、插件更新），否则会一直占着这个游戏的任务，失败只记日志
     /// </summary>
     /// <param name="task">出错的任务</param>
     /// <returns></returns>
-    private async Task StopFailedWPFPackageRepairAsync(GameInstallContext task)
+    private async Task StopFailedBackgroundTaskAsync(GameInstallContext task)
     {
         try
         {
@@ -289,7 +328,7 @@ internal class GameInstallService
         }
         catch (Exception ex)
         {
-            _logger.LogWarning(ex, "Stop failed WPF package repair task ({GameBiz})", task.GameId.GameBiz);
+            _logger.LogWarning(ex, "Stop failed background task ({GameBiz}, {Operation})", task.GameId.GameBiz, task.Operation);
         }
     }
 
@@ -498,6 +537,19 @@ internal class GameInstallService
     public async Task<GameInstallContext?> StartRepairWPFPackageAsync(GameId gameId, string installPath)
     {
         return await StartOrContinueTaskAsync(GameInstallOperation.RepairWPFPackage, gameId, installPath, AudioLanguage.None);
+    }
+
+
+
+    /// <summary>
+    /// 只安装或更新游戏插件，不动游戏资源。
+    /// </summary>
+    /// <param name="gameId">游戏</param>
+    /// <param name="installPath">游戏安装目录</param>
+    /// <returns>RPC 服务没运行时为 <see langword="null"/></returns>
+    public async Task<GameInstallContext?> StartUpdatePluginAsync(GameId gameId, string installPath)
+    {
+        return await StartOrContinueTaskAsync(GameInstallOperation.UpdatePlugin, gameId, installPath, AudioLanguage.None);
     }
 
 

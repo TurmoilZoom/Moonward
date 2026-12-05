@@ -156,6 +156,16 @@ public class GameInstallContext
 
     internal WPFPackage? WPFPackage { get; set; }
 
+    /// <summary>
+    /// 要安装的游戏插件，只含解压即可的插件，要执行命令的（DXSETUP 等）已排除
+    /// </summary>
+    internal List<GamePlugin>? GamePlugins { get; set; }
+
+    /// <summary>
+    /// 已安装或校验通过的插件，写入 config.ini 的 <c>plugin_&lt;id&gt;_version</c>（键 → 版本）
+    /// </summary>
+    internal Dictionary<string, string> InstalledPluginVersions { get; } = new();
+
 
 
     internal List<SophonChunkFile>? SophonChunkFiles { get; set; }

@@ -378,6 +378,52 @@
             <Setter Property="Content" Value="{StaticResource PipsPagerNormalGlyph}" />
             <Setter Property="FontSize" Value="{StaticResource PipsPagerNormalGlyphFontSize}" />
         </Style>
+
+        <!--  开始游戏按钮旁的透明按钮（插件更新）：没有背景，悬停、按下只把文字与图标改成提醒色，与预下载按钮一致  -->
+        <Style x:Key="GamePluginButtonStyle"
+               BasedOn="{StaticResource DefaultButtonStyle}"
+               TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter x:Name="ContentPresenter"
+                                          Padding="{TemplateBinding Padding}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          AutomationProperties.AccessibilityView="Raw"
+                                          Background="{TemplateBinding Background}"
+                                          BorderBrush="{TemplateBinding BorderBrush}"
+                                          BorderThickness="{TemplateBinding BorderThickness}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          ContentTransitions="{TemplateBinding ContentTransitions}"
+                                          CornerRadius="{TemplateBinding CornerRadius}"
+                                          Foreground="{TemplateBinding Foreground}">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal" />
+                                    <VisualState x:Name="PointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SystemFillColorCautionBrush}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <VisualState.Setters>
+                                            <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SystemFillColorCautionBrush}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled" />
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </ContentPresenter>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
     </Page.Resources>
 
 
@@ -601,9 +647,9 @@
 
 
 
-            <!--  预下载 + 游戏时间：整体右对齐紧贴开始游戏按钮。
-                  间距写在游戏时间的 Margin 上而非 StackPanel.Spacing / ColumnSpacing，
-                  这样游戏时间隐藏时不会留下空档，预下载直接贴住开始游戏按钮  -->
+            <!--  预下载 + 插件更新 + 游戏时间：整体右对齐紧贴开始游戏按钮。
+                  间距写在后面各项的左 Margin 上而非 StackPanel.Spacing / ColumnSpacing，
+                  这样中间某项隐藏时不会留下空档，预下载直接贴住开始游戏按钮  -->
             <StackPanel Grid.Column="0"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Center"
@@ -613,6 +659,55 @@
                                        IsPredownloadFinished="{x:Bind IsPredownloadFinished}"
                                        PredownloadCommand="{x:Bind PredownloadCommand}"
                                        Visibility="{x:Bind IsPredownloadButtonEnabled}" />
+
+                <!--  插件更新：插件随安装、更新、修复默认安装，这里只在之后又有插件更新时出现。悬停说明更新什么、为什么更新，
+                      放在游戏时长左侧；点击后与千星沙箱修复一样在后台更新，进度显示在这里，不占用开始游戏按钮。
+                      阴影自带投射目标且放在按钮之前（同预下载按钮）：共用的 TextShadow 目标在这一行之后声明，阴影会盖在文字上；
+                      x:Load 与显示条件相同，平时不创建，不让投影跟着布局变化反复重算  -->
+                <Grid x:Name="Grid_UpdateGamePlugin"
+                      Height="44"
+                      Margin="12,0,0,0"
+                      x:Load="{x:Bind IsGamePluginButtonVisible, Mode=OneWay}">
+                    <Grid.Resources>
+                        <cu:AttachedDropShadow x:Key="GamePluginTextShadow"
+                                               BlurRadius="6"
+                                               CastTo="{x:Bind Border_GamePluginTextShadowTarget}"
+                                               Offset="0,2"
+                                               Color="#80000000" />
+                    </Grid.Resources>
+                    <Border x:Name="Border_GamePluginTextShadowTarget" />
+                    <Button x:Name="Button_UpdateGamePlugin"
+                            Padding="4,0,4,0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            AutomationProperties.Name="{x:Bind lang:Lang.GameLauncherPage_UpdateGamePlugin}"
+                            Command="{x:Bind UpdateGamePluginCommand}"
+                            CornerRadius="16"
+                            Style="{StaticResource GamePluginButtonStyle}"
+                            sc:InstantTooltip.Placement="Top"
+                            sc:InstantTooltip.Text="{x:Bind GamePluginTooltip, Mode=OneWay}">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition MinWidth="52" />
+                            </Grid.ColumnDefinitions>
+                            <!--  拼图图标  -->
+                            <TextBlock Margin="0,2,0,0"
+                                       VerticalAlignment="Center"
+                                       cu:Effects.Shadow="{StaticResource GamePluginTextShadow}"
+                                       FontFamily="{ThemeResource SegoeFluentIcons}"
+                                       FontSize="22"
+                                       Text="&#xEA86;" />
+                            <TextBlock Grid.Column="1"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       cu:Effects.Shadow="{StaticResource GamePluginTextShadow}"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Text="{x:Bind GamePluginButtonText, Mode=OneWay}" />
+                        </Grid>
+                    </Button>
+                </Grid>
 
                 <!--  游戏时间。显隐由 code-behind 驱动（UpdatePlayTimeCardVisual）：
                       隐藏要先播完卷起动画再收起布局，x:Bind 直改 Visibility 做不到  -->

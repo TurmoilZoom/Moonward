@@ -22,6 +22,8 @@ namespace Starward.Core.HoYoPlay;
 [JsonSerializable(typeof(GetDriverUpgradeAlertsRequest))]
 [JsonSerializable(typeof(miHoYoApiWrapper<GetDriverUpgradeAlertsResponse>))]
 [JsonSerializable(typeof(miHoYoApiWrapper<GameReservationContent>))]
+[JsonSerializable(typeof(List<GamePluginRelease>))]
+[JsonSerializable(typeof(List<GamePluginValidationFile>))]
 
 internal partial class HoYoPlayJsonContext : JsonSerializerContext
 {

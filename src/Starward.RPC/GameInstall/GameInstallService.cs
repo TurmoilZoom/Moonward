@@ -313,6 +313,11 @@ internal class GameInstallService
                 // 只修复千星沙箱
                 await ExecuteRepairWPFPackageTaskAsync(context, cancellationToken);
             }
+            else if (context.Operation is GameInstallOperation.UpdatePlugin)
+            {
+                // 只更新游戏插件
+                await ExecuteUpdatePluginTaskAsync(context, cancellationToken);
+            }
             else
             {
                 _logger.LogWarning("GameInstallTask ({GameBiz}): Unsupported Operation: {operation}", context.GameId.GameBiz, context.Operation);
@@ -396,6 +401,7 @@ internal class GameInstallService
 
         await DownloadWPFPackageAsync(context, cancellationToken);
         await DownloadGameChannelSDKAsync(context, cancellationToken);
+        await InstallGamePluginsAsync(context, throwOnError: false, cancellationToken);
         await SetGameConfigIniAsync(context);
     }
 
@@ -527,6 +533,7 @@ internal class GameInstallService
 
         await DownloadWPFPackageAsync(context, cancellationToken);
         await DownloadGameChannelSDKAsync(context, cancellationToken);
+        await InstallGamePluginsAsync(context, throwOnError: false, cancellationToken);
         await SetGameConfigIniAsync(context, ("predownload", null));
     }
 
@@ -874,6 +881,7 @@ internal class GameInstallService
             }
         }
 
+        await ExcludeIntactGamePluginFilesAsync(context, cancellationToken);
         if (context.DownloadMode is GameInstallDownloadMode.Chunk)
         {
             await ExecuteInstallTaskDownloadModeChunkAsync(context, GetRepairParallelism(context, chunkMode: true), cancellationToken);
@@ -904,7 +912,102 @@ internal class GameInstallService
         // 与官方启动器一致：修复游戏资源不校验千星沙箱的文件内容，只在版本落后时更新；沙箱损坏走单独的千星沙箱修复
         await DownloadWPFPackageAsync(context, cancellationToken);
         await DownloadGameChannelSDKAsync(context, cancellationToken);
+        await InstallGamePluginsAsync(context, throwOnError: false, cancellationToken);
         await SetGameConfigIniAsync(context);
+    }
+
+
+
+    /// <summary>
+    /// 修复前从任务里去掉已经是当前插件版本的文件：插件用自己的文件覆盖了游戏清单里的同名文件，
+    /// 不去掉的话每次修复都会先还原成清单里的版本、再重新下载插件覆盖回来，还会误报修复了文件
+    /// </summary>
+    /// <param name="context"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    private async Task ExcludeIntactGamePluginFilesAsync(GameInstallContext context, CancellationToken cancellationToken = default)
+    {
+        if (context.GamePlugins is not { Count: > 0 } || context.TaskFiles is null)
+        {
+            return;
+        }
+        HashSet<string> files = await _gameInstallHelper.GetIntactGamePluginFilesAsync(context, cancellationToken);
+        int count = context.TaskFiles.RemoveAll(x => files.Contains(x.FullPath));
+        if (count > 0)
+        {
+            _logger.LogInformation("GameInstallTask ({GameBiz}): Skip {count} files already replaced by game plugins", context.GameId.GameBiz, count);
+        }
+    }
+
+
+
+    /// <summary>
+    /// 只安装或更新游戏插件。完成后只更新 config.ini 的插件版本，游戏版本等记录保持不变
+    /// </summary>
+    /// <param name="context"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    private async Task ExecuteUpdatePluginTaskAsync(GameInstallContext context, CancellationToken cancellationToken = default)
+    {
+        await InstallGamePluginsAsync(context, throwOnError: true, cancellationToken);
+        await UpdateGameConfigIniAsync(context, context.InstalledPluginVersions.Select(x => (x.Key, (string?)x.Value)));
+    }
+
+
+
+    /// <summary>
+    /// 安装游戏插件：文件与插件一致的只记录版本，否则下载压缩包解压覆盖。成功的插件记入 <see cref="GameInstallContext.InstalledPluginVersions"/>
+    /// </summary>
+    /// <param name="context"></param>
+    /// <param name="throwOnError">插件失败时是否让任务出错。安装、更新、修复游戏时不因插件失败而前功尽弃，下次打开首页会提示更新插件</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    private async Task InstallGamePluginsAsync(GameInstallContext context, bool throwOnError, CancellationToken cancellationToken = default)
+    {
+        context.InstalledPluginVersions.Clear();
+        if (context.GamePlugins is not { Count: > 0 })
+        {
+            return;
+        }
+        GameInstallState state = context.State;
+        List<GamePlugin> outdated = [];
+        EnterStage(context, GameInstallState.Verifying);
+        foreach (GamePlugin plugin in context.GamePlugins)
+        {
+            if (await _gameInstallHelper.VerifyGamePluginAsync(context, plugin, cancellationToken))
+            {
+                context.InstalledPluginVersions[plugin.ConfigIniKey] = plugin.Version;
+            }
+            else
+            {
+                outdated.Add(plugin);
+            }
+        }
+        _logger.LogInformation("GameInstallTask ({GameBiz}): Game plugins intact: {intact}, to install: {outdated}", context.GameId.GameBiz, context.InstalledPluginVersions.Count, string.Join(", ", outdated.Select(x => $"{x.PluginId} {x.Version}")));
+        if (outdated.Count > 0)
+        {
+            context.Progress_DownloadTotalBytes = outdated.Sum(x => x.PluginPackage.Size);
+            context.Progress_DownloadFinishBytes = 0;
+            context.Progress_WriteTotalBytes = 0;
+            context.Progress_WriteFinishBytes = 0;
+        }
+        foreach (GamePlugin plugin in outdated)
+        {
+            try
+            {
+                EnterStage(context, GameInstallState.Downloading);
+                string path = await _polly.ExecuteAsync(async token => await _gameInstallHelper.DownloadGamePluginFileAsync(context, plugin, token), cancellationToken);
+                EnterStage(context, GameInstallState.Decompressing);
+                await _gameInstallHelper.ExtractGamePluginAsync(context, path, cancellationToken);
+                context.InstalledPluginVersions[plugin.ConfigIniKey] = plugin.Version;
+                _logger.LogInformation("GameInstallTask ({GameBiz}): Game plugin {pluginId} {version} installed", context.GameId.GameBiz, plugin.PluginId, plugin.Version);
+            }
+            catch (Exception ex) when (!throwOnError && ex is not OperationCanceledException)
+            {
+                _logger.LogError(ex, "GameInstallTask ({GameBiz}): Install game plugin {pluginId} {version} failed", context.GameId.GameBiz, plugin.PluginId, plugin.Version);
+            }
+        }
+        context.State = state;
     }
 
 
@@ -1081,7 +1184,7 @@ internal class GameInstallService
     private void ClearDeprecatedFiles(GameInstallContext context)
     {
         // 只修复千星沙箱时没取预下载版本，照常清理会把预下载的 chunk 缓存当成残留删掉
-        if (context.Operation is not GameInstallOperation.Predownload and not GameInstallOperation.RepairWPFPackage)
+        if (context.Operation is not GameInstallOperation.Predownload and not GameInstallOperation.RepairWPFPackage and not GameInstallOperation.UpdatePlugin)
         {
             int count = 0;
             foreach (GameInstallFile item in context.TaskFiles ?? [])
@@ -1180,6 +1283,10 @@ internal class GameInstallService
         if (context.WPFPackage is not null)
         {
             config["wpf_version"] = context.WPFPackage.Version;
+        }
+        foreach ((string key, string version) in context.InstalledPluginVersions)
+        {
+            config[key] = version;
         }
 
         foreach ((string key, string? value) in keyValuePairs)

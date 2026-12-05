@@ -1802,6 +1802,9 @@
   <data name="StartGameButton_ResumeDownload" xml:space="preserve">
     <value>ダウンロードを再開</value>
   </data>
+  <data name="GameLauncherPage_UpdateGamePlugin" xml:space="preserve">
+    <value>プラグインを更新</value>
+  </data>
   <data name="StartGameButton_Waiting" xml:space="preserve">
     <value>待機中</value>
   </data>
@@ -3315,6 +3318,33 @@
   </data>
   <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
     <value>ドライバーをダウンロード</value>
+  </data>
+  <data name="GameLauncherPage_GamePlugin" xml:space="preserve">
+    <value>ゲームプラグイン</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateTitle" xml:space="preserve">
+    <value>ゲームプラグイン {0} に更新できます</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFiles" xml:space="preserve">
+    <value>ゲームフォルダー内の {0} を置き換えます（ダウンロード {1}）。</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginFileCount" xml:space="preserve">
+    <value>{0} 個のファイル</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateReason" xml:space="preserve">
+    <value>ゲームのバージョン公開後に公式ランチャーが配信する修正（エンジンのホットフィックスなど）で、公式ランチャーでは自動的にインストールされます。更新しなくてもゲームは起動できますが、この修正は含まれません。</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateAction" xml:space="preserve">
+    <value>クリックするとバックグラウンドで更新します。通常は数秒で完了します。</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdated" xml:space="preserve">
+    <value>ゲームプラグインを更新しました</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFailed" xml:space="preserve">
+    <value>ゲームプラグインの更新に失敗しました</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdatingWait" xml:space="preserve">
+    <value>ゲームプラグインを更新中です。完了してからゲームを開始してください。</value>
   </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>DX12 効果の詳細</value>

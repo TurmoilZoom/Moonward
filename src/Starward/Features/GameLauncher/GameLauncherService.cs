@@ -15,6 +15,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -554,6 +555,87 @@ internal partial class GameLauncherService
             return File.Exists(exe);
         }
         return false;
+    }
+
+
+
+    /// <summary>
+    /// 找出要安装或更新的游戏插件：config.ini 记录的版本与官方不同，且游戏目录里的文件与插件的文件清单对不上。
+    /// 官方启动器装过插件的目录版本相同直接通过；没记录版本但文件已一致（如另一个启动器装的）也不算
+    /// </summary>
+    /// <param name="gameId">游戏</param>
+    /// <param name="installPath">游戏安装目录，为空时按设置查找</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>要更新的插件；不需要更新时为空列表</returns>
+    /// <exception cref="miHoYoApiException">获取插件信息失败</exception>
+    public async Task<List<GamePlugin>> GetOutdatedGamePluginsAsync(GameId gameId, string? installPath = null, System.Threading.CancellationToken cancellationToken = default)
+    {
+        List<GamePlugin> outdated = [];
+        installPath ??= GetGameInstallPath(gameId);
+        if (string.IsNullOrWhiteSpace(installPath))
+        {
+            return outdated;
+        }
+        List<GamePlugin> plugins = await _hoYoPlayService.GetGamePluginsAsync(gameId, cancellationToken);
+        if (plugins.Count == 0)
+        {
+            return outdated;
+        }
+        string configPath = Path.Join(installPath, "config.ini");
+        string config = File.Exists(configPath) ? await File.ReadAllTextAsync(configPath, cancellationToken) : "";
+        foreach (GamePlugin plugin in plugins)
+        {
+            string localVersion = Regex.Match(config, $@"^{Regex.Escape(plugin.ConfigIniKey)}=(.+)$", RegexOptions.Multiline).Groups[1].Value.Trim();
+            if (localVersion == plugin.Version)
+            {
+                continue;
+            }
+            if (!await IsGamePluginIntactAsync(installPath, plugin, cancellationToken))
+            {
+                _logger.LogInformation("Game plugin {pluginId} of {GameBiz} needs update, local version: {local}, latest version: {latest}", plugin.PluginId, gameId.GameBiz, localVersion, plugin.Version);
+                outdated.Add(plugin);
+            }
+        }
+        return outdated;
+    }
+
+
+
+    /// <summary>
+    /// 游戏目录里的文件是否与插件的文件清单一致。大小不同直接判定不一致，不必算 MD5
+    /// </summary>
+    /// <param name="installPath">游戏安装目录</param>
+    /// <param name="plugin">插件</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>一致时为 <see langword="true"/>；插件没有文件清单时为 <see langword="false"/></returns>
+    private static async Task<bool> IsGamePluginIntactAsync(string installPath, GamePlugin plugin, System.Threading.CancellationToken cancellationToken)
+    {
+        List<GamePluginValidationFile> files = plugin.PluginPackage.GetValidationFiles();
+        if (files.Count == 0)
+        {
+            return false;
+        }
+        string root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(installPath)) + Path.DirectorySeparatorChar;
+        foreach (GamePluginValidationFile file in files)
+        {
+            string path = Path.GetFullPath(Path.Join(root, file.Path));
+            if (!path.StartsWith(root, StringComparison.OrdinalIgnoreCase) || string.IsNullOrWhiteSpace(file.MD5))
+            {
+                return false;
+            }
+            var info = new FileInfo(path);
+            if (!info.Exists || (file.Size is long size && info.Length != size))
+            {
+                return false;
+            }
+            using FileStream fs = new(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1 << 16, true);
+            byte[] hash = await MD5.HashDataAsync(fs, cancellationToken);
+            if (!string.Equals(Convert.ToHexStringLower(hash), file.MD5, StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
 

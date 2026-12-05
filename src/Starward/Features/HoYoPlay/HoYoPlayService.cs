@@ -367,6 +367,34 @@ public class HoYoPlayService
 
 
 
+    /// <summary>
+    /// 获取 Moonward 会安装的游戏插件（如绝区零的 UnityPlayer.dll 热修复）。要执行命令的插件
+    /// （DirectX 运行库安装程序、崩坏3 的联动图标刷新工具）不安装，不在其中，与 RPC 安装任务的取法一致
+    /// </summary>
+    /// <param name="gameId">游戏</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>只需解压的插件；没有时为空列表</returns>
+    /// <exception cref="miHoYoApiException">retcode 非 0</exception>
+    public async Task<List<GamePlugin>> GetGamePluginsAsync(GameId gameId, CancellationToken cancellationToken = default)
+    {
+        string? launcherId = LauncherId.FromGameId(gameId);
+        if (launcherId is null)
+        {
+            return [];
+        }
+        string key = $"{nameof(GamePluginRelease)}_{launcherId}";
+        // 按启动器缓存整张列表：只有少数游戏有插件，按游戏缓存的话没有插件的游戏每次都要重新请求
+        if (!_memoryCache.TryGetValue(key, out List<GamePluginRelease>? list))
+        {
+            list = await _client.GetGamePluginsAsync(launcherId, "en-us", cancellationToken);
+            _memoryCache.Set(key, list, TimeSpan.FromMinutes(1));
+        }
+        GamePluginRelease? release = list?.FirstOrDefault(x => x.GameId == gameId);
+        return release?.Plugins?.Where(x => x.PluginPackage is not null && !x.HasCommand).ToList() ?? [];
+    }
+
+
+
 
     /// <summary>
     /// 获取 Chunk 模式文件清单，取法与 RPC 安装任务一致，保证对话框统计的就是实际要下载的清单。

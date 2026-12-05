@@ -19,6 +19,7 @@ using Starward.Core.HoYoPlay;
 using Starward.Features.Background;
 using Starward.Features.CloudGame;
 using Starward.Features.GameInstall;
+using Starward.Features.GameSelector;
 using Starward.Features.HoYoPlay;
 using Starward.Features.Overlay;
 using Starward.Features.Setting;
@@ -198,6 +199,7 @@ public sealed partial class GameLauncherPage : PageBase
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(InstalledLocateGameEnabled))]
     [NotifyPropertyChangedFor(nameof(IsDX12OptionVisible))]
+    [NotifyPropertyChangedFor(nameof(IsGamePluginButtonVisible))]
     public partial GameState GameState { get; set; }
 
     /// <summary>
@@ -221,6 +223,12 @@ public sealed partial class GameLauncherPage : PageBase
             case GameState.None:
                 break;
             case GameState.StartGame:
+                if (IsGamePluginUpdating)
+                {
+                    // 插件要替换游戏目录里的文件（如 UnityPlayer.dll），游戏启动后会被占用、替换失败
+                    InAppToast.MainWindow?.Warning(null, Lang.GameLauncherPage_GamePluginUpdatingWait);
+                    break;
+                }
                 await StartGameAsync();
                 break;
             case GameState.GameIsRunning:
@@ -443,11 +451,106 @@ public sealed partial class GameLauncherPage : PageBase
                 IsPredownloadButtonEnabled = true;
                 IsPredownloadFinished = await _gamePackageService.CheckPreDownloadFinishedAsync(CurrentGameId);
             }
+            await CheckGamePluginUpdateAsync();
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Check game version");
         }
+    }
+
+
+
+    /// <summary>
+    /// 游戏已是最新版本时检查插件（如绝区零的 UnityPlayer.dll 热修复），有要更新的插件时在游戏时长左侧显示更新按钮。
+    /// 不占用开始游戏按钮：与官方启动器一样插件默认安装，这里只补上安装后才下发的插件更新
+    /// </summary>
+    /// <returns></returns>
+    private async Task CheckGamePluginUpdateAsync()
+    {
+        try
+        {
+            if (IsGamePluginUpdating)
+            {
+                return;
+            }
+            List<GamePlugin> outdated = await _gameLauncherService.GetOutdatedGamePluginsAsync(CurrentGameId, GameInstallPath);
+            if (!IsGamePluginUpdating)
+            {
+                SetOutdatedGamePlugins(outdated);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Check game plugin update");
+        }
+    }
+
+
+
+    /// <summary>
+    /// 要更新的游戏插件，为空时不显示插件更新按钮
+    /// </summary>
+    private List<GamePlugin> _outdatedGamePlugins = [];
+
+
+    /// <summary>
+    /// 有要更新的插件
+    /// </summary>
+    public bool IsGamePluginUpdateAvailable { get; set { if (SetProperty(ref field, value)) OnPropertyChanged(nameof(IsGamePluginButtonVisible)); } }
+
+
+    /// <summary>
+    /// 插件正在后台更新，按钮上显示进度
+    /// </summary>
+    public bool IsGamePluginUpdating { get; set { if (SetProperty(ref field, value)) OnPropertyChanged(nameof(IsGamePluginButtonVisible)); } }
+
+
+    /// <summary>
+    /// 是否显示插件更新按钮：更新中一直显示进度；有更新时只在可以开始游戏时显示，
+    /// 游戏运行中插件文件被占用、需要先更新游戏时插件会随游戏更新一起装，都不显示
+    /// </summary>
+    public bool IsGamePluginButtonVisible => IsGamePluginUpdating || (IsGamePluginUpdateAvailable && GameState is GameState.StartGame);
+
+
+    /// <summary>
+    /// 插件更新按钮的文字：更新插件，或更新中的百分比、阶段
+    /// </summary>
+    public string? GamePluginButtonText { get; set => SetProperty(ref field, value); }
+
+
+    /// <summary>
+    /// 插件更新按钮的悬停说明：更新什么、为什么更新；更新中为「游戏插件 · 阶段」
+    /// </summary>
+    public string? GamePluginTooltip { get; set => SetProperty(ref field, value); }
+
+
+
+    /// <summary>
+    /// 记下要更新的插件，并生成按钮文字与说明
+    /// </summary>
+    /// <param name="plugins">要更新的插件，空列表表示不需要更新</param>
+    private void SetOutdatedGamePlugins(List<GamePlugin> plugins)
+    {
+        _outdatedGamePlugins = plugins;
+        IsGamePluginUpdateAvailable = plugins.Count > 0;
+        if (plugins.Count == 0)
+        {
+            return;
+        }
+        List<string> files = plugins.SelectMany(x => x.PluginPackage.GetValidationFiles()).Select(x => Path.GetFileName(x.Path)).Distinct().ToList();
+        // 3.3 的重签名包一次替换 7 个 DLL，文件多时只写个数，免得说明太长
+        string fileText = files.Count is > 0 and <= 3 ? string.Join(", ", files) : string.Format(Lang.GameLauncherPage_GamePluginFileCount, files.Count);
+        string versions = string.Join(", ", plugins.Select(x => x.Version).Distinct());
+        long size = plugins.Sum(x => x.PluginPackage.Size);
+        GamePluginButtonText = Lang.GameLauncherPage_UpdateGamePlugin;
+        // 接口不给更新说明，只能说清替换哪些文件、多大，以及这类插件是什么
+        GamePluginTooltip = string.Join("\n",
+            string.Format(Lang.GameLauncherPage_GamePluginUpdateTitle, versions),
+            // 数字与单位之间用不换行空格，免得气泡折行时把「MB」单独挤到下一行
+            string.Format(Lang.GameLauncherPage_GamePluginUpdateFiles, fileText, InstalledGameItem.FormatSize(size).Replace(' ', ' ')),
+            Lang.GameLauncherPage_GamePluginUpdateReason,
+            Lang.GameLauncherPage_GamePluginUpdateAction);
     }
 
 
@@ -927,6 +1030,48 @@ public sealed partial class GameLauncherPage : PageBase
 
 
 
+    /// <summary>
+    /// 点击插件更新按钮：在后台只更新游戏插件，进度显示在按钮上，不占用开始游戏按钮
+    /// </summary>
+    /// <returns></returns>
+    [RelayCommand]
+    private async Task UpdateGamePluginAsync()
+    {
+        try
+        {
+            if (IsGamePluginUpdating)
+            {
+                return;
+            }
+            TrackDownloadClick("update_plugin");
+            if (!Directory.Exists(GameInstallPath))
+            {
+                CheckGameVersion();
+                return;
+            }
+            // 可以开始游戏时仍可能有预下载或千星沙箱修复在跑，RPC 收到同一游戏的新操作会把它取消，所以先让它跑完
+            if (_gameInstallService.GetGameInstallTask(CurrentGameId) is { State: not GameInstallState.Stop and not GameInstallState.Finish and not GameInstallState.Error } running
+                && running.Operation is not GameInstallOperation.UpdatePlugin)
+            {
+                InAppToast.MainWindow?.Warning(null, string.Format(Lang.DownloadGamePage_TheDownloadTaskOfGameIsAlreadyRunning, CurrentGameBiz.ToGameName()));
+                return;
+            }
+            var task = await _gameInstallService.StartUpdatePluginAsync(CurrentGameId, GameInstallPath);
+            if (task is not null)
+            {
+                _gameInstallTask = task;
+                UpdateGamePluginProgress(task);
+                _dispatchTimer.Start();
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Update plugin {GameBiz}", CurrentGameBiz);
+        }
+    }
+
+
+
     private async Task ResumeDownloadAsync()
     {
         try
@@ -1128,7 +1273,7 @@ public sealed partial class GameLauncherPage : PageBase
     /// <summary>
     /// 记录首页下载相关按钮的点击，附带点击瞬间的任务操作与状态
     /// </summary>
-    /// <param name="button">按钮：install / resume_download / update / continue / pause / predownload / predownload_continue / predownload_pause</param>
+    /// <param name="button">按钮：install / resume_download / update / update_plugin / continue / pause / predownload / predownload_continue / predownload_pause</param>
     private void TrackDownloadClick(string button)
     {
         Telemetry.Track("download_click", CurrentGameBiz, ("button", button), ("task_op", _gameInstallTask?.Operation), ("task_state", _gameInstallTask?.State));
@@ -1208,6 +1353,7 @@ public sealed partial class GameLauncherPage : PageBase
         if (_gameInstallTask is null)
         {
             IsWPFPackageRepairing = false;
+            IsGamePluginUpdating = false;
             _dispatchTimer.Stop();
             return;
         }
@@ -1224,8 +1370,21 @@ public sealed partial class GameLauncherPage : PageBase
                 }
                 return;
             }
-            // 同一游戏的千星沙箱修复被其他任务取代时，任务对象会原地变成新的操作
+            if (_gameInstallTask.Operation is GameInstallOperation.UpdatePlugin)
+            {
+                UpdateGamePluginProgress(_gameInstallTask);
+                if (_gameInstallTask.State is GameInstallState.Stop or GameInstallState.Finish or GameInstallState.Error)
+                {
+                    // 结果提示与出错后停止任务由 GameInstallService 负责；重新检查一次，更新成功按钮就收起，失败则留着可以再点
+                    _dispatchTimer.Stop();
+                    _gameInstallTask = null;
+                    _ = CheckGamePluginUpdateAsync();
+                }
+                return;
+            }
+            // 同一游戏的千星沙箱修复、插件更新被其他任务取代时，任务对象会原地变成新的操作
             IsWPFPackageRepairing = false;
+            IsGamePluginUpdating = false;
             if (_gameInstallTask.Operation is GameInstallOperation.Predownload)
             {
                 Button_Predownload.UpdateGameInstallTaskState(_gameInstallTask);
@@ -1285,6 +1444,43 @@ public sealed partial class GameLauncherPage : PageBase
     private void UpdateWPFPackageRepairProgress(GameInstallContext task)
     {
         IsWPFPackageRepairing = task.State is not GameInstallState.Stop and not GameInstallState.Finish and not GameInstallState.Error;
+        (string stage, double? progress) = GetBackgroundTaskProgress(task);
+        WPFPackageRepairText = progress is double value ? $"{value:P1}" : stage;
+        WPFPackageRepairTooltip = $"{Lang.GameLauncherSettingDialog_MiliastraSandbox} · {stage}";
+        if (!_wpfPackageIconRequested)
+        {
+            _wpfPackageIconRequested = true;
+            _ = LoadWPFPackageIconAsync();
+        }
+    }
+
+
+
+    /// <summary>
+    /// 刷新插件更新按钮上的进度。与千星沙箱修复一样在后台进行，开始游戏按钮保持原状态
+    /// </summary>
+    /// <param name="task">插件更新任务</param>
+    private void UpdateGamePluginProgress(GameInstallContext task)
+    {
+        IsGamePluginUpdating = task.State is not GameInstallState.Stop and not GameInstallState.Finish and not GameInstallState.Error;
+        if (!IsGamePluginUpdating)
+        {
+            return;
+        }
+        (string stage, double? progress) = GetBackgroundTaskProgress(task);
+        GamePluginButtonText = progress is double value ? $"{value:P1}" : stage;
+        GamePluginTooltip = $"{Lang.GameLauncherPage_GamePlugin} · {stage}";
+    }
+
+
+
+    /// <summary>
+    /// 后台任务（千星沙箱修复、插件更新）当前的阶段文字与进度
+    /// </summary>
+    /// <param name="task">后台任务</param>
+    /// <returns>阶段文字；校验、下载、解压时的进度（0~1），其他阶段为 <see langword="null"/></returns>
+    private static (string Stage, double? Progress) GetBackgroundTaskProgress(GameInstallContext task)
+    {
         string stage = task.State switch
         {
             GameInstallState.Verifying => Lang.DownloadGamePage_Verifying,
@@ -1300,13 +1496,7 @@ public sealed partial class GameLauncherPage : PageBase
             GameInstallState.Downloading => task.Progress_DownloadTotalBytes > 0 ? (double)task.Progress_DownloadFinishBytes / task.Progress_DownloadTotalBytes : 0,
             _ => null,
         };
-        WPFPackageRepairText = progress is double value ? $"{value:P1}" : stage;
-        WPFPackageRepairTooltip = $"{Lang.GameLauncherSettingDialog_MiliastraSandbox} · {stage}";
-        if (!_wpfPackageIconRequested)
-        {
-            _wpfPackageIconRequested = true;
-            _ = LoadWPFPackageIconAsync();
-        }
+        return (stage, progress);
     }
 
 

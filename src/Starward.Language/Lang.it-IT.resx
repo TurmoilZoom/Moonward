@@ -1803,6 +1803,9 @@ Accetti il rischio e desideri continuare?</value>
   <data name="StartGameButton_ResumeDownload" xml:space="preserve">
     <value>Riprendi download</value>
   </data>
+  <data name="GameLauncherPage_UpdateGamePlugin" xml:space="preserve">
+    <value>Aggiorna plugin</value>
+  </data>
   <data name="StartGameButton_Waiting" xml:space="preserve">
     <value>In attesa</value>
   </data>
@@ -3316,6 +3319,33 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
     <value>Scarica driver</value>
+  </data>
+  <data name="GameLauncherPage_GamePlugin" xml:space="preserve">
+    <value>Plugin di gioco</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateTitle" xml:space="preserve">
+    <value>È disponibile il plugin di gioco {0}</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFiles" xml:space="preserve">
+    <value>Sostituisce {0} nella cartella del gioco; download di {1}.</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginFileCount" xml:space="preserve">
+    <value>{0} file</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateReason" xml:space="preserve">
+    <value>Il launcher ufficiale distribuisce correzioni come questa (ad esempio hotfix del motore) dopo l'uscita di una versione del gioco e le installa automaticamente. Il gioco si avvia anche senza, ma non includerà la correzione.</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateAction" xml:space="preserve">
+    <value>Fai clic per aggiornare in background. Di solito bastano pochi secondi.</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdated" xml:space="preserve">
+    <value>Plugin di gioco aggiornato</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFailed" xml:space="preserve">
+    <value>Impossibile aggiornare il plugin di gioco</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdatingWait" xml:space="preserve">
+    <value>Il plugin di gioco è in aggiornamento. Avvia il gioco al termine.</value>
   </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>Dettagli effetti DX12</value>

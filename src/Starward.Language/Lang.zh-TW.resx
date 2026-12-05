@@ -1803,6 +1803,9 @@
   <data name="StartGameButton_ResumeDownload" xml:space="preserve">
     <value>繼續下載</value>
   </data>
+  <data name="GameLauncherPage_UpdateGamePlugin" xml:space="preserve">
+    <value>更新外掛</value>
+  </data>
   <data name="StartGameButton_Waiting" xml:space="preserve">
     <value>等待中</value>
   </data>
@@ -3316,6 +3319,33 @@
   </data>
   <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
     <value>下載驅動程式</value>
+  </data>
+  <data name="GameLauncherPage_GamePlugin" xml:space="preserve">
+    <value>遊戲外掛</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateTitle" xml:space="preserve">
+    <value>遊戲外掛 {0} 可以更新</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFiles" xml:space="preserve">
+    <value>將取代遊戲資料夾中的 {0}，需下載 {1}。</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginFileCount" xml:space="preserve">
+    <value>{0} 個檔案</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateReason" xml:space="preserve">
+    <value>這是官方在遊戲版本發布後透過啟動器補發的修正（如引擎熱修正），官方啟動器會自動安裝。不更新也能啟動遊戲，但不包含這次修正。</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateAction" xml:space="preserve">
+    <value>點擊後在背景更新，通常幾秒即可完成。</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdated" xml:space="preserve">
+    <value>遊戲外掛已更新</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFailed" xml:space="preserve">
+    <value>遊戲外掛更新失敗</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdatingWait" xml:space="preserve">
+    <value>遊戲外掛正在更新，完成後再開始遊戲。</value>
   </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>DX12 效果說明</value>

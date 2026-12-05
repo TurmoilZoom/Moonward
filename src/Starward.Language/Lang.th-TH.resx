@@ -1802,6 +1802,9 @@
   <data name="StartGameButton_ResumeDownload" xml:space="preserve">
     <value>ดาวน์โหลดต่อ</value>
   </data>
+  <data name="GameLauncherPage_UpdateGamePlugin" xml:space="preserve">
+    <value>อัปเดตปลั๊กอิน</value>
+  </data>
   <data name="StartGameButton_Waiting" xml:space="preserve">
     <value>กำลังรอ</value>
   </data>
@@ -3310,6 +3313,33 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
     <value>ดาวน์โหลดไดรเวอร์</value>
+  </data>
+  <data name="GameLauncherPage_GamePlugin" xml:space="preserve">
+    <value>ปลั๊กอินเกม</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateTitle" xml:space="preserve">
+    <value>มีปลั๊กอินเกม {0} ให้อัปเดต</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFiles" xml:space="preserve">
+    <value>จะแทนที่ {0} ในโฟลเดอร์เกม ต้องดาวน์โหลด {1}</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginFileCount" xml:space="preserve">
+    <value>{0} ไฟล์</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateReason" xml:space="preserve">
+    <value>นี่คือการแก้ไขที่ตัวเรียกใช้งานอย่างเป็นทางการส่งเพิ่มหลังเกมเวอร์ชันใหม่เปิดตัว (เช่น การแก้ไขเอนจินด่วน) และติดตั้งให้อัตโนมัติ หากไม่อัปเดตก็ยังเปิดเกมได้ แต่จะไม่มีการแก้ไขนี้</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateAction" xml:space="preserve">
+    <value>คลิกเพื่ออัปเดตในเบื้องหลัง โดยปกติใช้เวลาไม่กี่วินาที</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdated" xml:space="preserve">
+    <value>อัปเดตปลั๊กอินเกมแล้ว</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFailed" xml:space="preserve">
+    <value>อัปเดตปลั๊กอินเกมไม่สำเร็จ</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdatingWait" xml:space="preserve">
+    <value>กำลังอัปเดตปลั๊กอินเกม โปรดเริ่มเกมหลังจากอัปเดตเสร็จ</value>
   </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>รายละเอียดเอฟเฟกต์ DX12</value>

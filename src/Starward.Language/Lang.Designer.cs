@@ -4581,6 +4581,87 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Game Plugin 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherPage_GamePlugin {
+            get {
+                return ResourceManager.GetString("GameLauncherPage_GamePlugin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Game plugin {0} is available 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherPage_GamePluginUpdateTitle {
+            get {
+                return ResourceManager.GetString("GameLauncherPage_GamePluginUpdateTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Replaces {0} in the game folder, {1} to download. 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherPage_GamePluginUpdateFiles {
+            get {
+                return ResourceManager.GetString("GameLauncherPage_GamePluginUpdateFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} files 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherPage_GamePluginFileCount {
+            get {
+                return ResourceManager.GetString("GameLauncherPage_GamePluginFileCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The official launcher delivers fixes like this after a game version is released (such as engine hotfixes) and installs them automatically. The game still starts without it, but won't include the fix. 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherPage_GamePluginUpdateReason {
+            get {
+                return ResourceManager.GetString("GameLauncherPage_GamePluginUpdateReason", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Click to update in the background. It usually takes a few seconds. 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherPage_GamePluginUpdateAction {
+            get {
+                return ResourceManager.GetString("GameLauncherPage_GamePluginUpdateAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Game plugin updated 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherPage_GamePluginUpdated {
+            get {
+                return ResourceManager.GetString("GameLauncherPage_GamePluginUpdated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Failed to update game plugin 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherPage_GamePluginUpdateFailed {
+            get {
+                return ResourceManager.GetString("GameLauncherPage_GamePluginUpdateFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The game plugin is updating. Start the game after it finishes. 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherPage_GamePluginUpdatingWait {
+            get {
+                return ResourceManager.GetString("GameLauncherPage_GamePluginUpdatingWait", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Gallery 的本地化字符串。
         /// </summary>
         public static string GameLauncherPage_Gallery {
@@ -10256,7 +10337,16 @@ namespace Starward.Language {
                 return ResourceManager.GetString("StartGameButton_ResumeDownload", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   查找类似 Update Plugin 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherPage_UpdateGamePlugin {
+            get {
+                return ResourceManager.GetString("GameLauncherPage_UpdateGamePlugin", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   查找类似 Verify 的本地化字符串。
         /// </summary>

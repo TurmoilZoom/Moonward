@@ -693,6 +693,40 @@ public class HoYoPlayClient
 
 
     /// <summary>
+    /// 游戏插件（如绝区零的 UnityPlayer.dll 热修复、DirectX 运行库）
+    /// </summary>
+    /// <param name="launcherId">启动器 ID</param>
+    /// <param name="language">语言</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>该启动器所有游戏的插件，没有插件的游戏不在其中</returns>
+    /// <exception cref="miHoYoApiException">retcode 非 0</exception>
+    public async Task<List<GamePluginRelease>> GetGamePluginsAsync(string launcherId, string language, CancellationToken cancellationToken = default)
+    {
+        string url = BuildUrl("getGamePlugins", launcherId, language);
+        return await CommonGetAsync<List<GamePluginRelease>>(url, "plugin_releases", cancellationToken);
+    }
+
+
+
+    /// <summary>
+    /// 游戏插件（如绝区零的 UnityPlayer.dll 热修复、DirectX 运行库）
+    /// </summary>
+    /// <param name="launcherId">启动器 ID</param>
+    /// <param name="language">语言</param>
+    /// <param name="gameId">游戏</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>该游戏的插件；没有插件时返回 <see langword="null"/></returns>
+    /// <exception cref="miHoYoApiException">retcode 非 0</exception>
+    public async Task<GamePluginRelease?> GetGamePluginAsync(string launcherId, string language, GameId gameId, CancellationToken cancellationToken = default)
+    {
+        string url = BuildUrl("getGamePlugins", launcherId, language) + $"&game_ids[]={gameId.Id}";
+        var list = await CommonGetAsync<List<GamePluginRelease>>(url, "plugin_releases", cancellationToken);
+        return list.FirstOrDefault(x => x.GameId == gameId);
+    }
+
+
+
+    /// <summary>
     /// 获取 DirectX 配置
     /// </summary>
     /// <param name="launcherId"></param>

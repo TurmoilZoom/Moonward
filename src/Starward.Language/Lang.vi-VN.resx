@@ -1803,6 +1803,9 @@ Bạn có chấp nhận rủi ro và tiếp tục?</value>
   <data name="StartGameButton_ResumeDownload" xml:space="preserve">
     <value>Tiếp tục tải xuống</value>
   </data>
+  <data name="GameLauncherPage_UpdateGamePlugin" xml:space="preserve">
+    <value>Cập nhật plugin</value>
+  </data>
   <data name="StartGameButton_Waiting" xml:space="preserve">
     <value>Xin chờ</value>
   </data>
@@ -3316,6 +3319,33 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
     <value>Tải trình điều khiển</value>
+  </data>
+  <data name="GameLauncherPage_GamePlugin" xml:space="preserve">
+    <value>Plugin trò chơi</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateTitle" xml:space="preserve">
+    <value>Có bản cập nhật plugin trò chơi {0}</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFiles" xml:space="preserve">
+    <value>Sẽ thay thế {0} trong thư mục trò chơi, cần tải {1}.</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginFileCount" xml:space="preserve">
+    <value>{0} tệp</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateReason" xml:space="preserve">
+    <value>Đây là bản sửa lỗi mà trình khởi chạy chính thức phát hành bổ sung sau khi phiên bản trò chơi ra mắt (như bản sửa lỗi nóng engine) và tự động cài đặt. Không cập nhật vẫn khởi động được trò chơi, nhưng sẽ không có bản sửa lỗi này.</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateAction" xml:space="preserve">
+    <value>Nhấp để cập nhật trong nền, thường chỉ mất vài giây.</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdated" xml:space="preserve">
+    <value>Đã cập nhật plugin trò chơi</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdateFailed" xml:space="preserve">
+    <value>Cập nhật plugin trò chơi thất bại</value>
+  </data>
+  <data name="GameLauncherPage_GamePluginUpdatingWait" xml:space="preserve">
+    <value>Plugin trò chơi đang được cập nhật. Hãy bắt đầu trò chơi sau khi hoàn tất.</value>
   </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>Chi tiết hiệu ứng DX12</value>
