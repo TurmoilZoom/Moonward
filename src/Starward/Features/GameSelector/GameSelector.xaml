@@ -102,214 +102,612 @@
 
             <Grid>
 
-                <ScrollViewer Margin="60,72,0,0">
-                    <!--  外层 Padding 与这里的边距各让出 8，供卡片命中容器的半个间距留在 ScrollViewer 视口内；卡片位置不变  -->
-                    <StackPanel Margin="8,8,12,12" Spacing="40">
+                <!--  卡片在上，已安装的游戏在下、最多占到窗口底部；页面本身不滚动，区服多时只在详细列表里滚动。
+                     左上边距 = 原 ScrollViewer 的 60,72 + 内层的 8：卡片命中容器的负边距照旧抵消，卡片位置不变  -->
+                <Grid Margin="68,80,12,24" RowSpacing="40">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
 
-                        <!--  游戏展示和选择：卡片间距由命中容器的 Padding 组成，负边距抵消外圈半个间距；右边距留给选中卡片后面让位右移的卡片（GameCardSwitchAnimator.SelectedExtraWidth - 8）  -->
-                        <ItemsControl x:Name="ItemsControl_GameBizDisplays"
-                                      Margin="-8,-8,10,-8"
-                                      ItemsSource="{x:Bind GameBizDisplays}"
-                                      SizeChanged="ItemsControl_GameBizDisplays_SizeChanged">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <cwc:WrapPanel HorizontalSpacing="0" VerticalSpacing="0" />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate x:DataType="local:GameBizDisplay">
-                                    <!--  命中容器：四周各留半个间距，指针走到两张卡片间距的正中就切到相邻卡片；让位平移由 GameCardSwitchAnimator 逐帧赋值  -->
-                                    <Border x:Name="Border_GameBizDisplayHitArea"
-                                            Padding="8"
-                                            Background="Transparent"
-                                            Loaded="Border_GameBizDisplayHitArea_Loaded"
-                                            PointerEntered="Border_GameBizDisplayHitArea_PointerEntered"
-                                            Unloaded="Border_GameBizDisplayHitArea_Unloaded">
-                                        <Border.RenderTransform>
+                    <!--  游戏展示和选择：卡片间距由命中容器的 Padding 组成，负边距抵消外圈半个间距；右边距留给选中卡片后面让位右移的卡片（GameCardSwitchAnimator.SelectedExtraWidth - 8）  -->
+                    <ItemsControl x:Name="ItemsControl_GameBizDisplays"
+                                  Margin="-8,-8,10,-8"
+                                  ItemsSource="{x:Bind GameBizDisplays}"
+                                  SizeChanged="ItemsControl_GameBizDisplays_SizeChanged">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <cwc:WrapPanel HorizontalSpacing="0" VerticalSpacing="0" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="local:GameBizDisplay">
+                                <!--  命中容器：四周各留半个间距，指针走到两张卡片间距的正中就切到相邻卡片；让位平移由 GameCardSwitchAnimator 逐帧赋值  -->
+                                <Border x:Name="Border_GameBizDisplayHitArea"
+                                        Padding="8"
+                                        Background="Transparent"
+                                        Loaded="Border_GameBizDisplayHitArea_Loaded"
+                                        PointerEntered="Border_GameBizDisplayHitArea_PointerEntered"
+                                        Unloaded="Border_GameBizDisplayHitArea_Unloaded">
+                                    <Border.RenderTransform>
+                                        <CompositeTransform />
+                                    </Border.RenderTransform>
+                                    <!--  尺寸与圆角须与 GameCardSwitchAnimator 的常量一致；以左上角为原点朝右下放大  -->
+                                    <Grid Name="Grid_GameBizDisplay"
+                                          Width="144"
+                                          Height="108"
+                                          Padding="0"
+                                          sh:PointerCursor.CursorShape="Hand"
+                                          Background="#40000000"
+                                          CornerRadius="8"
+                                          PointerEntered="Grid_GameBizDisplay_PointerEntered"
+                                          RenderTransformOrigin="0,0"
+                                          Tapped="Grid_GameBizDisplay_Tapped">
+                                        <Grid.RenderTransform>
                                             <CompositeTransform />
-                                        </Border.RenderTransform>
-                                        <!--  尺寸与圆角须与 GameCardSwitchAnimator 的常量一致；以左上角为原点朝右下放大  -->
-                                        <Grid Name="Grid_GameBizDisplay"
-                                              Width="144"
-                                              Height="108"
-                                              Padding="0"
-                                              sh:PointerCursor.CursorShape="Hand"
-                                              Background="#40000000"
-                                              CornerRadius="8"
-                                              PointerEntered="Grid_GameBizDisplay_PointerEntered"
-                                              RenderTransformOrigin="0,0"
-                                              Tapped="Grid_GameBizDisplay_Tapped">
-                                            <Grid.RenderTransform>
-                                                <CompositeTransform />
-                                            </Grid.RenderTransform>
-                                            <!--  背景图  -->
-                                            <sc:CachedImage HorizontalAlignment="Center"
-                                                            VerticalAlignment="Center"
-                                                            CornerRadius="8"
-                                                            Source="{x:Bind GameInfo.Display.Thumbnail.Url}"
-                                                            Stretch="UniformToFill"
-                                                            Style="{StaticResource NoAnimationImageExStyle}" />
-                                            <!--  Logo：与背景图同为 16:9 画布，同样裁掉两侧，Logo 保持原大小  -->
-                                            <sc:CachedImage Name="Grid_GameBizDisplay_Logo"
-                                                            HorizontalAlignment="Center"
-                                                            VerticalAlignment="Center"
-                                                            Background="#60000000"
-                                                            Source="{x:Bind GameInfo.Display.Logo.Url}"
-                                                            Stretch="UniformToFill"
-                                                            Style="{StaticResource NoAnimationImageExStyle}" />
-                                            <!--  未选中时压暗  -->
-                                            <Border Name="Border_GameBizDisplay_Dim"
-                                                    Background="Black"
-                                                    IsHitTestVisible="False"
-                                                    Opacity="0" />
-                                            <!--  鼠标移入时 Icon & 选择服务器  -->
-                                            <Grid Name="Grid_GameBizDisplay_IconAndName"
-                                                  Background="#D0000000"
-                                                  Opacity="0">
-                                                <StackPanel HorizontalAlignment="Center"
-                                                            VerticalAlignment="Center"
-                                                            Spacing="6">
-                                                    <sc:CachedImage Width="40"
-                                                                    Height="40"
-                                                                    HorizontalAlignment="Center"
-                                                                    CornerRadius="8"
-                                                                    Source="{x:Bind GameInfo.Display.Icon.Url}"
-                                                                    Style="{StaticResource NoAnimationImageExStyle}" />
-                                                    <TextBlock MaxWidth="128"
-                                                               HorizontalAlignment="Center"
-                                                               FontSize="13"
-                                                               IsTextScaleFactorEnabled="False"
-                                                               Text="{x:Bind lang:Lang.SelectGamePage_SelectGameServer}"
-                                                               TextAlignment="Center"
-                                                               TextWrapping="Wrap"
-                                                               Visibility="{x:Bind IsReservation, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
-                                                    <!--  预约中的游戏没有区服可选，点击打开详情页  -->
-                                                    <TextBlock MaxWidth="128"
-                                                               HorizontalAlignment="Center"
-                                                               FontSize="13"
-                                                               IsTextScaleFactorEnabled="False"
-                                                               Text="{x:Bind lang:Lang.GameSelector_ViewDetails}"
-                                                               TextAlignment="Center"
-                                                               TextWrapping="Wrap"
-                                                               Visibility="{x:Bind IsReservation}" />
-                                                </StackPanel>
-                                            </Grid>
-                                            <!--  预约标识：叠在压暗与悬停遮罩之上，未选中时也保持醒目  -->
-                                            <Border Padding="6,1,6,2"
-                                                    HorizontalAlignment="Left"
-                                                    VerticalAlignment="Top"
-                                                    Background="{ThemeResource SystemFillColorCautionBrush}"
-                                                    CornerRadius="8,0,8,0"
-                                                    IsHitTestVisible="False"
-                                                    Visibility="{x:Bind IsReservation}">
-                                                <TextBlock FontSize="12"
-                                                           Foreground="{ThemeResource SystemFillColorCautionBackgroundBrush}"
+                                        </Grid.RenderTransform>
+                                        <!--  背景图  -->
+                                        <sc:CachedImage HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        CornerRadius="8"
+                                                        Source="{x:Bind GameInfo.Display.Thumbnail.Url}"
+                                                        Stretch="UniformToFill"
+                                                        Style="{StaticResource NoAnimationImageExStyle}" />
+                                        <!--  Logo：与背景图同为 16:9 画布，同样裁掉两侧，Logo 保持原大小  -->
+                                        <sc:CachedImage Name="Grid_GameBizDisplay_Logo"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        Background="#60000000"
+                                                        Source="{x:Bind GameInfo.Display.Logo.Url}"
+                                                        Stretch="UniformToFill"
+                                                        Style="{StaticResource NoAnimationImageExStyle}" />
+                                        <!--  未选中时压暗  -->
+                                        <Border Name="Border_GameBizDisplay_Dim"
+                                                Background="Black"
+                                                IsHitTestVisible="False"
+                                                Opacity="0" />
+                                        <!--  鼠标移入时 Icon & 选择服务器  -->
+                                        <Grid Name="Grid_GameBizDisplay_IconAndName"
+                                              Background="#D0000000"
+                                              Opacity="0">
+                                            <StackPanel HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        Spacing="6">
+                                                <sc:CachedImage Width="40"
+                                                                Height="40"
+                                                                HorizontalAlignment="Center"
+                                                                CornerRadius="8"
+                                                                Source="{x:Bind GameInfo.Display.Icon.Url}"
+                                                                Style="{StaticResource NoAnimationImageExStyle}" />
+                                                <TextBlock MaxWidth="128"
+                                                           HorizontalAlignment="Center"
+                                                           FontSize="13"
                                                            IsTextScaleFactorEnabled="False"
-                                                           Text="{x:Bind lang:Lang.GameSelector_PreRegister}" />
-                                            </Border>
-                                            <!--  选中描边（参照上游 Starward 用虚线画出）：沿卡片内缩 1px 的圆角矩形，从右边中点起顺时针，虚线参数由 GameCardSwitchAnimator 逐帧设置  -->
-                                            <Path Name="Path_GameBizDisplay_Border"
-                                                  Data="M 143,54 L 143,100 A 7,7 0 0 1 136,107 L 8,107 A 7,7 0 0 1 1,100 L 1,8 A 7,7 0 0 1 8,1 L 136,1 A 7,7 0 0 1 143,8 Z"
-                                                  IsHitTestVisible="False"
-                                                  Opacity="0"
-                                                  Stroke="{ThemeResource SystemFillColorCautionBrush}"
-                                                  StrokeThickness="2" />
-                                            <!--  动画  -->
-                                            <Grid.Resources>
-                                                <Storyboard x:Key="PointerInStoryboard">
-                                                    <DoubleAnimation Storyboard.TargetName="Grid_GameBizDisplay_Logo"
-                                                                     Storyboard.TargetProperty="Opacity"
-                                                                     To="0"
-                                                                     Duration="0:0:0.167" />
-                                                    <DoubleAnimation Storyboard.TargetName="Grid_GameBizDisplay_IconAndName"
-                                                                     Storyboard.TargetProperty="Opacity"
-                                                                     To="1"
-                                                                     Duration="0:0:0.167" />
-                                                </Storyboard>
-                                                <Storyboard x:Key="PointerOutStoryboard">
-                                                    <DoubleAnimation Storyboard.TargetName="Grid_GameBizDisplay_Logo"
-                                                                     Storyboard.TargetProperty="Opacity"
-                                                                     To="1"
-                                                                     Duration="0:0:0.167" />
-                                                    <DoubleAnimation Storyboard.TargetName="Grid_GameBizDisplay_IconAndName"
-                                                                     Storyboard.TargetProperty="Opacity"
-                                                                     To="0"
-                                                                     Duration="0:0:0.167" />
-                                                </Storyboard>
-                                            </Grid.Resources>
-                                            <!--  动画触发  -->
-                                            <mxi:Interaction.Behaviors>
-                                                <mxi:EventTriggerBehavior EventName="PointerEntered">
-                                                    <mxi:ControlStoryboardAction Storyboard="{StaticResource PointerInStoryboard}" />
-                                                </mxi:EventTriggerBehavior>
-                                                <mxi:EventTriggerBehavior EventName="PointerExited">
-                                                    <mxi:ControlStoryboardAction Storyboard="{StaticResource PointerOutStoryboard}" />
-                                                </mxi:EventTriggerBehavior>
-                                            </mxi:Interaction.Behaviors>
-                                            <!--  服务器列表  -->
-                                            <FlyoutBase.AttachedFlyout>
-                                                <Flyout>
-                                                    <ItemsControl ItemsSource="{x:Bind Servers}">
-                                                        <ItemsControl.ItemTemplate>
-                                                            <DataTemplate x:DataType="local:GameBizIcon">
-                                                                <Button x:Name="Button_GameServer"
-                                                                        Padding="4"
-                                                                        HorizontalAlignment="Stretch"
-                                                                        HorizontalContentAlignment="Stretch"
-                                                                        Click="Button_GameServer_Click"
-                                                                        Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
-                                                                    <Grid ColumnSpacing="12">
-                                                                        <Grid.ColumnDefinitions>
-                                                                            <ColumnDefinition Width="Auto" />
-                                                                            <ColumnDefinition />
-                                                                            <ColumnDefinition Width="Auto" />
-                                                                        </Grid.ColumnDefinitions>
-                                                                        <!--  服务器图标  -->
-                                                                        <Border Width="24"
-                                                                                Height="24"
-                                                                                CornerRadius="4">
-                                                                            <Image Source="{x:Bind ServerIcon}" />
-                                                                        </Border>
-                                                                        <!--  服务器名称  -->
-                                                                        <TextBlock Grid.Column="1"
-                                                                                   HorizontalAlignment="Left"
-                                                                                   VerticalAlignment="Center"
-                                                                                   Text="{x:Bind ServerName}" />
-                                                                        <!--  固定  -->
-                                                                        <Button Name="Button_PinGameBiz"
-                                                                                Grid.Column="2"
-                                                                                Width="28"
-                                                                                Height="28"
-                                                                                Padding="0"
-                                                                                HorizontalAlignment="Right"
-                                                                                Click="Button_PinGameBiz_Click"
-                                                                                Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
-                                                                            <Grid>
-                                                                                <FontIcon FontSize="16"
-                                                                                          Glyph="&#xE718;"
-                                                                                          IsTextScaleFactorEnabled="False" />
-                                                                                <FontIcon FontSize="16"
-                                                                                          Glyph="&#xE841;"
-                                                                                          IsTextScaleFactorEnabled="False"
-                                                                                          Visibility="{x:Bind IsPinned}" />
-                                                                            </Grid>
-                                                                        </Button>
-                                                                    </Grid>
-                                                                </Button>
-                                                            </DataTemplate>
-                                                        </ItemsControl.ItemTemplate>
-                                                    </ItemsControl>
-                                                </Flyout>
-                                            </FlyoutBase.AttachedFlyout>
+                                                           Text="{x:Bind lang:Lang.SelectGamePage_SelectGameServer}"
+                                                           TextAlignment="Center"
+                                                           TextWrapping="Wrap"
+                                                           Visibility="{x:Bind IsReservation, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
+                                                <!--  预约中的游戏没有区服可选，点击打开详情页  -->
+                                                <TextBlock MaxWidth="128"
+                                                           HorizontalAlignment="Center"
+                                                           FontSize="13"
+                                                           IsTextScaleFactorEnabled="False"
+                                                           Text="{x:Bind lang:Lang.GameSelector_ViewDetails}"
+                                                           TextAlignment="Center"
+                                                           TextWrapping="Wrap"
+                                                           Visibility="{x:Bind IsReservation}" />
+                                            </StackPanel>
                                         </Grid>
-                                    </Border>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                                        <!--  预约标识：叠在压暗与悬停遮罩之上，未选中时也保持醒目  -->
+                                        <Border Padding="6,1,6,2"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Top"
+                                                Background="{ThemeResource SystemFillColorCautionBrush}"
+                                                CornerRadius="8,0,8,0"
+                                                IsHitTestVisible="False"
+                                                Visibility="{x:Bind IsReservation}">
+                                            <TextBlock FontSize="12"
+                                                       Foreground="{ThemeResource SystemFillColorCautionBackgroundBrush}"
+                                                       IsTextScaleFactorEnabled="False"
+                                                       Text="{x:Bind lang:Lang.GameSelector_PreRegister}" />
+                                        </Border>
+                                        <!--  选中描边（参照上游 Starward 用虚线画出）：沿卡片内缩 1px 的圆角矩形，从右边中点起顺时针，虚线参数由 GameCardSwitchAnimator 逐帧设置  -->
+                                        <Path Name="Path_GameBizDisplay_Border"
+                                              Data="M 143,54 L 143,100 A 7,7 0 0 1 136,107 L 8,107 A 7,7 0 0 1 1,100 L 1,8 A 7,7 0 0 1 8,1 L 136,1 A 7,7 0 0 1 143,8 Z"
+                                              IsHitTestVisible="False"
+                                              Opacity="0"
+                                              Stroke="{ThemeResource SystemFillColorCautionBrush}"
+                                              StrokeThickness="2" />
+                                        <!--  动画  -->
+                                        <Grid.Resources>
+                                            <Storyboard x:Key="PointerInStoryboard">
+                                                <DoubleAnimation Storyboard.TargetName="Grid_GameBizDisplay_Logo"
+                                                                 Storyboard.TargetProperty="Opacity"
+                                                                 To="0"
+                                                                 Duration="0:0:0.167" />
+                                                <DoubleAnimation Storyboard.TargetName="Grid_GameBizDisplay_IconAndName"
+                                                                 Storyboard.TargetProperty="Opacity"
+                                                                 To="1"
+                                                                 Duration="0:0:0.167" />
+                                            </Storyboard>
+                                            <Storyboard x:Key="PointerOutStoryboard">
+                                                <DoubleAnimation Storyboard.TargetName="Grid_GameBizDisplay_Logo"
+                                                                 Storyboard.TargetProperty="Opacity"
+                                                                 To="1"
+                                                                 Duration="0:0:0.167" />
+                                                <DoubleAnimation Storyboard.TargetName="Grid_GameBizDisplay_IconAndName"
+                                                                 Storyboard.TargetProperty="Opacity"
+                                                                 To="0"
+                                                                 Duration="0:0:0.167" />
+                                            </Storyboard>
+                                        </Grid.Resources>
+                                        <!--  动画触发  -->
+                                        <mxi:Interaction.Behaviors>
+                                            <mxi:EventTriggerBehavior EventName="PointerEntered">
+                                                <mxi:ControlStoryboardAction Storyboard="{StaticResource PointerInStoryboard}" />
+                                            </mxi:EventTriggerBehavior>
+                                            <mxi:EventTriggerBehavior EventName="PointerExited">
+                                                <mxi:ControlStoryboardAction Storyboard="{StaticResource PointerOutStoryboard}" />
+                                            </mxi:EventTriggerBehavior>
+                                        </mxi:Interaction.Behaviors>
+                                        <!--  服务器列表  -->
+                                        <FlyoutBase.AttachedFlyout>
+                                            <Flyout>
+                                                <ItemsControl ItemsSource="{x:Bind Servers}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate x:DataType="local:GameBizIcon">
+                                                            <Button x:Name="Button_GameServer"
+                                                                    Padding="4"
+                                                                    HorizontalAlignment="Stretch"
+                                                                    HorizontalContentAlignment="Stretch"
+                                                                    Click="Button_GameServer_Click"
+                                                                    Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
+                                                                <Grid ColumnSpacing="12">
+                                                                    <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition Width="Auto" />
+                                                                        <ColumnDefinition />
+                                                                        <ColumnDefinition Width="Auto" />
+                                                                    </Grid.ColumnDefinitions>
+                                                                    <!--  服务器图标  -->
+                                                                    <Border Width="24"
+                                                                            Height="24"
+                                                                            CornerRadius="4">
+                                                                        <Image Source="{x:Bind ServerIcon}" />
+                                                                    </Border>
+                                                                    <!--  服务器名称  -->
+                                                                    <TextBlock Grid.Column="1"
+                                                                               HorizontalAlignment="Left"
+                                                                               VerticalAlignment="Center"
+                                                                               Text="{x:Bind ServerName}" />
+                                                                    <!--  固定  -->
+                                                                    <Button Name="Button_PinGameBiz"
+                                                                            Grid.Column="2"
+                                                                            Width="28"
+                                                                            Height="28"
+                                                                            Padding="0"
+                                                                            HorizontalAlignment="Right"
+                                                                            Click="Button_PinGameBiz_Click"
+                                                                            Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
+                                                                        <Grid>
+                                                                            <FontIcon FontSize="16"
+                                                                                      Glyph="&#xE718;"
+                                                                                      IsTextScaleFactorEnabled="False" />
+                                                                            <FontIcon FontSize="16"
+                                                                                      Glyph="&#xE841;"
+                                                                                      IsTextScaleFactorEnabled="False"
+                                                                                      Visibility="{x:Bind IsPinned}" />
+                                                                        </Grid>
+                                                                    </Button>
+                                                                </Grid>
+                                                            </Button>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </Flyout>
+                                        </FlyoutBase.AttachedFlyout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
 
+                    <!--  已安装的游戏：默认收起为迷你汇总（总占用 + 每个区服的图标与大小），点标题行展开为详细列表；面板打开时后台统计；点在空白处不收起面板。
+                         最大宽度随展开状态在代码里设（迷你汇总比详细列表窄）；展开 / 收起动画与行间悬停高亮见 InstalledGamesPanelMotion  -->
+                    <Border x:Name="Border_InstalledGames"
+                            Grid.Row="1"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            Padding="0,4,0,4"
+                            Background="{ThemeResource CustomAcrylicBrush}"
+                            CornerRadius="8"
+                            Tapped="Border_InstalledGames_Tapped"
+                            Visibility="{x:Bind HasInstalledGames}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
 
-                    </StackPanel>
-                </ScrollViewer>
+                            <!--  标题行：点击展开 / 收起；展开时右侧有刷新按钮  -->
+                            <Grid Padding="4,0,4,0" ColumnSpacing="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="Button_ToggleInstalledGames"
+                                        Height="36"
+                                        Padding="10,0,10,0"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Stretch"
+                                        AutomationProperties.Name="{x:Bind lang:Lang.GameSelector_InstalledGames}"
+                                        Click="Button_ToggleInstalledGames_Click"
+                                        CornerRadius="6"
+                                        Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
+                                    <Grid ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <FontIcon VerticalAlignment="Center"
+                                                  FontSize="14"
+                                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                  Glyph="&#xE7FC;"
+                                                  IsTextScaleFactorEnabled="False" />
+                                        <TextBlock Grid.Column="1"
+                                                   VerticalAlignment="Center"
+                                                   FontWeight="SemiBold"
+                                                   Text="{x:Bind lang:Lang.GameSelector_InstalledGames}" />
+                                        <Border Grid.Column="2"
+                                                MinWidth="20"
+                                                MinHeight="20"
+                                                Padding="6,0,6,0"
+                                                VerticalAlignment="Center"
+                                                Background="{ThemeResource ControlStrongFillColorDisabledBrush}"
+                                                CornerRadius="10">
+                                            <!--  Tight：行框只取基线到大写字母高度，数字没有下伸部分，默认行框会让数字偏下约 1 px  -->
+                                            <TextBlock HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="11"
+                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                       IsTextScaleFactorEnabled="False"
+                                                       Text="{x:Bind InstalledGamesCountText}"
+                                                       TextLineBounds="Tight" />
+                                        </Border>
+                                        <TextBlock Grid.Column="3"
+                                                   Margin="4,0,0,0"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="12"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                   Text="{x:Bind InstalledGamesSummary}"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <!--  第一次统计完成前  -->
+                                        <StackPanel Grid.Column="3"
+                                                    Margin="4,0,0,0"
+                                                    Orientation="Horizontal"
+                                                    Spacing="8"
+                                                    Visibility="{x:Bind InstalledGamesCalculating}">
+                                            <ProgressRing Width="14"
+                                                          Height="14"
+                                                          IsActive="{x:Bind InstalledGamesCalculating}" />
+                                            <TextBlock VerticalAlignment="Center"
+                                                       FontSize="12"
+                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                       Text="{x:Bind lang:Lang.GameSelector_Calculating}" />
+                                        </StackPanel>
+                                        <!--  展开时转 180°；外层在展开 / 收起动画里跟着面板右边移动（箭头自己用 Rotation，不能再挂合成层位移）  -->
+                                        <Border x:Name="Border_InstalledGamesChevron"
+                                                Grid.Column="4"
+                                                VerticalAlignment="Center">
+                                            <FontIcon x:Name="FontIcon_InstalledGamesChevron"
+                                                      CenterPoint="6,6,0"
+                                                      FontSize="12"
+                                                      Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                      Glyph="&#xE70D;"
+                                                      IsTextScaleFactorEnabled="False">
+                                                <FontIcon.RotationTransition>
+                                                    <ScalarTransition />
+                                                </FontIcon.RotationTransition>
+                                            </FontIcon>
+                                        </Border>
+                                    </Grid>
+                                </Button>
+                                <Button x:Name="Button_RefreshInstalledGames"
+                                        Grid.Column="1"
+                                        Width="36"
+                                        Height="36"
+                                        Padding="0"
+                                        AutomationProperties.Name="{x:Bind lang:Lang.Common_Refresh}"
+                                        Command="{x:Bind RefreshInstalledGamesCommand}"
+                                        CornerRadius="6"
+                                        Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
+                                        Visibility="{x:Bind InstalledGamesExpanded}"
+                                        sc:InstantTooltip.Placement="Top"
+                                        sc:InstantTooltip.Text="{x:Bind lang:Lang.Common_Refresh}">
+                                    <Grid>
+                                        <FontIcon FontSize="14"
+                                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                  Glyph="&#xE72C;"
+                                                  IsTextScaleFactorEnabled="False"
+                                                  Visibility="{x:Bind RefreshInstalledGamesCommand.IsRunning, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
+                                        <ProgressRing Width="14"
+                                                      Height="14"
+                                                      IsActive="{x:Bind RefreshInstalledGamesCommand.IsRunning}"
+                                                      Visibility="{x:Bind RefreshInstalledGamesCommand.IsRunning}" />
+                                    </Grid>
+                                </Button>
+                            </Grid>
+
+                            <!--  迷你汇总：每个区服一枚小标签（图标 + 大小，共用文件的带链接图标），区服多时换行；点击切换到该区服  -->
+                            <ItemsControl x:Name="ItemsControl_InstalledGameChips"
+                                          Grid.Row="1"
+                                          Margin="14,2,14,8"
+                                          IsTabStop="False"
+                                          ItemsSource="{x:Bind InstalledGames}"
+                                          Visibility="{x:Bind InstalledGamesExpanded, Converter={StaticResource BoolToVisibilityReversedConverter}}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <cwc:WrapPanel HorizontalSpacing="6" VerticalSpacing="6" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="local:InstalledGameItem">
+                                        <!--  底色在外层：按钮自己的悬停底色叠在上面才看得出  -->
+                                        <Border Background="{ThemeResource SubtleFillColorSecondaryBrush}" CornerRadius="6">
+                                            <Button x:Name="Button_InstalledGameChip"
+                                                    Height="28"
+                                                    Padding="4,0,8,0"
+                                                    AutomationProperties.Name="{x:Bind DisplayName}"
+                                                    Click="Button_InstalledGame_Click"
+                                                    CornerRadius="6"
+                                                    Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
+                                                    sc:InstantTooltip.Placement="Top"
+                                                    sc:InstantTooltip.Text="{x:Bind DisplayName}">
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <Grid Width="20"
+                                                          Height="20"
+                                                          VerticalAlignment="Center"
+                                                          CornerRadius="4">
+                                                        <sc:CachedImage Width="20"
+                                                                        Height="20"
+                                                                        Source="{x:Bind Icon.GameIcon, FallbackValue={x:Null}}"
+                                                                        Style="{StaticResource NoAnimationImageExStyle}" />
+                                                        <sc:CachedImage Width="10"
+                                                                        Height="10"
+                                                                        HorizontalAlignment="Right"
+                                                                        VerticalAlignment="Bottom"
+                                                                        Source="{x:Bind Icon.ServerIcon, FallbackValue={x:Null}}"
+                                                                        Style="{StaticResource NoAnimationImageExStyle}" />
+                                                    </Grid>
+                                                    <TextBlock VerticalAlignment="Center"
+                                                               FontSize="12"
+                                                               Text="{x:Bind SizeText}" />
+                                                    <FontIcon VerticalAlignment="Center"
+                                                              FontSize="11"
+                                                              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                              Glyph="&#xE71B;"
+                                                              IsTextScaleFactorEnabled="False"
+                                                              Visibility="{x:Bind IsNotLinked, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
+                                                </StackPanel>
+                                            </Button>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!--  详细列表：每个区服两行（名称与安装位置、版本与安装时间、大小与共用、硬链接）；点击整行切换到该区服，右侧按钮打开安装目录。
+                                 模板里的文字一律绑行数据（InstalledGameItem.UpdateTexts 生成）：静态 lang:Lang.xxx 只在生成行时取一次，切换语言后不变  -->
+                            <!--  只在列表里滚动，标题行固定在上面；面板高度由所在行限制（到窗口底部为止）。横向滚动必须禁用，否则按无限宽测量，名称与路径不会截断  -->
+                            <ScrollViewer x:Name="ScrollViewer_InstalledGameRows"
+                                          Grid.Row="2"
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          HorizontalScrollMode="Disabled"
+                                          PointerExited="ScrollViewer_InstalledGameRows_PointerExited"
+                                          VerticalScrollBarVisibility="Auto"
+                                          ViewChanged="ScrollViewer_InstalledGameRows_ViewChanged"
+                                          Visibility="{x:Bind InstalledGamesExpanded}">
+                                <!--  透明底：行与行之间的缝也算在列表里，指针在缝上不会被当成离开列表  -->
+                                <Grid x:Name="Grid_InstalledGameRowsHost" Background="Transparent">
+                                    <!--  悬停高亮：所有行共用一块，在行的下层，指针在行间移动时滑过去；左右边距与行一致  -->
+                                    <Border x:Name="Border_InstalledGameHover"
+                                            Margin="4,0,4,0"
+                                            VerticalAlignment="Top"
+                                            Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                            CornerRadius="6"
+                                            IsHitTestVisible="False" />
+                                    <ItemsControl x:Name="ItemsControl_InstalledGameRows"
+                                                  Margin="0,0,0,2"
+                                                  IsTabStop="False"
+                                                  ItemsSource="{x:Bind InstalledGames}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="local:InstalledGameItem">
+                                                <StackPanel>
+                                                    <Border Height="1"
+                                                            Margin="16,0,16,0"
+                                                            Background="{ThemeResource DividerStrokeColorDefaultBrush}"
+                                                            Visibility="{x:Bind ShowDivider}" />
+                                                    <!--  整行命中区：指针进入就把悬停高亮移过来（透明底，两个按钮之间的缝也算）  -->
+                                                    <Grid x:Name="Grid_InstalledGameRow"
+                                                          Margin="4,1,4,1"
+                                                          Background="Transparent"
+                                                          ColumnSpacing="2"
+                                                          PointerEntered="Grid_InstalledGameRow_PointerEntered">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="36" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Button x:Name="Button_InstalledGame"
+                                                                Padding="8,6,8,6"
+                                                                HorizontalAlignment="Stretch"
+                                                                HorizontalContentAlignment="Stretch"
+                                                                AutomationProperties.Name="{x:Bind DisplayName}"
+                                                                Click="Button_InstalledGame_Click"
+                                                                CornerRadius="6"
+                                                                Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
+                                                            <!--  悬停底色由共用的高亮代替，按下底色照旧  -->
+                                                            <Button.Resources>
+                                                                <SolidColorBrush x:Key="DateTimePickerFlyoutButtonBackgroundPointerOver" Color="Transparent" />
+                                                            </Button.Resources>
+                                                            <Grid ColumnSpacing="12">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="32" />
+                                                                    <ColumnDefinition Width="*" />
+                                                                    <ColumnDefinition Width="72" />
+                                                                    <ColumnDefinition Width="96" />
+                                                                    <ColumnDefinition Width="104" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <!--  游戏图标 + 右下角区服图标  -->
+                                                                <Grid Width="32"
+                                                                      Height="32"
+                                                                      VerticalAlignment="Center"
+                                                                      CornerRadius="6">
+                                                                    <sc:CachedImage Width="32"
+                                                                                    Height="32"
+                                                                                    Source="{x:Bind Icon.GameIcon, FallbackValue={x:Null}}"
+                                                                                    Style="{StaticResource NoAnimationImageExStyle}" />
+                                                                    <sc:CachedImage Width="16"
+                                                                                    Height="16"
+                                                                                    HorizontalAlignment="Right"
+                                                                                    VerticalAlignment="Bottom"
+                                                                                    Source="{x:Bind Icon.ServerIcon, FallbackValue={x:Null}}"
+                                                                                    Style="{StaticResource NoAnimationImageExStyle}" />
+                                                                </Grid>
+                                                                <!--  游戏名 + 区服名，下面是安装位置；可移动存储设备未连接时换成提示  -->
+                                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                                    <TextBlock TextTrimming="CharacterEllipsis">
+                                                                        <Run Text="{x:Bind Icon.GameName}" />
+                                                                        <Run FontSize="12"
+                                                                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                             Text="{x:Bind Icon.ServerName}" />
+                                                                    </TextBlock>
+                                                                    <!--  提示挂在外层：同一元素同时 x:Bind Text 与 InstantTooltip.Text，生成代码会重名（CS0102）  -->
+                                                                    <Border HorizontalAlignment="Left"
+                                                                            Background="Transparent"
+                                                                            Visibility="{x:Bind IsStorageAvailable}"
+                                                                            sc:InstantTooltip.Placement="Top"
+                                                                            sc:InstantTooltip.Text="{x:Bind InstallPath}">
+                                                                        <TextBlock FontSize="12"
+                                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                   Text="{x:Bind InstallPath}"
+                                                                                   TextTrimming="CharacterEllipsis" />
+                                                                    </Border>
+                                                                    <TextBlock FontSize="12"
+                                                                               Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                                                               Text="{x:Bind StorageRemovedText}"
+                                                                               TextTrimming="CharacterEllipsis"
+                                                                               Visibility="{x:Bind StorageRemoved}" />
+                                                                </StackPanel>
+                                                                <!--  本地版本，下面是安装时间（安装目录的创建时间）  -->
+                                                                <Border Grid.Column="2"
+                                                                        HorizontalAlignment="Left"
+                                                                        VerticalAlignment="Center"
+                                                                        Background="Transparent"
+                                                                        sc:InstantTooltip.Placement="Top"
+                                                                        sc:InstantTooltip.Text="{x:Bind VersionAndTimeTooltip}">
+                                                                    <StackPanel>
+                                                                        <TextBlock FontSize="13"
+                                                                                   Text="{x:Bind VersionText}"
+                                                                                   TextTrimming="CharacterEllipsis" />
+                                                                        <TextBlock FontSize="12"
+                                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                   Text="{x:Bind InstallTimeText}" />
+                                                                    </StackPanel>
+                                                                </Border>
+                                                                <!--  占用空间，与其他区服共用文件时附共用的部分  -->
+                                                                <StackPanel Grid.Column="3" VerticalAlignment="Center">
+                                                                    <TextBlock FontSize="13" Text="{x:Bind SizeText}" />
+                                                                    <TextBlock FontSize="12"
+                                                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                               Text="{x:Bind SharedSizeText}"
+                                                                               TextTrimming="CharacterEllipsis"
+                                                                               Visibility="{x:Bind SharedSizeText, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                                                                </StackPanel>
+                                                                <!--  硬链接：本体 / 硬链接 / 同一文件夹，下方是共用文件的区服  -->
+                                                                <StackPanel Grid.Column="4"
+                                                                            VerticalAlignment="Center"
+                                                                            Spacing="2">
+                                                                    <TextBlock FontSize="13"
+                                                                               Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                                                               Text="-"
+                                                                               Visibility="{x:Bind IsNotLinked}" />
+                                                                    <Border Padding="6,0,6,1"
+                                                                            HorizontalAlignment="Left"
+                                                                            Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                                                            CornerRadius="4"
+                                                                            Visibility="{x:Bind IsLinkSource}">
+                                                                        <TextBlock FontSize="12"
+                                                                                   Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                                                                                   Text="{x:Bind LinkRoleText}" />
+                                                                    </Border>
+                                                                    <!--  底色同磁盘类型标签：SubtleFillColorTertiary 在半透明面板上几乎看不出来  -->
+                                                                    <Border Padding="6,0,6,1"
+                                                                            HorizontalAlignment="Left"
+                                                                            Background="{ThemeResource ControlStrongFillColorDisabledBrush}"
+                                                                            CornerRadius="4"
+                                                                            Visibility="{x:Bind IsHardLink}">
+                                                                        <TextBlock FontSize="12"
+                                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                   Text="{x:Bind LinkRoleText}" />
+                                                                    </Border>
+                                                                    <Border Padding="6,0,6,1"
+                                                                            HorizontalAlignment="Left"
+                                                                            Background="{ThemeResource SystemFillColorCautionBackgroundBrush}"
+                                                                            CornerRadius="4"
+                                                                            Visibility="{x:Bind IsSameFolder}">
+                                                                        <TextBlock FontSize="12"
+                                                                                   Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                                                                   Text="{x:Bind LinkRoleText}" />
+                                                                    </Border>
+                                                                    <StackPanel Orientation="Horizontal"
+                                                                                Spacing="4"
+                                                                                Visibility="{x:Bind PartnerText, Converter={StaticResource ObjectToVisibilityConverter}}">
+                                                                        <FontIcon VerticalAlignment="Center"
+                                                                                  FontSize="11"
+                                                                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                  Glyph="&#xE71B;"
+                                                                                  IsTextScaleFactorEnabled="False" />
+                                                                        <TextBlock MaxWidth="88"
+                                                                                   FontSize="12"
+                                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                   Text="{x:Bind PartnerText}"
+                                                                                   TextTrimming="CharacterEllipsis" />
+                                                                    </StackPanel>
+                                                                </StackPanel>
+                                                            </Grid>
+                                                        </Button>
+                                                        <!--  打开安装目录  -->
+                                                        <Button Grid.Column="1"
+                                                                Width="36"
+                                                                Height="36"
+                                                                Padding="0"
+                                                                VerticalAlignment="Center"
+                                                                AutomationProperties.Name="{x:Bind OpenFolderText}"
+                                                                Click="Button_OpenInstalledGameFolder_Click"
+                                                                CornerRadius="6"
+                                                                IsEnabled="{x:Bind IsStorageAvailable}"
+                                                                Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
+                                                                sc:InstantTooltip.Placement="Top"
+                                                                sc:InstantTooltip.Text="{x:Bind OpenFolderText}">
+                                                            <FontIcon FontSize="14"
+                                                                      Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                      Glyph="&#xE838;"
+                                                                      IsTextScaleFactorEnabled="False" />
+                                                        </Button>
+                                                    </Grid>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Grid>
+                            </ScrollViewer>
+
+                        </Grid>
+                    </Border>
+
+                </Grid>
 
                 <!--  预约游戏详情页：点击预约游戏的卡片后叠在卡片上方，返回后收起  -->
                 <local:GameReservationView x:Name="ReservationView"

@@ -4960,4 +4960,22 @@ ChatGPT может допускать ошибки. Проверьте важн�
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>Есть {0} + {1} из синтеза</value>
   </data>
+  <data name="GameSelector_InstalledGames" xml:space="preserve">
+    <value>Установленные игры</value>
+  </data>
+  <data name="GameSelector_ActualSize" xml:space="preserve">
+    <value>Занято {0}</value>
+  </data>
+  <data name="GameSelector_HardLinkSaved" xml:space="preserve">
+    <value>Сэкономлено жёсткими ссылками: {0}</value>
+  </data>
+  <data name="GameSelector_SharedSize" xml:space="preserve">
+    <value>Общие: {0}</value>
+  </data>
+  <data name="GameSelector_ColumnInstallTime" xml:space="preserve">
+    <value>Дата установки</value>
+  </data>
+  <data name="GameSelector_ColumnVersion" xml:space="preserve">
+    <value>Версия</value>
+  </data>
 </root>

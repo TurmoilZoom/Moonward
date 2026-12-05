@@ -4940,4 +4940,22 @@
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>보유 {0} + 합성 {1}</value>
   </data>
+  <data name="GameSelector_InstalledGames" xml:space="preserve">
+    <value>설치된 게임</value>
+  </data>
+  <data name="GameSelector_ActualSize" xml:space="preserve">
+    <value>실제 사용량 {0}</value>
+  </data>
+  <data name="GameSelector_HardLinkSaved" xml:space="preserve">
+    <value>하드링크로 {0} 절약</value>
+  </data>
+  <data name="GameSelector_SharedSize" xml:space="preserve">
+    <value>공유 {0}</value>
+  </data>
+  <data name="GameSelector_ColumnInstallTime" xml:space="preserve">
+    <value>설치 날짜</value>
+  </data>
+  <data name="GameSelector_ColumnVersion" xml:space="preserve">
+    <value>버전</value>
+  </data>
 </root>

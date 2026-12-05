@@ -4940,4 +4940,22 @@ You are welcome to submit exported data to:</value>
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>Tienes {0} + {1} sintetizados</value>
   </data>
+  <data name="GameSelector_InstalledGames" xml:space="preserve">
+    <value>Juegos instalados</value>
+  </data>
+  <data name="GameSelector_ActualSize" xml:space="preserve">
+    <value>{0} en disco</value>
+  </data>
+  <data name="GameSelector_HardLinkSaved" xml:space="preserve">
+    <value>{0} ahorrados con enlaces físicos</value>
+  </data>
+  <data name="GameSelector_SharedSize" xml:space="preserve">
+    <value>{0} compartidos</value>
+  </data>
+  <data name="GameSelector_ColumnInstallTime" xml:space="preserve">
+    <value>Instalado</value>
+  </data>
+  <data name="GameSelector_ColumnVersion" xml:space="preserve">
+    <value>Versión</value>
+  </data>
 </root>

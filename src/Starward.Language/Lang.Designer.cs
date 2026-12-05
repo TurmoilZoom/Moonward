@@ -14491,5 +14491,59 @@ namespace Starward.Language {
                 return ResourceManager.GetString("ZZZCultivatePage_OwnedSynthFormat", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   查找类似 Installed Games 的本地化字符串。
+        /// </summary>
+        public static string GameSelector_InstalledGames {
+            get {
+                return ResourceManager.GetString("GameSelector_InstalledGames", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} on disk 的本地化字符串。
+        /// </summary>
+        public static string GameSelector_ActualSize {
+            get {
+                return ResourceManager.GetString("GameSelector_ActualSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} saved by hard links 的本地化字符串。
+        /// </summary>
+        public static string GameSelector_HardLinkSaved {
+            get {
+                return ResourceManager.GetString("GameSelector_HardLinkSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} shared 的本地化字符串。
+        /// </summary>
+        public static string GameSelector_SharedSize {
+            get {
+                return ResourceManager.GetString("GameSelector_SharedSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Installed 的本地化字符串。
+        /// </summary>
+        public static string GameSelector_ColumnInstallTime {
+            get {
+                return ResourceManager.GetString("GameSelector_ColumnInstallTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Version 的本地化字符串。
+        /// </summary>
+        public static string GameSelector_ColumnVersion {
+            get {
+                return ResourceManager.GetString("GameSelector_ColumnVersion", resourceCulture);
+            }
+        }
     }
 }

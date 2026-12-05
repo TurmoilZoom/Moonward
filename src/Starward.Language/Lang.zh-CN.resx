@@ -5028,4 +5028,22 @@
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>持有 {0} + 合成 {1}</value>
   </data>
+  <data name="GameSelector_InstalledGames" xml:space="preserve">
+    <value>已安装的游戏</value>
+  </data>
+  <data name="GameSelector_ActualSize" xml:space="preserve">
+    <value>实际占用 {0}</value>
+  </data>
+  <data name="GameSelector_HardLinkSaved" xml:space="preserve">
+    <value>硬链接节省 {0}</value>
+  </data>
+  <data name="GameSelector_SharedSize" xml:space="preserve">
+    <value>共用 {0}</value>
+  </data>
+  <data name="GameSelector_ColumnInstallTime" xml:space="preserve">
+    <value>安装时间</value>
+  </data>
+  <data name="GameSelector_ColumnVersion" xml:space="preserve">
+    <value>版本</value>
+  </data>
 </root>

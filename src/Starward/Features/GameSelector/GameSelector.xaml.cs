@@ -24,6 +24,7 @@ using System.Linq;
 using System.Numerics;
 using System.Text;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using Windows.Foundation;
 
@@ -65,6 +66,21 @@ public sealed partial class GameSelector : UserControl
         WeakReferenceMessenger.Default.Register<MainWindowStateChangedMessage>(this, OnMainWindowStateChanged);
         WeakReferenceMessenger.Default.Register<MainWindowDragRectAdaptToGameIconMessage>(this, OnMainWindowStateChanged);
         WeakReferenceMessenger.Default.Register<SelectGameBizMessage>(this, OnSelectGameBiz);
+        WeakReferenceMessenger.Default.Register<GameInstallPathChangedMessage>(this, OnGameInstallPathChanged);
+        _installedGamesMotion = new InstalledGamesPanelMotion(Border_InstalledGames,
+                                                              ScrollViewer_InstalledGameRows,
+                                                              ItemsControl_InstalledGameChips,
+                                                              Border_InstalledGamesChevron,
+                                                              Button_RefreshInstalledGames,
+                                                              Border_InstalledGameHover,
+                                                              Grid_InstalledGameRowsHost,
+                                                              () => InstalledGamesExpanded,
+                                                              ApplyInstalledGamesLayout);
+        // 行内按钮可能把移动事件标记为已处理
+        ScrollViewer_InstalledGameRows.AddHandler(PointerMovedEvent, new Microsoft.UI.Xaml.Input.PointerEventHandler(ScrollViewer_InstalledGameRows_PointerMoved), true);
+        _installedGamesExpandedTarget = AppConfig.IsInstalledGamesSummaryExpanded;
+        ApplyInstalledGamesLayout(_installedGamesExpandedTarget);
+        FontIcon_InstalledGamesChevron.Rotation = _installedGamesExpandedTarget ? 180 : 0;
     }
 
 
@@ -169,6 +185,7 @@ public sealed partial class GameSelector : UserControl
     {
         this.XamlRoot.Changed -= XamlRoot_Changed;
         this.XamlRoot.Changed += XamlRoot_Changed;
+        _installedGamesMotion.OnRasterizationScaleChanged(this.XamlRoot.RasterizationScale);
         await Task.Delay(1000);
         await UpdateGameInfoAsync();
     }
@@ -179,6 +196,7 @@ public sealed partial class GameSelector : UserControl
     {
         // 窗口尺寸变化也会触发此事件，图标区的最大宽度需要跟着窗口走
         UpdateGameIconsAreaMaxWidth();
+        _installedGamesMotion.OnRasterizationScaleChanged(sender.RasterizationScale);
         if (ignoreDpiChanged)
         {
             return;
@@ -197,6 +215,7 @@ public sealed partial class GameSelector : UserControl
     private async void OnLanguageChanged(object? _, LanguageChangedMessage __)
     {
         this.Bindings.Update();
+        UpdateInstalledGamesTexts();
         await UpdateGameInfoAsync();
     }
 
@@ -716,6 +735,8 @@ public sealed partial class GameSelector : UserControl
         GameIconsAreaVisible = true;
         // 卡片刚变为可见时还没布局，选中态要按布局槽位计算让位，推到本轮布局之后
         DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, SelectCurrentGameCard);
+        // 已安装游戏的统计排在卡片之后，不拖慢面板打开（30 秒内同一组目录不重扫）
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => _ = UpdateInstalledGamesAsync(force: false));
     }
 
 
@@ -726,6 +747,7 @@ public sealed partial class GameSelector : UserControl
         Border_FullBackground.Visibility = Visibility.Collapsed;
         SetPanelActionsVisible(false);
         CloseReservationView();
+        StopInstalledGamesMotion();
         if (!IsPinned)
         {
             GameIconsAreaVisible = false;
@@ -744,6 +766,7 @@ public sealed partial class GameSelector : UserControl
             Border_FullBackground.Visibility = Visibility.Collapsed;
             SetPanelActionsVisible(false);
             CloseReservationView();
+            StopInstalledGamesMotion();
         }
         else
         {
@@ -1107,24 +1130,7 @@ public sealed partial class GameSelector : UserControl
         {
             if (sender is FrameworkElement fe && fe.DataContext is GameBizIcon server)
             {
-                // 已固定的区服用待选区里的那个实例，选中态才会显示在图标栏上
-                GameBizIcon icon = GameBizIcons.FirstOrDefault(x => x.GameId == server.GameId) ?? server;
-                if (!SelectIfCurrentGame(icon))
-                {
-                    if (CurrentGameBizIcon is not null)
-                    {
-                        CurrentGameBizIcon.IsSelected = false;
-                    }
-
-                    // 未固定的区服也要更新 CurrentGameBiz，否则之后点回原游戏会被当成「已是当前游戏」而忽略
-                    CurrentGameBizIcon = icon;
-                    CurrentGameBiz = icon.GameBiz;
-                    CurrentGameId = icon.GameId;
-                    icon.IsSelected = true;
-
-                    CurrentGameChanged?.Invoke(this, (server.GameId, false));
-                    AppConfig.CurrentGameBiz = server.GameBiz;
-                }
+                SwitchToServer(server);
 
                 // 关闭弹出的服务器选择菜单
                 if (VisualTreeHelper.GetOpenPopupsForXamlRoot(this.XamlRoot).FirstOrDefault() is Popup popup)
@@ -1136,6 +1142,34 @@ public sealed partial class GameSelector : UserControl
             }
         }
         catch { }
+    }
+
+
+    /// <summary>
+    /// 切换到指定区服（游戏卡片的区服菜单、已安装的游戏列表），不收起游戏选择面板
+    /// </summary>
+    /// <param name="server">要切换到的区服</param>
+    private void SwitchToServer(GameBizIcon server)
+    {
+        // 已固定的区服用待选区里的那个实例，选中态才会显示在图标栏上
+        GameBizIcon icon = GameBizIcons.FirstOrDefault(x => x.GameId == server.GameId) ?? server;
+        if (SelectIfCurrentGame(icon))
+        {
+            return;
+        }
+        if (CurrentGameBizIcon is not null)
+        {
+            CurrentGameBizIcon.IsSelected = false;
+        }
+
+        // 未固定的区服也要更新 CurrentGameBiz，否则之后点回原游戏会被当成「已是当前游戏」而忽略
+        CurrentGameBizIcon = icon;
+        CurrentGameBiz = icon.GameBiz;
+        CurrentGameId = icon.GameId;
+        icon.IsSelected = true;
+
+        CurrentGameChanged?.Invoke(this, (server.GameId, false));
+        AppConfig.CurrentGameBiz = server.GameBiz;
     }
 
 
@@ -1162,6 +1196,539 @@ public sealed partial class GameSelector : UserControl
         }
     }
 
+
+
+
+    #endregion
+
+
+
+
+
+    #region Installed Games 已安装的游戏
+
+
+
+    /// <summary>
+    /// 已安装的区服，按游戏卡片的顺序排列
+    /// </summary>
+    public ObservableCollection<InstalledGameItem> InstalledGames { get; } = new();
+
+
+    /// <summary>
+    /// 有已安装的区服时才在卡片下方显示汇总
+    /// </summary>
+    public bool HasInstalledGames { get; set => SetProperty(ref field, value); }
+
+
+    public string InstalledGamesCountText { get; set => SetProperty(ref field, value); } = "0";
+
+
+    /// <summary>
+    /// 汇总展开为详细列表；收起时是每个区服一枚小标签的迷你汇总
+    /// </summary>
+    public bool InstalledGamesExpanded { get; set => SetProperty(ref field, value); }
+
+
+    /// <summary>
+    /// 实际占用与硬链接节省的空间，第一次统计完成前为 <see langword="null"/>
+    /// </summary>
+    public string? InstalledGamesSummary { get; set => SetProperty(ref field, value); }
+
+
+    /// <summary>
+    /// 第一次统计还没完成，标题行显示「计算中」
+    /// </summary>
+    public bool InstalledGamesCalculating { get; set => SetProperty(ref field, value); }
+
+
+    private CancellationTokenSource? _installedGamesCancellationTokenSource;
+
+
+    /// <summary>
+    /// 上次统计的目录（拼接成一个字符串），与 <see cref="_installedGamesScanTimestamp"/> 一起避免短时间内重复统计
+    /// </summary>
+    private string? _installedGamesScanKey;
+
+    private long _installedGamesScanTimestamp;
+
+
+    /// <summary>
+    /// 上次统计的实际占用与硬链接节省的空间，切换语言时重新生成文字
+    /// </summary>
+    private (long Unique, long Saved)? _installedGamesTotal;
+
+
+    /// <summary>
+    /// 统计同一组目录的最短间隔：目录枚举本身很快（本机约 0.1 秒），只防止反复开关面板时连续统计
+    /// </summary>
+    private static readonly TimeSpan InstalledGamesRescanInterval = TimeSpan.FromSeconds(30);
+
+
+
+    /// <summary>
+    /// 迷你汇总的最大宽度，比详细列表窄：每行放 4 枚小标签
+    /// </summary>
+    private const double InstalledGamesCollapsedMaxWidth = 520;
+
+    /// <summary>
+    /// 详细列表的最大宽度
+    /// </summary>
+    private const double InstalledGamesExpandedMaxWidth = 680;
+
+
+    private readonly InstalledGamesPanelMotion _installedGamesMotion;
+
+
+    /// <summary>
+    /// 用户选择的展开状态。收起动画播完之前布局（<see cref="InstalledGamesExpanded"/>）仍是展开的，再次点击要按这个判断
+    /// </summary>
+    private bool _installedGamesExpandedTarget;
+
+
+
+    /// <summary>
+    /// 点击汇总的标题行：在迷你汇总与详细列表之间切换（带揭示动画），并记住选择
+    /// </summary>
+    private void Button_ToggleInstalledGames_Click(object sender, RoutedEventArgs e)
+    {
+        _installedGamesExpandedTarget = !_installedGamesExpandedTarget;
+        AppConfig.IsInstalledGamesSummaryExpanded = _installedGamesExpandedTarget;
+        FontIcon_InstalledGamesChevron.Rotation = _installedGamesExpandedTarget ? 180 : 0;
+        _installedGamesMotion.SetExpanded(_installedGamesExpandedTarget);
+    }
+
+
+
+    /// <summary>
+    /// 切换汇总的布局：显示迷你汇总或详细列表，最大宽度跟着变。须同步生效，展开 / 收起动画要立刻量新尺寸
+    /// </summary>
+    /// <param name="expanded">是否显示详细列表</param>
+    private void ApplyInstalledGamesLayout(bool expanded)
+    {
+        InstalledGamesExpanded = expanded;
+        Border_InstalledGames.MaxWidth = expanded ? InstalledGamesExpandedMaxWidth : InstalledGamesCollapsedMaxWidth;
+    }
+
+
+
+    /// <summary>
+    /// 游戏选择面板隐藏时：展开 / 收起动画直接落到终态，悬停高亮收起（隐藏后收不到指针离开）
+    /// </summary>
+    private void StopInstalledGamesMotion()
+    {
+        _installedGamesMotion.Complete();
+        _installedGamesMotion.HideHover(animate: false);
+    }
+
+
+
+    /// <summary>
+    /// 指针进入详细列表的一行：悬停高亮移过去
+    /// </summary>
+    /// <param name="sender">行的命中区</param>
+    /// <param name="e">事件参数（未使用）。</param>
+    private void Grid_InstalledGameRow_PointerEntered(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
+    {
+        if (sender is FrameworkElement row)
+        {
+            _installedGamesMotion.MoveHover(row);
+        }
+    }
+
+
+
+    /// <summary>
+    /// 记录指针在详细列表上的位置，滚动结束后据此找行
+    /// </summary>
+    /// <param name="sender">详细列表</param>
+    /// <param name="e">事件参数</param>
+    private void ScrollViewer_InstalledGameRows_PointerMoved(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
+    {
+        _installedGamesMotion.TrackPointer(e.GetCurrentPoint(null).Position);
+    }
+
+
+
+    /// <summary>
+    /// 指针离开详细列表：隐藏悬停高亮。子元素的离开也会冒泡上来，指针还在列表范围内时不算
+    /// </summary>
+    /// <param name="sender">详细列表</param>
+    /// <param name="e">事件参数</param>
+    private void ScrollViewer_InstalledGameRows_PointerExited(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
+    {
+        Point point = e.GetCurrentPoint(ScrollViewer_InstalledGameRows).Position;
+        if (point.X >= 0 && point.Y >= 0 && point.X < ScrollViewer_InstalledGameRows.ActualWidth && point.Y < ScrollViewer_InstalledGameRows.ActualHeight)
+        {
+            return;
+        }
+        _installedGamesMotion.ClearPointer();
+    }
+
+
+
+    /// <summary>
+    /// 详细列表滚动结束：指针下面可能换了一行，高亮跟过去
+    /// </summary>
+    /// <param name="sender">详细列表</param>
+    /// <param name="e">事件参数</param>
+    private void ScrollViewer_InstalledGameRows_ViewChanged(object? sender, ScrollViewerViewChangedEventArgs e)
+    {
+        if (!e.IsIntermediate)
+        {
+            _installedGamesMotion.RefreshHoverAfterScroll();
+        }
+    }
+
+
+
+    /// <summary>
+    /// 刷新按钮：立即重新统计
+    /// </summary>
+    [RelayCommand]
+    private async Task RefreshInstalledGamesAsync()
+    {
+        await UpdateInstalledGamesAsync(force: true);
+    }
+
+
+
+    /// <summary>
+    /// 安装目录被修改（定位、删除路径等）后，面板正显示时立即刷新，否则等下次打开面板
+    /// </summary>
+    /// <param name="_">消息发送方（未使用）。</param>
+    /// <param name="__">消息（未使用）。</param>
+    private void OnGameInstallPathChanged(object _, GameInstallPathChangedMessage __)
+    {
+        _installedGamesScanKey = null;
+        if (FullBackgroundVisible)
+        {
+            _ = UpdateInstalledGamesAsync(force: false);
+        }
+    }
+
+
+
+    /// <summary>
+    /// 更新已安装的游戏列表：先按设置列出已安装的区服，再在后台读取版本、安装时间，最后统计占用空间与硬链接。
+    /// 区服或目录没变时原地更新，不重建列表，重新打开面板时不闪烁。
+    /// </summary>
+    /// <param name="force">为 <see langword="false"/> 时，<see cref="InstalledGamesRescanInterval"/> 内统计过同一组目录就不再统计</param>
+    private async Task UpdateInstalledGamesAsync(bool force)
+    {
+        CancellationTokenSource? cts = null;
+        try
+        {
+            List<InstalledGameItem> found = CollectInstalledGames();
+            bool changed = !found.Select(x => (x.GameBiz, x.InstallPath, x.StorageRemoved))
+                                 .SequenceEqual(InstalledGames.Select(x => (x.GameBiz, x.InstallPath, x.StorageRemoved)));
+            if (changed)
+            {
+                // 行要重建，高亮停在旧位置没有意义
+                _installedGamesMotion.HideHover(animate: false);
+                InstalledGames.Clear();
+                for (int i = 0; i < found.Count; i++)
+                {
+                    found[i].ShowDivider = i > 0;
+                    InstalledGames.Add(found[i]);
+                }
+                InstalledGamesCountText = found.Count.ToString();
+                HasInstalledGames = found.Count > 0;
+                InstalledGamesSummary = null;
+                _installedGamesTotal = null;
+            }
+            List<InstalledGameItem> items = InstalledGames.ToList();
+            List<string> folders = items.Where(x => !x.StorageRemoved)
+                                        .Select(x => x.InstallPath)
+                                        .Distinct(StringComparer.OrdinalIgnoreCase)
+                                        .ToList();
+            string scanKey = string.Join('|', folders);
+            if (!force && !changed && scanKey == _installedGamesScanKey && Stopwatch.GetElapsedTime(_installedGamesScanTimestamp) < InstalledGamesRescanInterval)
+            {
+                return;
+            }
+
+            _installedGamesCancellationTokenSource?.Cancel();
+            cts = _installedGamesCancellationTokenSource = new CancellationTokenSource();
+            CancellationToken token = cts.Token;
+            if (items.Count == 0)
+            {
+                InstalledGamesCalculating = false;
+                _installedGamesScanKey = null;
+                return;
+            }
+            InstalledGamesCalculating = InstalledGamesSummary is null;
+
+            // 版本与安装时间很快，先显示；网络位置等可能卡住的读取都放到后台线程
+            var basics = await Task.Run(() => ReadInstalledGameBasicsAsync(items, token), token);
+            for (int i = 0; i < items.Count; i++)
+            {
+                items[i].LocalVersion = basics[i].Version;
+                items[i].CreationTime = basics[i].CreationTime;
+                items[i].UpdateTexts();
+            }
+
+            InstalledGameScanResult scan = await Task.Run(() => InstalledGameScanner.Scan(folders, token), token);
+            token.ThrowIfCancellationRequested();
+            ApplyInstalledGamesScan(items, folders, scan);
+            _installedGamesScanKey = scanKey;
+            _installedGamesScanTimestamp = Stopwatch.GetTimestamp();
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Update installed games");
+        }
+        finally
+        {
+            if (cts is not null && ReferenceEquals(cts, _installedGamesCancellationTokenSource))
+            {
+                InstalledGamesCalculating = false;
+            }
+        }
+    }
+
+
+
+    /// <summary>
+    /// 按设置列出已安装的区服（安装目录存在，或在未连接的可移动存储设备上），按游戏卡片的顺序、同一游戏按区服顺序排列。
+    /// </summary>
+    /// <returns>新建的列表项，只有图标、名称与安装目录</returns>
+    private List<InstalledGameItem> CollectInstalledGames()
+    {
+        Dictionary<string, int> gameOrder = new();
+        if (GameBizDisplays is { } displays)
+        {
+            for (int i = 0; i < displays.Count; i++)
+            {
+                if (displays[i].GameInfo?.GameBiz.Game is string game)
+                {
+                    gameOrder.TryAdd(game, i);
+                }
+            }
+        }
+        List<(int Order, int Index, InstalledGameItem Item)> list = new();
+        for (int i = 0; i < GameBiz.AllGameBizs.Count; i++)
+        {
+            GameBiz biz = GameBiz.AllGameBizs[i];
+            if (GameId.FromGameBiz(biz) is not GameId gameId)
+            {
+                continue;
+            }
+            string? path = GameLauncherService.GetGameInstallPath(gameId, out bool storageRemoved);
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                continue;
+            }
+            path = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
+            int order = gameOrder.TryGetValue(biz.Game, out int value) ? value : int.MaxValue;
+            list.Add((order, i, new InstalledGameItem(new GameBizIcon(biz), path, storageRemoved)));
+        }
+        return list.OrderBy(x => x.Order).ThenBy(x => x.Index).Select(x => x.Item).ToList();
+    }
+
+
+
+    /// <summary>
+    /// 读取各区服的本地版本与安装目录创建时间，可移动存储设备未连接的跳过。
+    /// </summary>
+    /// <param name="items">已安装的区服</param>
+    /// <param name="cancellationToken">取消读取</param>
+    /// <returns>与 <paramref name="items"/> 一一对应的版本与创建时间</returns>
+    private async Task<List<(Version? Version, DateTime? CreationTime)>> ReadInstalledGameBasicsAsync(List<InstalledGameItem> items, CancellationToken cancellationToken)
+    {
+        List<(Version?, DateTime?)> result = new();
+        foreach (InstalledGameItem item in items)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            Version? version = null;
+            DateTime? creationTime = null;
+            if (!item.StorageRemoved)
+            {
+                try
+                {
+                    version = await _gameLauncherService.GetLocalGameVersionAsync(item.GameBiz, item.InstallPath);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+                try
+                {
+                    creationTime = Directory.GetCreationTime(item.InstallPath);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            }
+            result.Add((version, creationTime));
+        }
+        return result;
+    }
+
+
+
+    /// <summary>
+    /// 把统计结果填到列表：每个区服的大小、共用部分、共用文件的区服与身份（本体 / 硬链接 / 同一文件夹），以及总占用。
+    /// </summary>
+    /// <param name="items">已安装的区服</param>
+    /// <param name="folders">统计过的目录，与 <paramref name="scan"/> 的数组一一对应</param>
+    /// <param name="scan">统计结果</param>
+    private void ApplyInstalledGamesScan(List<InstalledGameItem> items, List<string> folders, InstalledGameScanResult scan)
+    {
+        foreach (InstalledGameItem item in items)
+        {
+            int index = folders.FindIndex(x => string.Equals(x, item.InstallPath, StringComparison.OrdinalIgnoreCase));
+            if (item.StorageRemoved || index < 0)
+            {
+                item.UpdateTexts();
+                continue;
+            }
+            item.TotalBytes = scan.TotalBytes[index];
+            // 同一目录（或其中）的区服用的是同一批文件，不是硬链接
+            List<InstalledGameItem> sameFolder = items.Where(x => x != item && !x.StorageRemoved && IsSameOrNestedFolder(x.InstallPath, item.InstallPath)).ToList();
+            List<InstalledGameItem> linked = items.Where(x => x != item && !x.StorageRemoved && !sameFolder.Contains(x)
+                                                         && folders.FindIndex(f => string.Equals(f, x.InstallPath, StringComparison.OrdinalIgnoreCase)) is int other
+                                                         && other is >= 0 and < 64
+                                                         && (scan.PartnerMasks[index] & (1UL << other)) != 0)
+                                                  .ToList();
+            bool samePath = sameFolder.Any(x => string.Equals(x.InstallPath, item.InstallPath, StringComparison.OrdinalIgnoreCase));
+            item.SharedBytes = samePath ? scan.TotalBytes[index] : scan.SharedBytes[index];
+            item.Partners = sameFolder.Concat(linked).Select(x => x.Icon).ToList();
+            if (sameFolder.Count > 0)
+            {
+                item.LinkRole = InstalledGameLinkRole.SameFolder;
+            }
+            else if (linked.Count > 0)
+            {
+                // 与 GameInstallService.GetHardLinkSourceFolder 相同：没有来源记录，安装目录创建得最早的是本体
+                InstalledGameItem source = linked.Append(item).MinBy(x => x.CreationTime ?? DateTime.MaxValue)!;
+                item.LinkRole = source == item ? InstalledGameLinkRole.Source : InstalledGameLinkRole.HardLink;
+            }
+            else
+            {
+                item.LinkRole = InstalledGameLinkRole.None;
+            }
+            item.UpdateTexts();
+        }
+
+        long saved = Math.Max(0, scan.TotalBytes.Sum() - scan.UniqueBytes);
+        _installedGamesTotal = (scan.UniqueBytes, saved);
+        InstalledGamesSummary = GetInstalledGamesSummary(scan.UniqueBytes, saved);
+    }
+
+
+
+    /// <summary>
+    /// 两个目录相同，或其中一个位于另一个之中
+    /// </summary>
+    /// <param name="a">完整路径</param>
+    /// <param name="b">完整路径</param>
+    /// <returns>相同或嵌套时为 <see langword="true"/></returns>
+    private static bool IsSameOrNestedFolder(string a, string b)
+    {
+        static bool IsUnder(string child, string parent)
+        {
+            return child.StartsWith(parent, StringComparison.OrdinalIgnoreCase)
+                && (child.Length == parent.Length || child[parent.Length] == Path.DirectorySeparatorChar);
+        }
+        return IsUnder(a, b) || IsUnder(b, a);
+    }
+
+
+
+    /// <summary>
+    /// 标题行的总占用文字：「实际占用 xx GB · 硬链接节省 xx GB」，没有节省时只有前半句
+    /// </summary>
+    /// <param name="unique">实际占用的字节数</param>
+    /// <param name="saved">硬链接节省的字节数</param>
+    /// <returns>显示文字</returns>
+    private static string GetInstalledGamesSummary(long unique, long saved)
+    {
+        string text = string.Format(Lang.GameSelector_ActualSize, InstalledGameItem.FormatSize(unique));
+        if (saved > 0)
+        {
+            text += " · " + string.Format(Lang.GameSelector_HardLinkSaved, InstalledGameItem.FormatSize(saved));
+        }
+        return text;
+    }
+
+
+
+    /// <summary>
+    /// 切换语言后按新语言重新生成已安装列表的文字（游戏名、区服名、标签、大小等）
+    /// </summary>
+    private void UpdateInstalledGamesTexts()
+    {
+        try
+        {
+            // 共用文件的区服引用的是其他行的图标，先全部更新名称再生成文字
+            foreach (InstalledGameItem item in InstalledGames)
+            {
+                item.Icon.UpdateInfo();
+            }
+            foreach (InstalledGameItem item in InstalledGames)
+            {
+                item.UpdateTexts();
+            }
+            if (_installedGamesTotal is (long unique, long saved))
+            {
+                InstalledGamesSummary = GetInstalledGamesSummary(unique, saved);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Update installed games texts");
+        }
+    }
+
+
+
+    /// <summary>
+    /// 点击已安装列表的一行：切换到该区服并收起游戏选择面板
+    /// </summary>
+    /// <param name="sender">整行按钮</param>
+    /// <param name="e">事件参数（未使用）。</param>
+    private void Button_InstalledGame_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: InstalledGameItem item })
+        {
+            SwitchToServer(item.Icon);
+            HideFullBackground();
+            _isGameBizDisplayPressed = false;
+        }
+    }
+
+
+
+    /// <summary>
+    /// 打开区服的安装目录
+    /// </summary>
+    /// <param name="sender">行尾的文件夹按钮</param>
+    /// <param name="e">事件参数（未使用）。</param>
+    private async void Button_OpenInstalledGameFolder_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (sender is FrameworkElement { DataContext: InstalledGameItem item } && Directory.Exists(item.InstallPath))
+            {
+                await Windows.System.Launcher.LaunchFolderPathAsync(item.InstallPath);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Open installed game folder");
+        }
+    }
+
+
+
+    /// <summary>
+    /// 点在已安装列表的空白处时不收起游戏选择面板（否则会冒泡到 <see cref="Border_FullBackground_Tapped"/>）
+    /// </summary>
+    /// <param name="sender">列表外框</param>
+    /// <param name="e">事件参数</param>
+    private void Border_InstalledGames_Tapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
+    {
+        e.Handled = true;
+    }
 
 
 
@@ -1234,6 +1801,10 @@ public sealed partial class GameSelector : UserControl
             if (!IsPinned)
             {
                 Pin();
+            }
+            if (FullBackgroundVisible)
+            {
+                await UpdateInstalledGamesAsync(force: false);
             }
         }
         catch (Exception ex)

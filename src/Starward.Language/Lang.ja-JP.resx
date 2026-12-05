@@ -4939,4 +4939,22 @@
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>所持 {0} + 合成 {1}</value>
   </data>
+  <data name="GameSelector_InstalledGames" xml:space="preserve">
+    <value>インストール済みのゲーム</value>
+  </data>
+  <data name="GameSelector_ActualSize" xml:space="preserve">
+    <value>実使用量 {0}</value>
+  </data>
+  <data name="GameSelector_HardLinkSaved" xml:space="preserve">
+    <value>ハードリンクで {0} 節約</value>
+  </data>
+  <data name="GameSelector_SharedSize" xml:space="preserve">
+    <value>共有 {0}</value>
+  </data>
+  <data name="GameSelector_ColumnInstallTime" xml:space="preserve">
+    <value>インストール日</value>
+  </data>
+  <data name="GameSelector_ColumnVersion" xml:space="preserve">
+    <value>バージョン</value>
+  </data>
 </root>

@@ -4940,4 +4940,22 @@ You are welcome to submit exported data to:</value>
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>Có {0} + {1} hợp thành</value>
   </data>
+  <data name="GameSelector_InstalledGames" xml:space="preserve">
+    <value>Trò chơi đã cài đặt</value>
+  </data>
+  <data name="GameSelector_ActualSize" xml:space="preserve">
+    <value>Dung lượng thực {0}</value>
+  </data>
+  <data name="GameSelector_HardLinkSaved" xml:space="preserve">
+    <value>Tiết kiệm nhờ Liên Kết Cứng {0}</value>
+  </data>
+  <data name="GameSelector_SharedSize" xml:space="preserve">
+    <value>Dùng chung {0}</value>
+  </data>
+  <data name="GameSelector_ColumnInstallTime" xml:space="preserve">
+    <value>Ngày cài đặt</value>
+  </data>
+  <data name="GameSelector_ColumnVersion" xml:space="preserve">
+    <value>Phiên bản</value>
+  </data>
 </root>

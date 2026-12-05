@@ -4938,4 +4938,22 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>Vorhanden {0} + {1} hergestellt</value>
   </data>
+  <data name="GameSelector_InstalledGames" xml:space="preserve">
+    <value>Installierte Spiele</value>
+  </data>
+  <data name="GameSelector_ActualSize" xml:space="preserve">
+    <value>{0} belegt</value>
+  </data>
+  <data name="GameSelector_HardLinkSaved" xml:space="preserve">
+    <value>{0} durch Hardlinks gespart</value>
+  </data>
+  <data name="GameSelector_SharedSize" xml:space="preserve">
+    <value>{0} geteilt</value>
+  </data>
+  <data name="GameSelector_ColumnInstallTime" xml:space="preserve">
+    <value>Installiert am</value>
+  </data>
+  <data name="GameSelector_ColumnVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
 </root>

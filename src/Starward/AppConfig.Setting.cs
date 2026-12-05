@@ -420,6 +420,15 @@ public static partial class AppConfig
         set => SetValue(value);
     }
 
+    /// <summary>
+    /// 游戏选择面板卡片下方的已安装游戏汇总展开为详细列表（默认收起为迷你汇总）
+    /// </summary>
+    public static bool IsInstalledGamesSummaryExpanded
+    {
+        get => GetValue<bool>();
+        set => SetValue(value);
+    }
+
     public static string? DefaultGameInstallationPath
     {
         get => GetValue<string>();

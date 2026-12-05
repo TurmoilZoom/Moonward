@@ -4934,4 +4934,22 @@ You are welcome to submit exported data to:</value>
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>มี {0} + สังเคราะห์ {1}</value>
   </data>
+  <data name="GameSelector_InstalledGames" xml:space="preserve">
+    <value>เกมที่ติดตั้งแล้ว</value>
+  </data>
+  <data name="GameSelector_ActualSize" xml:space="preserve">
+    <value>ใช้พื้นที่จริง {0}</value>
+  </data>
+  <data name="GameSelector_HardLinkSaved" xml:space="preserve">
+    <value>ประหยัดด้วยฮาร์ดลิงก์ {0}</value>
+  </data>
+  <data name="GameSelector_SharedSize" xml:space="preserve">
+    <value>ใช้ร่วมกัน {0}</value>
+  </data>
+  <data name="GameSelector_ColumnInstallTime" xml:space="preserve">
+    <value>วันที่ติดตั้ง</value>
+  </data>
+  <data name="GameSelector_ColumnVersion" xml:space="preserve">
+    <value>เวอร์ชัน</value>
+  </data>
 </root>
