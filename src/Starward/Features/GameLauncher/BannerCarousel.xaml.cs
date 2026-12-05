@@ -64,7 +64,7 @@ public sealed partial class BannerCarousel : UserControl
     /// <summary>过渡终点下标（B 图）。</summary>
     private int _toIndex;
 
-    /// <summary>推拉位移符号（+1 新图从右滑入，-1 从左滑入），由 <see cref="ComputeDirection"/> 推算。</summary>
+    /// <summary>推拉位移符号（+1 新图从右滑入，-1 从左滑入）；翻页按钮/滚轮/自动轮播取用户意图，圆点跳转由 <see cref="ComputeDirection"/> 推算。</summary>
     private int _direction;
 
     /// <summary>过渡代数；每次启动 / 取消 / 完成递增，用于让旧的 <see cref="CompositionScopedBatch.Completed"/> 回调失效。</summary>
@@ -265,7 +265,8 @@ public sealed partial class BannerCarousel : UserControl
         }
 
         int toIndex = ((_currentIndex + delta) % count + count) % count;
-        BeginTransition(_currentIndex, toIndex);
+        // 方向直接取用户意图：仅靠下标推算时，两张图的 0↔1 既是普通步进又是首尾环绕，会把方向判反
+        BeginTransition(_currentIndex, toIndex, delta);
     }
 
 
@@ -274,7 +275,9 @@ public sealed partial class BannerCarousel : UserControl
     /// </summary>
     /// <param name="from">起点下标。</param>
     /// <param name="to">终点下标。</param>
-    private void BeginTransition(int from, int to)
+    /// <param name="direction">切页方向（+1 前进、-1 后退）。翻页按钮 / 滚轮 / 自动轮播传入用户意图；
+    /// 圆点跳转由 <see cref="ComputeDirection"/> 按圆点位置推算。</param>
+    private void BeginTransition(int from, int to, int direction)
     {
         int count = _imageElements.Count;
         if (count == 0 || from < 0 || from >= count || to < 0 || to >= count || from == to)
@@ -290,7 +293,7 @@ public sealed partial class BannerCarousel : UserControl
 
         _fromIndex = from;
         _toIndex = to;
-        _direction = ComputeDirection(from, to, count);
+        _direction = direction >= 0 ? 1 : -1;
         // 位移只在启动时取一次：两段合成动画的终点已提交给合成线程，过渡中改尺寸不会再重定目标
         float width = (float)GetPresenterWidth();
         _transitionActive = true;
@@ -344,7 +347,7 @@ public sealed partial class BannerCarousel : UserControl
             return;
         }
 
-        BeginTransition(_currentIndex, newIndex);
+        BeginTransition(_currentIndex, newIndex, ComputeDirection(_currentIndex, newIndex));
     }
 
 
@@ -430,7 +433,10 @@ public sealed partial class BannerCarousel : UserControl
     }
 
 
-    /// <summary>取消进行中的过渡并停掉合成动画（不更新 <see cref="_currentIndex"/>）。</summary>
+    /// <summary>
+    /// 取消进行中的过渡并停掉合成动画，收敛到起点单图（不更新 <see cref="_currentIndex"/>）。
+    /// 若让新旧两图继续叠在呈现区，视觉显示会与 <see cref="_currentIndex"/> 错位，重载后翻页方向会反。
+    /// </summary>
     private void CancelTransition()
     {
         if (!_transitionActive)
@@ -444,6 +450,9 @@ public sealed partial class BannerCarousel : UserControl
         {
             ResetTranslation(child);
         }
+        // 只保留起点图，与未更新的 _currentIndex 保持一致
+        PresenterGrid.Children.Clear();
+        PresenterGrid.Children.Add(_imageElements[_fromIndex]);
     }
 
 
@@ -612,18 +621,17 @@ public sealed partial class BannerCarousel : UserControl
 
 
     /// <summary>
-    /// 根据新旧下标推算切页方向（+1 新图从右滑入，-1 从左滑入）。
-    /// 首尾环绕时「最后→第一」视为前进，「第一→最后」视为后退，保证方向与自动轮播一致。
+    /// 按圆点位置推算切页方向（+1 新图从右滑入，-1 从左滑入），只用于圆点跳转：
+    /// 点当前页右侧的圆点从右滑入、左侧的从左滑入，与圆点在指示器里的位置一致。
+    /// 首尾环绕只出现在翻页按钮 / 滚轮 / 自动轮播，它们直接传入方向，不经过这里；
+    /// 若在此按环绕或最短路径推算，跳得远时方向会与所点圆点的位置相反。
     /// </summary>
     /// <param name="oldIndex">切换前的下标。</param>
     /// <param name="newIndex">切换后的下标。</param>
-    /// <param name="count">图片总数。</param>
     /// <returns>+1 或 -1，作为推拉位移的符号。</returns>
-    private static int ComputeDirection(int oldIndex, int newIndex, int count)
+    private static int ComputeDirection(int oldIndex, int newIndex)
     {
-        bool isBackward = (newIndex < oldIndex && !(newIndex == 0 && oldIndex == count - 1))
-                          || (newIndex == count - 1 && oldIndex == 0);
-        return isBackward ? -1 : 1;
+        return newIndex > oldIndex ? 1 : -1;
     }
 
 
