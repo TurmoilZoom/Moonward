@@ -368,6 +368,7 @@ internal partial class GameFeatureConfig
         ],
         SupportHardLink = true,
         SupportSignIn = true,
+        InGameNoticesWindow = true,
     };
 
 
@@ -380,6 +381,7 @@ internal partial class GameFeatureConfig
         ],
         SupportHardLink = true,
         SupportSignIn = true,
+        InGameNoticesWindow = true,
     };
 
 
