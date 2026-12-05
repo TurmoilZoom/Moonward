@@ -364,6 +364,7 @@ internal partial class GameFeatureConfig
         SupportedPages =
         [
             nameof(GameLauncherPage),
+            nameof(ScreenshotPage),
             nameof(GameRecordPage),
         ],
         SupportHardLink = true,
@@ -377,6 +378,7 @@ internal partial class GameFeatureConfig
         SupportedPages =
         [
             nameof(GameLauncherPage),
+            nameof(ScreenshotPage),
             nameof(GameRecordPage),
         ],
         SupportHardLink = true,

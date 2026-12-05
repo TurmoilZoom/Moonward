@@ -280,6 +280,8 @@ public sealed partial class ScreenshotPage : PageBase
                 GameBiz.hkrpg => @"StarRail_Data\ScreenShots",
                 GameBiz.bh3 => @"ScreenShot",
                 GameBiz.nap => @"ScreenShot",
+                // 星布谷地的游戏内相册叫 PhotoAlbum，不是其他游戏的 ScreenShot
+                GameBiz.hyg => "PhotoAlbum",
                 _ => null,
             };
             if (name is null || relativePath is null)

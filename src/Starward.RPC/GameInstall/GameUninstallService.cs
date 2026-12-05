@@ -99,7 +99,7 @@ internal class GameUninstallService
     /// 删除前把游戏截图备份到截图目录（同盘 NTFS 优先硬链接）
     /// </summary>
     /// <param name="request">卸载请求</param>
-    /// <param name="gameConfig">游戏配置，取截图目录；为 null 时在安装目录里找 Screenshot*</param>
+    /// <param name="gameConfig">游戏配置，取截图目录；为 null 时在安装目录里找 Screenshot* / PhotoAlbum*（星布谷地的相册）</param>
     /// <returns>本次新备份的截图数</returns>
     private int BackupScreenshot(UninstallGameRequest request, GameConfig? gameConfig)
     {
@@ -107,7 +107,9 @@ internal class GameUninstallService
         string sourceScreenshotFolder;
         if (gameConfig is null)
         {
-            string[] dirs = Directory.GetDirectories(request.InstallPath, "Screenshot*", SearchOption.AllDirectories);
+            string[] dirs = Directory.GetDirectories(request.InstallPath, "Screenshot*", SearchOption.AllDirectories)
+                .Concat(Directory.GetDirectories(request.InstallPath, "PhotoAlbum*", SearchOption.AllDirectories))
+                .ToArray();
             sourceScreenshotFolder = dirs.FirstOrDefault() ?? "";
         }
         else
