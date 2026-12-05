@@ -378,9 +378,33 @@ public sealed partial class GameLauncherPage : PageBase
             if (SetProperty(ref field, value))
             {
                 AppConfig.SetEnableDX12(CurrentGameBiz, value);
+                OnPropertyChanged(nameof(IsDriverUpgradeTipVisible));
             }
         }
     }
+
+
+    /// <summary>
+    /// 显卡驱动升级提醒（只取影响 DX12 的条目），驱动无需升级时为 <see langword="null"/>
+    /// </summary>
+    private GameDriverUpgradeAlert? _driverUpgradeAlert;
+
+
+    /// <summary>
+    /// 是否显示驱动升级提示：勾选了 DX12，且驱动落在服务端标记的问题版本区间内
+    /// </summary>
+    public bool IsDriverUpgradeTipVisible => EnableDX12 && _driverUpgradeAlert is not null;
+
+
+    /// <summary>
+    /// 驱动升级提示的说明文字（显卡名、当前版本、建议版本）
+    /// </summary>
+    public string? DriverUpgradeTip => _driverUpgradeAlert is { } alert
+        ? string.Format(Lang.GameLauncherPage_GraphicsDriverUpgradeTip,
+                        alert.GpuName,
+                        FormatDriverVersion(alert.GpuName, alert.CurrentDriverVersion),
+                        FormatDriverVersion(alert.GpuName, alert.TargetVersion))
+        : null;
 
 
     private async void CheckGameVersion()
@@ -452,6 +476,84 @@ public sealed partial class GameLauncherPage : PageBase
         {
             _logger.LogError(ex, "Check DX12 config");
         }
+        // 提示放在 DX12 选项里，选项不显示时不必查
+        if (IsDX12OptionAvailable)
+        {
+            await CheckDriverUpgradeAlertAsync();
+        }
+    }
+
+
+    /// <summary>
+    /// 查询显卡驱动是否需要升级，结果用于 DX12 选项旁的提示；失败时只记日志、不显示提示。
+    /// </summary>
+    private async Task CheckDriverUpgradeAlertAsync()
+    {
+        GameDriverUpgradeAlert? alert = null;
+        try
+        {
+            List<GameDriverUpgradeAlert> alerts = await _hoYoPlayService.GetDriverUpgradeAlertsAsync([CurrentGameId]);
+            // 这里只管 DX12：没有 dx_scope 视为不分图形 API
+            alert = alerts.FirstOrDefault(x => x.GameId == CurrentGameId
+                                               && (x.DXScope is not { Count: > 0 } || x.DXScope.Contains(DriverUpgradeDXScope.DRIVER_UPGRADE_DX_SCOPE_DX12)));
+            if (alert is not null)
+            {
+                _logger.LogInformation("Graphics driver upgrade suggested: {GpuName} {CurrentVersion} -> {TargetVersion}", alert.GpuName, alert.CurrentDriverVersion, alert.TargetVersion);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Check graphics driver upgrade alert");
+        }
+        _driverUpgradeAlert = alert;
+        InstantTooltip.SetActionCallback(Border_DriverUpgradeTip, alert is null ? null : OpenDriverDownloadPage);
+        OnPropertyChanged(nameof(DriverUpgradeTip));
+        OnPropertyChanged(nameof(IsDriverUpgradeTipVisible));
+    }
+
+
+    /// <summary>
+    /// 打开驱动升级提醒给出的驱动下载页（只接受 http/https 地址）。
+    /// </summary>
+    private async void OpenDriverDownloadPage()
+    {
+        try
+        {
+            if (Uri.TryCreate(_driverUpgradeAlert?.RedirectUrl, UriKind.Absolute, out Uri? uri) && uri.Scheme is "https" or "http")
+            {
+                await Windows.System.Launcher.LaunchUriAsync(uri);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Open graphics driver download page");
+        }
+    }
+
+
+    /// <summary>
+    /// 把 Windows 驱动版本转成显卡厂商常用的写法：NVIDIA 的 32.0.15.9186 显示为 591.86，其他厂商原样返回。
+    /// </summary>
+    /// <param name="gpuName">显卡名称，用来判断厂商</param>
+    /// <param name="driverVersion">Windows 驱动版本</param>
+    /// <returns>便于用户对照的版本号；无法识别时返回原值</returns>
+    private static string FormatDriverVersion(string? gpuName, string? driverVersion)
+    {
+        if (string.IsNullOrWhiteSpace(driverVersion))
+        {
+            return "";
+        }
+        if (gpuName?.Contains("NVIDIA", StringComparison.OrdinalIgnoreCase) is true)
+        {
+            string[] parts = driverVersion.Split('.');
+            if (parts.Length == 4 && parts[2].Length > 0 && parts[2].All(char.IsAsciiDigit) && int.TryParse(parts[3], out int build) && build is >= 0 and < 10000)
+            {
+                // NVIDIA 官网版本号 = 第三段末位 + 第四段（补足 4 位），例如 15.9186 → 59186 → 591.86
+                string digits = parts[2][^1..] + build.ToString("D4");
+                return $"{digits[..3]}.{digits[3..]}";
+            }
+        }
+        return driverVersion;
     }
 
 

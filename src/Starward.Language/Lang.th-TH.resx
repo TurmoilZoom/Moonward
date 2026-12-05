@@ -3302,6 +3302,15 @@ You are welcome to submit exported data to:</value>
   <data name="GameLauncherPage_DetailsGt" xml:space="preserve">
     <value>รายละเอียด &gt;</value>
   </data>
+  <data name="GameLauncherPage_UpdateGraphicsDriver" xml:space="preserve">
+    <value>อัปเดตไดรเวอร์</value>
+  </data>
+  <data name="GameLauncherPage_GraphicsDriverUpgradeTip" xml:space="preserve">
+    <value>ไดรเวอร์ของ {0} ({1}) เป็นเวอร์ชันเก่า อาจทำให้เกิดปัญหาเมื่อเล่นเกมด้วย DX12 แนะนำให้อัปเดตเป็นเวอร์ชัน {2} ขึ้นไป</value>
+  </data>
+  <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
+    <value>ดาวน์โหลดไดรเวอร์</value>
+  </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>รายละเอียดเอฟเฟกต์ DX12</value>
   </data>

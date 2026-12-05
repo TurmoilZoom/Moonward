@@ -3308,6 +3308,15 @@ You are welcome to submit exported data to:</value>
   <data name="GameLauncherPage_DetailsGt" xml:space="preserve">
     <value>Chi tiết &gt;</value>
   </data>
+  <data name="GameLauncherPage_UpdateGraphicsDriver" xml:space="preserve">
+    <value>Cập nhật trình điều khiển</value>
+  </data>
+  <data name="GameLauncherPage_GraphicsDriverUpgradeTip" xml:space="preserve">
+    <value>Trình điều khiển của {0} ({1}) đã cũ và có thể gây lỗi khi chạy trò chơi bằng DX12. Nên cập nhật lên {2} hoặc mới hơn.</value>
+  </data>
+  <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
+    <value>Tải trình điều khiển</value>
+  </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>Chi tiết hiệu ứng DX12</value>
   </data>

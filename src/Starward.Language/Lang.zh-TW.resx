@@ -3308,6 +3308,15 @@
   <data name="GameLauncherPage_DetailsGt" xml:space="preserve">
     <value>說明 &gt;</value>
   </data>
+  <data name="GameLauncherPage_UpdateGraphicsDriver" xml:space="preserve">
+    <value>更新驅動程式</value>
+  </data>
+  <data name="GameLauncherPage_GraphicsDriverUpgradeTip" xml:space="preserve">
+    <value>{0} 的驅動程式版本 {1} 較舊，使用 DX12 執行遊戲可能出現問題，建議更新至 {2} 或更新版本。</value>
+  </data>
+  <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
+    <value>下載驅動程式</value>
+  </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>DX12 效果說明</value>
   </data>

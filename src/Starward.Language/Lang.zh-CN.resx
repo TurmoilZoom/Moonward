@@ -3366,6 +3366,15 @@
   <data name="GameLauncherPage_DetailsGt" xml:space="preserve">
     <value>说明 &gt;</value>
   </data>
+  <data name="GameLauncherPage_UpdateGraphicsDriver" xml:space="preserve">
+    <value>更新驱动</value>
+  </data>
+  <data name="GameLauncherPage_GraphicsDriverUpgradeTip" xml:space="preserve">
+    <value>{0} 的驱动版本 {1} 较旧，使用 DX12 运行游戏可能出现问题，建议更新到 {2} 或更高版本。</value>
+  </data>
+  <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
+    <value>下载驱动</value>
+  </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>DX12 效果说明</value>
   </data>

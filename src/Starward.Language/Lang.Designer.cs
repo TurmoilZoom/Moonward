@@ -4572,11 +4572,29 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Download driver 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherPage_DownloadDriver {
+            get {
+                return ResourceManager.GetString("GameLauncherPage_DownloadDriver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Gallery 的本地化字符串。
         /// </summary>
         public static string GameLauncherPage_Gallery {
             get {
                 return ResourceManager.GetString("GameLauncherPage_Gallery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The driver of {0} ({1}) is outdated and may cause problems when running the game with DX12. Updating to {2} or later is recommended. 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherPage_GraphicsDriverUpgradeTip {
+            get {
+                return ResourceManager.GetString("GameLauncherPage_GraphicsDriverUpgradeTip", resourceCulture);
             }
         }
         
@@ -4685,6 +4703,15 @@ namespace Starward.Language {
         public static string GameLauncherPage_UnpinToolbar {
             get {
                 return ResourceManager.GetString("GameLauncherPage_UnpinToolbar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Update driver 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherPage_UpdateGraphicsDriver {
+            get {
+                return ResourceManager.GetString("GameLauncherPage_UpdateGraphicsDriver", resourceCulture);
             }
         }
         

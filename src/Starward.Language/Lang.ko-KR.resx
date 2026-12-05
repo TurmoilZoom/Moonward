@@ -3308,6 +3308,15 @@
   <data name="GameLauncherPage_DetailsGt" xml:space="preserve">
     <value>상세 &gt;</value>
   </data>
+  <data name="GameLauncherPage_UpdateGraphicsDriver" xml:space="preserve">
+    <value>드라이버 업데이트</value>
+  </data>
+  <data name="GameLauncherPage_GraphicsDriverUpgradeTip" xml:space="preserve">
+    <value>{0}의 드라이버 버전({1})이 오래되어 DX12로 게임을 실행할 때 문제가 발생할 수 있습니다. {2} 이상으로 업데이트하는 것을 권장합니다.</value>
+  </data>
+  <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
+    <value>드라이버 다운로드</value>
+  </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>DX12 효과 상세</value>
   </data>

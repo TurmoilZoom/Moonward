@@ -3366,6 +3366,15 @@ Repository:</value>
   <data name="GameLauncherPage_DetailsGt" xml:space="preserve">
     <value>Details &gt;</value>
   </data>
+  <data name="GameLauncherPage_UpdateGraphicsDriver" xml:space="preserve">
+    <value>Update driver</value>
+  </data>
+  <data name="GameLauncherPage_GraphicsDriverUpgradeTip" xml:space="preserve">
+    <value>The driver of {0} ({1}) is outdated and may cause problems when running the game with DX12. Updating to {2} or later is recommended.</value>
+  </data>
+  <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
+    <value>Download driver</value>
+  </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>DX12 Effect Details</value>
   </data>

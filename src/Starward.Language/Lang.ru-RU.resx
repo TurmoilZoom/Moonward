@@ -3328,6 +3328,15 @@ ChatGPT может допускать ошибки. Проверьте важн�
   <data name="GameLauncherPage_DetailsGt" xml:space="preserve">
     <value>Подробнее &gt;</value>
   </data>
+  <data name="GameLauncherPage_UpdateGraphicsDriver" xml:space="preserve">
+    <value>Обновить драйвер</value>
+  </data>
+  <data name="GameLauncherPage_GraphicsDriverUpgradeTip" xml:space="preserve">
+    <value>Драйвер {0} ({1}) устарел и может вызывать проблемы при запуске игры с DX12. Рекомендуется обновить его до версии {2} или новее.</value>
+  </data>
+  <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
+    <value>Скачать драйвер</value>
+  </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>Описание эффектов DX12</value>
   </data>

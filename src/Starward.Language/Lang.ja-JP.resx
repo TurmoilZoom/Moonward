@@ -3307,6 +3307,15 @@
   <data name="GameLauncherPage_DetailsGt" xml:space="preserve">
     <value>詳細 &gt;</value>
   </data>
+  <data name="GameLauncherPage_UpdateGraphicsDriver" xml:space="preserve">
+    <value>ドライバーを更新</value>
+  </data>
+  <data name="GameLauncherPage_GraphicsDriverUpgradeTip" xml:space="preserve">
+    <value>{0} のドライバー（{1}）は古いため、DX12 でゲームを実行すると問題が発生する可能性があります。{2} 以降への更新をおすすめします。</value>
+  </data>
+  <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
+    <value>ドライバーをダウンロード</value>
+  </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>DX12 効果の詳細</value>
   </data>

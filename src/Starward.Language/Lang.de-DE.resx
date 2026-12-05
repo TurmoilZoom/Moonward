@@ -3306,6 +3306,15 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="GameLauncherPage_DetailsGt" xml:space="preserve">
     <value>Details &amp;gt;</value>
   </data>
+  <data name="GameLauncherPage_UpdateGraphicsDriver" xml:space="preserve">
+    <value>Treiber aktualisieren</value>
+  </data>
+  <data name="GameLauncherPage_GraphicsDriverUpgradeTip" xml:space="preserve">
+    <value>Der Treiber von {0} ({1}) ist veraltet und kann beim Starten des Spiels mit DX12 Probleme verursachen. Ein Update auf {2} oder neuer wird empfohlen.</value>
+  </data>
+  <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
+    <value>Treiber herunterladen</value>
+  </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>DX12 Effektdetails</value>
   </data>

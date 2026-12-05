@@ -718,4 +718,30 @@ public class HoYoPlayClient
 
 
 
+    /// <summary>
+    /// 获取显卡驱动升级提醒。服务端按显卡型号与驱动版本判断，驱动落在有问题的版本区间时才返回条目（只接受 POST）。
+    /// </summary>
+    /// <param name="launcherId">启动器 ID</param>
+    /// <param name="language">语言，只用于拼接地址</param>
+    /// <param name="gameIds">要查询的游戏</param>
+    /// <param name="gpuInfos">本机显卡名称与驱动版本</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>需要提醒的条目；驱动无需升级时为空列表</returns>
+    /// <exception cref="miHoYoApiException">retcode 非 0</exception>
+    public async Task<List<GameDriverUpgradeAlert>> GetDriverUpgradeAlertsAsync(string launcherId, string language, IEnumerable<GameId> gameIds, IEnumerable<GPUInfo> gpuInfos, CancellationToken cancellationToken = default)
+    {
+        string url = BuildUrl("getDriverUpgradeAlerts", launcherId, language);
+        var request = new HttpRequestMessage(HttpMethod.Post, url);
+        request.Content = JsonContent.Create(new GetDriverUpgradeAlertsRequest
+        {
+            LauncherId = launcherId,
+            GameIds = gameIds.Select(x => x.Id).ToList(),
+            GPUInfo = gpuInfos.ToList(),
+        }, HoYoPlayJsonContext.Default.GetDriverUpgradeAlertsRequest);
+        GetDriverUpgradeAlertsResponse response = await CommonSendAsync<GetDriverUpgradeAlertsResponse>(request, cancellationToken);
+        return response.DriverUpgradeAlerts ?? [];
+    }
+
+
+
 }

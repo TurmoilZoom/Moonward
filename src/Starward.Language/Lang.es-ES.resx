@@ -3308,6 +3308,15 @@ You are welcome to submit exported data to:</value>
   <data name="GameLauncherPage_DetailsGt" xml:space="preserve">
     <value>Detalles &gt;</value>
   </data>
+  <data name="GameLauncherPage_UpdateGraphicsDriver" xml:space="preserve">
+    <value>Actualizar controlador</value>
+  </data>
+  <data name="GameLauncherPage_GraphicsDriverUpgradeTip" xml:space="preserve">
+    <value>El controlador de {0} ({1}) está desactualizado y puede causar problemas al ejecutar el juego con DX12. Se recomienda actualizar a {2} o posterior.</value>
+  </data>
+  <data name="GameLauncherPage_DownloadDriver" xml:space="preserve">
+    <value>Descargar controlador</value>
+  </data>
   <data name="DX12IntroDialog_DX12EffectDetails" xml:space="preserve">
     <value>Detalles de efectos DX12</value>
   </data>

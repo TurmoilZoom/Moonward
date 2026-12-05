@@ -742,6 +742,28 @@
                             <Run Text="{x:Bind lang:Lang.GameLauncherPage_DetailsGt}" />
                         </Hyperlink>
                     </TextBlock>
+                    <!--  显卡驱动升级提示：驱动落在服务端标记的问题区间时出现，点击查看说明并前往下载  -->
+                    <Border x:Name="Border_DriverUpgradeTip"
+                            VerticalAlignment="Center"
+                            sc:InstantTooltip.ActionText="{x:Bind lang:Lang.GameLauncherPage_DownloadDriver}"
+                            sc:InstantTooltip.Placement="Top"
+                            sc:InstantTooltip.Text="{x:Bind DriverUpgradeTip, Mode=OneWay}"
+                            sc:InstantTooltip.Trigger="Click"
+                            Background="Transparent"
+                            Visibility="{x:Bind IsDriverUpgradeTipVisible, Mode=OneWay}">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <FontIcon VerticalAlignment="Center"
+                                      FontSize="12"
+                                      Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                      Glyph="&#xE7BA;"
+                                      IsTextScaleFactorEnabled="False" />
+                            <TextBlock VerticalAlignment="Center"
+                                       FontSize="12"
+                                       Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                       IsTextScaleFactorEnabled="False"
+                                       Text="{x:Bind lang:Lang.GameLauncherPage_UpdateGraphicsDriver}" />
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
             </Border>
 

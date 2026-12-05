@@ -470,6 +470,33 @@ public class HoYoPlayService
     }
 
 
+
+    /// <summary>
+    /// 获取本机显卡驱动的升级提醒（按本机显卡名称与驱动版本查询，缓存 5 分钟）。
+    /// </summary>
+    /// <param name="gameIds">要查询的游戏，须属于同一个启动器</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>需要提醒的条目；驱动无需升级或取不到显卡信息时为空列表</returns>
+    /// <exception cref="miHoYoApiException">接口返回错误</exception>
+    public async Task<List<GameDriverUpgradeAlert>> GetDriverUpgradeAlertsAsync(IEnumerable<GameId> gameIds, CancellationToken cancellationToken = default)
+    {
+        string key = $"{nameof(GameDriverUpgradeAlert)}_{string.Join(',', gameIds.Select(x => x.Id))}";
+        if (!_memoryCache.TryGetValue(key, out List<GameDriverUpgradeAlert>? alerts))
+        {
+            var gpuInfos = GetGPUInfos();
+            if (gpuInfos.Count == 0)
+            {
+                return [];
+            }
+            string lang = CultureInfo.CurrentUICulture.Name;
+            var launcherId = LauncherId.FromGameId(gameIds.First())!;
+            alerts = await _client.GetDriverUpgradeAlertsAsync(launcherId, lang, gameIds, gpuInfos, cancellationToken);
+            _memoryCache.Set(key, alerts, TimeSpan.FromMinutes(5));
+        }
+        return alerts!;
+    }
+
+
     private static List<GPUInfo> GetGPUInfos()
     {
         var gpuInfos = new List<GPUInfo>();
