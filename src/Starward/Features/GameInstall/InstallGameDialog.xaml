@@ -345,15 +345,8 @@
                    Visibility="{x:Bind ErrorMessage, Converter={StaticResource ObjectToVisibilityConverter}}" />
 
 
-        <!--  安装选项：两个复选框紧挨着，不吃外层 12 的间距  -->
+        <!--  安装选项：硬链接复选框不吃外层 12 的间距  -->
         <StackPanel Margin="0,-4,0,0">
-
-            <!--  Auto Create Subfolder  -->
-            <CheckBox IsChecked="{x:Bind AutomaticallyCreateSubfolderForInstall, Mode=TwoWay}">
-                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           IsTextScaleFactorEnabled="False"
-                           Text="{x:Bind lang:Lang.InstallGameDialog_AutomaticallyCreateASubfolder}" />
-            </CheckBox>
 
             <!--
                 硬链接：始终显示，用户能看出本次安装是否硬链接。

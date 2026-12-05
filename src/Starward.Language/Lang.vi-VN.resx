@@ -2048,9 +2048,6 @@ Bạn có chấp nhận rủi ro và tiếp tục?</value>
   <data name="SettingPage_CannotConnectRPCService" xml:space="preserve">
     <value>Không thể kết nối dịch vụ RPC</value>
   </data>
-  <data name="InstallGameDialog_AutomaticallyCreateASubfolder" xml:space="preserve">
-    <value>Tự động tạo một thư mục con</value>
-  </data>
   <data name="InstallGameDialog_FullResources" xml:space="preserve">
     <value>Tài nguyên đầy đủ</value>
   </data>

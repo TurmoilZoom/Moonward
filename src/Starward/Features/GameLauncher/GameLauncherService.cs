@@ -145,7 +145,7 @@ internal partial class GameLauncherService
         {
             candidates.Add(lastPath);
         }
-        // 安装对话框默认勾选「自动创建子文件夹」，游戏装在安装父目录下以区服命名的子文件夹
+        // 安装对话框把游戏装在安装父目录下以区服命名的子文件夹（选中的目录本身以区服命名时，记下的父目录是它的上一级）
         string? defaultFolder = AppConfig.DefaultGameInstallationPath;
         if (!string.IsNullOrWhiteSpace(defaultFolder))
         {

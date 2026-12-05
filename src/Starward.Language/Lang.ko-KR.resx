@@ -2048,9 +2048,6 @@
   <data name="SettingPage_CannotConnectRPCService" xml:space="preserve">
     <value>RPC 서비스에 연결할 수 없음</value>
   </data>
-  <data name="InstallGameDialog_AutomaticallyCreateASubfolder" xml:space="preserve">
-    <value>하위폴더 자동생성</value>
-  </data>
   <data name="InstallGameDialog_FullResources" xml:space="preserve">
     <value>전체 리소스</value>
   </data>

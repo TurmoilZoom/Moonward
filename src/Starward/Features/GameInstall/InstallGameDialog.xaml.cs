@@ -253,7 +253,10 @@ public sealed partial class InstallGameDialog : ContentDialog
     private bool _gamePackageLoaded;
 
 
-    private string _selectPath;
+    /// <summary>
+    /// 安装成功后记作默认安装目录的父目录；没在对话框里选过目录时为 null
+    /// </summary>
+    private string? _selectPath;
 
 
     public string InstallationPath { get; set => SetProperty(ref field, value); }
@@ -314,25 +317,6 @@ public sealed partial class InstallGameDialog : ContentDialog
     public partial long AvailableSpaceBytes { get; set; }
 
     public string AvailableSpaceText => AvailableSpaceBytes == 0 ? "..." : $"{AvailableSpaceBytes / GB:F2} GB";
-
-
-    [ObservableProperty]
-    public partial bool AutomaticallyCreateSubfolderForInstall { get; set; } = AppConfig.AutomaticallyCreateSubfolderForInstall;
-    partial void OnAutomaticallyCreateSubfolderForInstallChanged(bool value)
-    {
-        AppConfig.AutomaticallyCreateSubfolderForInstall = value;
-        if (!string.IsNullOrWhiteSpace(_selectPath))
-        {
-            if (value)
-            {
-                SetInstallationPath(Path.Combine(_selectPath, CurrentGameId.GameBiz));
-            }
-            else
-            {
-                SetInstallationPath(_selectPath);
-            }
-        }
-    }
 
 
 
@@ -452,6 +436,9 @@ public sealed partial class InstallGameDialog : ContentDialog
 
 
 
+    /// <summary>
+    /// 选择安装目录：游戏装在所选目录下以区服命名的子文件夹；所选目录本身以区服命名时直接装进该目录
+    /// </summary>
     [RelayCommand]
     private async Task ChangeInstallationPathAsync()
     {
@@ -460,12 +447,20 @@ public sealed partial class InstallGameDialog : ContentDialog
             string? path = await FileDialogHelper.PickFolderAsync(this.XamlRoot);
             if (Directory.Exists(path))
             {
-                _selectPath = path;
-                if (AutomaticallyCreateSubfolderForInstall)
+                string folder = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
+                if (string.Equals(Path.GetFileName(folder), CurrentGameId.GameBiz, StringComparison.OrdinalIgnoreCase))
                 {
-                    path = Path.Combine(path, CurrentGameId.GameBiz);
+                    // 选的就是以区服命名的目录（多为没登记的旧安装）时直接装进去：再拼一层会整份重新下载，已有文件按 MD5 复用不上。
+                    // 记作默认安装目录的是它的上一级，之后其他游戏仍装在同级以区服命名的子文件夹里
+                    _selectPath = Path.GetDirectoryName(folder);
+                    SetInstallationPath(folder);
                 }
-                SetInstallationPath(path);
+                else
+                {
+                    _selectPath = path;
+                    // 在所选目录下创建以区服命名的子文件夹，展示给用户的是拼接后的完整路径
+                    SetInstallationPath(Path.Combine(path, CurrentGameId.GameBiz));
+                }
             }
         }
         catch (Exception ex)
@@ -533,7 +528,6 @@ public sealed partial class InstallGameDialog : ContentDialog
                 ("drive_format", DriveHelper.GetDriveFormat(InstallationPath)),
                 ("required_bytes", UnzipSpaceBytes),
                 ("available_bytes", AvailableSpaceBytes),
-                ("subfolder", AutomaticallyCreateSubfolderForInstall),
                 ("hard_link", HardLinkChecked));
             // 按对话框显示的为准：不可用时传 false，不让后台重新查找时又链接上
             GameInstallContext? task = await _gameInstallService.StartInstallAsync(CurrentGameId, InstallationPath, _audioLanguage, SelectedPackageType, HardLinkChecked);
@@ -544,7 +538,7 @@ public sealed partial class InstallGameDialog : ContentDialog
                 GameInstallService.RecordHardLinkChoice(CurrentGameId.GameBiz, InstallationPath, HardLinkAvailable ? HardLinkChecked : null);
                 GameLauncherService.ChangeGameInstallPath(CurrentGameId, InstallationPath);
                 WeakReferenceMessenger.Default.Send(new GameInstallTaskStartedMessage(task));
-                if (_selectPath is not null && InstallationPath.EndsWith(CurrentGameId.GameBiz))
+                if (_selectPath is not null)
                 {
                     AppConfig.DefaultGameInstallationPath = _selectPath;
                 }

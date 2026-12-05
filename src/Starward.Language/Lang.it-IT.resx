@@ -2048,9 +2048,6 @@ Accetti il rischio e desideri continuare?</value>
   <data name="SettingPage_CannotConnectRPCService" xml:space="preserve">
     <value>Impossibile connettersi al servizio RPC</value>
   </data>
-  <data name="InstallGameDialog_AutomaticallyCreateASubfolder" xml:space="preserve">
-    <value>Crea automaticamente una sottocartella</value>
-  </data>
   <data name="InstallGameDialog_FullResources" xml:space="preserve">
     <value>Risorse complete</value>
   </data>

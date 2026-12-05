@@ -2047,9 +2047,6 @@
   <data name="SettingPage_CannotConnectRPCService" xml:space="preserve">
     <value>RPC サービスに接続できません</value>
   </data>
-  <data name="InstallGameDialog_AutomaticallyCreateASubfolder" xml:space="preserve">
-    <value>サブフォルダーを自動的に作成</value>
-  </data>
   <data name="InstallGameDialog_FullResources" xml:space="preserve">
     <value>フルリソース</value>
   </data>

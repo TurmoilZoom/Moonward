@@ -2048,9 +2048,6 @@
   <data name="SettingPage_CannotConnectRPCService" xml:space="preserve">
     <value>無法連線 RPC 服務</value>
   </data>
-  <data name="InstallGameDialog_AutomaticallyCreateASubfolder" xml:space="preserve">
-    <value>自動建立子資料夾</value>
-  </data>
   <data name="InstallGameDialog_FullResources" xml:space="preserve">
     <value>完整資源</value>
   </data>

@@ -469,15 +469,6 @@ public static partial class AppConfig
     }
 
     /// <summary>
-    /// 安装游戏时自动创建子文件夹
-    /// </summary>
-    public static bool AutomaticallyCreateSubfolderForInstall
-    {
-        get => GetValue(true);
-        set => SetValue(value);
-    }
-
-    /// <summary>
     /// 崩坏3国际服多区服选项
     /// </summary>
     public static string? LastGameIdOfBH3Global

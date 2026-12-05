@@ -2049,9 +2049,6 @@
   <data name="SettingPage_CannotConnectRPCService" xml:space="preserve">
     <value>Не удаётся подключиться к службе RPC</value>
   </data>
-  <data name="InstallGameDialog_AutomaticallyCreateASubfolder" xml:space="preserve">
-    <value>Автоматически создать подпапку</value>
-  </data>
   <data name="InstallGameDialog_FullResources" xml:space="preserve">
     <value>Полные ресурсы</value>
   </data>

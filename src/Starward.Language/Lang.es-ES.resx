@@ -2048,9 +2048,6 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
   <data name="SettingPage_CannotConnectRPCService" xml:space="preserve">
     <value>No se puede conectar al servicio RPC</value>
   </data>
-  <data name="InstallGameDialog_AutomaticallyCreateASubfolder" xml:space="preserve">
-    <value>Crear automáticamente una subcarpeta</value>
-  </data>
   <data name="InstallGameDialog_FullResources" xml:space="preserve">
     <value>Recursos completos</value>
   </data>
