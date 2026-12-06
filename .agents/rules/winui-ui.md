@@ -62,7 +62,8 @@
 - Storyboard 默认 `FillBehavior=HoldEnd` 会锁住属性值：动画结束后直接赋值不生效，要先 `Stop()` 再归位。
 - 新建的 `ToggleSwitch` 初始为开时，会先露出「关」的外观（空心、浅色圆点），再用 83ms 渐变成「开」：系统模板 `On` 状态自己的 Storyboard 用 `ControlFasterAnimationDuration` 关键帧改透明度，套上模板时也会播。重建一批开关时看起来像闪烁。加载后取模板根上的 `ToggleStates` 组，对 `CurrentState.Storyboard` 调 `SkipToFill()`（`RightToolbarCustomizeRow`）。
 - `SplineDoubleKeyFrame.KeySpline` 写成 `x:String` 资源（`"x1,y1,x2,y2"`），不能用 `<KeySpline>` 对象资源，否则运行时 `XamlParseException`（`BannerCarousel.xaml`）。
-- `Grid` / `Panel` 设了 `CornerRadius` 会裁剪子元素；需要溢出圆角的效果放到不裁剪的外层宿主上。
+- `Grid` / `Panel` 设了 `CornerRadius` 会裁剪子元素；需要溢出圆角的效果放到不裁剪的外层宿主上。`Button` 设了 `CornerRadius` 同样把内容裁在按钮范围内：要用合成层位移移出按钮的子元素（如飞到别的行上方的图标），放在按钮外不裁剪的容器里、`IsHitTestVisible="False"` 叠在按钮内的占位上（`GameSelector` 已安装列表的行图标）。
+- 两组元素之间的共享元素过渡（同一项在两种布局里各有一份），不用 `ConnectedAnimationService`：它把元素画在顶层，不受父级裁剪（揭示裁剪、ScrollViewer），也不能从中途反向。自己做：切换前记下源元素的布局位置，切换后同步 `UpdateLayout()` 拿目标排好的位置（等下一轮会先渲染出一帧源已消失、目标还没就位的画面），给目标设 `Translation` + `Scale`（`CenterPoint` 置 0）再按同一曲线归零。目标所在的父元素如果整体从透明淡入，目标也会跟着透明，改为只淡入它以外的部分，用一个 `CompositionPropertySet` 加表达式驱动，不必每个元素各挂一条动画（`InstalledGamesPanelMotion.PrepareIconFlight`）。
 
 ### 命中测试与输入
 
