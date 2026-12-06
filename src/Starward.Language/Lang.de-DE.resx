@@ -5016,4 +5016,55 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="GameSelector_HardLinkFinished" xml:space="preserve">
     <value>Dateien werden jetzt mit {0} geteilt</value>
   </data>
+  <data name="HoyolabToolboxPage_ActivityCalendar" xml:space="preserve">
+    <value>Eventkalender</value>
+  </data>
+  <data name="ActivityCalendarPage_Banners" xml:space="preserve">
+    <value>Event-Banner</value>
+  </data>
+  <data name="ActivityCalendarPage_Events" xml:space="preserve">
+    <value>Events</value>
+  </data>
+  <data name="ActivityCalendarPage_Challenges" xml:space="preserve">
+    <value>Herausforderungen</value>
+  </data>
+  <data name="ActivityCalendarPage_EndsIn" xml:space="preserve">
+    <value>Noch {0}</value>
+  </data>
+  <data name="ActivityCalendarPage_StartsIn" xml:space="preserve">
+    <value>Beginnt in {0}</value>
+  </data>
+  <data name="ActivityCalendarPage_LongTerm" xml:space="preserve">
+    <value>Dauerhaft</value>
+  </data>
+  <data name="ActivityCalendarPage_InProgress" xml:space="preserve">
+    <value>Läuft</value>
+  </data>
+  <data name="ActivityCalendarPage_NotStarted" xml:space="preserve">
+    <value>Noch nicht gestartet</value>
+  </data>
+  <data name="ActivityCalendarPage_Completed" xml:space="preserve">
+    <value>Abgeschlossen</value>
+  </data>
+  <data name="ActivityCalendarPage_RemainingTimes" xml:space="preserve">
+    <value>Noch {0}/{1}</value>
+  </data>
+  <data name="ActivityCalendarPage_DurationDaysHours" xml:space="preserve">
+    <value>{0} Tg. {1} Std.</value>
+  </data>
+  <data name="ActivityCalendarPage_DurationHoursMinutes" xml:space="preserve">
+    <value>{0} Std. {1} Min.</value>
+  </data>
+  <data name="ActivityCalendarPage_DurationMinutes" xml:space="preserve">
+    <value>{0} Min.</value>
+  </data>
+  <data name="ActivityCalendarPage_Rewards" xml:space="preserve">
+    <value>Belohnungen</value>
+  </data>
+  <data name="ActivityCalendarPage_Strategy" xml:space="preserve">
+    <value>Guide</value>
+  </data>
+  <data name="ActivityCalendarPage_UpdatedAt" xml:space="preserve">
+    <value>Aktualisiert um {0}</value>
+  </data>
 </root>

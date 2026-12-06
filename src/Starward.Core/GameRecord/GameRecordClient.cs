@@ -1,5 +1,7 @@
+using Starward.Core.GameRecord.Genshin.ActivityCalendar;
 using Starward.Core.GameRecord.Genshin.SpiralAbyss;
 using Starward.Core.GameRecord.Genshin.TravelersDiary;
+using Starward.Core.GameRecord.StarRail.ActivityCalendar;
 using Starward.Core.GameRecord.StarRail.ForgottenHall;
 using Starward.Core.GameRecord.StarRail.PureFiction;
 using Starward.Core.GameRecord.StarRail.ApocalypticShadow;
@@ -7,6 +9,7 @@ using Starward.Core.GameRecord.StarRail.SimulatedUniverse;
 using Starward.Core.GameRecord.StarRail.TrailblazeCalendar;
 using System.Net;
 using Starward.Core.GameRecord.Genshin.ImaginariumTheater;
+using Starward.Core.GameRecord.ZZZ.ActivityCalendar;
 using Starward.Core.GameRecord.ZZZ.ShiyuDefense;
 using Starward.Core.GameRecord.ZZZ.DeadlyAssault;
 using Starward.Core.GameRecord.ZZZ.InterKnotReport;
@@ -222,6 +225,24 @@ public abstract class GameRecordClient
 
 
     /// <summary>
+    /// 用已序列化好的 POST body 生成 Gen2 DS 签名。
+    /// </summary>
+    /// <param name="url">请求地址，query 按键排序后参与签名。</param>
+    /// <param name="body">实际发送的 JSON 原文。</param>
+    /// <returns>DS 头的值。</returns>
+    private string CreateSecret2ForBody(string url, string body)
+    {
+        string q = "";
+        string[] urls = url.Split('?');
+        if (urls.Length == 2)
+        {
+            q = string.Join("&", urls[1].Split('&').OrderBy(x => x));
+        }
+        return CreateSecret2Parts(q, body);
+    }
+
+
+    /// <summary>
     /// 生成带 POST body 的 Gen2 DS 签名。
     /// </summary>
     protected string CreateSecret2<T>(string url, T postBody)
@@ -289,10 +310,15 @@ public abstract class GameRecordClient
     /// 对齐米游社战绩 H5 的 <c>game_record/app</c> 请求头：Cookie + Gen2 DS + Referer + 设备指纹 + page/tool。
     /// 缺 <c>x-rpc-page</c> / <c>platform</c> 等时服务端易返回 10035。
     /// </summary>
-    protected void AddGameRecordAppHeaders(HttpRequestMessage request, string? cookie, string url, string referer = "https://webstatic.mihoyo.com/")
+    /// <param name="request">待发送的请求。</param>
+    /// <param name="cookie">角色 Cookie。</param>
+    /// <param name="url">请求地址，DS 按其中的 query 签名。</param>
+    /// <param name="referer">Referer，Origin 由它推导。</param>
+    /// <param name="postBody">POST 的 JSON 原文；DS 要把 body 一起签进去，须与实际发送的内容逐字一致。GET 传 null。</param>
+    protected void AddGameRecordAppHeaders(HttpRequestMessage request, string? cookie, string url, string referer = "https://webstatic.mihoyo.com/", string? postBody = null)
     {
         request.Headers.Add(Cookie, MergeDeviceFpCookies(cookie));
-        request.Headers.Add(DS, CreateSecret2(url));
+        request.Headers.Add(DS, postBody is null ? CreateSecret2(url) : CreateSecret2ForBody(url, postBody));
         request.Headers.Add(Referer, referer);
         request.Headers.Add(x_rpc_app_version, AppVersion);
         request.Headers.Add(x_rpc_client_type, "5");
@@ -859,6 +885,35 @@ public abstract class GameRecordClient
     public abstract Task<GenshinDailyNote> GetGenshinDailyNoteAsync(GameRecordRole role, CancellationToken cancellationToken = default);
 
 
+    /// <summary>
+    /// 原神活动日历：活动祈愿、限时活动与常驻挑战。
+    /// </summary>
+    /// <param name="role">原神角色。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>活动日历。</returns>
+    public abstract Task<GenshinActivityCalendar> GetGenshinActivityCalendarAsync(GameRecordRole role, CancellationToken cancellationToken = default);
+
+
+    /// <summary>
+    /// 构造原神活动日历的 POST 请求（body 为角色 Id 与区服，DS 连 body 一起签）。
+    /// </summary>
+    /// <param name="role">原神角色。</param>
+    /// <param name="url">国服 / 国际服各自的接口地址。</param>
+    /// <param name="referer">战绩页 Referer。</param>
+    /// <returns>已带好请求头与 body 的请求。</returns>
+    protected HttpRequestMessage CreateGenshinActivityCalendarRequest(GameRecordRole role, string url, string referer)
+    {
+        var body = new GenshinActivityCalendarRequest { RoleId = role.Uid.ToString(), Server = role.Region ?? "" };
+        string json = JsonSerializer.Serialize(body, GameRecordJsonContext.Default.GenshinActivityCalendarRequest);
+        var request = new HttpRequestMessage(HttpMethod.Post, url)
+        {
+            Content = new StringContent(json, Encoding.UTF8, Application_Json),
+        };
+        AddGameRecordAppHeaders(request, role.Cookie, url, referer, json);
+        return request;
+    }
+
+
 
     #endregion
 
@@ -969,6 +1024,15 @@ public abstract class GameRecordClient
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     public abstract Task<ChallengePeakData> GetStarRailChallengePeakDataAsync(GameRecordRole role, int scheduleType, CancellationToken cancellationToken = default);
+
+
+    /// <summary>
+    /// 星穹铁道活动日历：跃迁、活动与挑战。
+    /// </summary>
+    /// <param name="role">星穹铁道角色。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>活动日历。</returns>
+    public abstract Task<StarRailActivityCalendar> GetStarRailActivityCalendarAsync(GameRecordRole role, CancellationToken cancellationToken = default);
 
 
 
@@ -1630,6 +1694,24 @@ public abstract class GameRecordClient
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     public abstract Task<ThresholdSimulationDetailInfo> GetZZZThresholdSimulationDetailInfoAsync(GameRecordRole role, int void_front_id, CancellationToken cancellationToken = default);
+
+
+    /// <summary>
+    /// 绝区零活动日历（「日常」页的活动列表）。
+    /// </summary>
+    /// <param name="role">绝区零角色。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>活动列表。</returns>
+    public abstract Task<ZZZActivityCalendar> GetZZZActivityCalendarAsync(GameRecordRole role, CancellationToken cancellationToken = default);
+
+
+    /// <summary>
+    /// 绝区零调频日历：本版本独家频段与音擎频段。
+    /// </summary>
+    /// <param name="role">绝区零角色。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>频段列表。</returns>
+    public abstract Task<ZZZGachaCalendar> GetZZZGachaCalendarAsync(GameRecordRole role, CancellationToken cancellationToken = default);
 
 
 

@@ -5038,4 +5038,55 @@ ChatGPT может допускать ошибки. Проверьте важн�
   <data name="GameSelector_HardLinkFinished" xml:space="preserve">
     <value>Теперь файлы общие с {0}</value>
   </data>
+  <data name="HoyolabToolboxPage_ActivityCalendar" xml:space="preserve">
+    <value>Календарь событий</value>
+  </data>
+  <data name="ActivityCalendarPage_Banners" xml:space="preserve">
+    <value>Баннеры событий</value>
+  </data>
+  <data name="ActivityCalendarPage_Events" xml:space="preserve">
+    <value>События</value>
+  </data>
+  <data name="ActivityCalendarPage_Challenges" xml:space="preserve">
+    <value>Испытания</value>
+  </data>
+  <data name="ActivityCalendarPage_EndsIn" xml:space="preserve">
+    <value>Осталось {0}</value>
+  </data>
+  <data name="ActivityCalendarPage_StartsIn" xml:space="preserve">
+    <value>Начнётся через {0}</value>
+  </data>
+  <data name="ActivityCalendarPage_LongTerm" xml:space="preserve">
+    <value>Постоянно</value>
+  </data>
+  <data name="ActivityCalendarPage_InProgress" xml:space="preserve">
+    <value>Идёт</value>
+  </data>
+  <data name="ActivityCalendarPage_NotStarted" xml:space="preserve">
+    <value>Не началось</value>
+  </data>
+  <data name="ActivityCalendarPage_Completed" xml:space="preserve">
+    <value>Завершено</value>
+  </data>
+  <data name="ActivityCalendarPage_RemainingTimes" xml:space="preserve">
+    <value>Осталось {0}/{1}</value>
+  </data>
+  <data name="ActivityCalendarPage_DurationDaysHours" xml:space="preserve">
+    <value>{0} д {1} ч</value>
+  </data>
+  <data name="ActivityCalendarPage_DurationHoursMinutes" xml:space="preserve">
+    <value>{0} ч {1} мин</value>
+  </data>
+  <data name="ActivityCalendarPage_DurationMinutes" xml:space="preserve">
+    <value>{0} мин</value>
+  </data>
+  <data name="ActivityCalendarPage_Rewards" xml:space="preserve">
+    <value>Награды</value>
+  </data>
+  <data name="ActivityCalendarPage_Strategy" xml:space="preserve">
+    <value>Гайд</value>
+  </data>
+  <data name="ActivityCalendarPage_UpdatedAt" xml:space="preserve">
+    <value>Обновлено в {0}</value>
+  </data>
 </root>

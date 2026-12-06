@@ -5018,4 +5018,55 @@ You are welcome to submit exported data to:</value>
   <data name="GameSelector_HardLinkFinished" xml:space="preserve">
     <value>Ora condivide i file con {0}</value>
   </data>
+  <data name="HoyolabToolboxPage_ActivityCalendar" xml:space="preserve">
+    <value>Calendario eventi</value>
+  </data>
+  <data name="ActivityCalendarPage_Banners" xml:space="preserve">
+    <value>Banner evento</value>
+  </data>
+  <data name="ActivityCalendarPage_Events" xml:space="preserve">
+    <value>Eventi</value>
+  </data>
+  <data name="ActivityCalendarPage_Challenges" xml:space="preserve">
+    <value>Sfide</value>
+  </data>
+  <data name="ActivityCalendarPage_EndsIn" xml:space="preserve">
+    <value>Mancano {0}</value>
+  </data>
+  <data name="ActivityCalendarPage_StartsIn" xml:space="preserve">
+    <value>Inizia tra {0}</value>
+  </data>
+  <data name="ActivityCalendarPage_LongTerm" xml:space="preserve">
+    <value>Permanente</value>
+  </data>
+  <data name="ActivityCalendarPage_InProgress" xml:space="preserve">
+    <value>In corso</value>
+  </data>
+  <data name="ActivityCalendarPage_NotStarted" xml:space="preserve">
+    <value>Non iniziato</value>
+  </data>
+  <data name="ActivityCalendarPage_Completed" xml:space="preserve">
+    <value>Completato</value>
+  </data>
+  <data name="ActivityCalendarPage_RemainingTimes" xml:space="preserve">
+    <value>Rimanenti {0}/{1}</value>
+  </data>
+  <data name="ActivityCalendarPage_DurationDaysHours" xml:space="preserve">
+    <value>{0} gg {1} h</value>
+  </data>
+  <data name="ActivityCalendarPage_DurationHoursMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="ActivityCalendarPage_DurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="ActivityCalendarPage_Rewards" xml:space="preserve">
+    <value>Ricompense</value>
+  </data>
+  <data name="ActivityCalendarPage_Strategy" xml:space="preserve">
+    <value>Guida</value>
+  </data>
+  <data name="ActivityCalendarPage_UpdatedAt" xml:space="preserve">
+    <value>Aggiornato alle {0}</value>
+  </data>
 </root>

@@ -5018,4 +5018,55 @@ You are welcome to submit exported data to:</value>
   <data name="GameSelector_HardLinkFinished" xml:space="preserve">
     <value>Đã dùng chung tệp với {0}</value>
   </data>
+  <data name="HoyolabToolboxPage_ActivityCalendar" xml:space="preserve">
+    <value>Lịch sự kiện</value>
+  </data>
+  <data name="ActivityCalendarPage_Banners" xml:space="preserve">
+    <value>Banner sự kiện</value>
+  </data>
+  <data name="ActivityCalendarPage_Events" xml:space="preserve">
+    <value>Sự kiện</value>
+  </data>
+  <data name="ActivityCalendarPage_Challenges" xml:space="preserve">
+    <value>Thử thách</value>
+  </data>
+  <data name="ActivityCalendarPage_EndsIn" xml:space="preserve">
+    <value>Còn {0}</value>
+  </data>
+  <data name="ActivityCalendarPage_StartsIn" xml:space="preserve">
+    <value>Bắt đầu sau {0}</value>
+  </data>
+  <data name="ActivityCalendarPage_LongTerm" xml:space="preserve">
+    <value>Dài hạn</value>
+  </data>
+  <data name="ActivityCalendarPage_InProgress" xml:space="preserve">
+    <value>Đang diễn ra</value>
+  </data>
+  <data name="ActivityCalendarPage_NotStarted" xml:space="preserve">
+    <value>Chưa bắt đầu</value>
+  </data>
+  <data name="ActivityCalendarPage_Completed" xml:space="preserve">
+    <value>Đã hoàn thành</value>
+  </data>
+  <data name="ActivityCalendarPage_RemainingTimes" xml:space="preserve">
+    <value>Còn {0}/{1} lượt</value>
+  </data>
+  <data name="ActivityCalendarPage_DurationDaysHours" xml:space="preserve">
+    <value>{0} ngày {1} giờ</value>
+  </data>
+  <data name="ActivityCalendarPage_DurationHoursMinutes" xml:space="preserve">
+    <value>{0} giờ {1} phút</value>
+  </data>
+  <data name="ActivityCalendarPage_DurationMinutes" xml:space="preserve">
+    <value>{0} phút</value>
+  </data>
+  <data name="ActivityCalendarPage_Rewards" xml:space="preserve">
+    <value>Phần thưởng</value>
+  </data>
+  <data name="ActivityCalendarPage_Strategy" xml:space="preserve">
+    <value>Hướng dẫn</value>
+  </data>
+  <data name="ActivityCalendarPage_UpdatedAt" xml:space="preserve">
+    <value>Cập nhật lúc {0}</value>
+  </data>
 </root>

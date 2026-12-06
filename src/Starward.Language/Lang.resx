@@ -5107,4 +5107,55 @@ Repository:</value>
   <data name="GameSelector_HardLinkFinished" xml:space="preserve">
     <value>Now sharing files with {0}</value>
   </data>
+  <data name="HoyolabToolboxPage_ActivityCalendar" xml:space="preserve">
+    <value>Event Calendar</value>
+  </data>
+  <data name="ActivityCalendarPage_Banners" xml:space="preserve">
+    <value>Event Banners</value>
+  </data>
+  <data name="ActivityCalendarPage_Events" xml:space="preserve">
+    <value>Events</value>
+  </data>
+  <data name="ActivityCalendarPage_Challenges" xml:space="preserve">
+    <value>Challenges</value>
+  </data>
+  <data name="ActivityCalendarPage_EndsIn" xml:space="preserve">
+    <value>{0} left</value>
+  </data>
+  <data name="ActivityCalendarPage_StartsIn" xml:space="preserve">
+    <value>Starts in {0}</value>
+  </data>
+  <data name="ActivityCalendarPage_LongTerm" xml:space="preserve">
+    <value>Ongoing</value>
+  </data>
+  <data name="ActivityCalendarPage_InProgress" xml:space="preserve">
+    <value>In progress</value>
+  </data>
+  <data name="ActivityCalendarPage_NotStarted" xml:space="preserve">
+    <value>Not started</value>
+  </data>
+  <data name="ActivityCalendarPage_Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="ActivityCalendarPage_RemainingTimes" xml:space="preserve">
+    <value>{0}/{1} left</value>
+  </data>
+  <data name="ActivityCalendarPage_DurationDaysHours" xml:space="preserve">
+    <value>{0} d {1} h</value>
+  </data>
+  <data name="ActivityCalendarPage_DurationHoursMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="ActivityCalendarPage_DurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="ActivityCalendarPage_Rewards" xml:space="preserve">
+    <value>Rewards</value>
+  </data>
+  <data name="ActivityCalendarPage_Strategy" xml:space="preserve">
+    <value>Guide</value>
+  </data>
+  <data name="ActivityCalendarPage_UpdatedAt" xml:space="preserve">
+    <value>Updated at {0}</value>
+  </data>
 </root>

@@ -326,6 +326,58 @@
                         </Grid>
                     </NavigationViewItem.Content>
                 </NavigationViewItem>
+                <!--  开拓月历  -->
+                <NavigationViewItem Name="NavigationViewItem_TrailblazeMonthlyCalendar"
+                                    Tag="TrailblazeCalendarPage"
+                                    Visibility="Collapsed">
+                    <NavigationViewItem.Content>
+                        <Grid Margin="{x:Bind NavigationViewItemContentMargin}" ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <Image Width="20" Source="ms-appx:///Assets/Image/097aa51ae0b4bc0c9c9e6aca6dab0744_10826781894277788.png" />
+                            <TextBlock Grid.Column="1"
+                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_TrailblazeMonthlyCalendar}"
+                                       TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                    </NavigationViewItem.Content>
+                </NavigationViewItem>
+                <!--  绳网月报  -->
+                <NavigationViewItem Name="NavigationViewItem_InterKnotMonthlyReport"
+                                    Tag="InterKnotMonthlyReportPage"
+                                    Visibility="Collapsed">
+                    <NavigationViewItem.Content>
+                        <Grid Margin="{x:Bind NavigationViewItemContentMargin}" ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <Image Width="20" Source="ms-appx:///Assets/Image/54085a560686bda74c3025944b65260e_8414768992789038554.gif" />
+                            <TextBlock Grid.Column="1"
+                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_InterKnotMonthlyReport}"
+                                       TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                    </NavigationViewItem.Content>
+                </NavigationViewItem>
+                <!--  活动日历（原神 / 星铁 / 绝区零共用一个页面）。三款游戏的月报项排在一起、只显示当前游戏那一个，本项紧跟其后，各游戏都排在月报下一个  -->
+                <NavigationViewItem Name="NavigationViewItem_ActivityCalendar"
+                                    Tag="ActivityCalendarPage"
+                                    Visibility="Collapsed">
+                    <NavigationViewItem.Content>
+                        <Grid Margin="{x:Bind NavigationViewItemContentMargin}" ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <!--  图标按游戏区分，在 InitializeNavigationViewItemVisibility 里赋值  -->
+                            <Image x:Name="Image_ActivityCalendar" Width="20" />
+                            <TextBlock Grid.Column="1"
+                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_ActivityCalendar}"
+                                       TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                    </NavigationViewItem.Content>
+                </NavigationViewItem>
                 <!--  深境螺旋  -->
                 <NavigationViewItem Name="NavigationViewItem_SpiralAbyss"
                                     Tag="SpiralAbyssPage"
@@ -378,23 +430,6 @@
                     </NavigationViewItem.Content>
                 </NavigationViewItem>
 
-                <!--  开拓月历  -->
-                <NavigationViewItem Name="NavigationViewItem_TrailblazeMonthlyCalendar"
-                                    Tag="TrailblazeCalendarPage"
-                                    Visibility="Collapsed">
-                    <NavigationViewItem.Content>
-                        <Grid Margin="{x:Bind NavigationViewItemContentMargin}" ColumnSpacing="12">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition />
-                            </Grid.ColumnDefinitions>
-                            <Image Width="20" Source="ms-appx:///Assets/Image/097aa51ae0b4bc0c9c9e6aca6dab0744_10826781894277788.png" />
-                            <TextBlock Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_TrailblazeMonthlyCalendar}"
-                                       TextTrimming="CharacterEllipsis" />
-                        </Grid>
-                    </NavigationViewItem.Content>
-                </NavigationViewItem>
                 <!--  模拟宇宙  -->
                 <NavigationViewItem Name="NavigationViewItem_SimulatedUniverse"
                                     Tag="SimulatedUniversePage"
@@ -481,23 +516,6 @@
                     </NavigationViewItem.Content>
                 </NavigationViewItem>
 
-                <!--  绳网月报  -->
-                <NavigationViewItem Name="NavigationViewItem_InterKnotMonthlyReport"
-                                    Tag="InterKnotMonthlyReportPage"
-                                    Visibility="Collapsed">
-                    <NavigationViewItem.Content>
-                        <Grid Margin="{x:Bind NavigationViewItemContentMargin}" ColumnSpacing="12">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition />
-                            </Grid.ColumnDefinitions>
-                            <Image Width="20" Source="ms-appx:///Assets/Image/54085a560686bda74c3025944b65260e_8414768992789038554.gif" />
-                            <TextBlock Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_InterKnotMonthlyReport}"
-                                       TextTrimming="CharacterEllipsis" />
-                        </Grid>
-                    </NavigationViewItem.Content>
-                </NavigationViewItem>
                 <!--  式舆防卫战  -->
                 <NavigationViewItem Name="NavigationViewItem_ShiyuDefense"
                                     Tag="ShiyuDefensePage"

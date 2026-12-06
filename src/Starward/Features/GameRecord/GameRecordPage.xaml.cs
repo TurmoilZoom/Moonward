@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Navigation;
 using Starward.Core;
 using Starward.Core.GameRecord;
 using Starward.Features.GameLauncher;
+using Starward.Features.GameRecord.ActivityCalendar;
 using Starward.Features.GameRecord.Genshin;
 using Starward.Features.GameRecord.SignIn;
 using Starward.Features.GameRecord.StarRail;
@@ -304,7 +305,7 @@ public sealed partial class GameRecordPage : PageBase
 
 
     /// <summary>
-    /// 根据当前游戏显示对应的左侧工具箱菜单项（战绩 + 各游戏专属月报/札记等），并设置对应战绩图片。
+    /// 根据当前游戏显示对应的左侧工具箱菜单项（战绩 + 各游戏专属月报/札记等），并设置对应战绩图片与活动日历图标。
     /// </summary>
     private void InitializeNavigationViewItemVisibility()
     {
@@ -319,16 +320,19 @@ public sealed partial class GameRecordPage : PageBase
         else if (CurrentGameBiz.Game is GameBiz.hk4e)
         {
             NavigationViewItem_BattleChronicle.Visibility = Visibility.Visible;
+            NavigationViewItem_ActivityCalendar.Visibility = Visibility.Visible;
             NavigationViewItem_TravelersDiary.Visibility = Visibility.Visible;
             NavigationViewItem_SpiralAbyss.Visibility = Visibility.Visible;
             NavigationViewItem_ImaginariumTheater.Visibility = Visibility.Visible;
             NavigationViewItem_StygianOnslaught.Visibility = Visibility.Visible;
             // 原神战绩图片
             Image_BattleChronicle.Source = new BitmapImage(new("ms-appx:///Assets/Image/ced4deac2162690105bbc8baad2b51a3_4109616186965788891.png"));
+            Image_ActivityCalendar.Source = new BitmapImage(new("ms-appx:///static/hk4e_activity_calendar.png"));
         }
         else if (CurrentGameBiz.Game is GameBiz.hkrpg)
         {
             NavigationViewItem_BattleChronicle.Visibility = Visibility.Visible;
+            NavigationViewItem_ActivityCalendar.Visibility = Visibility.Visible;
             NavigationViewItem_TrailblazeMonthlyCalendar.Visibility = Visibility.Visible;
             NavigationViewItem_SimulatedUniverse.Visibility = Visibility.Visible;
             NavigationViewItem_ForgottenHall.Visibility = Visibility.Visible;
@@ -337,16 +341,19 @@ public sealed partial class GameRecordPage : PageBase
             NavigationViewItem_ChallengePeak.Visibility = Visibility.Visible;
             // 星穹铁道战绩图片
             Image_BattleChronicle.Source = new BitmapImage(new("ms-appx:///Assets/Image/ade9545750299456a3fcbc8c3b63521d_2941971308029698042.png"));
+            Image_ActivityCalendar.Source = new BitmapImage(new("ms-appx:///static/hkrpg_activity_calendar.png"));
         }
         else if (CurrentGameBiz.Game is GameBiz.nap)
         {
             NavigationViewItem_BattleChronicle.Visibility = Visibility.Visible;
+            NavigationViewItem_ActivityCalendar.Visibility = Visibility.Visible;
             NavigationViewItem_InterKnotMonthlyReport.Visibility = Visibility.Visible;
             NavigationViewItem_ShiyuDefense.Visibility = Visibility.Visible;
             NavigationViewItem_DeadlyAssault.Visibility = Visibility.Visible;
             NavigationViewItem_ZZZCultivate.Visibility = Visibility.Visible;
             // 绝区零战绩图片
             Image_BattleChronicle.Source = new BitmapImage(new("ms-appx:///Assets/Image/bc8f0b7384b306c80f2a1fcca9f3d14b_8590605504999484795.png"));
+            Image_ActivityCalendar.Source = new BitmapImage(new("ms-appx:///static/nap_activity_calendar.gif"));
         }
         else if (CurrentGameBiz.Game is GameBiz.hyg)
         {
@@ -873,6 +880,7 @@ public sealed partial class GameRecordPage : PageBase
                 // Tag 与页面类型名对应，实现菜单到页面的映射。
                 var type = item.Tag switch
                 {
+                    nameof(ActivityCalendarPage) => typeof(ActivityCalendarPage),
                     nameof(TravelersDiaryPage) => typeof(TravelersDiaryPage),
                     nameof(SpiralAbyssPage) => typeof(SpiralAbyssPage),
                     nameof(ImaginariumTheaterPage) => typeof(ImaginariumTheaterPage),

@@ -79,6 +79,150 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Event Banners 的本地化字符串。
+        /// </summary>
+        public static string ActivityCalendarPage_Banners {
+            get {
+                return ResourceManager.GetString("ActivityCalendarPage_Banners", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Challenges 的本地化字符串。
+        /// </summary>
+        public static string ActivityCalendarPage_Challenges {
+            get {
+                return ResourceManager.GetString("ActivityCalendarPage_Challenges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Completed 的本地化字符串。
+        /// </summary>
+        public static string ActivityCalendarPage_Completed {
+            get {
+                return ResourceManager.GetString("ActivityCalendarPage_Completed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} d {1} h 的本地化字符串。
+        /// </summary>
+        public static string ActivityCalendarPage_DurationDaysHours {
+            get {
+                return ResourceManager.GetString("ActivityCalendarPage_DurationDaysHours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} h {1} min 的本地化字符串。
+        /// </summary>
+        public static string ActivityCalendarPage_DurationHoursMinutes {
+            get {
+                return ResourceManager.GetString("ActivityCalendarPage_DurationHoursMinutes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} min 的本地化字符串。
+        /// </summary>
+        public static string ActivityCalendarPage_DurationMinutes {
+            get {
+                return ResourceManager.GetString("ActivityCalendarPage_DurationMinutes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} left 的本地化字符串。
+        /// </summary>
+        public static string ActivityCalendarPage_EndsIn {
+            get {
+                return ResourceManager.GetString("ActivityCalendarPage_EndsIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Events 的本地化字符串。
+        /// </summary>
+        public static string ActivityCalendarPage_Events {
+            get {
+                return ResourceManager.GetString("ActivityCalendarPage_Events", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 In progress 的本地化字符串。
+        /// </summary>
+        public static string ActivityCalendarPage_InProgress {
+            get {
+                return ResourceManager.GetString("ActivityCalendarPage_InProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Ongoing 的本地化字符串。
+        /// </summary>
+        public static string ActivityCalendarPage_LongTerm {
+            get {
+                return ResourceManager.GetString("ActivityCalendarPage_LongTerm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Not started 的本地化字符串。
+        /// </summary>
+        public static string ActivityCalendarPage_NotStarted {
+            get {
+                return ResourceManager.GetString("ActivityCalendarPage_NotStarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0}/{1} left 的本地化字符串。
+        /// </summary>
+        public static string ActivityCalendarPage_RemainingTimes {
+            get {
+                return ResourceManager.GetString("ActivityCalendarPage_RemainingTimes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Rewards 的本地化字符串。
+        /// </summary>
+        public static string ActivityCalendarPage_Rewards {
+            get {
+                return ResourceManager.GetString("ActivityCalendarPage_Rewards", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Starts in {0} 的本地化字符串。
+        /// </summary>
+        public static string ActivityCalendarPage_StartsIn {
+            get {
+                return ResourceManager.GetString("ActivityCalendarPage_StartsIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Guide 的本地化字符串。
+        /// </summary>
+        public static string ActivityCalendarPage_Strategy {
+            get {
+                return ResourceManager.GetString("ActivityCalendarPage_Strategy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Updated at {0} 的本地化字符串。
+        /// </summary>
+        public static string ActivityCalendarPage_UpdatedAt {
+            get {
+                return ResourceManager.GetString("ActivityCalendarPage_UpdatedAt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Boopon 的本地化字符串。
         /// </summary>
         public static string GachaLogPage_Boopon {
@@ -237,6 +381,15 @@ namespace Starward.Language {
         public static string GachaStatsCard_VersionHeader {
             get {
                 return ResourceManager.GetString("GachaStatsCard_VersionHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Event Calendar 的本地化字符串。
+        /// </summary>
+        public static string HoyolabToolboxPage_ActivityCalendar {
+            get {
+                return ResourceManager.GetString("HoyolabToolboxPage_ActivityCalendar", resourceCulture);
             }
         }
         

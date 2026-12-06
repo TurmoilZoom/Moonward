@@ -1,10 +1,12 @@
 ﻿using Starward.Core.GameRecord.BH3.DailyNote;
+using Starward.Core.GameRecord.Genshin.ActivityCalendar;
 using Starward.Core.GameRecord.Genshin.DailyNote;
 using Starward.Core.GameRecord.Genshin.ImaginariumTheater;
 using Starward.Core.GameRecord.Genshin.SpiralAbyss;
 using Starward.Core.GameRecord.Genshin.StygianOnslaught;
 using Starward.Core.GameRecord.Genshin.TravelersDiary;
 using Starward.Core.GameRecord.Hyg;
+using Starward.Core.GameRecord.StarRail.ActivityCalendar;
 using Starward.Core.GameRecord.StarRail.ApocalypticShadow;
 using Starward.Core.GameRecord.StarRail.ChallengePeak;
 using Starward.Core.GameRecord.StarRail.DailyNote;
@@ -13,6 +15,7 @@ using Starward.Core.GameRecord.StarRail.PureFiction;
 using Starward.Core.GameRecord.StarRail.SimulatedUniverse;
 using Starward.Core.GameRecord.SignIn;
 using Starward.Core.GameRecord.StarRail.TrailblazeCalendar;
+using Starward.Core.GameRecord.ZZZ.ActivityCalendar;
 using Starward.Core.GameRecord.ZZZ.DailyNote;
 using Starward.Core.GameRecord.ZZZ.DeadlyAssault;
 using Starward.Core.GameRecord.ZZZ.GachaRecord;
@@ -600,6 +603,21 @@ public class HyperionClient : GameRecordClient
 
 
 
+    /// <summary>
+    /// 原神活动日历（2026-12-06 抓包：POST，body 为 role_id + server）。
+    /// </summary>
+    /// <param name="role">原神角色。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>活动日历。</returns>
+    public override async Task<GenshinActivityCalendar> GetGenshinActivityCalendarAsync(GameRecordRole role, CancellationToken cancellationToken = default)
+    {
+        const string url = "https://api-takumi-record.mihoyo.com/game_record/app/genshin/api/act_calendar";
+        var request = CreateGenshinActivityCalendarRequest(role, url, "https://webstatic.mihoyo.com/");
+        return await CommonSendAsync<GenshinActivityCalendar>(request, cancellationToken);
+    }
+
+
+
     #endregion
 
 
@@ -843,6 +861,21 @@ public class HyperionClient : GameRecordClient
         var request = new HttpRequestMessage(HttpMethod.Get, url);
         AddGameRecordAppHeaders(request, role.Cookie, url);
         return await CommonSendAsync<ChallengePeakData>(request, cancellationToken);
+    }
+
+
+    /// <summary>
+    /// 星穹铁道活动日历（接口名官方拼写为 get_act_calender）。
+    /// </summary>
+    /// <param name="role">星穹铁道角色。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>活动日历。</returns>
+    public override async Task<StarRailActivityCalendar> GetStarRailActivityCalendarAsync(GameRecordRole role, CancellationToken cancellationToken = default)
+    {
+        string url = $"https://api-takumi-record.mihoyo.com/game_record/app/hkrpg/api/get_act_calender?server={role.Region}&role_id={role.Uid}";
+        var request = new HttpRequestMessage(HttpMethod.Get, url);
+        AddGameRecordAppHeaders(request, role.Cookie, url);
+        return await CommonSendAsync<StarRailActivityCalendar>(request, cancellationToken);
     }
 
 
@@ -1285,6 +1318,38 @@ public class HyperionClient : GameRecordClient
         var request = new HttpRequestMessage(HttpMethod.Get, url);
         AddZZZGameRecordH5Headers(request, role, url);
         return await CommonSendAsync<ThresholdSimulationDetailInfo>(request, cancellationToken);
+    }
+
+
+
+    /// <summary>
+    /// 绝区零活动日历（与战绩同一套 H5 请求头，不带 DS）。
+    /// </summary>
+    /// <param name="role">绝区零角色。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>活动列表。</returns>
+    public override async Task<ZZZActivityCalendar> GetZZZActivityCalendarAsync(GameRecordRole role, CancellationToken cancellationToken = default)
+    {
+        string url = $"https://api-takumi-record.mihoyo.com/event/game_record_zzz/api/zzz/activity_calendar?uid={role.Uid}&region={role.Region}";
+        var request = new HttpRequestMessage(HttpMethod.Get, url);
+        AddZZZGameRecordH5Headers(request, role, url);
+        return await CommonSendAsync<ZZZActivityCalendar>(request, cancellationToken);
+    }
+
+
+
+    /// <summary>
+    /// 绝区零调频日历。
+    /// </summary>
+    /// <param name="role">绝区零角色。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>频段列表。</returns>
+    public override async Task<ZZZGachaCalendar> GetZZZGachaCalendarAsync(GameRecordRole role, CancellationToken cancellationToken = default)
+    {
+        string url = $"https://api-takumi-record.mihoyo.com/event/game_record_zzz/api/zzz/gacha_calendar?uid={role.Uid}&region={role.Region}";
+        var request = new HttpRequestMessage(HttpMethod.Get, url);
+        AddZZZGameRecordH5Headers(request, role, url);
+        return await CommonSendAsync<ZZZGachaCalendar>(request, cancellationToken);
     }
 
 

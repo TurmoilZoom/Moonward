@@ -5,11 +5,13 @@ using Starward.Core;
 using Starward.Core.Gacha.ZZZ;
 using Starward.Core.GameRecord;
 using Starward.Core.GameRecord.BH3.DailyNote;
+using Starward.Core.GameRecord.Genshin.ActivityCalendar;
 using Starward.Core.GameRecord.Genshin.DailyNote;
 using Starward.Core.GameRecord.Genshin.ImaginariumTheater;
 using Starward.Core.GameRecord.Genshin.SpiralAbyss;
 using Starward.Core.GameRecord.Genshin.StygianOnslaught;
 using Starward.Core.GameRecord.Genshin.TravelersDiary;
+using Starward.Core.GameRecord.StarRail.ActivityCalendar;
 using Starward.Core.GameRecord.StarRail.ApocalypticShadow;
 using Starward.Core.GameRecord.StarRail.ChallengePeak;
 using Starward.Core.GameRecord.StarRail.DailyNote;
@@ -17,6 +19,7 @@ using Starward.Core.GameRecord.StarRail.ForgottenHall;
 using Starward.Core.GameRecord.StarRail.PureFiction;
 using Starward.Core.GameRecord.StarRail.SimulatedUniverse;
 using Starward.Core.GameRecord.StarRail.TrailblazeCalendar;
+using Starward.Core.GameRecord.ZZZ.ActivityCalendar;
 using Starward.Core.GameRecord.ZZZ.DailyNote;
 using Starward.Core.GameRecord.ZZZ.DeadlyAssault;
 using Starward.Core.GameRecord.ZZZ.GachaRecord;
@@ -2658,6 +2661,67 @@ internal class GameRecordService
             return JsonSerializer.Deserialize<ChallengePeakData>(queryText);
         }
         return null;
+    }
+
+
+
+
+    #endregion
+
+
+
+
+    #region Activity Calendar
+
+
+    // 活动日历是实时数据，不落库；失败时按通用恢复逻辑（刷新设备指纹 / 凭 stoken 换票）重试一次
+
+
+    /// <summary>
+    /// 原神活动日历。
+    /// </summary>
+    /// <param name="role">原神角色。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>活动日历。</returns>
+    public async Task<GenshinActivityCalendar> GetGenshinActivityCalendarAsync(GameRecordRole role, CancellationToken cancellationToken = default)
+    {
+        return await ExecuteWithRequestRecoveryAsync(role, client => client.GetGenshinActivityCalendarAsync(role, cancellationToken), cancellationToken);
+    }
+
+
+    /// <summary>
+    /// 星穹铁道活动日历。
+    /// </summary>
+    /// <param name="role">星穹铁道角色。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>活动日历。</returns>
+    public async Task<StarRailActivityCalendar> GetStarRailActivityCalendarAsync(GameRecordRole role, CancellationToken cancellationToken = default)
+    {
+        return await ExecuteWithRequestRecoveryAsync(role, client => client.GetStarRailActivityCalendarAsync(role, cancellationToken), cancellationToken);
+    }
+
+
+    /// <summary>
+    /// 绝区零活动日历。
+    /// </summary>
+    /// <param name="role">绝区零角色。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>活动列表。</returns>
+    public async Task<ZZZActivityCalendar> GetZZZActivityCalendarAsync(GameRecordRole role, CancellationToken cancellationToken = default)
+    {
+        return await ExecuteWithRequestRecoveryAsync(role, client => client.GetZZZActivityCalendarAsync(role, cancellationToken), cancellationToken);
+    }
+
+
+    /// <summary>
+    /// 绝区零调频日历。
+    /// </summary>
+    /// <param name="role">绝区零角色。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>频段列表。</returns>
+    public async Task<ZZZGachaCalendar> GetZZZGachaCalendarAsync(GameRecordRole role, CancellationToken cancellationToken = default)
+    {
+        return await ExecuteWithRequestRecoveryAsync(role, client => client.GetZZZGachaCalendarAsync(role, cancellationToken), cancellationToken);
     }
 
 

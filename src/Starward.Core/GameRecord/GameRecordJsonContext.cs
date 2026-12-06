@@ -1,10 +1,12 @@
 using Starward.Core.GameRecord.BH3.DailyNote;
+using Starward.Core.GameRecord.Genshin.ActivityCalendar;
 using Starward.Core.GameRecord.Genshin.DailyNote;
 using Starward.Core.GameRecord.Genshin.ImaginariumTheater;
 using Starward.Core.GameRecord.Genshin.SpiralAbyss;
 using Starward.Core.GameRecord.Genshin.StygianOnslaught;
 using Starward.Core.GameRecord.Genshin.TravelersDiary;
 using Starward.Core.GameRecord.Hyg;
+using Starward.Core.GameRecord.StarRail.ActivityCalendar;
 using Starward.Core.GameRecord.StarRail.ApocalypticShadow;
 using Starward.Core.GameRecord.StarRail.ChallengePeak;
 using Starward.Core.GameRecord.StarRail.DailyNote;
@@ -12,6 +14,7 @@ using Starward.Core.GameRecord.StarRail.ForgottenHall;
 using Starward.Core.GameRecord.StarRail.PureFiction;
 using Starward.Core.GameRecord.StarRail.SimulatedUniverse;
 using Starward.Core.GameRecord.StarRail.TrailblazeCalendar;
+using Starward.Core.GameRecord.ZZZ.ActivityCalendar;
 using Starward.Core.GameRecord.ZZZ.DailyNote;
 using Starward.Core.GameRecord.ZZZ.DeadlyAssault;
 using Starward.Core.GameRecord.ZZZ.GachaRecord;
@@ -69,6 +72,12 @@ namespace Starward.Core.GameRecord;
 [JsonSerializable(typeof(GameAuthKey))]
 [JsonSerializable(typeof(miHoYoApiWrapper<BH3DailyNote>))]
 [JsonSerializable(typeof(miHoYoApiWrapper<ThresholdSimulationAbstractInfo>))]
+// 活动日历（原神 act_calendar 为 POST）
+[JsonSerializable(typeof(miHoYoApiWrapper<GenshinActivityCalendar>))]
+[JsonSerializable(typeof(GenshinActivityCalendarRequest))]
+[JsonSerializable(typeof(miHoYoApiWrapper<StarRailActivityCalendar>))]
+[JsonSerializable(typeof(miHoYoApiWrapper<ZZZActivityCalendar>))]
+[JsonSerializable(typeof(miHoYoApiWrapper<ZZZGachaCalendar>))]
 // 每日签到（luna/sol）请求与响应类型
 [JsonSerializable(typeof(miHoYoApiWrapper<SignInRewardInfo>))]
 [JsonSerializable(typeof(miHoYoApiWrapper<SignInReward>))]
