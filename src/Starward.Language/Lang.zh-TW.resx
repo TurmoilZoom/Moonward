@@ -4994,4 +4994,28 @@
   <data name="GameSelector_ColumnVersion" xml:space="preserve">
     <value>版本</value>
   </data>
+  <data name="GameSelector_HardLinkHint" xml:space="preserve">
+    <value>可最佳化佔用空間</value>
+  </data>
+  <data name="GameSelector_HardLinkHintTitle" xml:space="preserve">
+    <value>可與已安裝的{0}共用檔案</value>
+  </data>
+  <data name="GameSelector_HardLinkHintDescription" xml:space="preserve">
+    <value>兩個伺服器中相同的遊戲檔案只需保存一份（硬連結），預計可節省約 {0}。會逐一校驗兩邊的遊戲檔案，耗時與修復遊戲相近，並需要連網取得檔案清單。</value>
+  </data>
+  <data name="GameSelector_HardLinkHintStart" xml:space="preserve">
+    <value>開始最佳化</value>
+  </data>
+  <data name="GameSelector_HardLinkVersionMismatch" xml:space="preserve">
+    <value>兩個伺服器的版本不同（{0} / {1}），請先更新到同一版本</value>
+  </data>
+  <data name="GameSelector_HardLinkNeedUpdate" xml:space="preserve">
+    <value>{0}有新版本，請先更新</value>
+  </data>
+  <data name="GameSelector_HardLinkBusy" xml:space="preserve">
+    <value>請先關閉兩個伺服器的遊戲，並等待進行中的下載任務完成</value>
+  </data>
+  <data name="GameSelector_HardLinkFinished" xml:space="preserve">
+    <value>已與{0}共用檔案</value>
+  </data>
 </root>

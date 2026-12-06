@@ -9,11 +9,14 @@ using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
 using Starward.Core;
 using Starward.Core.HoYoPlay;
+using Starward.Features.GameInstall;
 using Starward.Features.GameLauncher;
 using Starward.Features.HoYoPlay;
 using Starward.Features.Setting;
 using Starward.Features.ViewHost;
 using Starward.Helpers;
+using Starward.RPC;
+using Starward.RPC.GameInstall;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -46,6 +49,10 @@ public sealed partial class GameSelector : UserControl
 
 
     private readonly GameLauncherService _gameLauncherService = AppConfig.GetService<GameLauncherService>();
+
+    private readonly GameInstallService _gameInstallService = AppConfig.GetService<GameInstallService>();
+
+    private readonly GamePackageService _gamePackageService = AppConfig.GetService<GamePackageService>();
 
 
     private readonly GameIconDragReorder _gameIconDragReorder;
@@ -1572,7 +1579,8 @@ public sealed partial class GameSelector : UserControl
                 items[i].UpdateTexts();
             }
 
-            InstalledGameScanResult scan = await Task.Run(() => InstalledGameScanner.Scan(folders, token), token);
+            // 读文件系统格式也可能卡在网络位置，与统计一起放到后台线程
+            InstalledGameScanResult scan = await Task.Run(() => InstalledGameScanner.Scan(folders, GetHardLinkGroups(items, folders), token), token);
             token.ThrowIfCancellationRequested();
             ApplyInstalledGamesScan(items, folders, scan);
             _installedGamesScanKey = scanKey;
@@ -1712,10 +1720,112 @@ public sealed partial class GameSelector : UserControl
             }
             item.UpdateTexts();
         }
+        AssignHardLinkTargets(items, folders, scan);
 
         long saved = Math.Max(0, scan.TotalBytes.Sum() - scan.UniqueBytes);
         _installedGamesTotal = (scan.UniqueBytes, saved);
         InstalledGamesSummary = GetInstalledGamesSummary(scan.UniqueBytes, saved);
+    }
+
+
+
+    /// <summary>
+    /// 改为硬链接后至少能节省这么多才在硬链接列显示问号，避免因网页缓存等零碎文件提示
+    /// </summary>
+    private const long HardLinkHintMinBytes = 1L << 30;
+
+
+
+    /// <summary>
+    /// 统计时各目录的硬链接分组：支持硬链接的游戏按游戏分组，同组、同卷的目录之间估算还能共用多少。
+    /// 硬链接要求 NTFS（与 RPC 的条件一致），其他文件系统不估算。要读文件系统格式，在后台线程调用。
+    /// </summary>
+    /// <param name="items">已安装的区服</param>
+    /// <param name="folders">要统计的目录</param>
+    /// <returns>与 <paramref name="folders"/> 一一对应的分组，不估算的为 <see langword="null"/></returns>
+    private static List<string?> GetHardLinkGroups(List<InstalledGameItem> items, List<string> folders)
+    {
+        Dictionary<string, bool> ntfs = new(StringComparer.OrdinalIgnoreCase);
+        List<string?> groups = new();
+        foreach (string folder in folders)
+        {
+            // 同一目录可能对应多个区服（国服与 B 服共用目录），不是同一游戏时无法判断，不估算
+            List<string> games = items.Where(x => string.Equals(x.InstallPath, folder, StringComparison.OrdinalIgnoreCase))
+                                      .Select(x => x.GameBiz)
+                                      .Where(x => GameFeatureConfig.FromGameBiz(x).SupportHardLink)
+                                      .Select(x => x.Game)
+                                      .Distinct()
+                                      .ToList();
+            string root = Path.GetPathRoot(folder) ?? folder;
+            if (!ntfs.TryGetValue(root, out bool isNtfs))
+            {
+                isNtfs = ntfs[root] = DriveHelper.GetDriveFormat(folder) is "NTFS";
+            }
+            groups.Add(games.Count == 1 && isNtfs ? games[0] : null);
+        }
+        return groups;
+    }
+
+
+
+    /// <summary>
+    /// 为还没有与任何区服共用文件的区服找一个可以改为硬链接共用的区服，找到的在硬链接列显示问号。
+    /// 同一游戏、同一 NTFS 卷、预计至少节省 <see cref="HardLinkHintMinBytes"/>；两边都没共用时只提示安装得较晚的那个
+    /// （链接后它成为「硬链接」、较早的成为「本体」，与本体判定一致）；对方已在某组共用文件中时优先选它，其次选节省最多的。
+    /// </summary>
+    /// <param name="items">已安装的区服，身份（<see cref="InstalledGameItem.LinkRole"/>）已填好</param>
+    /// <param name="folders">统计过的目录，与 <paramref name="scan"/> 的数组一一对应</param>
+    /// <param name="scan">统计结果</param>
+    private static void AssignHardLinkTargets(List<InstalledGameItem> items, List<string> folders, InstalledGameScanResult scan)
+    {
+        int IndexOf(InstalledGameItem item) => folders.FindIndex(x => string.Equals(x, item.InstallPath, StringComparison.OrdinalIgnoreCase));
+        for (int i = 0; i < items.Count; i++)
+        {
+            InstalledGameItem item = items[i];
+            InstalledGameItem? target = null;
+            long targetBytes = 0;
+            int index = IndexOf(item);
+            if (!item.StorageRemoved && index >= 0 && item.LinkRole is InstalledGameLinkRole.None && item.LocalVersion is not null)
+            {
+                for (int j = 0; j < items.Count; j++)
+                {
+                    InstalledGameItem other = items[j];
+                    int otherIndex = IndexOf(other);
+                    if (other == item || other.StorageRemoved || otherIndex < 0 || other.LocalVersion is null
+                        || other.GameBiz.Game != item.GameBiz.Game || IsSameOrNestedFolder(other.InstallPath, item.InstallPath))
+                    {
+                        continue;
+                    }
+                    long bytes = scan.GetLinkableBytes(index, otherIndex);
+                    if (bytes < HardLinkHintMinBytes)
+                    {
+                        continue;
+                    }
+                    if (other.LinkRole is InstalledGameLinkRole.None)
+                    {
+                        // 两边都没共用：只在安装得较晚的一边提示，创建时间相同时按列表顺序取后面的
+                        DateTime mine = item.CreationTime ?? DateTime.MinValue;
+                        DateTime theirs = other.CreationTime ?? DateTime.MinValue;
+                        if (mine < theirs || (mine == theirs && i < j))
+                        {
+                            continue;
+                        }
+                    }
+                    bool better = target is null
+                        || (other.LinkRole is not InstalledGameLinkRole.None && target.LinkRole is InstalledGameLinkRole.None)
+                        || ((other.LinkRole is InstalledGameLinkRole.None) == (target.LinkRole is InstalledGameLinkRole.None) && bytes > targetBytes);
+                    if (better)
+                    {
+                        target = other;
+                        targetBytes = bytes;
+                    }
+                }
+            }
+            item.HardLinkTarget = target;
+            item.HardLinkSavableBytes = targetBytes;
+            item.HardLinkBlock = target is not null && target.LocalVersion != item.LocalVersion ? InstalledGameHardLinkBlock.VersionMismatch : InstalledGameHardLinkBlock.None;
+            item.UpdateHardLinkTexts();
+        }
     }
 
 
@@ -1819,6 +1929,149 @@ public sealed partial class GameSelector : UserControl
         {
             _logger.LogWarning(ex, "Open installed game folder");
         }
+    }
+
+
+
+    /// <summary>
+    /// 当前打开说明的问号按钮，开始后用它关闭说明
+    /// </summary>
+    private Button? _hardLinkHintButton;
+
+
+
+    /// <summary>
+    /// 点硬链接列的问号：按钮自带的说明弹层打开，同时检查现在能否开始（游戏是否在运行、是否有下载任务），把原因写在说明里
+    /// </summary>
+    /// <param name="sender">问号按钮</param>
+    /// <param name="e">事件参数（未使用）。</param>
+    private async void Button_InstalledGameHardLinkHint_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (sender is not Button { DataContext: InstalledGameItem item } button || item.HardLinkTarget is not InstalledGameItem target)
+            {
+                return;
+            }
+            _hardLinkHintButton = button;
+            Telemetry.Track("installed_games_hard_link", item.GameBiz, ("action", "open"), ("target", target.GameBiz));
+            item.IsHardLinkChecking = true;
+            try
+            {
+                item.HardLinkBlock = await GetHardLinkBlockAsync(item, target, checkLatestVersion: false);
+                item.UpdateHardLinkTexts();
+            }
+            finally
+            {
+                item.IsHardLinkChecking = false;
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Open hard link hint");
+        }
+    }
+
+
+
+    /// <summary>
+    /// 说明里的「开始优化」：再检查一次（含最新版本），通过后以对方目录为硬链接目标修复本区服，切到本区服看进度并收起面板
+    /// </summary>
+    /// <param name="sender">开始按钮，数据项与问号按钮相同</param>
+    /// <param name="e">事件参数（未使用）。</param>
+    private async void Button_StartHardLink_Click(object sender, RoutedEventArgs e)
+    {
+        // 弹层内容的 DataContext 来自所属按钮；取不到时用刚点开说明的问号按钮的数据项
+        InstalledGameItem? item = (sender as FrameworkElement)?.DataContext as InstalledGameItem ?? _hardLinkHintButton?.DataContext as InstalledGameItem;
+        if (item is null || item.HardLinkTarget is not InstalledGameItem target || item.IsHardLinkChecking)
+        {
+            return;
+        }
+        item.IsHardLinkChecking = true;
+        try
+        {
+            InstalledGameHardLinkBlock block = await GetHardLinkBlockAsync(item, target, checkLatestVersion: true);
+            item.HardLinkBlock = block;
+            item.UpdateHardLinkTexts();
+            if (block is not InstalledGameHardLinkBlock.None)
+            {
+                Telemetry.Track("installed_games_hard_link", item.GameBiz, ("action", "blocked"), ("reason", block), ("target", target.GameBiz));
+                return;
+            }
+            GameId gameId = item.Icon.GameId;
+            AudioLanguage audio = await _gamePackageService.GetAudioLanguageAsync(gameId, item.InstallPath);
+            GameInstallContext? task = await _gameInstallService.StartHardLinkRepairAsync(gameId, item.InstallPath, audio, target.InstallPath, target.Icon.ServerName);
+            if (task is null || task.State is GameInstallState.Stop or GameInstallState.Error)
+            {
+                _logger.LogWarning("Start hard link repair of {GameBiz} failed, state: {State}", item.GameBiz, task?.State);
+                return;
+            }
+            Telemetry.Track("installed_games_hard_link", item.GameBiz, ("action", "start"), ("target", target.GameBiz), ("bytes", item.HardLinkSavableBytes));
+            // 问号立即消失；任务完成后下次统计会显示「硬链接」与共用大小
+            item.HardLinkTarget = null;
+            item.UpdateHardLinkTexts();
+            _hardLinkHintButton?.Flyout?.Hide();
+            SwitchToServer(item.Icon);
+            HideFullBackground();
+            WeakReferenceMessenger.Default.Send(new GameInstallTaskStartedMessage(task));
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Start hard link repair of {GameBiz}", item.GameBiz);
+        }
+        finally
+        {
+            item.IsHardLinkChecking = false;
+        }
+    }
+
+
+
+    /// <summary>
+    /// 现在能否把区服改为与目标区服共用文件
+    /// </summary>
+    /// <param name="item">要改为共用文件的区服</param>
+    /// <param name="target">共用对象</param>
+    /// <param name="checkLatestVersion">是否联网确认本区服已是最新版本（只在点开始时查）</param>
+    /// <returns>不能开始的原因，可以开始时为 <see cref="InstalledGameHardLinkBlock.None"/></returns>
+    private async Task<InstalledGameHardLinkBlock> GetHardLinkBlockAsync(InstalledGameItem item, InstalledGameItem target, bool checkLatestVersion)
+    {
+        if (item.LocalVersion != target.LocalVersion)
+        {
+            return InstalledGameHardLinkBlock.VersionMismatch;
+        }
+        // 游戏运行时反作弊可能不让读它的文件，那样校验不了对方的文件，什么都链接不上；任务进行中的目录内容还在变
+        foreach (GameId gameId in new[] { item.Icon.GameId, target.Icon.GameId })
+        {
+            if (_gameInstallService.GetGameInstallTask(gameId) is { State: not GameInstallState.Stop and not GameInstallState.Finish }
+                || await _gameLauncherService.GetGameProcessAsync(gameId) is not null)
+            {
+                return InstalledGameHardLinkBlock.Busy;
+            }
+        }
+        if (checkLatestVersion)
+        {
+            // 有新版本时修复按最新版本校验，会顺带下载更新内容，对方旧版本的文件也对不上
+            Version? latest;
+            try
+            {
+                (latest, _) = await _gameLauncherService.GetLatestGameVersionAsync(item.Icon.GameId);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Get latest game version of {GameBiz}", item.GameBiz);
+                return InstalledGameHardLinkBlock.NetworkFailed;
+            }
+            if (latest is null)
+            {
+                return InstalledGameHardLinkBlock.NetworkFailed;
+            }
+            if (latest > item.LocalVersion)
+            {
+                return InstalledGameHardLinkBlock.NeedUpdate;
+            }
+        }
+        return InstalledGameHardLinkBlock.None;
     }
 
 

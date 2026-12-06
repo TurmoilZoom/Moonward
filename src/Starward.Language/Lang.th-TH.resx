@@ -4988,4 +4988,28 @@ You are welcome to submit exported data to:</value>
   <data name="GameSelector_ColumnVersion" xml:space="preserve">
     <value>เวอร์ชัน</value>
   </data>
+  <data name="GameSelector_HardLinkHint" xml:space="preserve">
+    <value>ประหยัดพื้นที่ได้</value>
+  </data>
+  <data name="GameSelector_HardLinkHintTitle" xml:space="preserve">
+    <value>ใช้ไฟล์ร่วมกับ {0} ที่ติดตั้งไว้ได้</value>
+  </data>
+  <data name="GameSelector_HardLinkHintDescription" xml:space="preserve">
+    <value>ไฟล์เกมที่เหมือนกันของทั้งสองเซิร์ฟเวอร์เก็บไว้เพียงชุดเดียวก็พอ (ฮาร์ดลิงก์) คาดว่าจะประหยัดได้ประมาณ {0} ระบบจะตรวจสอบไฟล์เกมของทั้งสองฝั่งทีละไฟล์ ใช้เวลาใกล้เคียงกับการซ่อมแซมเกม และต้องเชื่อมต่ออินเทอร์เน็ตเพื่อรับรายการไฟล์</value>
+  </data>
+  <data name="GameSelector_HardLinkHintStart" xml:space="preserve">
+    <value>เริ่มเพิ่มประสิทธิภาพ</value>
+  </data>
+  <data name="GameSelector_HardLinkVersionMismatch" xml:space="preserve">
+    <value>ทั้งสองเซิร์ฟเวอร์มีเวอร์ชันต่างกัน ({0} / {1}) โปรดอัปเดตให้เป็นเวอร์ชันเดียวกันก่อน</value>
+  </data>
+  <data name="GameSelector_HardLinkNeedUpdate" xml:space="preserve">
+    <value>{0} มีเวอร์ชันใหม่ โปรดอัปเดตก่อน</value>
+  </data>
+  <data name="GameSelector_HardLinkBusy" xml:space="preserve">
+    <value>โปรดปิดเกมของทั้งสองเซิร์ฟเวอร์ และรอให้งานดาวน์โหลดที่กำลังทำอยู่เสร็จก่อน</value>
+  </data>
+  <data name="GameSelector_HardLinkFinished" xml:space="preserve">
+    <value>ใช้ไฟล์ร่วมกับ {0} แล้ว</value>
+  </data>
 </root>

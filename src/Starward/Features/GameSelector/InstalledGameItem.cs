@@ -82,6 +82,21 @@ public sealed partial class InstalledGameItem : ObservableObject
     /// </summary>
     public List<GameBizIcon> Partners { get; set; } = new();
 
+    /// <summary>
+    /// 可以改为与之通过硬链接共用文件的区服（同一游戏、同一 NTFS 卷、本区服还没有与任何区服共用），没有时为 <see langword="null"/>
+    /// </summary>
+    public InstalledGameItem? HardLinkTarget { get; set; }
+
+    /// <summary>
+    /// 改为与 <see cref="HardLinkTarget"/> 共用文件后预计能节省的空间
+    /// </summary>
+    public long HardLinkSavableBytes { get; set; }
+
+    /// <summary>
+    /// 现在不能开始共用文件的原因，打开说明或点开始时检查
+    /// </summary>
+    public InstalledGameHardLinkBlock HardLinkBlock { get; set; }
+
 
     #endregion
 
@@ -140,6 +155,52 @@ public sealed partial class InstalledGameItem : ObservableObject
     /// </summary>
     public string OpenFolderText { get; set => SetProperty(ref field, value); } = "";
 
+    /// <summary>
+    /// 硬链接列显示问号：可以改为与 <see cref="HardLinkTarget"/> 共用文件
+    /// </summary>
+    public bool CanOptimizeHardLink { get; set => SetProperty(ref field, value); }
+
+    /// <summary>
+    /// 硬链接列显示「-」：不共用文件，也没有可共用的区服（有时显示问号代替）
+    /// </summary>
+    public bool ShowNotLinkedPlaceholder { get; set => SetProperty(ref field, value); } = true;
+
+    /// <summary>
+    /// 问号的悬停提示与辅助功能名称，以下几项的理由同 <see cref="LinkRoleText"/>
+    /// </summary>
+    public string HardLinkHintText { get; set => SetProperty(ref field, value); } = "";
+
+    public string HardLinkHintTitle { get; set => SetProperty(ref field, value); } = "";
+
+    public string HardLinkHintDescription { get; set => SetProperty(ref field, value); } = "";
+
+    public string HardLinkStartText { get; set => SetProperty(ref field, value); } = "";
+
+    /// <summary>
+    /// 不能开始的原因，可以开始时为 <see langword="null"/>
+    /// </summary>
+    public string? HardLinkBlockedText { get; set => SetProperty(ref field, value); }
+
+    /// <summary>
+    /// 正在检查能否开始（查进程、最新版本）
+    /// </summary>
+    public bool IsHardLinkChecking
+    {
+        get;
+        set
+        {
+            if (SetProperty(ref field, value))
+            {
+                OnPropertyChanged(nameof(CanStartHardLink));
+            }
+        }
+    }
+
+    /// <summary>
+    /// 「开始优化」可点：没在检查，且两个区服版本相同（版本不同时要先更新，点了也没用）
+    /// </summary>
+    public bool CanStartHardLink => !IsHardLinkChecking && HardLinkBlock is not InstalledGameHardLinkBlock.VersionMismatch;
+
 
     /// <summary>
     /// 按原始数据与当前语言生成显示文字，须在界面线程调用
@@ -167,6 +228,41 @@ public sealed partial class InstalledGameItem : ObservableObject
         };
         StorageRemovedText = Lang.GameLauncherPage_RemovableStorageDeviceNotConnected;
         OpenFolderText = Lang.ScreenshotPage_OpenFolder;
+        UpdateHardLinkTexts();
+    }
+
+
+    /// <summary>
+    /// 按候选、不能开始的原因与当前语言生成问号与说明的文字，须在界面线程调用。
+    /// 改了 <see cref="HardLinkTarget"/> 或 <see cref="HardLinkBlock"/> 后单独调用即可，不必重算整行。
+    /// </summary>
+    public void UpdateHardLinkTexts()
+    {
+        CanOptimizeHardLink = HardLinkTarget is not null && IsNotLinked && !StorageRemoved;
+        ShowNotLinkedPlaceholder = IsNotLinked && !CanOptimizeHardLink;
+        HardLinkHintText = Lang.GameSelector_HardLinkHint;
+        HardLinkStartText = Lang.GameSelector_HardLinkHintStart;
+        if (HardLinkTarget is InstalledGameItem target)
+        {
+            HardLinkHintTitle = string.Format(Lang.GameSelector_HardLinkHintTitle, GetPartnerName(target.Icon));
+            HardLinkHintDescription = string.Format(Lang.GameSelector_HardLinkHintDescription, FormatSize(HardLinkSavableBytes));
+            HardLinkBlockedText = HardLinkBlock switch
+            {
+                InstalledGameHardLinkBlock.Busy => Lang.GameSelector_HardLinkBusy,
+                InstalledGameHardLinkBlock.VersionMismatch => string.Format(Lang.GameSelector_HardLinkVersionMismatch, VersionText, target.VersionText),
+                InstalledGameHardLinkBlock.NeedUpdate => string.Format(Lang.GameSelector_HardLinkNeedUpdate, Icon.ServerName),
+                // 接口错误文案没有生成 Designer 属性，与 MiHoYoApiErrorFeedback 一样按键名取
+                InstalledGameHardLinkBlock.NetworkFailed => Lang.ResourceManager.GetString("MiHoYoApiError_NetworkRequestFailed", Lang.Culture),
+                _ => null,
+            };
+        }
+        else
+        {
+            HardLinkHintTitle = "";
+            HardLinkHintDescription = "";
+            HardLinkBlockedText = null;
+        }
+        OnPropertyChanged(nameof(CanStartHardLink));
     }
 
 
@@ -225,4 +321,37 @@ public enum InstalledGameLinkRole
     /// 与其他区服使用同一个安装目录（或位于其中），共用的是同一批文件而不是硬链接
     /// </summary>
     SameFolder,
+}
+
+
+
+/// <summary>
+/// 现在不能把区服改为与其他区服共用文件的原因
+/// </summary>
+public enum InstalledGameHardLinkBlock
+{
+    /// <summary>
+    /// 可以开始
+    /// </summary>
+    None,
+
+    /// <summary>
+    /// 两个区服中有游戏正在运行，或有进行中的下载任务
+    /// </summary>
+    Busy,
+
+    /// <summary>
+    /// 两个区服的本地版本不同
+    /// </summary>
+    VersionMismatch,
+
+    /// <summary>
+    /// 本区服有新版本，修复会顺带下载更新内容，要先更新
+    /// </summary>
+    NeedUpdate,
+
+    /// <summary>
+    /// 取不到最新版本
+    /// </summary>
+    NetworkFailed,
 }

@@ -46,6 +46,13 @@ internal class GameInstallService
     private ConcurrentDictionary<GameId, GameInstallContext> _tasks = new();
 
 
+    /// <summary>
+    /// 从已安装游戏列表发起的「改为与其他区服共用文件」修复任务，值为共用对象的显示名，完成时提示已共用而不是修复完成。
+    /// 只在本次运行内有效：应用重启后同一任务完成时按普通修复提示。
+    /// </summary>
+    private readonly ConcurrentDictionary<GameId, string> _hardLinkRepairTargets = new();
+
+
 
 
 
@@ -216,7 +223,14 @@ internal class GameInstallService
             // 按用户点的操作判断：硬链接时 RPC 会把安装、更新改成修复，那仍是安装或更新，不弹修复完成
             if (task.RequestedOperation is GameInstallOperation.Repair && task.State is GameInstallState.Finish)
             {
-                ShowRepairFinishedToast(task, Lang.RepairGameDialog_GameRepairFinished);
+                if (_hardLinkRepairTargets.TryRemove(gameId, out string? target))
+                {
+                    InAppToast.MainWindow?.Success(string.Format(Lang.GameSelector_HardLinkFinished, target));
+                }
+                else
+                {
+                    ShowRepairFinishedToast(task, Lang.RepairGameDialog_GameRepairFinished);
+                }
             }
             else if (task.Operation is GameInstallOperation.RepairWPFPackage)
             {
@@ -226,6 +240,11 @@ internal class GameInstallService
             {
                 OnGamePluginUpdateStateChanged(task);
             }
+        }
+        // 出错后还能继续，只在任务结束时移出；完成时上面已经取走
+        if (task.State is GameInstallState.Stop or GameInstallState.Finish)
+        {
+            _hardLinkRepairTargets.TryRemove(gameId, out _);
         }
         return task;
     }
@@ -529,6 +548,42 @@ internal class GameInstallService
 
 
     /// <summary>
+    /// 把独立安装的区服改为与另一个区服通过硬链接共用文件：以对方目录为硬链接目标修复本区服，
+    /// 对方同名文件通过清单校验的就换成指向它的硬链接，对不上的按普通修复处理（见 RPC 的 <c>GameInstallHelper.HardLinkAsync</c>）。
+    /// 开始后记下本区服选择了硬链接，以后的更新、修复继续共用。
+    /// </summary>
+    /// <param name="gameId">要改为共用文件的区服</param>
+    /// <param name="installPath">该区服的安装目录</param>
+    /// <param name="audioLanguage">该区服本地已安装的语音包</param>
+    /// <param name="targetPath">共用对象的安装目录，须与本区服同一 NTFS 卷、同一版本</param>
+    /// <param name="targetName">共用对象的显示名，用于完成提示</param>
+    /// <returns>RPC 服务没运行时为 <see langword="null"/></returns>
+    public async Task<GameInstallContext?> StartHardLinkRepairAsync(GameId gameId, string installPath, AudioLanguage audioLanguage, string targetPath, string targetName)
+    {
+        // 先登记再开始，任务状态推送早于返回时也能对上
+        _hardLinkRepairTargets[gameId] = targetName;
+        GameInstallContext? task = null;
+        try
+        {
+            task = await StartOrContinueTaskAsync(GameInstallOperation.Repair, gameId, installPath, audioLanguage, hardLinkPath: targetPath);
+        }
+        finally
+        {
+            if (task is null || task.State is GameInstallState.Stop or GameInstallState.Error)
+            {
+                _hardLinkRepairTargets.TryRemove(gameId, out _);
+            }
+        }
+        if (task is not null && task.State is not GameInstallState.Stop and not GameInstallState.Error)
+        {
+            RecordHardLinkChoice(gameId.GameBiz, installPath, true);
+        }
+        return task;
+    }
+
+
+
+    /// <summary>
     /// 只修复千星沙箱（WPF 包），不校验游戏资源。
     /// </summary>
     /// <param name="gameId">游戏</param>
@@ -554,7 +609,18 @@ internal class GameInstallService
 
 
 
-    private async Task<GameInstallContext?> StartOrContinueTaskAsync(GameInstallOperation operation, GameId gameId, string installPath, AudioLanguage audioLanguage, GameScenarioPackageType packageType = GameScenarioPackageType.Unknown, bool? enableHardLink = null)
+    /// <summary>
+    /// 开始或继续 RPC 中的安装任务
+    /// </summary>
+    /// <param name="operation">操作</param>
+    /// <param name="gameId">区服</param>
+    /// <param name="installPath">安装目录</param>
+    /// <param name="audioLanguage">语音包</param>
+    /// <param name="packageType">完整或基础资源</param>
+    /// <param name="enableHardLink">是否硬链接到其他区服，<see langword="null"/> 时按该区服记录的选择</param>
+    /// <param name="hardLinkPath">指定硬链接目标目录，给了就不再查找、也不看 <paramref name="enableHardLink"/></param>
+    /// <returns>RPC 服务没运行时为 <see langword="null"/></returns>
+    private async Task<GameInstallContext?> StartOrContinueTaskAsync(GameInstallOperation operation, GameId gameId, string installPath, AudioLanguage audioLanguage, GameScenarioPackageType packageType = GameScenarioPackageType.Unknown, bool? enableHardLink = null, string? hardLinkPath = null)
     {
         var request = new GameInstallRequest
         {
@@ -563,7 +629,7 @@ internal class GameInstallService
             InstallPath = installPath,
             Operation = (int)operation,
             AudioLanguage = (int)audioLanguage,
-            HardLinkPath = await GetHardLinkPathAsync(gameId, installPath, enableHardLink),
+            HardLinkPath = hardLinkPath ?? await GetHardLinkPathAsync(gameId, installPath, enableHardLink),
             PackageType = (int)packageType,
         };
         if (await _rpcService.EnsureRpcServerRunningAsync())

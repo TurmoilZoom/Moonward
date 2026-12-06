@@ -52,9 +52,9 @@ internal sealed class InstalledGamesPanelMotion
     private const string RowIconName = "Grid_InstalledGameRowIcon";
 
     /// <summary>
-    /// 详细列表行里图标以外的部分（名称、版本、大小、硬链接）、分隔线、打开目录按钮的 <c>x:Name</c>，展开时只淡入这些
+    /// 详细列表行里图标以外的部分（名称、版本、大小、硬链接）、分隔线、硬链接列的问号、打开目录按钮的 <c>x:Name</c>，展开时只淡入这些
     /// </summary>
-    private static readonly string[] RowFadeNames = ["Grid_InstalledGameRowDetails", "Border_InstalledGameDivider", "Button_OpenInstalledGameFolder"];
+    private static readonly string[] RowFadeNames = ["Grid_InstalledGameRowDetails", "Border_InstalledGameDivider", "Button_InstalledGameHardLinkHint", "Button_OpenInstalledGameFolder"];
 
     /// <summary>
     /// 展开时详细列表从上方滑入的距离

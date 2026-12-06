@@ -4994,4 +4994,28 @@ You are welcome to submit exported data to:</value>
   <data name="GameSelector_ColumnVersion" xml:space="preserve">
     <value>Versione</value>
   </data>
+  <data name="GameSelector_HardLinkHint" xml:space="preserve">
+    <value>È possibile risparmiare spazio</value>
+  </data>
+  <data name="GameSelector_HardLinkHintTitle" xml:space="preserve">
+    <value>Puoi condividere i file con il {0} installato</value>
+  </data>
+  <data name="GameSelector_HardLinkHintDescription" xml:space="preserve">
+    <value>I file di gioco identici dei due server vanno salvati una sola volta (collegamenti fisici), con un risparmio stimato di circa {0}. Verranno verificati tutti i file di gioco di entrambi i lati, il che richiede più o meno il tempo di una riparazione del gioco, ed è necessaria una connessione a internet per ottenere l'elenco dei file.</value>
+  </data>
+  <data name="GameSelector_HardLinkHintStart" xml:space="preserve">
+    <value>Ottimizza</value>
+  </data>
+  <data name="GameSelector_HardLinkVersionMismatch" xml:space="preserve">
+    <value>I due server hanno versioni diverse ({0} / {1}). Aggiornali prima alla stessa versione.</value>
+  </data>
+  <data name="GameSelector_HardLinkNeedUpdate" xml:space="preserve">
+    <value>È disponibile una nuova versione per {0}. Aggiornalo prima.</value>
+  </data>
+  <data name="GameSelector_HardLinkBusy" xml:space="preserve">
+    <value>Chiudi prima il gioco su entrambi i server e attendi il termine dei download in corso.</value>
+  </data>
+  <data name="GameSelector_HardLinkFinished" xml:space="preserve">
+    <value>Ora condivide i file con {0}</value>
+  </data>
 </root>

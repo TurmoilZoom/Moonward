@@ -4993,4 +4993,28 @@
   <data name="GameSelector_ColumnVersion" xml:space="preserve">
     <value>バージョン</value>
   </data>
+  <data name="GameSelector_HardLinkHint" xml:space="preserve">
+    <value>容量を節約できます</value>
+  </data>
+  <data name="GameSelector_HardLinkHintTitle" xml:space="preserve">
+    <value>インストール済みの{0}とファイルを共有できます</value>
+  </data>
+  <data name="GameSelector_HardLinkHintDescription" xml:space="preserve">
+    <value>2 つのサーバーで同じゲームファイルは 1 つだけ保存すれば済みます（ハードリンク）。約 {0} を節約できる見込みです。両方のゲームファイルを 1 つずつ検証するため、ゲームの修復と同じくらい時間がかかり、ファイル一覧の取得にネットワーク接続が必要です。</value>
+  </data>
+  <data name="GameSelector_HardLinkHintStart" xml:space="preserve">
+    <value>最適化を開始</value>
+  </data>
+  <data name="GameSelector_HardLinkVersionMismatch" xml:space="preserve">
+    <value>2 つのサーバーのバージョンが異なります（{0} / {1}）。先に同じバージョンへ更新してください</value>
+  </data>
+  <data name="GameSelector_HardLinkNeedUpdate" xml:space="preserve">
+    <value>{0}に新しいバージョンがあります。先に更新してください</value>
+  </data>
+  <data name="GameSelector_HardLinkBusy" xml:space="preserve">
+    <value>両方のサーバーのゲームを終了し、実行中のダウンロードタスクが終わるまでお待ちください</value>
+  </data>
+  <data name="GameSelector_HardLinkFinished" xml:space="preserve">
+    <value>{0}とファイルを共有しました</value>
+  </data>
 </root>

@@ -4994,4 +4994,28 @@ You are welcome to submit exported data to:</value>
   <data name="GameSelector_ColumnVersion" xml:space="preserve">
     <value>Phiên bản</value>
   </data>
+  <data name="GameSelector_HardLinkHint" xml:space="preserve">
+    <value>Có thể tiết kiệm dung lượng</value>
+  </data>
+  <data name="GameSelector_HardLinkHintTitle" xml:space="preserve">
+    <value>Có thể dùng chung tệp với {0} đã cài đặt</value>
+  </data>
+  <data name="GameSelector_HardLinkHintDescription" xml:space="preserve">
+    <value>Các tệp trò chơi giống nhau của hai máy chủ chỉ cần lưu một bản (liên kết cứng), dự kiến tiết kiệm khoảng {0}. Mọi tệp trò chơi ở cả hai bên sẽ được kiểm tra, mất thời gian tương đương sửa chữa trò chơi, và cần kết nối mạng để lấy danh sách tệp.</value>
+  </data>
+  <data name="GameSelector_HardLinkHintStart" xml:space="preserve">
+    <value>Tối ưu</value>
+  </data>
+  <data name="GameSelector_HardLinkVersionMismatch" xml:space="preserve">
+    <value>Hai máy chủ đang ở phiên bản khác nhau ({0} / {1}). Hãy cập nhật lên cùng một phiên bản trước.</value>
+  </data>
+  <data name="GameSelector_HardLinkNeedUpdate" xml:space="preserve">
+    <value>{0} có phiên bản mới. Hãy cập nhật trước.</value>
+  </data>
+  <data name="GameSelector_HardLinkBusy" xml:space="preserve">
+    <value>Hãy đóng trò chơi ở cả hai máy chủ và chờ các tác vụ tải xuống đang chạy hoàn tất trước.</value>
+  </data>
+  <data name="GameSelector_HardLinkFinished" xml:space="preserve">
+    <value>Đã dùng chung tệp với {0}</value>
+  </data>
 </root>

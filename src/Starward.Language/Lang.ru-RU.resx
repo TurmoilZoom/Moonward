@@ -5014,4 +5014,28 @@ ChatGPT может допускать ошибки. Проверьте важн�
   <data name="GameSelector_ColumnVersion" xml:space="preserve">
     <value>Версия</value>
   </data>
+  <data name="GameSelector_HardLinkHint" xml:space="preserve">
+    <value>Можно сэкономить место</value>
+  </data>
+  <data name="GameSelector_HardLinkHintTitle" xml:space="preserve">
+    <value>Можно использовать общие файлы с установленным клиентом: {0}</value>
+  </data>
+  <data name="GameSelector_HardLinkHintDescription" xml:space="preserve">
+    <value>Одинаковые файлы игры двух серверов достаточно хранить в одном экземпляре (жёсткие ссылки), ожидаемая экономия — около {0}. Все файлы игры с обеих сторон будут проверены, это займёт примерно столько же времени, сколько восстановление игры; для получения списка файлов нужно подключение к интернету.</value>
+  </data>
+  <data name="GameSelector_HardLinkHintStart" xml:space="preserve">
+    <value>Оптимизировать</value>
+  </data>
+  <data name="GameSelector_HardLinkVersionMismatch" xml:space="preserve">
+    <value>У двух серверов разные версии ({0} / {1}). Сначала обновите их до одной версии.</value>
+  </data>
+  <data name="GameSelector_HardLinkNeedUpdate" xml:space="preserve">
+    <value>Для {0} доступна новая версия. Сначала обновите игру.</value>
+  </data>
+  <data name="GameSelector_HardLinkBusy" xml:space="preserve">
+    <value>Сначала закройте игру на обоих серверах и дождитесь завершения текущих загрузок.</value>
+  </data>
+  <data name="GameSelector_HardLinkFinished" xml:space="preserve">
+    <value>Теперь файлы общие с {0}</value>
+  </data>
 </root>

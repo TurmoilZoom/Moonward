@@ -5082,4 +5082,28 @@
   <data name="GameSelector_ColumnVersion" xml:space="preserve">
     <value>版本</value>
   </data>
+  <data name="GameSelector_HardLinkHint" xml:space="preserve">
+    <value>可优化占用空间</value>
+  </data>
+  <data name="GameSelector_HardLinkHintTitle" xml:space="preserve">
+    <value>可与已安装的{0}共用文件</value>
+  </data>
+  <data name="GameSelector_HardLinkHintDescription" xml:space="preserve">
+    <value>两个区服中相同的游戏文件只需保存一份（硬链接），预计可节省约 {0}。会逐个校验两边的游戏文件，耗时与修复游戏相近，需要联网获取文件清单。</value>
+  </data>
+  <data name="GameSelector_HardLinkHintStart" xml:space="preserve">
+    <value>开始优化</value>
+  </data>
+  <data name="GameSelector_HardLinkVersionMismatch" xml:space="preserve">
+    <value>两个区服的版本不同（{0} / {1}），请先更新到同一版本</value>
+  </data>
+  <data name="GameSelector_HardLinkNeedUpdate" xml:space="preserve">
+    <value>{0}有新版本，请先更新</value>
+  </data>
+  <data name="GameSelector_HardLinkBusy" xml:space="preserve">
+    <value>请先关闭两个区服的游戏，并等待正在进行的下载任务完成</value>
+  </data>
+  <data name="GameSelector_HardLinkFinished" xml:space="preserve">
+    <value>已与{0}共用文件</value>
+  </data>
 </root>

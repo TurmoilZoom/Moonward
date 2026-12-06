@@ -4994,4 +4994,28 @@ You are welcome to submit exported data to:</value>
   <data name="GameSelector_ColumnVersion" xml:space="preserve">
     <value>Versión</value>
   </data>
+  <data name="GameSelector_HardLinkHint" xml:space="preserve">
+    <value>Se puede ahorrar espacio</value>
+  </data>
+  <data name="GameSelector_HardLinkHintTitle" xml:space="preserve">
+    <value>Se pueden compartir archivos con el {0} instalado</value>
+  </data>
+  <data name="GameSelector_HardLinkHintDescription" xml:space="preserve">
+    <value>Los archivos del juego idénticos de los dos servidores solo necesitan guardarse una vez (enlaces físicos), con un ahorro aproximado de {0}. Se verificarán todos los archivos del juego de ambos lados, lo que tarda más o menos lo mismo que reparar el juego, y se necesita conexión a internet para obtener la lista de archivos.</value>
+  </data>
+  <data name="GameSelector_HardLinkHintStart" xml:space="preserve">
+    <value>Optimizar</value>
+  </data>
+  <data name="GameSelector_HardLinkVersionMismatch" xml:space="preserve">
+    <value>Los dos servidores tienen versiones distintas ({0} / {1}). Actualízalos primero a la misma versión.</value>
+  </data>
+  <data name="GameSelector_HardLinkNeedUpdate" xml:space="preserve">
+    <value>{0} tiene una nueva versión. Actualízalo primero.</value>
+  </data>
+  <data name="GameSelector_HardLinkBusy" xml:space="preserve">
+    <value>Cierra primero el juego en ambos servidores y espera a que terminen las descargas en curso.</value>
+  </data>
+  <data name="GameSelector_HardLinkFinished" xml:space="preserve">
+    <value>Ahora comparte archivos con {0}</value>
+  </data>
 </root>

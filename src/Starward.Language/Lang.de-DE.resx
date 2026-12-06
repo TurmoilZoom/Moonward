@@ -4992,4 +4992,28 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="GameSelector_ColumnVersion" xml:space="preserve">
     <value>Version</value>
   </data>
+  <data name="GameSelector_HardLinkHint" xml:space="preserve">
+    <value>Speicherplatz kann gespart werden</value>
+  </data>
+  <data name="GameSelector_HardLinkHintTitle" xml:space="preserve">
+    <value>Dateien können mit dem installierten {0} geteilt werden</value>
+  </data>
+  <data name="GameSelector_HardLinkHintDescription" xml:space="preserve">
+    <value>Identische Spieldateien beider Server müssen nur einmal gespeichert werden (Hardlinks), voraussichtlich werden etwa {0} gespart. Alle Spieldateien beider Seiten werden geprüft, das dauert etwa so lange wie eine Spielreparatur, und für die Dateiliste ist eine Internetverbindung nötig.</value>
+  </data>
+  <data name="GameSelector_HardLinkHintStart" xml:space="preserve">
+    <value>Optimieren</value>
+  </data>
+  <data name="GameSelector_HardLinkVersionMismatch" xml:space="preserve">
+    <value>Die beiden Server haben unterschiedliche Versionen ({0} / {1}). Bitte zuerst auf dieselbe Version aktualisieren.</value>
+  </data>
+  <data name="GameSelector_HardLinkNeedUpdate" xml:space="preserve">
+    <value>Für {0} gibt es eine neue Version. Bitte zuerst aktualisieren.</value>
+  </data>
+  <data name="GameSelector_HardLinkBusy" xml:space="preserve">
+    <value>Bitte zuerst das Spiel auf beiden Servern schließen und laufende Downloads abwarten.</value>
+  </data>
+  <data name="GameSelector_HardLinkFinished" xml:space="preserve">
+    <value>Dateien werden jetzt mit {0} geteilt</value>
+  </data>
 </root>

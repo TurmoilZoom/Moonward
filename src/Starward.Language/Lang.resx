@@ -5083,4 +5083,28 @@ Repository:</value>
   <data name="GameSelector_ColumnVersion" xml:space="preserve">
     <value>Version</value>
   </data>
+  <data name="GameSelector_HardLinkHint" xml:space="preserve">
+    <value>Space can be saved</value>
+  </data>
+  <data name="GameSelector_HardLinkHintTitle" xml:space="preserve">
+    <value>Can share files with the installed {0}</value>
+  </data>
+  <data name="GameSelector_HardLinkHintDescription" xml:space="preserve">
+    <value>Identical game files of the two servers only need to be stored once (hard links), saving about {0}. Every game file on both sides will be verified, which takes about as long as repairing the game, and an internet connection is needed to get the file list.</value>
+  </data>
+  <data name="GameSelector_HardLinkHintStart" xml:space="preserve">
+    <value>Optimize</value>
+  </data>
+  <data name="GameSelector_HardLinkVersionMismatch" xml:space="preserve">
+    <value>The two servers are on different versions ({0} / {1}). Update them to the same version first.</value>
+  </data>
+  <data name="GameSelector_HardLinkNeedUpdate" xml:space="preserve">
+    <value>{0} has a new version. Update it first.</value>
+  </data>
+  <data name="GameSelector_HardLinkBusy" xml:space="preserve">
+    <value>Close the game on both servers and wait for running download tasks to finish first.</value>
+  </data>
+  <data name="GameSelector_HardLinkFinished" xml:space="preserve">
+    <value>Now sharing files with {0}</value>
+  </data>
 </root>

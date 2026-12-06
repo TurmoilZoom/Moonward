@@ -624,10 +624,11 @@
                                                                     <StackPanel Grid.Column="3"
                                                                                 VerticalAlignment="Center"
                                                                                 Spacing="2">
+                                                                        <!--  可改为共用文件时这里换成问号（叠在行容器上，见下方 Button_InstalledGameHardLinkHint）  -->
                                                                         <TextBlock FontSize="13"
                                                                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                                                                    Text="-"
-                                                                                   Visibility="{x:Bind IsNotLinked}" />
+                                                                                   Visibility="{x:Bind ShowNotLinkedPlaceholder}" />
                                                                         <Border Padding="6,0,6,1"
                                                                                 HorizontalAlignment="Left"
                                                                                 Background="{ThemeResource AccentFillColorDefaultBrush}"
@@ -695,6 +696,62 @@
                                                                             VerticalAlignment="Bottom"
                                                                             Source="{x:Bind Icon.ServerIcon, FallbackValue={x:Null}}"
                                                                             Style="{StaticResource NoAnimationImageExStyle}" />
+                                                        </Grid>
+                                                        <!--  可改为与其他区服硬链接共用文件时的问号，点开是说明与「开始优化」。
+                                                             位置是按钮里硬链接列（最后一列，宽 104，贴着按钮右内边距 8）的「-」处；
+                                                             不放进行按钮里：整行按钮里再嵌可点控件会抢命中。外层 Grid 不设背景，不挡行按钮的命中  -->
+                                                        <Grid Width="104"
+                                                              Margin="0,0,8,0"
+                                                              HorizontalAlignment="Right"
+                                                              Visibility="{x:Bind CanOptimizeHardLink}">
+                                                            <Button x:Name="Button_InstalledGameHardLinkHint"
+                                                                    Width="28"
+                                                                    Height="28"
+                                                                    Margin="-7,0,0,0"
+                                                                    Padding="0"
+                                                                    HorizontalAlignment="Left"
+                                                                    VerticalAlignment="Center"
+                                                                    AutomationProperties.Name="{x:Bind HardLinkHintText}"
+                                                                    Click="Button_InstalledGameHardLinkHint_Click"
+                                                                    CornerRadius="6"
+                                                                    Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
+                                                                    sc:InstantTooltip.Placement="Top"
+                                                                    sc:InstantTooltip.Text="{x:Bind HardLinkHintText}">
+                                                                <FontIcon FontSize="14"
+                                                                          Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                                                          Glyph="&#xE9CE;"
+                                                                          IsTextScaleFactorEnabled="False" />
+                                                                <Button.Flyout>
+                                                                    <Flyout Placement="Bottom">
+                                                                        <StackPanel Width="300" Spacing="8">
+                                                                            <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}"
+                                                                                       Text="{x:Bind HardLinkHintTitle}"
+                                                                                       TextWrapping="Wrap" />
+                                                                            <TextBlock FontSize="13"
+                                                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                       Text="{x:Bind HardLinkHintDescription}"
+                                                                                       TextWrapping="Wrap" />
+                                                                            <TextBlock FontSize="13"
+                                                                                       Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                                                                       Text="{x:Bind HardLinkBlockedText}"
+                                                                                       TextWrapping="Wrap"
+                                                                                       Visibility="{x:Bind HardLinkBlockedText, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                                                                            <StackPanel Margin="0,4,0,0"
+                                                                                        HorizontalAlignment="Right"
+                                                                                        Orientation="Horizontal"
+                                                                                        Spacing="12">
+                                                                                <ProgressRing Width="16"
+                                                                                              Height="16"
+                                                                                              IsActive="{x:Bind IsHardLinkChecking}" />
+                                                                                <Button Click="Button_StartHardLink_Click"
+                                                                                        Content="{x:Bind HardLinkStartText}"
+                                                                                        IsEnabled="{x:Bind CanStartHardLink}"
+                                                                                        Style="{ThemeResource AccentButtonStyle}" />
+                                                                            </StackPanel>
+                                                                        </StackPanel>
+                                                                    </Flyout>
+                                                                </Button.Flyout>
+                                                            </Button>
                                                         </Grid>
                                                         <!--  打开安装目录  -->
                                                         <Button x:Name="Button_OpenInstalledGameFolder"

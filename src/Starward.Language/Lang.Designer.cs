@@ -14653,5 +14653,77 @@ namespace Starward.Language {
                 return ResourceManager.GetString("GameSelector_ColumnVersion", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   查找类似 Space can be saved 的本地化字符串。
+        /// </summary>
+        public static string GameSelector_HardLinkHint {
+            get {
+                return ResourceManager.GetString("GameSelector_HardLinkHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Can share files with the installed {0} 的本地化字符串。
+        /// </summary>
+        public static string GameSelector_HardLinkHintTitle {
+            get {
+                return ResourceManager.GetString("GameSelector_HardLinkHintTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Identical game files of the two servers only need to be stor... 的本地化字符串。
+        /// </summary>
+        public static string GameSelector_HardLinkHintDescription {
+            get {
+                return ResourceManager.GetString("GameSelector_HardLinkHintDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Optimize 的本地化字符串。
+        /// </summary>
+        public static string GameSelector_HardLinkHintStart {
+            get {
+                return ResourceManager.GetString("GameSelector_HardLinkHintStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The two servers are on different versions ({0} / {1}). Updat... 的本地化字符串。
+        /// </summary>
+        public static string GameSelector_HardLinkVersionMismatch {
+            get {
+                return ResourceManager.GetString("GameSelector_HardLinkVersionMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} has a new version. Update it first. 的本地化字符串。
+        /// </summary>
+        public static string GameSelector_HardLinkNeedUpdate {
+            get {
+                return ResourceManager.GetString("GameSelector_HardLinkNeedUpdate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Close the game on both servers and wait for running download... 的本地化字符串。
+        /// </summary>
+        public static string GameSelector_HardLinkBusy {
+            get {
+                return ResourceManager.GetString("GameSelector_HardLinkBusy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Now sharing files with {0} 的本地化字符串。
+        /// </summary>
+        public static string GameSelector_HardLinkFinished {
+            get {
+                return ResourceManager.GetString("GameSelector_HardLinkFinished", resourceCulture);
+            }
+        }
     }
 }
