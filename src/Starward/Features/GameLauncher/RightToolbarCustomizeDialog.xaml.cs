@@ -21,7 +21,7 @@ public sealed partial class RightToolbarCustomizeDialog : ContentDialog
 {
 
     /// <summary>可自定义的游戏及其先后。</summary>
-    private static readonly string[] GameOrder = [GameBiz.hk4e, GameBiz.hkrpg, GameBiz.nap, GameBiz.bh3];
+    private static readonly string[] GameOrder = [GameBiz.hk4e, GameBiz.hkrpg, GameBiz.nap, GameBiz.bh3, GameBiz.hyg];
 
 
     private readonly ILogger<RightToolbarCustomizeDialog> _logger = AppConfig.GetLogger<RightToolbarCustomizeDialog>();
@@ -218,6 +218,7 @@ public sealed class RightToolbarGameView
             GameBiz.hk4e => "ms-appx:///Assets/Image/icon_ys.jpg",
             GameBiz.hkrpg => "ms-appx:///Assets/Image/icon_sr.jpg",
             GameBiz.nap => "ms-appx:///Assets/Image/icon_zzz.jpg",
+            GameBiz.hyg => "ms-appx:///static/icon_hyg.png",
             _ => "ms-appx:///Assets/Image/Transparent.png",
         };
     }
