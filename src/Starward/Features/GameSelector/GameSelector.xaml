@@ -128,6 +128,7 @@
                                         Background="Transparent"
                                         Loaded="Border_GameBizDisplayHitArea_Loaded"
                                         PointerEntered="Border_GameBizDisplayHitArea_PointerEntered"
+                                        PointerExited="Border_GameBizDisplayHitArea_PointerExited"
                                         Unloaded="Border_GameBizDisplayHitArea_Unloaded">
                                     <Border.RenderTransform>
                                         <CompositeTransform />
@@ -140,7 +141,6 @@
                                           sh:PointerCursor.CursorShape="Hand"
                                           Background="#40000000"
                                           CornerRadius="8"
-                                          PointerEntered="Grid_GameBizDisplay_PointerEntered"
                                           RenderTransformOrigin="0,0"
                                           Tapped="Grid_GameBizDisplay_Tapped">
                                         <Grid.RenderTransform>
@@ -250,9 +250,9 @@
                                                 <mxi:ControlStoryboardAction Storyboard="{StaticResource PointerOutStoryboard}" />
                                             </mxi:EventTriggerBehavior>
                                         </mxi:Interaction.Behaviors>
-                                        <!--  服务器列表  -->
+                                        <!--  服务器列表：只在点击时弹出，指针移到另一张卡片时收起  -->
                                         <FlyoutBase.AttachedFlyout>
-                                            <Flyout>
+                                            <Flyout Closed="Flyout_GameServers_Closed" Opened="Flyout_GameServers_Opened">
                                                 <ItemsControl ItemsSource="{x:Bind Servers}">
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate x:DataType="local:GameBizIcon">

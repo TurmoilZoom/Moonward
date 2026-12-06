@@ -749,6 +749,7 @@ public sealed partial class GameSelector : UserControl
         SetPanelActionsVisible(false);
         CloseReservationView();
         StopInstalledGamesMotion();
+        CloseGameServerFlyout();
         if (!IsPinned)
         {
             GameIconsAreaVisible = false;
@@ -758,7 +759,6 @@ public sealed partial class GameSelector : UserControl
 
     private void Border_FullBackground_Tapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
     {
-        _isGameBizDisplayPressed = false;
         var position = e.GetPosition(sender as UIElement);
         if (position.X <= Border_CurrentGameIcon.ActualWidth && position.Y <= Border_CurrentGameIcon.ActualHeight)
         {
@@ -768,6 +768,7 @@ public sealed partial class GameSelector : UserControl
             SetPanelActionsVisible(false);
             CloseReservationView();
             StopInstalledGamesMotion();
+            CloseGameServerFlyout();
         }
         else
         {
@@ -996,52 +997,122 @@ public sealed partial class GameSelector : UserControl
 
 
     /// <summary>
-    /// 游戏服务器选择区域是否可见
+    /// 当前打开的区服菜单。指针移到另一张卡片时收起它，照常切换选中
     /// </summary>
-    private bool _isGameBizDisplayPressed = false;
+    private FlyoutBase? _openGameServerFlyout;
 
 
     /// <summary>
-    /// 鼠标点击游戏服务器选择区域，显示游戏服务器选择菜单
+    /// 最近一次弹出区服菜单的卡片的命中容器
     /// </summary>
-    /// <param name="sender"></param>
-    /// <param name="e"></param>
+    private FrameworkElement? _gameServerFlyoutHitArea;
+
+
+    /// <summary>
+    /// 区服菜单打开期间指针进入、还没离开的下一行卡片的命中容器：为免指针移进菜单途中误关菜单，暂不切换，菜单关闭后补选
+    /// </summary>
+    private FrameworkElement? _hoveredGameCardWhileFlyoutOpen;
+
+
+    /// <summary>
+    /// 点击游戏卡片：弹出区服菜单，预约中的游戏打开详情页。悬停不弹菜单，只切换选中的卡片
+    /// </summary>
+    /// <param name="sender">卡片 <c>Grid_GameBizDisplay</c>。</param>
+    /// <param name="e">事件参数，置为已处理以免点到下层的半透明背景收起面板。</param>
     private void Grid_GameBizDisplay_Tapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
     {
-        if (sender is FrameworkElement { DataContext: GameBizDisplay { IsReservation: true } display })
+        if (sender is not FrameworkElement card)
         {
-            e.Handled = true;
-            _isGameBizDisplayPressed = false;
+            return;
+        }
+        e.Handled = true;
+        if (card.DataContext is GameBizDisplay { IsReservation: true } display)
+        {
             OpenReservationView(display);
             return;
         }
-        if (sender is FrameworkElement ele)
+        ShowGameServerFlyout(card);
+    }
+
+
+    /// <summary>
+    /// 选中卡片并在它下方弹出区服菜单。
+    /// </summary>
+    /// <remarks>
+    /// 菜单按卡片选中后放大到位的尺寸定位：另一张卡片的菜单开着时直接点击这张卡片，它才开始放大、让位，
+    /// 按它此刻的边界定位，菜单会压住放大后的下沿、横向也会错开。
+    /// </remarks>
+    /// <param name="card">卡片 <c>Grid_GameBizDisplay</c>，区服菜单挂在它的 <c>FlyoutBase.AttachedFlyout</c> 上。</param>
+    private void ShowGameServerFlyout(FrameworkElement card)
+    {
+        if (FlyoutBase.GetAttachedFlyout(card) is not FlyoutBase flyout)
         {
-            e.Handled = true;
-            _isGameBizDisplayPressed = !_isGameBizDisplayPressed;
-            FlyoutBase.GetAttachedFlyout(ele)?.ShowAt(ele, new FlyoutShowOptions
-            {
-                Placement = FlyoutPlacementMode.Bottom,
-                ShowMode = FlyoutShowMode.Transient,
-            });
+            return;
+        }
+        var options = new FlyoutShowOptions
+        {
+            Placement = FlyoutPlacementMode.Bottom,
+            ShowMode = FlyoutShowMode.Transient,
+        };
+        // 卡片外是命中容器（让位平移），再外层是 ItemsControl 生成的 ContentPresenter（没有渲染变换）：
+        // 以后者为目标，按选中卡片的最终位置（命中容器平移为 0、卡片以左上角为原点放大）给出卡片下沿中点
+        if (VisualTreeHelper.GetParent(card) is Border hitArea && VisualTreeHelper.GetParent(hitArea) is FrameworkElement container)
+        {
+            _hoveredGameCardWhileFlyoutOpen = null;
+            _gameServerFlyoutHitArea = hitArea;
+            _gameCardSwitchAnimator.Select(hitArea);
+            double scale = GameCardSwitchAnimator.SelectedScale;
+            options.Position = new Point(hitArea.Padding.Left + (card.ActualWidth * scale / 2), hitArea.Padding.Top + (card.ActualHeight * scale));
+            flyout.ShowAt(container, options);
+        }
+        else
+        {
+            _gameServerFlyoutHitArea = null;
+            flyout.ShowAt(card, options);
         }
     }
 
 
     /// <summary>
-    /// 鼠标移入到游戏服务器选择区域
+    /// 关闭打开着的区服菜单（收起游戏选择面板时调用）。
     /// </summary>
-    /// <param name="sender"></param>
-    /// <param name="e"></param>
-    private void Grid_GameBizDisplay_PointerEntered(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
+    private void CloseGameServerFlyout()
     {
-        if (sender is FrameworkElement ele && _isGameBizDisplayPressed && ele.DataContext is not GameBizDisplay { IsReservation: true })
+        _hoveredGameCardWhileFlyoutOpen = null;
+        _openGameServerFlyout?.Hide();
+        _openGameServerFlyout = null;
+    }
+
+
+    /// <summary>
+    /// 区服菜单打开：记下它，指针移到另一张卡片时收起
+    /// </summary>
+    /// <param name="sender">区服菜单。</param>
+    /// <param name="e">事件参数（未使用）。</param>
+    private void Flyout_GameServers_Opened(object sender, object e)
+    {
+        _openGameServerFlyout = sender as FlyoutBase;
+    }
+
+
+    /// <summary>
+    /// 区服菜单关闭：选中菜单打开期间指针移到、仍停在上面的下一行卡片，其他情况保持当前选中
+    /// </summary>
+    /// <param name="sender">区服菜单。</param>
+    /// <param name="e">事件参数（未使用）。</param>
+    private void Flyout_GameServers_Closed(object sender, object e)
+    {
+        // 点另一张卡片时它的菜单可能先于本菜单的 Closed 打开，这时不动选中
+        if (_openGameServerFlyout != sender)
         {
-            FlyoutBase.GetAttachedFlyout(ele)?.ShowAt(ele, new FlyoutShowOptions
-            {
-                Placement = FlyoutPlacementMode.Bottom,
-                ShowMode = FlyoutShowMode.Transient,
-            });
+            return;
+        }
+        _openGameServerFlyout = null;
+        FrameworkElement? hovered = _hoveredGameCardWhileFlyoutOpen;
+        _hoveredGameCardWhileFlyoutOpen = null;
+        if (hovered is not null && FullBackgroundVisible)
+        {
+            _gameCardSwitchAnimator.Select(hovered);
         }
     }
 
@@ -1053,9 +1124,37 @@ public sealed partial class GameSelector : UserControl
     /// <param name="e">事件参数（未使用）。</param>
     private void Border_GameBizDisplayHitArea_PointerEntered(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
     {
-        if (sender is FrameworkElement hitArea)
+        if (sender is not FrameworkElement hitArea)
         {
-            _gameCardSwitchAnimator.Select(hitArea);
+            return;
+        }
+        if (_openGameServerFlyout is { IsOpen: true } flyout && _gameServerFlyoutHitArea is { } owner && hitArea != owner)
+        {
+            // 下一行的卡片：放大后的卡片下沿与菜单之间有一道细缝，缝下正是下一行的命中容器，指针从卡片移进菜单时会擦过它。
+            // 这时不关菜单，只记下，菜单关闭后再选中
+            if (GameCardSwitchAnimator.IsInLowerRow(hitArea, owner))
+            {
+                _hoveredGameCardWhileFlyoutOpen = hitArea;
+                return;
+            }
+            // 移到另一张卡片：收起菜单，照常切换选中。先清掉记下的卡片，免得 Closed 里把它补选回来
+            _hoveredGameCardWhileFlyoutOpen = null;
+            flyout.Hide();
+        }
+        _gameCardSwitchAnimator.Select(hitArea);
+    }
+
+
+    /// <summary>
+    /// 指针离开游戏卡片的命中区：离开的卡片不再在区服菜单关闭后补选
+    /// </summary>
+    /// <param name="sender">卡片外层的命中容器。</param>
+    /// <param name="e">事件参数（未使用）。</param>
+    private void Border_GameBizDisplayHitArea_PointerExited(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
+    {
+        if (sender == _hoveredGameCardWhileFlyoutOpen)
+        {
+            _hoveredGameCardWhileFlyoutOpen = null;
         }
     }
 
@@ -1095,6 +1194,10 @@ public sealed partial class GameSelector : UserControl
         if (sender is FrameworkElement hitArea)
         {
             _gameCardSwitchAnimator.Unregister(hitArea);
+            if (_hoveredGameCardWhileFlyoutOpen == hitArea)
+            {
+                _hoveredGameCardWhileFlyoutOpen = null;
+            }
         }
     }
 
@@ -1139,7 +1242,6 @@ public sealed partial class GameSelector : UserControl
                     popup.IsOpen = false;
                 }
                 HideFullBackground();
-                _isGameBizDisplayPressed = false;
             }
         }
         catch { }
@@ -1694,7 +1796,6 @@ public sealed partial class GameSelector : UserControl
         {
             SwitchToServer(item.Icon);
             HideFullBackground();
-            _isGameBizDisplayPressed = false;
         }
     }
 

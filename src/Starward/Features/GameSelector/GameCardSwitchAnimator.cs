@@ -205,6 +205,18 @@ internal sealed class GameCardSwitchAnimator
 
 
     /// <summary>
+    /// 判断卡片是否排在参照卡片下面的行（按布局槽位，不含渲染变换）。
+    /// </summary>
+    /// <param name="hitArea">要判断的卡片的命中容器。</param>
+    /// <param name="reference">参照卡片的命中容器。</param>
+    /// <returns>两者都已进入可视树、且前者所在行低于后者时为 <see langword="true"/>。</returns>
+    public static bool IsInLowerRow(FrameworkElement hitArea, FrameworkElement reference)
+    {
+        return GetSlot(hitArea) is Rect slot && GetSlot(reference) is Rect referenceSlot && slot.Y > referenceSlot.Y + SameRowTolerance;
+    }
+
+
+    /// <summary>
     /// 按当前布局重新计算各卡片的位置并直接到位（布局变化导致换行改变时调用，须在布局完成之后）。
     /// </summary>
     public void Refresh()
