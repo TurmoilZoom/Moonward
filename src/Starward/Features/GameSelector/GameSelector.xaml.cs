@@ -69,6 +69,7 @@ public sealed partial class GameSelector : UserControl
         WeakReferenceMessenger.Default.Register<GameInstallPathChangedMessage>(this, OnGameInstallPathChanged);
         _installedGamesMotion = new InstalledGamesPanelMotion(Border_InstalledGames,
                                                               ScrollViewer_InstalledGameRows,
+                                                              ItemsControl_InstalledGameRows,
                                                               ItemsControl_InstalledGameChips,
                                                               Border_InstalledGamesChevron,
                                                               Button_RefreshInstalledGames,
@@ -1424,8 +1425,9 @@ public sealed partial class GameSelector : UserControl
                                  .SequenceEqual(InstalledGames.Select(x => (x.GameBiz, x.InstallPath, x.StorageRemoved)));
             if (changed)
             {
-                // 行要重建，高亮停在旧位置没有意义
+                // 行要重建，高亮停在旧位置没有意义；旧行上还在飞的图标、淡入一并停掉
                 _installedGamesMotion.HideHover(animate: false);
+                _installedGamesMotion.ResetRowMotion();
                 InstalledGames.Clear();
                 for (int i = 0; i < found.Count; i++)
                 {

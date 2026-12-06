@@ -1,3 +1,4 @@
+using CommunityToolkit.WinUI;
 using Microsoft.UI.Composition;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -6,6 +7,7 @@ using Microsoft.UI.Xaml.Hosting;
 using Microsoft.UI.Xaml.Media;
 using Starward.Controls;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Windows.Foundation;
@@ -21,9 +23,15 @@ namespace Starward.Features.GameSelector;
 /// 动画中途反向时从当前进度接着播（关键帧 0 用 <c>this.StartingValue</c>：界面线程读不到动画的中途值）。
 /// </para>
 /// <para>
+/// 展开时每个区服的图标从迷你汇总里同一区服小标签的位置和大小飞到详细列表的行上（共享元素，原理同 ConnectedAnimation）。
+/// 没用系统的 <c>ConnectedAnimationService</c>：它把元素画在顶层，不受面板圆角裁剪和列表滚动区裁剪，会飘到还没揭示的区域外；
+/// 这里动的是行里的图标本身，仍在面板的裁剪之内。收起方向不做：收起播完才切换布局，播放期间小标签还不存在。
+/// </para>
+/// <para>
 /// 悬停：所有行共用一块高亮，放在行的下层，指针在行间移动时用弹簧滑过去，参数同设置页导航栏的 <see cref="FluidNavigationViewHoverEffect"/>。
 /// </para>
-/// 只动面板、列表、迷你汇总这几个独立元素的合成层属性，不挂在 <see cref="ItemsControl"/> 生成的容器上（跨 DPI 时会在测量中崩溃）。
+/// 合成层属性只在点击后、布局完成时设置，不在测量过程中动（跨 DPI 时会在测量中崩溃）；也不挂在 <see cref="ItemsControl"/> 生成的容器本身，
+/// 行里只动图标、图标以外的部分、分隔线、打开目录按钮这几个子元素，动画结束即复位。
 /// </summary>
 internal sealed class InstalledGamesPanelMotion
 {
@@ -32,6 +40,21 @@ internal sealed class InstalledGamesPanelMotion
     /// 详细列表里每一行命中区的 <c>x:Name</c>，滚动结束后按指针位置找行
     /// </summary>
     public const string RowName = "Grid_InstalledGameRow";
+
+    /// <summary>
+    /// 迷你汇总小标签里图标的 <c>x:Name</c>，展开时行图标从这里飞出
+    /// </summary>
+    private const string ChipIconName = "Grid_InstalledGameChipIcon";
+
+    /// <summary>
+    /// 详细列表行里图标的 <c>x:Name</c>
+    /// </summary>
+    private const string RowIconName = "Grid_InstalledGameRowIcon";
+
+    /// <summary>
+    /// 详细列表行里图标以外的部分（名称、版本、大小、硬链接）、分隔线、打开目录按钮的 <c>x:Name</c>，展开时只淡入这些
+    /// </summary>
+    private static readonly string[] RowFadeNames = ["Grid_InstalledGameRowDetails", "Border_InstalledGameDivider", "Button_OpenInstalledGameFolder"];
 
     /// <summary>
     /// 展开时详细列表从上方滑入的距离
@@ -58,6 +81,12 @@ internal sealed class InstalledGamesPanelMotion
 
 
     private readonly Border _panel;
+
+    private readonly FrameworkElement _rows;
+
+    private readonly ItemsControl _chipItems;
+
+    private readonly ItemsControl _rowItems;
 
     private readonly FrameworkElement _chevron;
 
@@ -89,6 +118,21 @@ internal sealed class InstalledGamesPanelMotion
     private RectangleClip? _clip;
 
     /// <summary>
+    /// 图标飞入时驱动各行图标以外部分淡入的 <c>Opacity</c>，各元素用表达式跟随（不必每个元素各挂一条关键帧动画）；没有飞入时为 <see langword="null"/>
+    /// </summary>
+    private CompositionPropertySet? _rowsFade;
+
+    /// <summary>
+    /// 跟随 <see cref="_rowsFade"/> 淡入的元素
+    /// </summary>
+    private readonly List<Visual> _rowFadeVisuals = [];
+
+    /// <summary>
+    /// 正在从小标签飞到行上的图标
+    /// </summary>
+    private readonly List<Visual> _flyingIcons = [];
+
+    /// <summary>
     /// 每次开始或结束动画加一，旧动画的完成回调据此作废
     /// </summary>
     private int _generation;
@@ -114,6 +158,7 @@ internal sealed class InstalledGamesPanelMotion
     /// </summary>
     /// <param name="panel">整个汇总面板，裁剪挂在它上面</param>
     /// <param name="rows">详细列表（滚动区域）</param>
+    /// <param name="rowItems">详细列表里生成各行的 <see cref="ItemsControl"/>，与 <paramref name="chips"/> 绑定同一个集合，按序号对应</param>
     /// <param name="chips">迷你汇总</param>
     /// <param name="chevron">标题行右侧箭头的外层，动画中跟着面板右边移动</param>
     /// <param name="refresh">刷新按钮，只在展开时占位</param>
@@ -123,7 +168,8 @@ internal sealed class InstalledGamesPanelMotion
     /// <param name="applyLayout">切换布局（展开 / 收起），须同步生效</param>
     public InstalledGamesPanelMotion(Border panel,
                                      FrameworkElement rows,
-                                     FrameworkElement chips,
+                                     ItemsControl rowItems,
+                                     ItemsControl chips,
                                      FrameworkElement chevron,
                                      FrameworkElement refresh,
                                      FrameworkElement hover,
@@ -132,6 +178,9 @@ internal sealed class InstalledGamesPanelMotion
                                      Action<bool> applyLayout)
     {
         _panel = panel;
+        _rows = rows;
+        _rowItems = rowItems;
+        _chipItems = chips;
         _chevron = chevron;
         _refresh = refresh;
         _hover = hover;
@@ -235,6 +284,8 @@ internal sealed class InstalledGamesPanelMotion
             double width = _panel.ActualWidth;
             double height = _panel.ActualHeight;
             double chevronX = GetChevronX();
+            // 切换布局后小标签就不在了，先记下各图标的位置
+            List<Rect?> chipIcons = GetChipIconBounds();
             CreateClip(width, height);
             _applyLayout(true);
             target = MeasurePanel();
@@ -242,7 +293,8 @@ internal sealed class InstalledGamesPanelMotion
             double newChevronX = target.Width - (width - chevronX) - GetRefreshWidth();
             _chevronVisual.Properties.InsertVector3("Translation", new Vector3((float)(chevronX - newChevronX), 0, 0));
             _rowsVisual.Properties.InsertVector3("Translation", new Vector3(0, -RowsSlideDistance, 0));
-            _rowsVisual.Opacity = 0;
+            // 图标要从第一帧起就在小标签的位置可见，整个列表不能再从透明淡入，改为只淡入各行图标以外的部分
+            _rowsVisual.Opacity = PrepareIconFlight(chipIcons) ? 1 : 0;
             _chipsVisual.StopAnimation(nameof(Visual.Opacity));
             _chipsVisual.Opacity = 1;
         }
@@ -264,14 +316,156 @@ internal sealed class InstalledGamesPanelMotion
             fade.DelayTime = RowsFadeInDelay;
         }
         _rowsVisual.StartAnimation(nameof(Visual.Opacity), fade);
+        if (fromCollapsedLayout && _rowsFade is not null)
+        {
+            _rowsFade.StartAnimation(nameof(Visual.Opacity), fade);
+            // 与裁剪同一曲线、同一时长：图标和面板一起到位
+            Vector3KeyFrameAnimation fly = CreateVector3Animation(Vector3.Zero, ExpandDuration, ease);
+            Vector3KeyFrameAnimation grow = CreateVector3Animation(Vector3.One, ExpandDuration, ease);
+            foreach (Visual icon in _flyingIcons)
+            {
+                icon.StartAnimation("Translation", fly);
+                icon.StartAnimation(nameof(Visual.Scale), grow);
+            }
+        }
         batch.Completed += (_, _) => _panel.DispatcherQueue.TryEnqueue(() =>
         {
             if (generation == _generation)
             {
                 RemoveClip();
+                ResetRowMotion();
             }
         });
         batch.End();
+    }
+
+
+    /// <summary>
+    /// 迷你汇总里各小标签图标在面板里的位置与大小（布局位置），序号与 <see cref="_rowItems"/> 的行一致；还没生成或没布局的为 <see langword="null"/>
+    /// </summary>
+    /// <returns>各图标的范围</returns>
+    private List<Rect?> GetChipIconBounds()
+    {
+        var bounds = new List<Rect?>(_chipItems.Items.Count);
+        for (int i = 0; i < _chipItems.Items.Count; i++)
+        {
+            Rect? rect = null;
+            if (_chipItems.ContainerFromIndex(i) is DependencyObject container
+                && container.FindDescendant(ChipIconName) is FrameworkElement icon
+                && icon.ActualWidth > 0)
+            {
+                Point point = icon.TransformToVisual(_panel).TransformPoint(default);
+                rect = new Rect(point.X, point.Y, icon.ActualWidth, icon.ActualHeight);
+            }
+            bounds.Add(rect);
+        }
+        return bounds;
+    }
+
+
+    /// <summary>
+    /// 准备图标飞入：已切到展开布局后，把可视范围内各行的图标移到对应小标签的位置、缩成小标签图标的大小，
+    /// 各行图标以外的部分改为跟随 <see cref="_rowsFade"/> 淡入；可视范围外的行连图标一起淡入。
+    /// </summary>
+    /// <param name="chipIcons">切换布局前各小标签图标的范围（<see cref="GetChipIconBounds"/>）</param>
+    /// <returns>是否有图标要飞；为 <see langword="false"/> 时什么都没改，照旧整个列表淡入</returns>
+    private bool PrepareIconFlight(List<Rect?> chipIcons)
+    {
+        if (!chipIcons.Any(x => x.HasValue))
+        {
+            return false;
+        }
+        // 要的是行排好之后的位置，只测量拿不到；在这里同步布局，而不是等下一轮：
+        // 等的话会先渲染出一帧小标签已消失、图标还没出现的画面
+        _panel.UpdateLayout();
+        double viewportHeight = _rows.ActualHeight;
+        if (viewportHeight <= 0)
+        {
+            return false;
+        }
+
+        _rowsFade = _compositor.CreatePropertySet();
+        _rowsFade.InsertScalar(nameof(Visual.Opacity), 0);
+        ExpressionAnimation follow = _compositor.CreateExpressionAnimation("fade.Opacity");
+        follow.SetReferenceParameter("fade", _rowsFade);
+        for (int i = 0; i < _rowItems.Items.Count; i++)
+        {
+            if (_rowItems.ContainerFromIndex(i) is not DependencyObject container)
+            {
+                continue;
+            }
+            foreach (string name in RowFadeNames)
+            {
+                if (container.FindDescendant(name) is FrameworkElement element)
+                {
+                    FollowRowsFade(element, follow);
+                }
+            }
+            if (container.FindDescendant(RowIconName) is not FrameworkElement icon)
+            {
+                continue;
+            }
+            double top = icon.TransformToVisual(_rows).TransformPoint(default).Y;
+            if (i < chipIcons.Count && chipIcons[i] is Rect chip && icon.ActualWidth > 0 && top < viewportHeight && top + icon.ActualHeight > 0)
+            {
+                // 布局位置不含列表的合成层位移：列表起始时上移了 RowsSlideDistance，图标补回来，两者同一曲线归零，合起来正好是直线
+                Point point = icon.TransformToVisual(_panel).TransformPoint(default);
+                float scale = (float)(chip.Width / icon.ActualWidth);
+                Visual visual = ElementCompositionPreview.GetElementVisual(icon);
+                ElementCompositionPreview.SetIsTranslationEnabled(icon, true);
+                visual.CenterPoint = Vector3.Zero;
+                visual.Properties.InsertVector3("Translation", new Vector3((float)(chip.X - point.X), (float)(chip.Y - point.Y) + RowsSlideDistance, 0));
+                visual.Scale = new Vector3(scale, scale, 1);
+                _flyingIcons.Add(visual);
+            }
+            else
+            {
+                FollowRowsFade(icon, follow);
+            }
+        }
+        if (_flyingIcons.Count == 0)
+        {
+            ResetRowMotion();
+            return false;
+        }
+        return true;
+    }
+
+
+    /// <summary>
+    /// 让元素的不透明度跟随 <see cref="_rowsFade"/>
+    /// </summary>
+    /// <param name="element">行里的元素</param>
+    /// <param name="follow">引用 <see cref="_rowsFade"/> 的表达式</param>
+    private void FollowRowsFade(FrameworkElement element, ExpressionAnimation follow)
+    {
+        Visual visual = ElementCompositionPreview.GetElementVisual(element);
+        visual.StartAnimation(nameof(Visual.Opacity), follow);
+        _rowFadeVisuals.Add(visual);
+    }
+
+
+    /// <summary>
+    /// 结束图标飞入：图标回到行上的位置和大小，淡入的元素恢复不透明（动画结束、中途收起播完、面板隐藏、列表重建时调用）
+    /// </summary>
+    public void ResetRowMotion()
+    {
+        foreach (Visual visual in _rowFadeVisuals)
+        {
+            visual.StopAnimation(nameof(Visual.Opacity));
+            visual.Opacity = 1;
+        }
+        _rowFadeVisuals.Clear();
+        foreach (Visual visual in _flyingIcons)
+        {
+            visual.StopAnimation("Translation");
+            visual.StopAnimation(nameof(Visual.Scale));
+            visual.Properties.InsertVector3("Translation", Vector3.Zero);
+            visual.Scale = Vector3.One;
+        }
+        _flyingIcons.Clear();
+        _rowsFade?.StopAnimation(nameof(Visual.Opacity));
+        _rowsFade = null;
     }
 
 
@@ -380,6 +574,7 @@ internal sealed class InstalledGamesPanelMotion
     private void ResetVisuals()
     {
         RemoveClip();
+        ResetRowMotion();
         _chevronVisual.Properties.InsertVector3("Translation", Vector3.Zero);
         _rowsVisual.Properties.InsertVector3("Translation", Vector3.Zero);
         _rowsVisual.Opacity = 1;

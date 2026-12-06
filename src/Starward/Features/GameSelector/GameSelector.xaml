@@ -467,7 +467,9 @@
                                                     sc:InstantTooltip.Placement="Top"
                                                     sc:InstantTooltip.Text="{x:Bind DisplayName}">
                                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                                    <Grid Width="20"
+                                                    <!--  展开时详细列表同一区服的图标从这里飞过去（InstalledGamesPanelMotion）  -->
+                                                    <Grid x:Name="Grid_InstalledGameChipIcon"
+                                                          Width="20"
                                                           Height="20"
                                                           VerticalAlignment="Center"
                                                           CornerRadius="4">
@@ -525,7 +527,8 @@
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate x:DataType="local:InstalledGameItem">
                                                 <StackPanel>
-                                                    <Border Height="1"
+                                                    <Border x:Name="Border_InstalledGameDivider"
+                                                            Height="1"
                                                             Margin="16,0,16,0"
                                                             Background="{ThemeResource DividerStrokeColorDefaultBrush}"
                                                             Visibility="{x:Bind ShowDivider}" />
@@ -552,134 +555,150 @@
                                                                 <SolidColorBrush x:Key="DateTimePickerFlyoutButtonBackgroundPointerOver" Color="Transparent" />
                                                             </Button.Resources>
                                                             <Grid ColumnSpacing="12">
+                                                                <!--  第一列给图标占位，图标本身在按钮外面（见下方 Grid_InstalledGameRowIcon）  -->
                                                                 <Grid.ColumnDefinitions>
                                                                     <ColumnDefinition Width="32" />
                                                                     <ColumnDefinition Width="*" />
-                                                                    <ColumnDefinition Width="72" />
-                                                                    <ColumnDefinition Width="96" />
-                                                                    <ColumnDefinition Width="104" />
                                                                 </Grid.ColumnDefinitions>
-                                                                <!--  游戏图标 + 右下角区服图标  -->
-                                                                <Grid Width="32"
-                                                                      Height="32"
-                                                                      VerticalAlignment="Center"
-                                                                      CornerRadius="6">
-                                                                    <sc:CachedImage Width="32"
-                                                                                    Height="32"
-                                                                                    Source="{x:Bind Icon.GameIcon, FallbackValue={x:Null}}"
-                                                                                    Style="{StaticResource NoAnimationImageExStyle}" />
-                                                                    <sc:CachedImage Width="16"
-                                                                                    Height="16"
-                                                                                    HorizontalAlignment="Right"
-                                                                                    VerticalAlignment="Bottom"
-                                                                                    Source="{x:Bind Icon.ServerIcon, FallbackValue={x:Null}}"
-                                                                                    Style="{StaticResource NoAnimationImageExStyle}" />
-                                                                </Grid>
-                                                                <!--  游戏名 + 区服名，下面是安装位置；可移动存储设备未连接时换成提示  -->
-                                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                                    <TextBlock TextTrimming="CharacterEllipsis">
-                                                                        <Run Text="{x:Bind Icon.GameName}" />
-                                                                        <Run FontSize="12"
-                                                                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                             Text="{x:Bind Icon.ServerName}" />
-                                                                    </TextBlock>
-                                                                    <!--  提示挂在外层：同一元素同时 x:Bind Text 与 InstantTooltip.Text，生成代码会重名（CS0102）  -->
-                                                                    <Border HorizontalAlignment="Left"
-                                                                            Background="Transparent"
-                                                                            Visibility="{x:Bind IsStorageAvailable}"
-                                                                            sc:InstantTooltip.Placement="Top"
-                                                                            sc:InstantTooltip.Text="{x:Bind InstallPath}">
-                                                                        <TextBlock FontSize="12"
-                                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                                   Text="{x:Bind InstallPath}"
-                                                                                   TextTrimming="CharacterEllipsis" />
-                                                                    </Border>
-                                                                    <TextBlock FontSize="12"
-                                                                               Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                                                                               Text="{x:Bind StorageRemovedText}"
-                                                                               TextTrimming="CharacterEllipsis"
-                                                                               Visibility="{x:Bind StorageRemoved}" />
-                                                                </StackPanel>
-                                                                <!--  本地版本，下面是安装时间（安装目录的创建时间）  -->
-                                                                <Border Grid.Column="2"
-                                                                        HorizontalAlignment="Left"
-                                                                        VerticalAlignment="Center"
-                                                                        Background="Transparent"
-                                                                        sc:InstantTooltip.Placement="Top"
-                                                                        sc:InstantTooltip.Text="{x:Bind VersionAndTimeTooltip}">
-                                                                    <StackPanel>
-                                                                        <TextBlock FontSize="13"
-                                                                                   Text="{x:Bind VersionText}"
-                                                                                   TextTrimming="CharacterEllipsis" />
-                                                                        <TextBlock FontSize="12"
-                                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                                   Text="{x:Bind InstallTimeText}" />
-                                                                    </StackPanel>
-                                                                </Border>
-                                                                <!--  占用空间，与其他区服共用文件时附共用的部分  -->
-                                                                <StackPanel Grid.Column="3" VerticalAlignment="Center">
-                                                                    <TextBlock FontSize="13" Text="{x:Bind SizeText}" />
-                                                                    <TextBlock FontSize="12"
-                                                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                               Text="{x:Bind SharedSizeText}"
-                                                                               TextTrimming="CharacterEllipsis"
-                                                                               Visibility="{x:Bind SharedSizeText, Converter={StaticResource ObjectToVisibilityConverter}}" />
-                                                                </StackPanel>
-                                                                <!--  硬链接：本体 / 硬链接 / 同一文件夹，下方是共用文件的区服  -->
-                                                                <StackPanel Grid.Column="4"
-                                                                            VerticalAlignment="Center"
-                                                                            Spacing="2">
-                                                                    <TextBlock FontSize="13"
-                                                                               Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                                                                               Text="-"
-                                                                               Visibility="{x:Bind IsNotLinked}" />
-                                                                    <Border Padding="6,0,6,1"
-                                                                            HorizontalAlignment="Left"
-                                                                            Background="{ThemeResource AccentFillColorDefaultBrush}"
-                                                                            CornerRadius="4"
-                                                                            Visibility="{x:Bind IsLinkSource}">
-                                                                        <TextBlock FontSize="12"
-                                                                                   Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
-                                                                                   Text="{x:Bind LinkRoleText}" />
-                                                                    </Border>
-                                                                    <!--  底色同磁盘类型标签：SubtleFillColorTertiary 在半透明面板上几乎看不出来  -->
-                                                                    <Border Padding="6,0,6,1"
-                                                                            HorizontalAlignment="Left"
-                                                                            Background="{ThemeResource ControlStrongFillColorDisabledBrush}"
-                                                                            CornerRadius="4"
-                                                                            Visibility="{x:Bind IsHardLink}">
-                                                                        <TextBlock FontSize="12"
-                                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                                   Text="{x:Bind LinkRoleText}" />
-                                                                    </Border>
-                                                                    <Border Padding="6,0,6,1"
-                                                                            HorizontalAlignment="Left"
-                                                                            Background="{ThemeResource SystemFillColorCautionBackgroundBrush}"
-                                                                            CornerRadius="4"
-                                                                            Visibility="{x:Bind IsSameFolder}">
+                                                                <!--  图标以外的部分：展开时只淡入这一块，图标在动画里保持不透明（InstalledGamesPanelMotion）  -->
+                                                                <Grid x:Name="Grid_InstalledGameRowDetails"
+                                                                      Grid.Column="1"
+                                                                      ColumnSpacing="12">
+                                                                    <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition Width="*" />
+                                                                        <ColumnDefinition Width="72" />
+                                                                        <ColumnDefinition Width="96" />
+                                                                        <ColumnDefinition Width="104" />
+                                                                    </Grid.ColumnDefinitions>
+                                                                    <!--  游戏名 + 区服名，下面是安装位置；可移动存储设备未连接时换成提示  -->
+                                                                    <StackPanel VerticalAlignment="Center">
+                                                                        <TextBlock TextTrimming="CharacterEllipsis">
+                                                                            <Run Text="{x:Bind Icon.GameName}" />
+                                                                            <Run FontSize="12"
+                                                                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                 Text="{x:Bind Icon.ServerName}" />
+                                                                        </TextBlock>
+                                                                        <!--  提示挂在外层：同一元素同时 x:Bind Text 与 InstantTooltip.Text，生成代码会重名（CS0102）  -->
+                                                                        <Border HorizontalAlignment="Left"
+                                                                                Background="Transparent"
+                                                                                Visibility="{x:Bind IsStorageAvailable}"
+                                                                                sc:InstantTooltip.Placement="Top"
+                                                                                sc:InstantTooltip.Text="{x:Bind InstallPath}">
+                                                                            <TextBlock FontSize="12"
+                                                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                       Text="{x:Bind InstallPath}"
+                                                                                       TextTrimming="CharacterEllipsis" />
+                                                                        </Border>
                                                                         <TextBlock FontSize="12"
                                                                                    Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                                                                                   Text="{x:Bind LinkRoleText}" />
-                                                                    </Border>
-                                                                    <StackPanel Orientation="Horizontal"
-                                                                                Spacing="4"
-                                                                                Visibility="{x:Bind PartnerText, Converter={StaticResource ObjectToVisibilityConverter}}">
-                                                                        <FontIcon VerticalAlignment="Center"
-                                                                                  FontSize="11"
-                                                                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                                  Glyph="&#xE71B;"
-                                                                                  IsTextScaleFactorEnabled="False" />
-                                                                        <TextBlock MaxWidth="88"
-                                                                                   FontSize="12"
-                                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                                   Text="{x:Bind PartnerText}"
-                                                                                   TextTrimming="CharacterEllipsis" />
+                                                                                   Text="{x:Bind StorageRemovedText}"
+                                                                                   TextTrimming="CharacterEllipsis"
+                                                                                   Visibility="{x:Bind StorageRemoved}" />
                                                                     </StackPanel>
-                                                                </StackPanel>
+                                                                    <!--  本地版本，下面是安装时间（安装目录的创建时间）  -->
+                                                                    <Border Grid.Column="1"
+                                                                            HorizontalAlignment="Left"
+                                                                            VerticalAlignment="Center"
+                                                                            Background="Transparent"
+                                                                            sc:InstantTooltip.Placement="Top"
+                                                                            sc:InstantTooltip.Text="{x:Bind VersionAndTimeTooltip}">
+                                                                        <StackPanel>
+                                                                            <TextBlock FontSize="13"
+                                                                                       Text="{x:Bind VersionText}"
+                                                                                       TextTrimming="CharacterEllipsis" />
+                                                                            <TextBlock FontSize="12"
+                                                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                       Text="{x:Bind InstallTimeText}" />
+                                                                        </StackPanel>
+                                                                    </Border>
+                                                                    <!--  占用空间，与其他区服共用文件时附共用的部分  -->
+                                                                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                                                        <TextBlock FontSize="13" Text="{x:Bind SizeText}" />
+                                                                        <TextBlock FontSize="12"
+                                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                   Text="{x:Bind SharedSizeText}"
+                                                                                   TextTrimming="CharacterEllipsis"
+                                                                                   Visibility="{x:Bind SharedSizeText, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                                                                    </StackPanel>
+                                                                    <!--  硬链接：本体 / 硬链接 / 同一文件夹，下方是共用文件的区服  -->
+                                                                    <StackPanel Grid.Column="3"
+                                                                                VerticalAlignment="Center"
+                                                                                Spacing="2">
+                                                                        <TextBlock FontSize="13"
+                                                                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                                                                   Text="-"
+                                                                                   Visibility="{x:Bind IsNotLinked}" />
+                                                                        <Border Padding="6,0,6,1"
+                                                                                HorizontalAlignment="Left"
+                                                                                Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                                                                CornerRadius="4"
+                                                                                Visibility="{x:Bind IsLinkSource}">
+                                                                            <TextBlock FontSize="12"
+                                                                                       Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                                                                                       Text="{x:Bind LinkRoleText}" />
+                                                                        </Border>
+                                                                        <!--  底色同磁盘类型标签：SubtleFillColorTertiary 在半透明面板上几乎看不出来  -->
+                                                                        <Border Padding="6,0,6,1"
+                                                                                HorizontalAlignment="Left"
+                                                                                Background="{ThemeResource ControlStrongFillColorDisabledBrush}"
+                                                                                CornerRadius="4"
+                                                                                Visibility="{x:Bind IsHardLink}">
+                                                                            <TextBlock FontSize="12"
+                                                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                       Text="{x:Bind LinkRoleText}" />
+                                                                        </Border>
+                                                                        <Border Padding="6,0,6,1"
+                                                                                HorizontalAlignment="Left"
+                                                                                Background="{ThemeResource SystemFillColorCautionBackgroundBrush}"
+                                                                                CornerRadius="4"
+                                                                                Visibility="{x:Bind IsSameFolder}">
+                                                                            <TextBlock FontSize="12"
+                                                                                       Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                                                                       Text="{x:Bind LinkRoleText}" />
+                                                                        </Border>
+                                                                        <StackPanel Orientation="Horizontal"
+                                                                                    Spacing="4"
+                                                                                    Visibility="{x:Bind PartnerText, Converter={StaticResource ObjectToVisibilityConverter}}">
+                                                                            <FontIcon VerticalAlignment="Center"
+                                                                                      FontSize="11"
+                                                                                      Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                      Glyph="&#xE71B;"
+                                                                                      IsTextScaleFactorEnabled="False" />
+                                                                            <TextBlock MaxWidth="88"
+                                                                                       FontSize="12"
+                                                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                       Text="{x:Bind PartnerText}"
+                                                                                       TextTrimming="CharacterEllipsis" />
+                                                                        </StackPanel>
+                                                                    </StackPanel>
+                                                                </Grid>
                                                             </Grid>
                                                         </Button>
+                                                        <!--  游戏图标 + 右下角区服图标，叠在按钮第一列的占位上（左边距 = 按钮左内边距）。
+                                                             展开时从迷你汇总同一区服的小标签飞过来（InstalledGamesPanelMotion），起点在别的行上方：
+                                                             放在按钮里会被按钮的圆角裁掉，所以放在不裁剪的行容器里；不参与命中，点击照旧落到按钮  -->
+                                                        <Grid x:Name="Grid_InstalledGameRowIcon"
+                                                              Width="32"
+                                                              Height="32"
+                                                              Margin="8,0,0,0"
+                                                              HorizontalAlignment="Left"
+                                                              VerticalAlignment="Center"
+                                                              CornerRadius="6"
+                                                              IsHitTestVisible="False">
+                                                            <sc:CachedImage Width="32"
+                                                                            Height="32"
+                                                                            Source="{x:Bind Icon.GameIcon, FallbackValue={x:Null}}"
+                                                                            Style="{StaticResource NoAnimationImageExStyle}" />
+                                                            <sc:CachedImage Width="16"
+                                                                            Height="16"
+                                                                            HorizontalAlignment="Right"
+                                                                            VerticalAlignment="Bottom"
+                                                                            Source="{x:Bind Icon.ServerIcon, FallbackValue={x:Null}}"
+                                                                            Style="{StaticResource NoAnimationImageExStyle}" />
+                                                        </Grid>
                                                         <!--  打开安装目录  -->
-                                                        <Button Grid.Column="1"
+                                                        <Button x:Name="Button_OpenInstalledGameFolder"
+                                                                Grid.Column="1"
                                                                 Width="36"
                                                                 Height="36"
                                                                 Padding="0"
