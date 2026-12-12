@@ -75,7 +75,15 @@
                         Height="20"
                         VerticalAlignment="Center"
                         CornerRadius="4">
-                    <Image Source="{x:Bind SelectedGameIcon.GameIcon, FallbackValue={x:Null}}" Stretch="UniformToFill" />
+                    <Grid>
+                        <Image Source="{x:Bind SelectedGameIcon.GameIcon, FallbackValue={x:Null}}"
+                               Stretch="UniformToFill"
+                               Visibility="{x:Bind SelectedGameIcon.IsNotCustom, FallbackValue=Collapsed}" />
+                        <!--  自定义游戏的图标是本地文件，用 BitmapImage 绝对路径  -->
+                        <Image Source="{x:Bind SelectedGameIcon.GameIconSource, FallbackValue={x:Null}}"
+                               Stretch="UniformToFill"
+                               Visibility="{x:Bind SelectedGameIcon.IsCustom, FallbackValue=Collapsed}" />
+                    </Grid>
                 </Border>
                 <TextBlock VerticalAlignment="Center"
                            FontSize="13"
@@ -106,7 +114,14 @@
                                             Height="24"
                                             VerticalAlignment="Center"
                                             CornerRadius="4">
-                                        <Image Source="{x:Bind GameIcon}" Stretch="UniformToFill" />
+                                        <Grid>
+                                            <Image Source="{x:Bind GameIcon}"
+                                                   Stretch="UniformToFill"
+                                                   Visibility="{x:Bind IsNotCustom}" />
+                                            <Image Source="{x:Bind GameIconSource}"
+                                                   Stretch="UniformToFill"
+                                                   Visibility="{x:Bind IsCustom}" />
+                                        </Grid>
                                     </Border>
                                     <TextBlock Grid.Column="1"
                                                VerticalAlignment="Center"

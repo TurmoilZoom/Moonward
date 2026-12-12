@@ -6,9 +6,12 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Starward.Core;
 using Starward.Core.HoYoPlay;
+using Starward.Features.Background;
+using Starward.Features.CustomGame;
 using Starward.Features.GameInstall;
 using Starward.Features.GameLauncher;
 using Starward.Features.HoYoPlay;
@@ -108,7 +111,7 @@ public sealed partial class GameSelector : UserControl
         GameBizIcon? icon = GameBizIcons.FirstOrDefault(x => x.GameBiz == target);
         if (icon is null)
         {
-            if (!target.IsKnown())
+            if (!CustomGameService.IsAvailable(target))
             {
                 return;
             }
@@ -137,10 +140,47 @@ public sealed partial class GameSelector : UserControl
     public ObservableCollection<GameBizIcon> GameBizIcons { get; set => SetProperty(ref field, value); } = new();
 
 
-    public GameBizIcon? CurrentGameBizIcon { get; set => SetProperty(ref field, value); }
+    public GameBizIcon? CurrentGameBizIcon
+    {
+        get;
+        set
+        {
+            if (SetProperty(ref field, value))
+            {
+                OnPropertyChanged(nameof(ShowCachedCurrentIcon));
+                OnPropertyChanged(nameof(ShowLocalCurrentIcon));
+            }
+        }
+    }
 
 
-    public bool IsPinned { get; set => SetProperty(ref field, value); }
+    /// <summary>
+    /// 左上角当前游戏图标：官方游戏走 <c>CachedImage</c>。
+    /// </summary>
+    public bool ShowCachedCurrentIcon => !IsPinned && CurrentGameBizIcon is { IsCustom: false };
+
+
+    /// <summary>
+    /// 左上角当前游戏图标：自定义游戏走本地 <see cref="Microsoft.UI.Xaml.Media.Imaging.BitmapImage"/>。
+    /// </summary>
+    public bool ShowLocalCurrentIcon => !IsPinned && CurrentGameBizIcon is { IsCustom: true };
+
+
+    /// <summary>
+    /// 待选图标栏是否固定。固定时左上角显示箭头图标而不是当前游戏图标，两个图标属性要一起刷新。
+    /// </summary>
+    public bool IsPinned
+    {
+        get;
+        set
+        {
+            if (SetProperty(ref field, value))
+            {
+                OnPropertyChanged(nameof(ShowCachedCurrentIcon));
+                OnPropertyChanged(nameof(ShowLocalCurrentIcon));
+            }
+        }
+    }
 
 
     private bool ignoreDpiChanged = false;
@@ -290,7 +330,8 @@ public sealed partial class GameSelector : UserControl
             string? bizs = AppConfig.SelectedGameBizs;
             foreach (string str in bizs?.Split(',')?.Distinct() ?? [])
             {
-                if (GameBiz.TryParse(str, out GameBiz biz))
+                // 自定义游戏只看格式会被当成已知，删掉的要排除
+                if (GameBiz.TryParse(str, out GameBiz biz) && CustomGameService.IsAvailable(biz))
                 {
                     // 已知的 GameBiz
                     GameBizIcons.Add(new GameBizIcon(biz));
@@ -301,18 +342,22 @@ public sealed partial class GameSelector : UserControl
                     GameBizIcons.Add(new GameBizIcon(info));
                 }
             }
+            // 自定义游戏不进游戏卡片，图标栏是唯一入口：已选列表里漏掉的（如手改过配置）补在末尾，免得再也找不回来
+            foreach (CustomGameInfo custom in CustomGameService.GetAll())
+            {
+                if (!GameBizIcons.Any(x => x.GameBiz == custom.GameBiz))
+                {
+                    GameBizIcons.Add(new GameBizIcon(custom.GameBiz));
+                }
+            }
 
-            // 选取当前游戏
+            // 选取当前游戏。先清空：GameBizIcon 按区服判等，运行中重建（自定义游戏增删改、自动查找）时把同一区服的新实例
+            // 赋给 CurrentGameBizIcon 会被 SetProperty 当成没变而丢掉，选中态落在旧实例上，图标栏里的新图标一直是暗的
+            CurrentGameBizIcon = null;
             GameBiz lastSelectedGameBiz = AppConfig.CurrentGameBiz;
             if (GameBizIcons.FirstOrDefault(x => x.GameBiz == lastSelectedGameBiz) is GameBizIcon icon)
             {
                 CurrentGameBizIcon = icon;
-                CurrentGameBizIcon.IsSelected = true;
-                CurrentGameBiz = lastSelectedGameBiz;
-            }
-            else if (lastSelectedGameBiz.IsKnown())
-            {
-                CurrentGameBizIcon = new GameBizIcon(lastSelectedGameBiz);
                 CurrentGameBizIcon.IsSelected = true;
                 CurrentGameBiz = lastSelectedGameBiz;
             }
@@ -329,7 +374,8 @@ public sealed partial class GameSelector : UserControl
                 CurrentGameChanged?.Invoke(this, (CurrentGameId, false));
             }
 
-            if (AppConfig.IsGameBizSelectorPinned)
+            // Pin 是切换：添加、编辑、删除自定义游戏后会在运行中重建，已固定时再调就成了取消固定
+            if (AppConfig.IsGameBizSelectorPinned && !IsPinned)
             {
                 Pin();
             }
@@ -785,12 +831,12 @@ public sealed partial class GameSelector : UserControl
 
 
     /// <summary>
-    /// 显示或隐藏图标栏右侧随游戏选择面板出现的按钮（固定、自动查找）
+    /// 显示或隐藏图标栏右侧随游戏选择面板出现的按钮（固定、自动查找、添加自定义游戏）
     /// </summary>
     /// <param name="visible">是否显示。</param>
     private void SetPanelActionsVisible(bool visible)
     {
-        foreach (Border border in (Border[])[Border_Pin, Border_AutoSearch])
+        foreach (Border border in (Border[])[Border_Pin, Border_AutoSearch, Border_AddCustomGame])
         {
             border.Opacity = visible ? 1 : 0;
             border.IsHitTestVisible = visible;
@@ -2098,7 +2144,6 @@ public sealed partial class GameSelector : UserControl
 
 
 
-
     /// <summary>
     /// 自动搜索已安装的游戏，找到的追加到待选游戏，没找到的不会从待选游戏中移除。
     /// 第一轮见 <see cref="GameLauncherService.FindGameInstallPath"/>；
@@ -2166,6 +2211,160 @@ public sealed partial class GameSelector : UserControl
         catch (Exception ex)
         {
             Debug.WriteLine(ex);
+        }
+    }
+
+
+
+    #endregion
+
+
+
+
+    #region Custom Game 自定义游戏
+
+
+    /// <summary>
+    /// 打开「添加自定义游戏」对话框。添加成功后待选游戏与图标栏立即刷新，并切到新游戏。
+    /// </summary>
+    [RelayCommand]
+    private async Task AddCustomGameAsync()
+    {
+        try
+        {
+            AddCustomGameDialog dialog = new()
+            {
+                XamlRoot = this.XamlRoot,
+            };
+            // 对话框用自己的按钮，关闭时 ShowAsync 总是返回 None，按 Result 判断是否添加成功
+            await dialog.ShowAsync();
+            if (dialog.Result is not CustomGameInfo added)
+            {
+                return;
+            }
+            InitializeGameSelector();
+            if (GameBizIcons.FirstOrDefault(x => x.GameBiz == added.GameBiz) is GameBizIcon icon)
+            {
+                SwitchToServer(icon);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Add custom game");
+        }
+    }
+
+
+
+    /// <summary>
+    /// 图标栏的右键菜单：只有自定义游戏有（编辑、删除），官方游戏不弹空菜单。
+    /// </summary>
+    /// <param name="sender">图标栏里的图标（DataContext 为 <see cref="GameBizIcon"/>）。</param>
+    /// <param name="args">右键或菜单键的位置。</param>
+    private void CustomGame_ContextRequested(UIElement sender, ContextRequestedEventArgs args)
+    {
+        try
+        {
+            if ((sender as FrameworkElement)?.DataContext is not GameBizIcon { IsCustom: true } icon)
+            {
+                return;
+            }
+            args.Handled = true;
+            MenuFlyoutItem edit = new() { Text = Lang.Common_Edit, Icon = new FontIcon { Glyph = "\uE70F" } };
+            edit.Click += async (_, _) => await EditCustomGameAsync(icon);
+            MenuFlyoutItem remove = new() { Text = Lang.Common_Delete, Icon = new FontIcon { Glyph = "\uE74D" } };
+            remove.Click += async (_, _) => await RemoveCustomGameAsync(icon);
+            MenuFlyout flyout = new() { Items = { edit, remove } };
+            if (args.TryGetPosition(sender, out Windows.Foundation.Point point))
+            {
+                flyout.ShowAt(sender, new FlyoutShowOptions { Position = point });
+            }
+            else
+            {
+                flyout.ShowAt((FrameworkElement)sender);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Custom game context menu");
+        }
+    }
+
+
+
+    /// <summary>
+    /// 编辑自定义游戏的名称、exe、图标与背景。保存后重建图标栏；改的是当前游戏时首页背景跟着刷新。
+    /// </summary>
+    /// <param name="icon">要编辑的游戏图标。</param>
+    private async Task EditCustomGameAsync(GameBizIcon icon)
+    {
+        try
+        {
+            if (CustomGameService.Get(icon.GameBiz) is not CustomGameInfo info)
+            {
+                return;
+            }
+            AddCustomGameDialog dialog = new(info)
+            {
+                XamlRoot = this.XamlRoot,
+            };
+            await dialog.ShowAsync();
+            if (dialog.Result is null)
+            {
+                return;
+            }
+            // 重建时会对当前游戏重新导航，启动按钮按新的 exe 刷新
+            InitializeGameSelector();
+            if (icon.GameBiz == CurrentGameBiz)
+            {
+                WeakReferenceMessenger.Default.Send(new BackgroundChangedMessage());
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Edit custom game");
+        }
+    }
+
+
+
+    /// <summary>
+    /// 删除自定义游戏：二次确认后移除记录、图标与待选列表项。只删记录，不动游戏文件。
+    /// </summary>
+    /// <param name="icon">要删除的游戏图标。</param>
+    private async Task RemoveCustomGameAsync(GameBizIcon icon)
+    {
+        try
+        {
+            ContentDialogResult result = await new ContentDialog
+            {
+                XamlRoot = this.XamlRoot,
+                Title = Lang.CustomGame_Remove,
+                Content = string.Format(Lang.CustomGame_RemoveConfirm, icon.GameName),
+                PrimaryButtonText = Lang.Common_Delete,
+                CloseButtonText = Lang.Common_Cancel,
+                DefaultButton = ContentDialogButton.Close,
+            }.ShowAsync();
+            if (result is not ContentDialogResult.Primary)
+            {
+                return;
+            }
+            bool wasCurrent = icon.GameBiz == CurrentGameBiz;
+            CustomGameService.Remove(icon.GameBiz.CustomGameId);
+            if (wasCurrent)
+            {
+                // 删掉的是当前游戏：切到图标栏里剩下的第一个，图标栏空了就切到第一张可选的游戏卡片。
+                // 不切的话重建时找不到当前游戏，会一直停在已删除的游戏上
+                AppConfig.CurrentGameBiz = GameBizIcons.FirstOrDefault(x => x.GameBiz != icon.GameBiz)?.GameBiz
+                    ?? GameBizDisplays?.Where(x => !x.IsReservation).SelectMany(x => x.Servers).FirstOrDefault()?.GameBiz
+                    ?? GameBiz.None;
+            }
+            // 整体重建：图标栏去掉这一项，当前游戏换了的话首页也跟着切过去
+            InitializeGameSelector();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Remove custom game");
         }
     }
 

@@ -5069,4 +5069,58 @@ You are welcome to submit exported data to:</value>
   <data name="ActivityCalendarPage_UpdatedAt" xml:space="preserve">
     <value>Aggiornato alle {0}</value>
   </data>
+  <data name="CustomGame_Add" xml:space="preserve">
+    <value>Aggiungi gioco personalizzato</value>
+  </data>
+  <data name="CustomGame_AddConfirm" xml:space="preserve">
+    <value>Aggiungi</value>
+  </data>
+  <data name="CustomGame_AddFailed" xml:space="preserve">
+    <value>Impossibile aggiungere il gioco. Controlla il registro.</value>
+  </data>
+  <data name="CustomGame_Background" xml:space="preserve">
+    <value>Sfondo</value>
+  </data>
+  <data name="CustomGame_BackgroundFailed" xml:space="preserve">
+    <value>Questo file non può essere usato come sfondo. Prova un'altra immagine o un video.</value>
+  </data>
+  <data name="CustomGame_BackgroundTip" xml:space="preserve">
+    <value>Sono supportati immagini e video. Il file viene copiato nella cartella dati di Moonward.</value>
+  </data>
+  <data name="CustomGame_ExeNotFound" xml:space="preserve">
+    <value>Impossibile trovare l'eseguibile del gioco. Selezionalo di nuovo.</value>
+  </data>
+  <data name="CustomGame_ExePath" xml:space="preserve">
+    <value>Eseguibile del gioco</value>
+  </data>
+  <data name="CustomGame_ExePathPlaceholder" xml:space="preserve">
+    <value>Seleziona il file .exe del gioco</value>
+  </data>
+  <data name="CustomGame_ExePathTip" xml:space="preserve">
+    <value>Moonward avvia direttamente questo file e usa la sua cartella come directory di lavoro. Gli argomenti di avvio si impostano in «Profili argomenti di avvio».</value>
+  </data>
+  <data name="CustomGame_Icon" xml:space="preserve">
+    <value>Icona</value>
+  </data>
+  <data name="CustomGame_IconFromExe" xml:space="preserve">
+    <value>Estratta dall'eseguibile</value>
+  </data>
+  <data name="CustomGame_IconTip" xml:space="preserve">
+    <value>PNG, JPG, WEBP, BMP o ICO. Lascia vuoto per usare l'icona dell'eseguibile.</value>
+  </data>
+  <data name="CustomGame_Name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="CustomGame_NamePlaceholder" xml:space="preserve">
+    <value>Nome del gioco</value>
+  </data>
+  <data name="CustomGame_Remove" xml:space="preserve">
+    <value>Rimuovi gioco personalizzato</value>
+  </data>
+  <data name="CustomGame_RemoveConfirm" xml:space="preserve">
+    <value>Rimuovere «{0}» dall'elenco? I file del gioco non vengono eliminati.</value>
+  </data>
+  <data name="CustomGame_Edit" xml:space="preserve">
+    <value>Modifica gioco personalizzato</value>
+  </data>
 </root>

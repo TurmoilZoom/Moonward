@@ -18,6 +18,7 @@ using Starward.Core;
 using Starward.Core.HoYoPlay;
 using Starward.Features.Background;
 using Starward.Features.CloudGame;
+using Starward.Features.CustomGame;
 using Starward.Features.GameInstall;
 using Starward.Features.GameSelector;
 using Starward.Features.HoYoPlay;
@@ -247,6 +248,9 @@ public sealed partial class GameLauncherPage : PageBase
                 break;
             case GameState.ComingSoon:
                 break;
+            case GameState.LocateGame:
+                await LocateGameAsync();
+                break;
             default:
                 break;
         }
@@ -419,6 +423,13 @@ public sealed partial class GameLauncherPage : PageBase
     {
         try
         {
+            // 自定义游戏没有 config.ini、接口版本和安装更新流程：exe 在就可以开始游戏
+            if (CurrentGameBiz.IsCustom)
+            {
+                CheckCustomGameState();
+                await CheckGameRunningAsync();
+                return;
+            }
             GameInstallPath = GameLauncherService.GetGameInstallPath(CurrentGameId, out bool storageRemoved);
             IsInstallPathRemovableTipEnabled = storageRemoved;
             if (GameInstallPath is null || storageRemoved)
@@ -456,6 +467,28 @@ public sealed partial class GameLauncherPage : PageBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Check game version");
+        }
+    }
+
+
+
+    /// <summary>
+    /// 自定义游戏的按钮状态：登记的 exe 还在就是「开始游戏」，被删或移动了就是「定位游戏」。
+    /// </summary>
+    private void CheckCustomGameState()
+    {
+        try
+        {
+            GameInstallPath = GameLauncherService.GetGameInstallPath(CurrentGameId);
+            IsInstallPathRemovableTipEnabled = false;
+            // 在游戏设置里删掉了安装位置也按未定位处理，与官方游戏一致
+            isGameExeExists = GameInstallPath is not null
+                              && CustomGameService.Get(CurrentGameBiz) is { } info && File.Exists(info.ExePath);
+            GameState = isGameExeExists ? GameState.StartGame : GameState.LocateGame;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Check custom game state ({biz})", CurrentGameBiz);
         }
     }
 
@@ -707,6 +740,12 @@ public sealed partial class GameLauncherPage : PageBase
     {
         try
         {
+            // 自定义游戏定位的是 exe（安装目录由它决定），不是游戏目录
+            if (CurrentGameBiz.IsCustom)
+            {
+                await RelocateCustomGameAsync();
+                return;
+            }
             string? folder = await FileDialogHelper.PickFolderAsync(this.XamlRoot);
             if (!string.IsNullOrWhiteSpace(folder))
             {
@@ -725,6 +764,28 @@ public sealed partial class GameLauncherPage : PageBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Locate game");
+        }
+    }
+
+
+
+    /// <summary>
+    /// 重新选择自定义游戏的 exe：游戏被移动或删掉后，从「定位游戏」指到新位置。
+    /// </summary>
+    /// <returns></returns>
+    private async Task RelocateCustomGameAsync()
+    {
+        try
+        {
+            if (await CustomGameService.RelocateAsync(this.XamlRoot, CurrentGameBiz))
+            {
+                CheckGameVersion();
+                WeakReferenceMessenger.Default.Send(new GameInstallPathChangedMessage());
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Relocate custom game ({biz})", CurrentGameBiz);
         }
     }
 

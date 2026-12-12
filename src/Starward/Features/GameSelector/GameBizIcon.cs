@@ -1,7 +1,9 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Starward.Core;
 using Starward.Core.HoYoPlay;
+using Starward.Features.CustomGame;
 using System;
+using System.IO;
 
 
 namespace Starward.Features.GameSelector;
@@ -28,6 +30,54 @@ public partial class GameBizIcon : ObservableObject, IEquatable<GameBizIcon>
     public bool IsPinned { get; set => SetProperty(ref field, value); }
 
 
+    /// <summary>
+    /// 用户自行添加的游戏：图标可换成用户选的图片，列表里还要多一个删除入口。
+    /// </summary>
+    public bool IsCustom => GameBiz.IsCustom;
+
+
+    /// <summary>
+    /// 非自定义游戏（决定图标用 <see cref="Controls.CachedImage"/> 还是本地 <see cref="Microsoft.UI.Xaml.Media.Imaging.BitmapImage"/>）。
+    /// </summary>
+    public bool IsNotCustom => !IsCustom;
+
+
+    /// <summary>
+    /// 自定义游戏的图标。本地文件直接给 <see cref="Microsoft.UI.Xaml.Media.Imaging.BitmapImage"/>，
+    /// 与首页背景同一条加载路径；不要传 <c>AbsoluteUri</c>（中文路径会被转义成 %XX，WinUI 解不出来）。
+    /// </summary>
+    public Microsoft.UI.Xaml.Media.ImageSource? GameIconSource { get; private set => SetProperty(ref field, value); }
+
+
+    private void UpdateGameIconSource()
+    {
+        if (!IsCustom)
+        {
+            GameIconSource = null;
+            return;
+        }
+        string? path = CustomGameService.GetIconFilePath(CustomGameService.Get(GameBiz));
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            // 没有用户图标（取不到 exe 图标）时退回内置手柄图标
+            path = Path.Combine(AppContext.BaseDirectory, "static", "custom_game.png");
+            if (!File.Exists(path))
+            {
+                GameIconSource = null;
+                return;
+            }
+        }
+        try
+        {
+            GameIconSource = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(new Uri(path));
+        }
+        catch
+        {
+            GameIconSource = null;
+        }
+    }
+
+
 
     public bool IsSelected
     {
@@ -47,8 +97,9 @@ public partial class GameBizIcon : ObservableObject, IEquatable<GameBizIcon>
         GameId = GameId.FromGameBiz(gameBiz)!;
         GameIcon = GameBizToIcon(gameBiz);
         ServerIcon = GameBizToServerIcon(gameBiz);
-        GameName = gameBiz.ToGameName();
+        GameName = GameBizToName(gameBiz);
         ServerName = gameBiz.ToGameServerName();
+        UpdateGameIconSource();
     }
 
 
@@ -69,8 +120,9 @@ public partial class GameBizIcon : ObservableObject, IEquatable<GameBizIcon>
     {
         GameIcon = GameBizToIcon(GameBiz);
         ServerIcon = GameBizToServerIcon(GameBiz);
-        GameName = GameBiz.ToGameName();
+        GameName = GameBizToName(GameBiz);
         ServerName = GameBiz.ToGameServerName();
+        UpdateGameIconSource();
     }
 
 
@@ -86,6 +138,12 @@ public partial class GameBizIcon : ObservableObject, IEquatable<GameBizIcon>
 
     private static string GameBizToIcon(GameBiz gameBiz)
     {
+        if (gameBiz.IsCustom)
+        {
+            // 自定义游戏的实际图标走 GameIconSource（BitmapImage + 绝对路径）；
+            // 这个字符串只作为「没有图标」时给其它绑定用的占位，指向内置手柄图标
+            return "ms-appx:///static/custom_game.png";
+        }
         return gameBiz.Game switch
         {
             GameBiz.bh3 => "ms-appx:///Assets/Image/icon_bh3.jpg",
@@ -95,6 +153,17 @@ public partial class GameBizIcon : ObservableObject, IEquatable<GameBizIcon>
             GameBiz.hyg => "ms-appx:///static/icon_hyg.png",
             _ => "ms-appx:///Assets/Image/Transparent.png",
         };
+    }
+
+
+    private static string GameBizToName(GameBiz gameBiz)
+    {
+        if (gameBiz.IsCustom)
+        {
+            string name = CustomGameService.GetName(gameBiz);
+            return string.IsNullOrWhiteSpace(name) ? gameBiz.CustomGameId : name;
+        }
+        return gameBiz.ToGameName();
     }
 
 

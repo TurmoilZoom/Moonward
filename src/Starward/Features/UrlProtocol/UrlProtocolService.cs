@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
 using Starward.Core;
 using Starward.Core.HoYoPlay;
+using Starward.Features.CustomGame;
 using Starward.Features.GameLauncher;
 using Starward.Features.PlayTime;
 using Starward.Features.Startup;
@@ -119,7 +120,7 @@ internal class UrlProtocolService
                 // moonward://startgame/{game_biz}?install_path=&profile=&uid=
                 if (uri.Host is "startgame")
                 {
-                    if (GameBiz.TryParse(uri.AbsolutePath.Trim('/'), out GameBiz biz) && GameId.FromGameBiz(biz) is GameId gameId)
+                    if (GameBiz.TryParse(uri.AbsolutePath.Trim('/'), out GameBiz biz) && CustomGameService.IsAvailable(biz) && GameId.FromGameBiz(biz) is GameId gameId)
                     {
                         var kvs = HttpUtility.ParseQueryString(uri.Query);
                         string? installPath = kvs["install_path"];
@@ -145,7 +146,7 @@ internal class UrlProtocolService
                 // moonward://playtime/{game_biz}?pid=
                 if (uri.Host is "playtime")
                 {
-                    if (GameBiz.TryParse(uri.AbsolutePath.Trim('/'), out GameBiz biz) && GameId.FromGameBiz(biz) is GameId gameId)
+                    if (GameBiz.TryParse(uri.AbsolutePath.Trim('/'), out GameBiz biz) && CustomGameService.IsAvailable(biz) && GameId.FromGameBiz(biz) is GameId gameId)
                     {
                         var kvs = HttpUtility.ParseQueryString(uri.Query);
                         // 指定 pid 时跟踪已有进程；否则由 PlayTimeRecordService 自行发现并记录

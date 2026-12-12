@@ -3,6 +3,7 @@ using Microsoft.Win32;
 using Starward.Core;
 using Starward.Core.GameRecord;
 using Starward.Core.HoYoPlay;
+using Starward.Features.CustomGame;
 using Starward.Features.GameInstall;
 using Starward.Features.GameRecord;
 using Starward.Features.GameSetting;
@@ -522,6 +523,11 @@ internal partial class GameLauncherService
     /// <returns></returns>
     public static string? GetGameExeName(GameBiz gameBiz)
     {
+        // 自定义游戏的进程名取自用户选的 exe
+        if (gameBiz.IsCustom)
+        {
+            return CustomGameService.GetExeName(gameBiz);
+        }
         string? name = gameBiz.Value switch
         {
             GameBiz.hk4e_cn or GameBiz.hk4e_bilibili => "YuanShen.exe",
@@ -848,6 +854,8 @@ internal partial class GameLauncherService
             {
                 throw new GameRunningException(existingProcess.ProcessName, existingProcess.Id);
             }
+            // 自定义游戏同样使用启动参数配置（命令行参数、自定义启动程序），但没有登录票据和 DX12 这些米哈游专有的部分
+            CustomGameInfo? customGame = CustomGameService.Get(gameId.GameBiz);
             // 「无」：不依赖启动参数配置；否则 profile 非空用其数据，null 用 config1（legacy 键）。
             bool enableThirdPartyTool;
             string? thirdPartyToolPath;
@@ -870,7 +878,15 @@ internal partial class GameLauncherService
             }
 
             string? exe = null, arg = null, verb = null;
-            if (Directory.Exists(installPath))
+            if (customGame is not null)
+            {
+                // exe 以登记的完整路径为准，不靠安装目录 + 文件名拼
+                if (File.Exists(customGame.ExePath))
+                {
+                    exe = customGame.ExePath;
+                }
+            }
+            else if (Directory.Exists(installPath))
             {
                 var e = Path.Join(installPath, await GetGameExeNameAsync(gameId));
                 if (File.Exists(e))
@@ -927,6 +943,11 @@ internal partial class GameLauncherService
                     _logger.LogWarning("Third party tool not found: {path}", thirdPartyToolPath);
                 }
             }
+            if (string.IsNullOrWhiteSpace(exe) && customGame is not null)
+            {
+                _logger.LogWarning("Custom game exe not found: {path}", customGame.ExePath);
+                throw new FileNotFoundException("Game exe not found", Path.GetFileName(customGame.ExePath));
+            }
             if (string.IsNullOrWhiteSpace(exe))
             {
                 var folder = GetGameInstallPath(gameId);
@@ -940,8 +961,8 @@ internal partial class GameLauncherService
                 }
             }
             arg = startArgument?.Trim();
-            // 自定义程序启动的是工具而非游戏，token 对工具无用且可能干扰其 argparse
-            if (!thirdPartyTool)
+            // 自定义程序启动的是工具而非游戏，token 对工具无用且可能干扰其 argparse；自定义游戏没有米哈游账号
+            if (!thirdPartyTool && customGame is null)
             {
                 long resolvedLoginUid = ResolveLoginUid(gameId.GameBiz, profile, useNoneLaunchMethod, loginUid);
                 if (resolvedLoginUid > 0)
@@ -970,11 +991,12 @@ internal partial class GameLauncherService
                     }
                 }
             }
-            if (AppConfig.GetUsePopupWindow(gameId.GameBiz))
+            // -popupwindow 与 -use-d3d12 是米哈游游戏（Unity）的参数，别的游戏未必认，自定义游戏要用就自己写进启动参数
+            if (customGame is null && AppConfig.GetUsePopupWindow(gameId.GameBiz))
             {
                 arg += " -popupwindow";
             }
-            if (ShouldAppendAutoDx12(gameId.GameBiz, profile, useNoneLaunchMethod))
+            if (customGame is null && ShouldAppendAutoDx12(gameId.GameBiz, profile, useNoneLaunchMethod))
             {
                 arg += " -use-d3d12";
             }

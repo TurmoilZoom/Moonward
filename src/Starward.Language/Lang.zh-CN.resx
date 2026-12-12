@@ -5157,4 +5157,58 @@
   <data name="ActivityCalendarPage_UpdatedAt" xml:space="preserve">
     <value>更新于 {0}</value>
   </data>
+  <data name="CustomGame_Add" xml:space="preserve">
+    <value>添加自定义游戏</value>
+  </data>
+  <data name="CustomGame_AddConfirm" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="CustomGame_AddFailed" xml:space="preserve">
+    <value>添加游戏失败，请查看日志。</value>
+  </data>
+  <data name="CustomGame_Background" xml:space="preserve">
+    <value>背景</value>
+  </data>
+  <data name="CustomGame_BackgroundFailed" xml:space="preserve">
+    <value>无法把这个文件用作背景，换一张图片或视频试试。</value>
+  </data>
+  <data name="CustomGame_BackgroundTip" xml:space="preserve">
+    <value>支持图片与视频，文件会复制到 Moonward 的数据目录。</value>
+  </data>
+  <data name="CustomGame_ExeNotFound" xml:space="preserve">
+    <value>找不到游戏可执行文件，请重新选择。</value>
+  </data>
+  <data name="CustomGame_ExePath" xml:space="preserve">
+    <value>游戏可执行文件</value>
+  </data>
+  <data name="CustomGame_ExePathPlaceholder" xml:space="preserve">
+    <value>选择游戏的 .exe</value>
+  </data>
+  <data name="CustomGame_ExePathTip" xml:space="preserve">
+    <value>Moonward 直接启动这个文件，所在目录作为工作目录。启动参数在「启动参数配置」里设置。</value>
+  </data>
+  <data name="CustomGame_Icon" xml:space="preserve">
+    <value>图标</value>
+  </data>
+  <data name="CustomGame_IconFromExe" xml:space="preserve">
+    <value>从可执行文件提取</value>
+  </data>
+  <data name="CustomGame_IconTip" xml:space="preserve">
+    <value>支持 PNG、JPG、WEBP、BMP、ICO。留空则使用可执行文件的图标。</value>
+  </data>
+  <data name="CustomGame_Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="CustomGame_NamePlaceholder" xml:space="preserve">
+    <value>游戏名称</value>
+  </data>
+  <data name="CustomGame_Remove" xml:space="preserve">
+    <value>删除自定义游戏</value>
+  </data>
+  <data name="CustomGame_RemoveConfirm" xml:space="preserve">
+    <value>从列表里移除「{0}」？不会删除游戏文件。</value>
+  </data>
+  <data name="CustomGame_Edit" xml:space="preserve">
+    <value>编辑自定义游戏</value>
+  </data>
 </root>

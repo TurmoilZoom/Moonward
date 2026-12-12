@@ -29,4 +29,10 @@ public enum GameState
 
     ComingSoon = 8,
 
+
+    /// <summary>
+    /// 自定义游戏登记的 exe 不见了（被删或移动），按钮用来重新选择 exe
+    /// </summary>
+    LocateGame = 9,
+
 }

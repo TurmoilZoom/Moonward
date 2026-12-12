@@ -411,6 +411,17 @@ public static partial class AppConfig
         set => SetValue(value);
     }
 
+
+    /// <summary>
+    /// 用户自行添加的游戏列表（<see cref="Starward.Features.CustomGame.CustomGameInfo"/> 的 JSON 数组）。
+    /// 每个自定义游戏占用一个 <c>custom_{id}</c> 区服，安装目录、背景等仍走按区服保存的设置。
+    /// </summary>
+    public static string? CustomGames
+    {
+        get => GetValue<string>();
+        set => SetValue(value);
+    }
+
     /// <summary>
     /// 固定待选择的游戏区服图标
     /// </summary>
@@ -1098,6 +1109,23 @@ public static partial class AppConfig
         DeleteValues(key => key.EndsWith(suffix, StringComparison.Ordinal)
                             && (key.StartsWith(CloudGameComboTokenKeyPrefix, StringComparison.Ordinal)
                                 || key.StartsWith(CloudGameFreeTimeClaimedDateKeyPrefix, StringComparison.Ordinal)));
+    }
+
+
+    /// <summary>
+    /// 删除自定义游戏按区服保存的全部设置（键形如 <c>install_path_{biz}</c>、<c>launch_profiles_extra_{biz}</c>）。
+    /// 自定义游戏的区服 <c>custom_{id}</c> 删掉后不会再出现，这些行只会成为无主数据；官方区服不做处理。
+    /// </summary>
+    /// <param name="biz">已删除的自定义游戏区服。</param>
+    public static void DeleteCustomGameSettings(GameBiz biz)
+    {
+        if (!biz.IsCustom)
+        {
+            return;
+        }
+        // id 是 32 位随机十六进制，按「_区服」结尾匹配不会误删其它区服的键
+        string suffix = $"_{biz}";
+        DeleteValues(key => key.EndsWith(suffix, StringComparison.Ordinal));
     }
 
 

@@ -47,7 +47,14 @@
                           CornerRadius="8">
                         <sc:CachedImage Width="40"
                                         Height="40"
-                                        Source="{x:Bind CurrentGameBizIcon.GameIcon, FallbackValue={x:Null}}" />
+                                        Source="{x:Bind CurrentGameBizIcon.GameIcon, FallbackValue={x:Null}}"
+                                        Visibility="{x:Bind CurrentGameBizIcon.IsNotCustom, FallbackValue=Collapsed}" />
+                        <!--  自定义游戏的图标是本地文件，用 BitmapImage 绝对路径（file:/// 遇中文路径解不出来）  -->
+                        <Image Width="40"
+                               Height="40"
+                               Source="{x:Bind CurrentGameBizIcon.GameIconSource, FallbackValue={x:Null}}"
+                               Stretch="UniformToFill"
+                               Visibility="{x:Bind CurrentGameBizIcon.IsCustom, FallbackValue=Collapsed}" />
                         <sc:CachedImage Width="20"
                                         Height="20"
                                         HorizontalAlignment="Right"
@@ -68,7 +75,7 @@
                                 Command="{x:Bind AutoSearchGameCommand}"
                                 CornerRadius="8"
                                 Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                                Visibility="{x:Bind InstallPath, Converter={StaticResource ObjectToVisibilityReversedConverter}}">
+                                Visibility="{x:Bind GetAutoSearchVisibility(InstallPath)}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <FontIcon Width="20"
                                           Height="20"

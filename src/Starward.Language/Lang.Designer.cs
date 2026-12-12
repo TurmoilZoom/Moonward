@@ -14878,5 +14878,167 @@ namespace Starward.Language {
                 return ResourceManager.GetString("GameSelector_HardLinkFinished", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   查找类似 Add Custom Game 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_Add {
+            get {
+                return ResourceManager.GetString("CustomGame_Add", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Add 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_AddConfirm {
+            get {
+                return ResourceManager.GetString("CustomGame_AddConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Failed to add the game. Please check the log. 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_AddFailed {
+            get {
+                return ResourceManager.GetString("CustomGame_AddFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Background 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_Background {
+            get {
+                return ResourceManager.GetString("CustomGame_Background", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 This file cannot be used as the background. Try another image or video. 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundFailed {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Images and videos are supported. The file is copied into Moonward's data folder. 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundTip {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The game executable was not found. Please select it again. 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_ExeNotFound {
+            get {
+                return ResourceManager.GetString("CustomGame_ExeNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Game executable 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_ExePath {
+            get {
+                return ResourceManager.GetString("CustomGame_ExePath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Select the game's .exe 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_ExePathPlaceholder {
+            get {
+                return ResourceManager.GetString("CustomGame_ExePathPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Moonward launches this file directly and uses its folder as the working directory. Launch arguments are set in “Launch Argument Profiles”. 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_ExePathTip {
+            get {
+                return ResourceManager.GetString("CustomGame_ExePathTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Icon 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_Icon {
+            get {
+                return ResourceManager.GetString("CustomGame_Icon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Extracted from the executable 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_IconFromExe {
+            get {
+                return ResourceManager.GetString("CustomGame_IconFromExe", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 PNG, JPG, WEBP, BMP or ICO. Leave empty to use the executable's icon. 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_IconTip {
+            get {
+                return ResourceManager.GetString("CustomGame_IconTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Name 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_Name {
+            get {
+                return ResourceManager.GetString("CustomGame_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Game name 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_NamePlaceholder {
+            get {
+                return ResourceManager.GetString("CustomGame_NamePlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Remove Custom Game 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_Remove {
+            get {
+                return ResourceManager.GetString("CustomGame_Remove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Remove "{0}" from the list? The game files are not deleted. 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_RemoveConfirm {
+            get {
+                return ResourceManager.GetString("CustomGame_RemoveConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Edit Custom Game 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_Edit {
+            get {
+                return ResourceManager.GetString("CustomGame_Edit", resourceCulture);
+            }
+        }
     }
 }

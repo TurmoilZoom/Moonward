@@ -223,6 +223,11 @@ public partial class BackgroundService
     /// <returns></returns>
     public async Task<List<GameBackground>> GetGameBackgroundsAsync(GameId gameId, CancellationToken cancellationToken = default)
     {
+        // 自定义游戏没有接口背景，图廊里只放用户设的那一张（添加时选的、或之后在设置里换的）
+        if (gameId is null || gameId.GameBiz.IsCustom)
+        {
+            return TryGetCustomBgFilePath(gameId!, out string? customPath) ? [GameBackground.FromCustomFile(customPath)] : [];
+        }
         GameBackgroundInfo backgroundInfo = await _hoYoPlayService.GetGameBackgroundAsync(gameId, cancellationToken);
         List<GameBackground> backgrounds = backgroundInfo?.Backgrounds?.ToList() ?? [];
         GameInfo gameInfo = await _hoYoPlayService.GetGameInfoAsync(gameId, cancellationToken);
@@ -241,6 +246,11 @@ public partial class BackgroundService
 
     public async Task<GameBackground?> GetSuggestedGameBackgroundAsync(GameId gameId, CancellationToken cancellationToken = default)
     {
+        // 自定义游戏只有自定义背景可用，不需要联网也不需要「上次是哪张」的判断
+        if (gameId is null || gameId.GameBiz.IsCustom)
+        {
+            return TryGetCustomBgFilePath(gameId!, out string? customPath) ? GameBackground.FromCustomFile(customPath) : null;
+        }
         string? lastBg = AppConfig.GetBg(gameId.GameBiz);
         string? customBg = AppConfig.GetCustomBg(gameId.GameBiz);
         // 上次使用的是自定义背景（或刚启用自定义背景尚未记录），直接返回，无需联网。

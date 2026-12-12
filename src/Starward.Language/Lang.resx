@@ -5158,4 +5158,58 @@ Repository:</value>
   <data name="ActivityCalendarPage_UpdatedAt" xml:space="preserve">
     <value>Updated at {0}</value>
   </data>
+  <data name="CustomGame_Add" xml:space="preserve">
+    <value>Add Custom Game</value>
+  </data>
+  <data name="CustomGame_AddConfirm" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="CustomGame_AddFailed" xml:space="preserve">
+    <value>Failed to add the game. Please check the log.</value>
+  </data>
+  <data name="CustomGame_Background" xml:space="preserve">
+    <value>Background</value>
+  </data>
+  <data name="CustomGame_BackgroundFailed" xml:space="preserve">
+    <value>This file cannot be used as the background. Try another image or video.</value>
+  </data>
+  <data name="CustomGame_BackgroundTip" xml:space="preserve">
+    <value>Images and videos are supported. The file is copied into Moonward's data folder.</value>
+  </data>
+  <data name="CustomGame_ExeNotFound" xml:space="preserve">
+    <value>The game executable was not found. Please select it again.</value>
+  </data>
+  <data name="CustomGame_ExePath" xml:space="preserve">
+    <value>Game executable</value>
+  </data>
+  <data name="CustomGame_ExePathPlaceholder" xml:space="preserve">
+    <value>Select the game's .exe</value>
+  </data>
+  <data name="CustomGame_ExePathTip" xml:space="preserve">
+    <value>Moonward launches this file directly and uses its folder as the working directory. Launch arguments are set in “Launch Argument Profiles”.</value>
+  </data>
+  <data name="CustomGame_Icon" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+  <data name="CustomGame_IconFromExe" xml:space="preserve">
+    <value>Extracted from the executable</value>
+  </data>
+  <data name="CustomGame_IconTip" xml:space="preserve">
+    <value>PNG, JPG, WEBP, BMP or ICO. Leave empty to use the executable's icon.</value>
+  </data>
+  <data name="CustomGame_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="CustomGame_NamePlaceholder" xml:space="preserve">
+    <value>Game name</value>
+  </data>
+  <data name="CustomGame_Remove" xml:space="preserve">
+    <value>Remove Custom Game</value>
+  </data>
+  <data name="CustomGame_RemoveConfirm" xml:space="preserve">
+    <value>Remove "{0}" from the list? The game files are not deleted.</value>
+  </data>
+  <data name="CustomGame_Edit" xml:space="preserve">
+    <value>Edit Custom Game</value>
+  </data>
 </root>

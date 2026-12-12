@@ -6,6 +6,7 @@ using Microsoft.UI.Xaml.Controls;
 using Starward.Core;
 using Starward.Core.HoYoPlay;
 using Starward.Features.Background;
+using Starward.Features.CustomGame;
 using Starward.Features.Database;
 using Starward.Features.GameRecord.Share;
 using Starward.Features.GameSelector;
@@ -121,7 +122,7 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
             foreach (GameBiz biz in bizs)
             {
                 // 未适配的 GameBiz 没有本地图标与名称，不进切换列表
-                if (biz.IsKnown() && GameId.FromGameBiz(biz) is not null)
+                if (CustomGameService.IsAvailable(biz) && GameId.FromGameBiz(biz) is not null)
                 {
                     GameBizIcons.Add(new GameBizIcon(biz));
                 }

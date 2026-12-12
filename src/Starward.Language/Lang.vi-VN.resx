@@ -5069,4 +5069,58 @@ You are welcome to submit exported data to:</value>
   <data name="ActivityCalendarPage_UpdatedAt" xml:space="preserve">
     <value>Cập nhật lúc {0}</value>
   </data>
+  <data name="CustomGame_Add" xml:space="preserve">
+    <value>Thêm game tuỳ chỉnh</value>
+  </data>
+  <data name="CustomGame_AddConfirm" xml:space="preserve">
+    <value>Thêm</value>
+  </data>
+  <data name="CustomGame_AddFailed" xml:space="preserve">
+    <value>Không thêm được game. Vui lòng xem nhật ký.</value>
+  </data>
+  <data name="CustomGame_Background" xml:space="preserve">
+    <value>Nền</value>
+  </data>
+  <data name="CustomGame_BackgroundFailed" xml:space="preserve">
+    <value>Không dùng được tệp này làm nền. Hãy chọn ảnh hoặc video khác.</value>
+  </data>
+  <data name="CustomGame_BackgroundTip" xml:space="preserve">
+    <value>Hỗ trợ ảnh và video. Tệp sẽ được sao chép vào thư mục dữ liệu của Moonward.</value>
+  </data>
+  <data name="CustomGame_ExeNotFound" xml:space="preserve">
+    <value>Không tìm thấy tệp thực thi của game. Vui lòng chọn lại.</value>
+  </data>
+  <data name="CustomGame_ExePath" xml:space="preserve">
+    <value>Tệp thực thi của game</value>
+  </data>
+  <data name="CustomGame_ExePathPlaceholder" xml:space="preserve">
+    <value>Chọn tệp .exe của game</value>
+  </data>
+  <data name="CustomGame_ExePathTip" xml:space="preserve">
+    <value>Moonward khởi chạy trực tiếp tệp này và dùng thư mục chứa nó làm thư mục làm việc. Tham số khởi chạy được đặt trong “Hồ sơ tham số khởi chạy”.</value>
+  </data>
+  <data name="CustomGame_Icon" xml:space="preserve">
+    <value>Biểu tượng</value>
+  </data>
+  <data name="CustomGame_IconFromExe" xml:space="preserve">
+    <value>Trích xuất từ tệp thực thi</value>
+  </data>
+  <data name="CustomGame_IconTip" xml:space="preserve">
+    <value>Hỗ trợ PNG, JPG, WEBP, BMP, ICO. Để trống để dùng biểu tượng của tệp thực thi.</value>
+  </data>
+  <data name="CustomGame_Name" xml:space="preserve">
+    <value>Tên</value>
+  </data>
+  <data name="CustomGame_NamePlaceholder" xml:space="preserve">
+    <value>Tên game</value>
+  </data>
+  <data name="CustomGame_Remove" xml:space="preserve">
+    <value>Xoá game tuỳ chỉnh</value>
+  </data>
+  <data name="CustomGame_RemoveConfirm" xml:space="preserve">
+    <value>Xoá "{0}" khỏi danh sách? Tệp game sẽ không bị xoá.</value>
+  </data>
+  <data name="CustomGame_Edit" xml:space="preserve">
+    <value>Chỉnh sửa game tuỳ chỉnh</value>
+  </data>
 </root>

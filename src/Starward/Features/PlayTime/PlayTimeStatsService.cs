@@ -1,6 +1,7 @@
 using Dapper;
 using Microsoft.Extensions.Logging;
 using Starward.Core;
+using Starward.Features.CustomGame;
 using Starward.Features.Database;
 using System;
 using System.Collections.Generic;
@@ -105,7 +106,8 @@ internal sealed partial class PlayTimeStatsService
                 """).ToList();
             return rows.GroupBy(x => x.GameBiz, StringComparer.OrdinalIgnoreCase)
                        .Select(x => (Biz: GameBiz.TryParse(x.Key, out GameBiz biz) ? biz : default, Total: x.Sum(y => y.TotalMs)))
-                       .Where(x => x.Biz.IsKnown())
+                       // 删掉的自定义游戏记录还在库里，不再列出
+                       .Where(x => CustomGameService.IsAvailable(x.Biz))
                        .OrderByDescending(x => x.Total)
                        .Select(x => x.Biz)
                        .ToList();

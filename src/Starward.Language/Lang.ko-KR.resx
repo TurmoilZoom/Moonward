@@ -5069,4 +5069,58 @@
   <data name="ActivityCalendarPage_UpdatedAt" xml:space="preserve">
     <value>{0}에 업데이트됨</value>
   </data>
+  <data name="CustomGame_Add" xml:space="preserve">
+    <value>사용자 지정 게임 추가</value>
+  </data>
+  <data name="CustomGame_AddConfirm" xml:space="preserve">
+    <value>추가</value>
+  </data>
+  <data name="CustomGame_AddFailed" xml:space="preserve">
+    <value>게임을 추가하지 못했습니다. 로그를 확인하세요.</value>
+  </data>
+  <data name="CustomGame_Background" xml:space="preserve">
+    <value>배경</value>
+  </data>
+  <data name="CustomGame_BackgroundFailed" xml:space="preserve">
+    <value>이 파일은 배경으로 사용할 수 없습니다. 다른 이미지나 동영상을 선택하세요.</value>
+  </data>
+  <data name="CustomGame_BackgroundTip" xml:space="preserve">
+    <value>이미지와 동영상을 지원합니다. 파일은 Moonward 데이터 폴더로 복사됩니다.</value>
+  </data>
+  <data name="CustomGame_ExeNotFound" xml:space="preserve">
+    <value>게임 실행 파일을 찾을 수 없습니다. 다시 선택하세요.</value>
+  </data>
+  <data name="CustomGame_ExePath" xml:space="preserve">
+    <value>게임 실행 파일</value>
+  </data>
+  <data name="CustomGame_ExePathPlaceholder" xml:space="preserve">
+    <value>게임의 .exe 선택</value>
+  </data>
+  <data name="CustomGame_ExePathTip" xml:space="preserve">
+    <value>Moonward는 이 파일을 직접 실행하고 해당 폴더를 작업 디렉터리로 사용합니다. 실행 인수는 '실행 인수 프로필'에서 설정합니다.</value>
+  </data>
+  <data name="CustomGame_Icon" xml:space="preserve">
+    <value>아이콘</value>
+  </data>
+  <data name="CustomGame_IconFromExe" xml:space="preserve">
+    <value>실행 파일에서 추출</value>
+  </data>
+  <data name="CustomGame_IconTip" xml:space="preserve">
+    <value>PNG, JPG, WEBP, BMP, ICO를 지원합니다. 비워 두면 실행 파일의 아이콘을 사용합니다.</value>
+  </data>
+  <data name="CustomGame_Name" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="CustomGame_NamePlaceholder" xml:space="preserve">
+    <value>게임 이름</value>
+  </data>
+  <data name="CustomGame_Remove" xml:space="preserve">
+    <value>사용자 지정 게임 삭제</value>
+  </data>
+  <data name="CustomGame_RemoveConfirm" xml:space="preserve">
+    <value>목록에서 "{0}"을(를) 제거할까요? 게임 파일은 삭제되지 않습니다.</value>
+  </data>
+  <data name="CustomGame_Edit" xml:space="preserve">
+    <value>사용자 지정 게임 편집</value>
+  </data>
 </root>

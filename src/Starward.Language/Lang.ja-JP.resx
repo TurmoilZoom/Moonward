@@ -5068,4 +5068,58 @@
   <data name="ActivityCalendarPage_UpdatedAt" xml:space="preserve">
     <value>{0} に更新</value>
   </data>
+  <data name="CustomGame_Add" xml:space="preserve">
+    <value>カスタムゲームを追加</value>
+  </data>
+  <data name="CustomGame_AddConfirm" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="CustomGame_AddFailed" xml:space="preserve">
+    <value>ゲームを追加できませんでした。ログを確認してください。</value>
+  </data>
+  <data name="CustomGame_Background" xml:space="preserve">
+    <value>背景</value>
+  </data>
+  <data name="CustomGame_BackgroundFailed" xml:space="preserve">
+    <value>このファイルを背景に使えません。別の画像か動画を選んでください。</value>
+  </data>
+  <data name="CustomGame_BackgroundTip" xml:space="preserve">
+    <value>画像と動画に対応しています。ファイルは Moonward のデータフォルダーにコピーされます。</value>
+  </data>
+  <data name="CustomGame_ExeNotFound" xml:space="preserve">
+    <value>ゲームの実行ファイルが見つかりません。選び直してください。</value>
+  </data>
+  <data name="CustomGame_ExePath" xml:space="preserve">
+    <value>ゲームの実行ファイル</value>
+  </data>
+  <data name="CustomGame_ExePathPlaceholder" xml:space="preserve">
+    <value>ゲームの .exe を選択</value>
+  </data>
+  <data name="CustomGame_ExePathTip" xml:space="preserve">
+    <value>Moonward はこのファイルを直接起動し、そのフォルダーを作業ディレクトリにします。起動引数は「起動引数プロファイル」で設定します。</value>
+  </data>
+  <data name="CustomGame_Icon" xml:space="preserve">
+    <value>アイコン</value>
+  </data>
+  <data name="CustomGame_IconFromExe" xml:space="preserve">
+    <value>実行ファイルから抽出</value>
+  </data>
+  <data name="CustomGame_IconTip" xml:space="preserve">
+    <value>PNG、JPG、WEBP、BMP、ICO に対応。空欄なら実行ファイルのアイコンを使います。</value>
+  </data>
+  <data name="CustomGame_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="CustomGame_NamePlaceholder" xml:space="preserve">
+    <value>ゲーム名</value>
+  </data>
+  <data name="CustomGame_Remove" xml:space="preserve">
+    <value>カスタムゲームを削除</value>
+  </data>
+  <data name="CustomGame_RemoveConfirm" xml:space="preserve">
+    <value>「{0}」を一覧から削除しますか？ゲームのファイルは削除されません。</value>
+  </data>
+  <data name="CustomGame_Edit" xml:space="preserve">
+    <value>カスタムゲームを編集</value>
+  </data>
 </root>

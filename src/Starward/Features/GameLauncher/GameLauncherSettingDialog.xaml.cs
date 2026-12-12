@@ -10,6 +10,7 @@ using Starward.Controls;
 using Starward.Core;
 using Starward.Core.HoYoPlay;
 using Starward.Features.Background;
+using Starward.Features.CustomGame;
 using Starward.Features.GameInstall;
 using Starward.Features.GameSelector;
 using Starward.Features.HoYoPlay;
@@ -161,7 +162,8 @@ public sealed partial class GameLauncherSettingDialog : ContentDialog
             GameSize = GetSize(InstallPath);
             if (await _gameLauncherService.GetGameProcessAsync(CurrentGameId) is null)
             {
-                UninstallAndRepairEnabled = InstallPath != null && !storageRemoved;
+                // 自定义游戏没有官方卸载与修复流程，两项都不提供
+                UninstallAndRepairEnabled = InstallPath != null && !storageRemoved && !CurrentGameBiz.IsCustom;
             }
             else
             {
@@ -174,6 +176,19 @@ public sealed partial class GameLauncherSettingDialog : ContentDialog
         {
             _logger.LogError(ex, "InitializeBasicInfoAsync ({biz})", CurrentGameBiz);
         }
+    }
+
+
+
+    /// <summary>
+    /// 「自动查找」按钮的可见性：未定位时显示；自定义游戏没有可查找的注册表与默认目录，不显示。
+    /// </summary>
+    /// <param name="installPath">当前安装路径。</param>
+    /// <returns>按钮可见性。</returns>
+    public Visibility GetAutoSearchVisibility(string? installPath)
+    {
+        // 绑定在 Loaded 之前就会求值，此时 CurrentGameBiz 还没赋值，直接看 CurrentGameId
+        return installPath is null && CurrentGameId?.GameBiz.IsCustom is not true ? Visibility.Visible : Visibility.Collapsed;
     }
 
 
@@ -248,6 +263,16 @@ public sealed partial class GameLauncherSettingDialog : ContentDialog
     {
         try
         {
+            // 自定义游戏要选到 exe，安装目录取其所在目录
+            if (CurrentGameBiz.IsCustom)
+            {
+                if (await CustomGameService.RelocateAsync(this.XamlRoot, CurrentGameBiz))
+                {
+                    await InitializeBasicInfoAsync();
+                    WeakReferenceMessenger.Default.Send(new GameInstallPathChangedMessage());
+                }
+                return;
+            }
             string? folder = await FileDialogHelper.PickFolderAsync(this.XamlRoot);
             if (!string.IsNullOrWhiteSpace(folder))
             {
@@ -571,6 +596,13 @@ public sealed partial class GameLauncherSettingDialog : ContentDialog
         _exeCheckText = null;
         _exeCheckWarning = false;
         _fullResourceText = null;
+
+        // 自定义游戏没有接口版本、没有主程序校验，任何版本请求都会落空
+        if (CurrentGameBiz.IsCustom)
+        {
+            RefreshVersionInfoRows();
+            return;
+        }
 
         Version? localVersion = null;
         GameBranch? branch = null;
