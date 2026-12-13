@@ -648,9 +648,6 @@
   <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
     <value>Глобальные горячие клавиши</value>
   </data>
-  <data name="SystemTrayWindow_InGame" xml:space="preserve">
-    <value>В игре</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>Лаунчер</value>
   </data>

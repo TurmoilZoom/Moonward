@@ -647,9 +647,6 @@
   <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
     <value>ปุ่มลัดส่วนกลาง</value>
   </data>
-  <data name="SystemTrayWindow_InGame" xml:space="preserve">
-    <value>ในเกม</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>ตัวเริ่มเกม</value>
   </data>

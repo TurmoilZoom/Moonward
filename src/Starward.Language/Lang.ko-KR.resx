@@ -648,9 +648,6 @@
   <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
     <value>전역 단축키</value>
   </data>
-  <data name="SystemTrayWindow_InGame" xml:space="preserve">
-    <value>게임 중</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>실행기</value>
   </data>

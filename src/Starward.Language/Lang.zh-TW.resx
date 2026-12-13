@@ -648,9 +648,6 @@
   <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
     <value>全域快速鍵</value>
   </data>
-  <data name="SystemTrayWindow_InGame" xml:space="preserve">
-    <value>遊戲內</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>啟動器</value>
   </data>

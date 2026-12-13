@@ -648,9 +648,6 @@ la chiusura del programma durante la decompressione causerà la corruzione dei f
   <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
     <value>Scorciatoie globali</value>
   </data>
-  <data name="SystemTrayWindow_InGame" xml:space="preserve">
-    <value>In gioco</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>Launcher</value>
   </data>

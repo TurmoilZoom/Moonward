@@ -648,9 +648,6 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
   <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
     <value>Atajos globales</value>
   </data>
-  <data name="SystemTrayWindow_InGame" xml:space="preserve">
-    <value>En el juego</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>Iniciador</value>
   </data>

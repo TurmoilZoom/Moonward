@@ -707,9 +707,6 @@
   <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
     <value>全局快捷键</value>
   </data>
-  <data name="SystemTrayWindow_InGame" xml:space="preserve">
-    <value>游戏内</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>启动器</value>
   </data>

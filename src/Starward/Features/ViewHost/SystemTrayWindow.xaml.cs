@@ -298,21 +298,6 @@ public sealed partial class SystemTrayWindow : WindowEx
         = HotkeyManager.GetHotkeyText(HotkeyManager.UpdateGachaLog.Id);
 
 
-    /// <summary>「显示主窗口」热键是否仅游戏运行时生效，是则键帽前显示「游戏内」。切换在设置页。</summary>
-    public bool ShowMainWindowHotkeyGameRunningOnly { get; private set => SetProperty(ref field, value); }
-        = HotkeyManager.IsGameRunningOnly(HotkeyManager.ShowMainWindow.Id);
-
-
-    /// <summary>「游戏截图」热键是否仅游戏运行时生效，是则键帽前显示「游戏内」。切换在设置页。</summary>
-    public bool ScreenshotHotkeyGameRunningOnly { get; private set => SetProperty(ref field, value); }
-        = HotkeyManager.IsGameRunningOnly(HotkeyManager.ScreenshotCapture.Id);
-
-
-    /// <summary>「更新抽卡记录」热键是否仅游戏运行时生效，是则键帽前显示「游戏内」。切换在设置页。</summary>
-    public bool UpdateGachaLogHotkeyGameRunningOnly { get; private set => SetProperty(ref field, value); }
-        = HotkeyManager.IsGameRunningOnly(HotkeyManager.UpdateGachaLog.Id);
-
-
     /// <summary>
     /// 供 x:Bind 函数绑定用的 bool→Visibility 映射。
     /// 不用 <c>BoolToVisibilityConverter</c>：Window 根上的 x:Bind 取不到 StaticResource 转换器。
@@ -338,7 +323,7 @@ public sealed partial class SystemTrayWindow : WindowEx
 
 
     /// <summary>
-    /// 从 <see cref="HotkeyManager"/> 重新读取各热键的启用状态、按键文本与生效时机。
+    /// 从 <see cref="HotkeyManager"/> 重新读取各热键的启用状态与按键文本。
     /// 每次弹出菜单时调用：用户可能刚在设置页改过键，托盘收不到通知，靠这里兜底刷新。
     /// </summary>
     private void RefreshHotkeyStates()
@@ -347,11 +332,8 @@ public sealed partial class SystemTrayWindow : WindowEx
         ScreenshotHotkeyEnabled = HotkeyManager.IsEnabled(HotkeyManager.ScreenshotCapture.Id);
         ShowMainWindowHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.ShowMainWindow.Id);
         ScreenshotHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.ScreenshotCapture.Id);
-        ShowMainWindowHotkeyGameRunningOnly = HotkeyManager.IsGameRunningOnly(HotkeyManager.ShowMainWindow.Id);
-        ScreenshotHotkeyGameRunningOnly = HotkeyManager.IsGameRunningOnly(HotkeyManager.ScreenshotCapture.Id);
         UpdateGachaLogHotkeyEnabled = HotkeyManager.IsEnabled(HotkeyManager.UpdateGachaLog.Id);
         UpdateGachaLogHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.UpdateGachaLog.Id);
-        UpdateGachaLogHotkeyGameRunningOnly = HotkeyManager.IsGameRunningOnly(HotkeyManager.UpdateGachaLog.Id);
     }
 
 

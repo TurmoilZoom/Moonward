@@ -648,9 +648,6 @@ việc đóng ứng dụng trong khi giải nén sẽ gây ra hư hỏng tập t
   <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
     <value>Phím tắt toàn cục</value>
   </data>
-  <data name="SystemTrayWindow_InGame" xml:space="preserve">
-    <value>Trong game</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>Trình khởi chạy</value>
   </data>
