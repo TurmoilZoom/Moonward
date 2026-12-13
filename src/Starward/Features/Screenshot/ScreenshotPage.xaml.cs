@@ -58,6 +58,7 @@ public sealed partial class ScreenshotPage : PageBase
             GameBiz.hkrpg => new BitmapImage(AppConfig.EmojiPom),
             GameBiz.bh3 => new BitmapImage(AppConfig.EmojiAI),
             GameBiz.nap => new BitmapImage(AppConfig.EmojiBangboo),
+            GameBiz.hyg => new BitmapImage(AppConfig.EmojiHyg),
             _ => null,
         };
     }

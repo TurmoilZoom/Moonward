@@ -67,6 +67,9 @@ public static partial class AppConfig
 
     public static Uri EmojiBangboo = new Uri("ms-appx:///Assets/Image/pamu.db6c2c7b.png");
 
+    // Starward.Assets 包里没有星布谷地的图，取自米游社「好星友市集」页的空状态插图
+    public static Uri EmojiHyg = new Uri("ms-appx:///static/hyg_empty.png");
+
 
     #endregion
 
