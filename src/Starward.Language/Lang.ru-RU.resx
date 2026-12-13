@@ -639,6 +639,9 @@
   <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
     <value>Глобальные горячие клавиши</value>
   </data>
+  <data name="SystemTrayWindow_InGame" xml:space="preserve">
+    <value>В игре</value>
+  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>Лаунчер</value>
   </data>
@@ -2868,6 +2871,12 @@ ChatGPT может допускать ошибки. Проверьте важн�
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcut" xml:space="preserve">
     <value>Сочетание клавиш для скриншота</value>
+  </data>
+  <data name="HotkeySetting_GameRunningOnly" xml:space="preserve">
+    <value>Только во время игры</value>
+  </data>
+  <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
+    <value>Если включено, сочетание клавиш регистрируется только пока работает игра, запущенная или обнаруженная Moonward; в остальное время клавиши свободны для других программ.</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>Открыть главное Окно</value>

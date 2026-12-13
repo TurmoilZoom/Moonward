@@ -545,6 +545,24 @@ public static partial class AppConfig
     }
 
     /// <summary>
+    /// 「显示主窗口」快捷键仅在游戏运行时生效：平时不向系统注册，本软件登记的游戏运行时才注册，全部退出后注销。
+    /// </summary>
+    public static bool ShowMainWindowHotkeyGameRunningOnly
+    {
+        get => GetValue(false);
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 「游戏截图」快捷键仅在游戏运行时生效：平时不向系统注册，本软件登记的游戏运行时才注册，全部退出后注销。
+    /// </summary>
+    public static bool ScreenshotCaptureHotkeyGameRunningOnly
+    {
+        get => GetValue(false);
+        set => SetValue(value);
+    }
+
+    /// <summary>
     /// 显示主窗口快捷键
     /// </summary>
     public static string? ShowMainWindowHotkey

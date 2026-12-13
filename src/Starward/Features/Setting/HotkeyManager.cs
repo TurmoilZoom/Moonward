@@ -1,4 +1,6 @@
+using Microsoft.UI.Dispatching;
 using Serilog;
+using Starward.Features.Overlay;
 using Starward.Helpers;
 using System;
 using System.Diagnostics;
@@ -10,10 +12,10 @@ internal static class HotkeyManager
 {
 
 
-    public static HotkeyInfo ShowMainWindow { get; private set; } = new HotkeyInfo(nameof(AppConfig.ShowMainWindowHotkey), nameof(AppConfig.EnableShowMainWindowHotkey), 44444, User32.HotKeyModifiers.MOD_ALT, User32.VK.VK_S);
+    public static HotkeyInfo ShowMainWindow { get; private set; } = new HotkeyInfo(nameof(AppConfig.ShowMainWindowHotkey), nameof(AppConfig.EnableShowMainWindowHotkey), nameof(AppConfig.ShowMainWindowHotkeyGameRunningOnly), 44444, User32.HotKeyModifiers.MOD_ALT, User32.VK.VK_S);
 
 
-    public static HotkeyInfo ScreenshotCapture { get; private set; } = new HotkeyInfo(nameof(AppConfig.ScreenshotCaptureHotkey), nameof(AppConfig.EnableScreenshotCaptureHotkey), 44445, User32.HotKeyModifiers.MOD_ALT, User32.VK.VK_D);
+    public static HotkeyInfo ScreenshotCapture { get; private set; } = new HotkeyInfo(nameof(AppConfig.ScreenshotCaptureHotkey), nameof(AppConfig.EnableScreenshotCaptureHotkey), nameof(AppConfig.ScreenshotCaptureHotkeyGameRunningOnly), 44445, User32.HotKeyModifiers.MOD_ALT, User32.VK.VK_D);
 
 
     /// <summary>
@@ -27,8 +29,25 @@ internal static class HotkeyManager
     public static nint OwnerHandle { get; private set; }
 
 
+    /// <summary>
+    /// 热键宿主窗口所在线程（托盘窗口的 UI 线程）的调度器，由 <see cref="Initialize"/> 设定。
+    /// <para>
+    /// <c>RegisterHotKey</c> / <c>UnregisterHotKey</c> 只能在窗口所属线程调用：在别的线程注销会失败（1419）且热键仍留在系统里，
+    /// 之后回到本线程再注册同一组合还会报「已被占用」（1409）。游戏退出检测跑在计时器线程，须经它转回来。
+    /// </para>
+    /// </summary>
+    private static DispatcherQueue? _dispatcherQueue;
+
+
     /// <summary>全部全局热键，供初始化遍历。</summary>
     private static HotkeyInfo[] AllHotkeys => [ShowMainWindow, ScreenshotCapture];
+
+
+    /// <summary>
+    /// 当前是否有本软件登记的游戏在运行（见 <see cref="RunningGameService"/>）。每次现读，不另存一份状态：
+    /// 主窗口可能先于托盘窗口检测到游戏，那时热键还没初始化，初始化时照样能读到。
+    /// </summary>
+    private static bool IsGameRunning => RunningGameService.GetRunningGameCount() > 0;
 
 
     /// <summary>
@@ -44,6 +63,31 @@ internal static class HotkeyManager
     private static bool IsEnabled(HotkeyInfo info)
     {
         return AppConfig.GetValue(true, info.EnabledConfigSetting);
+    }
+
+
+    /// <summary>
+    /// 指定热键是否仅在游戏运行时生效：平时不向系统注册，本软件登记的游戏运行时才注册，全部退出后注销。
+    /// </summary>
+    /// <param name="id">热键 Id，见 <see cref="GetHotkeyInfo"/>。</param>
+    public static bool IsGameRunningOnly(int id)
+    {
+        return GetHotkeyInfo(id) is HotkeyInfo info && IsGameRunningOnly(info);
+    }
+
+
+    private static bool IsGameRunningOnly(HotkeyInfo info)
+    {
+        return AppConfig.GetValue(false, info.GameRunningOnlyConfigSetting);
+    }
+
+
+    /// <summary>
+    /// 已启用的热键此刻是否该留在系统里：一直生效的总是；仅游戏运行时生效的要有游戏在跑。
+    /// </summary>
+    private static bool ShouldStayRegistered(HotkeyInfo info)
+    {
+        return !IsGameRunningOnly(info) || IsGameRunning;
     }
 
 
@@ -71,13 +115,15 @@ internal static class HotkeyManager
     /// 绑定热键宿主窗口，从配置载入各热键的按键，并在总开关打开时注册。由系统托盘窗口在构造时调用，幂等。
     /// </summary>
     /// <param name="ownerHandle">承载热键的窗口句柄，须与进程生命周期等长。</param>
-    public static void Initialize(nint ownerHandle)
+    /// <param name="dispatcherQueue">该窗口所在 UI 线程的调度器，供从其他线程转回来注册/注销。</param>
+    public static void Initialize(nint ownerHandle, DispatcherQueue dispatcherQueue)
     {
         if (OwnerHandle != 0)
         {
             return;
         }
         OwnerHandle = ownerHandle;
+        _dispatcherQueue = dispatcherQueue;
         try
         {
             foreach (var item in AllHotkeys)
@@ -121,6 +167,85 @@ internal static class HotkeyManager
         catch (Exception ex)
         {
             Log.Error(ex, "Toggle hotkey {name} to {enabled}", info.ConfigSetting, enabled);
+        }
+    }
+
+
+    /// <summary>
+    /// 设置热键是否仅游戏运行时生效：持久化后立即按当前游戏状态注册或注销，无需重启。须在 UI 线程调用。
+    /// </summary>
+    /// <param name="id">热键 Id，见 <see cref="GetHotkeyInfo"/>。</param>
+    /// <param name="gameRunningOnly">是否仅游戏运行时生效。</param>
+    public static void SetGameRunningOnly(int id, bool gameRunningOnly)
+    {
+        if (GetHotkeyInfo(id) is not HotkeyInfo info || IsGameRunningOnly(info) == gameRunningOnly)
+        {
+            return;
+        }
+        AppConfig.SetValue(gameRunningOnly, info.GameRunningOnlyConfigSetting);
+        Log.Information("Hotkey {name} game running only: {value}", info.ConfigSetting, gameRunningOnly);
+        try
+        {
+            SyncRegistration(info);
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Set hotkey {name} game running only to {value}", info.ConfigSetting, gameRunningOnly);
+        }
+    }
+
+
+    /// <summary>
+    /// 有游戏启动或全部退出后由 <see cref="RunningGameService"/> 调用，可在任意线程：
+    /// 转到热键宿主线程，按那时是否有游戏在跑注册或注销「仅游戏运行时生效」的热键。
+    /// </summary>
+    public static void OnRunningGamesChanged()
+    {
+        // 一律排队，不在调用线程上直接做：退出检测在计时器线程（见 _dispatcherQueue）；
+        // 调用方此时还持有自己的锁，排队也避免了在锁内调 Win32、弹提示，以及与 UI 线程互等。
+        // 尚未初始化时不必处理，Initialize 会按那时的游戏状态注册。
+        _dispatcherQueue?.TryEnqueue(() =>
+        {
+            foreach (var item in AllHotkeys)
+            {
+                if (!IsGameRunningOnly(item))
+                {
+                    continue;
+                }
+                try
+                {
+                    bool wasRegistered = item.IsRegistered;
+                    SyncRegistration(item);
+                    if (item.IsRegistered != wasRegistered)
+                    {
+                        Log.Information("Hotkey {name} {state} with running games", item.ConfigSetting, item.IsRegistered ? "registered" : "unregistered");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(ex, "Sync hotkey {name} with running games", item.ConfigSetting);
+                }
+            }
+        });
+    }
+
+
+    /// <summary>
+    /// 按启用开关与游戏运行状态校正单个热键：该生效而未注册则注册（失败照常报），不该生效而已注册则注销。
+    /// 须在热键宿主线程调用。
+    /// </summary>
+    private static void SyncRegistration(HotkeyInfo info)
+    {
+        if (IsEnabled(info) && ShouldStayRegistered(info))
+        {
+            if (!info.IsRegistered)
+            {
+                RegisterAndReportFailure(info);
+            }
+        }
+        else if (info.IsRegistered)
+        {
+            UnregisterHotkey(info.Id);
         }
     }
 
@@ -179,7 +304,8 @@ internal static class HotkeyManager
 
 
     /// <summary>
-    /// 在热键宿主窗口（<see cref="OwnerHandle"/>）上注册指定热键，并持久化到设置。
+    /// 在热键宿主窗口（<see cref="OwnerHandle"/>）上注册指定热键，并持久化到设置。须在热键宿主线程调用。
+    /// 设为仅游戏运行时生效而此刻没有游戏在跑时，只试注册一次检查冲突，成功即注销。
     /// </summary>
     /// <param name="id">热键 Id，见 <see cref="GetHotkeyInfo"/>。</param>
     /// <param name="modifiers">修饰键。</param>
@@ -219,13 +345,20 @@ internal static class HotkeyManager
             }
             User32.RegisterHotKey(OwnerHandle, id, modifiers | User32.HotKeyModifiers.MOD_NOREPEAT, (uint)key);
             Win32Error error = Kernel32.GetLastError();
+            // 仅游戏运行时生效而此刻没有游戏在跑：上面那次注册只为当场发现按键冲突，成功就立即注销。
+            // 等到游戏启动时才报的话，提示多半被全屏游戏挡住，用户只会觉得快捷键没反应。
+            bool keepRegistered = ShouldStayRegistered(info);
+            if (error.Succeeded && !keepRegistered)
+            {
+                User32.UnregisterHotKey(OwnerHandle, id);
+            }
             if (error.Succeeded && (info.Modifiers != modifiers || info.Key != key))
             {
                 AppConfig.SetValue($"{(uint)modifiers}+{(uint)key}", info.ConfigSetting);
             }
             info.Modifiers = modifiers;
             info.Key = key;
-            info.IsRegistered = error.Succeeded;
+            info.IsRegistered = error.Succeeded && keepRegistered;
             info.Error = error;
             return error;
         }
@@ -329,6 +462,9 @@ internal static class HotkeyManager
         /// <summary>「是否启用」配置在 <see cref="AppConfig"/> 中的键名，默认视为 <see langword="true"/>。</summary>
         public string EnabledConfigSetting { get; init; }
 
+        /// <summary>「是否仅游戏运行时生效」配置在 <see cref="AppConfig"/> 中的键名，默认视为 <see langword="false"/>。</summary>
+        public string GameRunningOnlyConfigSetting { get; init; }
+
         public int Id { get; init; }
 
         public User32.HotKeyModifiers Modifiers { get; set; }
@@ -344,10 +480,11 @@ internal static class HotkeyManager
         public User32.VK DefaultKey { get; init; }
 
 
-        public HotkeyInfo(string configSetting, string enabledConfigSetting, int id, User32.HotKeyModifiers defaultModifiers, User32.VK defaultKey)
+        public HotkeyInfo(string configSetting, string enabledConfigSetting, string gameRunningOnlyConfigSetting, int id, User32.HotKeyModifiers defaultModifiers, User32.VK defaultKey)
         {
             ConfigSetting = configSetting;
             EnabledConfigSetting = enabledConfigSetting;
+            GameRunningOnlyConfigSetting = gameRunningOnlyConfigSetting;
             Id = id;
             DefaultModifiers = defaultModifiers;
             DefaultKey = defaultKey;

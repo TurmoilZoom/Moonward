@@ -639,6 +639,9 @@ la chiusura del programma durante la decompressione causerà la corruzione dei f
   <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
     <value>Scorciatoie globali</value>
   </data>
+  <data name="SystemTrayWindow_InGame" xml:space="preserve">
+    <value>In gioco</value>
+  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>Launcher</value>
   </data>
@@ -2849,6 +2852,12 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcut" xml:space="preserve">
     <value>Scorciatoia screenshot</value>
+  </data>
+  <data name="HotkeySetting_GameRunningOnly" xml:space="preserve">
+    <value>Solo mentre un gioco è in esecuzione</value>
+  </data>
+  <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
+    <value>Se selezionato, la scorciatoia viene registrata solo mentre è in esecuzione un gioco avviato o rilevato da Moonward; per il resto del tempo i tasti restano liberi per le altre app.</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>Apri finestra principale</value>

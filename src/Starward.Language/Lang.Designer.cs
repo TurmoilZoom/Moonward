@@ -6645,6 +6645,24 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Only while a game is running 的本地化字符串。
+        /// </summary>
+        public static string HotkeySetting_GameRunningOnly {
+            get {
+                return ResourceManager.GetString("HotkeySetting_GameRunningOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 When checked, the shortcut is registered only while a game launched or detected by Moonward is running, leaving the keys free for other apps the rest of the time. 的本地化字符串。
+        /// </summary>
+        public static string HotkeySetting_GameRunningOnlyDescription {
+            get {
+                return ResourceManager.GetString("HotkeySetting_GameRunningOnlyDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Open Main Window 的本地化字符串。
         /// </summary>
         public static string HotkeySetting_OpenMainWindow {
@@ -8472,6 +8490,15 @@ namespace Starward.Language {
         public static string SystemTrayWindow_GlobalHotkey {
             get {
                 return ResourceManager.GetString("SystemTrayWindow_GlobalHotkey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 In game 的本地化字符串。
+        /// </summary>
+        public static string SystemTrayWindow_InGame {
+            get {
+                return ResourceManager.GetString("SystemTrayWindow_InGame", resourceCulture);
             }
         }
         

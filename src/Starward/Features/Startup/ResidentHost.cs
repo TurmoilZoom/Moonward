@@ -50,7 +50,7 @@ internal static class ResidentHost
         }
         try
         {
-            HotkeyManager.Initialize(hotkeyOwnerHandle);
+            HotkeyManager.Initialize(hotkeyOwnerHandle, dispatcherQueue);
             // 自愈：上次进程被强杀/崩溃可能把 GameBar 引导键停在「已接管」状态，
             // 当前配置并非「总是接管」时先还原，避免注册表残留导致引导键永久失灵。
             GamepadController.RestoreGamepadGuideButtonIfNotAlwaysTakenOver();

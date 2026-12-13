@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using Starward.Frameworks;
 using Starward.Helpers;
 using System;
@@ -29,8 +30,31 @@ public sealed partial class HotkeySetting : PageBase
         {
             HotkeyManager.InitializeHotkeyInput(HotkeyInput_ShowMainWindow);
             HotkeyManager.InitializeHotkeyInput(HotkeyInput_ScreenshotCapture);
+            CheckBox_ShowMainWindowGameRunningOnly.IsChecked = HotkeyManager.IsGameRunningOnly(HotkeyInput_ShowMainWindow.HotkeyId);
+            CheckBox_ScreenshotCaptureGameRunningOnly.IsChecked = HotkeyManager.IsGameRunningOnly(HotkeyInput_ScreenshotCapture.HotkeyId);
         }
         catch { }
+    }
+
+
+    /// <summary>
+    /// 勾选/取消「仅游戏运行时生效」。用 Click 而非 Checked：初始化时给 IsChecked 赋值不会触发它。
+    /// </summary>
+    /// <param name="sender">被点击的复选框。</param>
+    /// <param name="e">事件参数（未使用）。</param>
+    private void CheckBox_GameRunningOnly_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            HotkeyInput input = ReferenceEquals(sender, CheckBox_ShowMainWindowGameRunningOnly) ? HotkeyInput_ShowMainWindow : HotkeyInput_ScreenshotCapture;
+            HotkeyManager.SetGameRunningOnly(input.HotkeyId, ((CheckBox)sender).IsChecked is true);
+            // 切换会注册或注销热键，按最新结果刷新冲突警告
+            HotkeyManager.InitializeHotkeyInput(input);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Set hotkey game running only");
+        }
     }
 
 

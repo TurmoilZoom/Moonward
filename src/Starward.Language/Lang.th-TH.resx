@@ -638,6 +638,9 @@
   <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
     <value>ปุ่มลัดส่วนกลาง</value>
   </data>
+  <data name="SystemTrayWindow_InGame" xml:space="preserve">
+    <value>ในเกม</value>
+  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>ตัวเริ่มเกม</value>
   </data>
@@ -2848,6 +2851,12 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcut" xml:space="preserve">
     <value>แป้นพิมพ์ลัดภาพหน้าจอ</value>
+  </data>
+  <data name="HotkeySetting_GameRunningOnly" xml:space="preserve">
+    <value>เฉพาะขณะที่เกมกำลังทำงาน</value>
+  </data>
+  <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
+    <value>เมื่อเลือก จะลงทะเบียนแป้นพิมพ์ลัดเฉพาะขณะที่เกมที่ Moonward เปิดหรือตรวจพบกำลังทำงาน เวลาอื่นจะไม่ยึดปุ่มเหล่านี้ไว้</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>เปิดหน้าต่างหลัก</value>

@@ -35,6 +35,10 @@
                                    HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
                                    HotkeyEditing="HotkeyInput_HotkeyEditing"
                                    HotkeyId="44444" />
+                <CheckBox x:Name="CheckBox_ShowMainWindowGameRunningOnly"
+                          VerticalAlignment="Center"
+                          Click="CheckBox_GameRunningOnly_Click"
+                          Content="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}" />
             </StackPanel>
 
             <!--  游戏截图  -->
@@ -50,7 +54,17 @@
                                    HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
                                    HotkeyEditing="HotkeyInput_HotkeyEditing"
                                    HotkeyId="44445" />
+                <CheckBox x:Name="CheckBox_ScreenshotCaptureGameRunningOnly"
+                          VerticalAlignment="Center"
+                          Click="CheckBox_GameRunningOnly_Click"
+                          Content="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}" />
             </StackPanel>
+
+            <!--  仅游戏运行时生效：说明「游戏运行」只认本软件登记的游戏  -->
+            <TextBlock Margin="0,12,0,0"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Text="{x:Bind lang:Lang.HotkeySetting_GameRunningOnlyDescription}"
+                       TextWrapping="Wrap" />
 
 
 

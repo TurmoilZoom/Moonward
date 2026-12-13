@@ -1,6 +1,7 @@
 using Starward.Core;
 using Starward.Features.GameLauncher;
 using Starward.Features.GamepadControl;
+using Starward.Features.Setting;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -54,6 +55,7 @@ internal static class RunningGameService
                     Debug.WriteLine($"Added running game: {runningGame.Name} ({runningGame.Pid})");
                 }
                 GamepadController.DisableGamepadGuideButtonForGameBarBecauseOfGameStart();
+                HotkeyManager.OnRunningGamesChanged();
                 _timer.Start();
             }
         }
@@ -118,6 +120,7 @@ internal static class RunningGameService
                     }
                 });
                 GamepadController.RestoreGamepadGuideButtonForGameBarBecauseOfGameExit();
+                HotkeyManager.OnRunningGamesChanged();
             }
         }
     }

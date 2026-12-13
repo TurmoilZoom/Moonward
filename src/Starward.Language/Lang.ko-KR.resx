@@ -639,6 +639,9 @@
   <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
     <value>전역 단축키</value>
   </data>
+  <data name="SystemTrayWindow_InGame" xml:space="preserve">
+    <value>게임 중</value>
+  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>실행기</value>
   </data>
@@ -2849,6 +2852,12 @@
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcut" xml:space="preserve">
     <value>스크린샷 단축키</value>
+  </data>
+  <data name="HotkeySetting_GameRunningOnly" xml:space="preserve">
+    <value>게임 실행 중에만 사용</value>
+  </data>
+  <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
+    <value>선택하면 Moonward에서 실행했거나 감지한 게임이 실행 중일 때만 단축키를 등록하고, 그 외에는 키를 점유하지 않습니다.</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>메인 윈도우 열기</value>

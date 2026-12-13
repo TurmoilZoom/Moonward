@@ -639,6 +639,9 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
   <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
     <value>Atajos globales</value>
   </data>
+  <data name="SystemTrayWindow_InGame" xml:space="preserve">
+    <value>En el juego</value>
+  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>Iniciador</value>
   </data>
@@ -2849,6 +2852,12 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcut" xml:space="preserve">
     <value>Método abreviado de captura de pantalla</value>
+  </data>
+  <data name="HotkeySetting_GameRunningOnly" xml:space="preserve">
+    <value>Solo mientras se ejecuta un juego</value>
+  </data>
+  <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
+    <value>Si se marca, el atajo solo se registra mientras se ejecuta un juego iniciado o detectado por Moonward; el resto del tiempo las teclas quedan libres para otras aplicaciones.</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>Abrir ventana principal</value>

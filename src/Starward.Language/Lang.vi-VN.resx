@@ -639,6 +639,9 @@ việc đóng ứng dụng trong khi giải nén sẽ gây ra hư hỏng tập t
   <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
     <value>Phím tắt toàn cục</value>
   </data>
+  <data name="SystemTrayWindow_InGame" xml:space="preserve">
+    <value>Trong game</value>
+  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>Trình khởi chạy</value>
   </data>
@@ -2849,6 +2852,12 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcut" xml:space="preserve">
     <value>Phím tắt Ảnh chụp màn hình</value>
+  </data>
+  <data name="HotkeySetting_GameRunningOnly" xml:space="preserve">
+    <value>Chỉ khi trò chơi đang chạy</value>
+  </data>
+  <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
+    <value>Khi được chọn, phím tắt chỉ được đăng ký khi trò chơi do Moonward khởi chạy hoặc phát hiện đang chạy; thời gian còn lại các phím được để trống cho ứng dụng khác.</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>Mở cửa sổ chính</value>

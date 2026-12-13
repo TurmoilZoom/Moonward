@@ -108,20 +108,30 @@
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
                                Text="{x:Bind lang:Lang.HotkeySetting_OpenMainWindow}" />
-                    <!--  键帽：展示该热键当前的按键组合；关闭时整体淡化。  -->
-                    <Border Grid.Column="2"
-                            Margin="16,0,0,0"
-                            Padding="6,1"
-                            VerticalAlignment="Center"
-                            Background="{ThemeResource ControlFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="4"
-                            Opacity="{x:Bind ToOpacity(ShowMainWindowHotkeyEnabled), Mode=OneWay}">
-                        <TextBlock FontSize="11"
+                    <!--  行尾：「游戏内」（仅游戏运行时生效时出现）+ 键帽（当前按键组合）；关闭时整体淡化。
+                          「游戏内」放在键帽左边，两行的键帽才能保持右对齐。  -->
+                    <StackPanel Grid.Column="2"
+                                Margin="16,0,0,0"
+                                VerticalAlignment="Center"
+                                Opacity="{x:Bind ToOpacity(ShowMainWindowHotkeyEnabled), Mode=OneWay}"
+                                Orientation="Horizontal"
+                                Spacing="6">
+                        <TextBlock VerticalAlignment="Center"
+                                   FontSize="11"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind ShowMainWindowHotkeyText, Mode=OneWay}" />
-                    </Border>
+                                   Text="{x:Bind lang:Lang.SystemTrayWindow_InGame}"
+                                   Visibility="{x:Bind ToVisibility(ShowMainWindowHotkeyGameRunningOnly), Mode=OneWay}" />
+                        <Border Padding="6,1"
+                                VerticalAlignment="Center"
+                                Background="{ThemeResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4">
+                            <TextBlock FontSize="11"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       Text="{x:Bind ShowMainWindowHotkeyText, Mode=OneWay}" />
+                        </Border>
+                    </StackPanel>
                 </Grid>
             </Button>
             <Button Height="36"
@@ -163,20 +173,29 @@
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
                                Text="{x:Bind lang:Lang.MainPage_GameScreenshot}" />
-                    <!--  键帽：展示该热键当前的按键组合；关闭时整体淡化。  -->
-                    <Border Grid.Column="2"
-                            Margin="16,0,0,0"
-                            Padding="6,1"
-                            VerticalAlignment="Center"
-                            Background="{ThemeResource ControlFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="4"
-                            Opacity="{x:Bind ToOpacity(ScreenshotHotkeyEnabled), Mode=OneWay}">
-                        <TextBlock FontSize="11"
+                    <!--  行尾：「游戏内」+ 键帽，同上一行。  -->
+                    <StackPanel Grid.Column="2"
+                                Margin="16,0,0,0"
+                                VerticalAlignment="Center"
+                                Opacity="{x:Bind ToOpacity(ScreenshotHotkeyEnabled), Mode=OneWay}"
+                                Orientation="Horizontal"
+                                Spacing="6">
+                        <TextBlock VerticalAlignment="Center"
+                                   FontSize="11"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind ScreenshotHotkeyText, Mode=OneWay}" />
-                    </Border>
+                                   Text="{x:Bind lang:Lang.SystemTrayWindow_InGame}"
+                                   Visibility="{x:Bind ToVisibility(ScreenshotHotkeyGameRunningOnly), Mode=OneWay}" />
+                        <Border Padding="6,1"
+                                VerticalAlignment="Center"
+                                Background="{ThemeResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4">
+                            <TextBlock FontSize="11"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       Text="{x:Bind ScreenshotHotkeyText, Mode=OneWay}" />
+                        </Border>
+                    </StackPanel>
                 </Grid>
             </Button>
             <Button Height="36"

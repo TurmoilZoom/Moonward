@@ -639,6 +639,9 @@ Wenn Sie das Programm während der Dekomprimierung schließen, wird die Spieldat
   <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
     <value>Globale Tastenkürzel</value>
   </data>
+  <data name="SystemTrayWindow_InGame" xml:space="preserve">
+    <value>Im Spiel</value>
+  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>Übersicht</value>
   </data>
@@ -2847,6 +2850,12 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcut" xml:space="preserve">
     <value>Screenshot-Tastenkombination</value>
+  </data>
+  <data name="HotkeySetting_GameRunningOnly" xml:space="preserve">
+    <value>Nur während ein Spiel läuft</value>
+  </data>
+  <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
+    <value>Wenn aktiviert, wird das Tastenkürzel nur registriert, während ein von Moonward gestartetes oder erkanntes Spiel läuft; den Rest der Zeit bleiben die Tasten für andere Apps frei.</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>Hauptfenster öffnen</value>

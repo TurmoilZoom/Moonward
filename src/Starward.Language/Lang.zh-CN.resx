@@ -698,6 +698,9 @@
   <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
     <value>全局快捷键</value>
   </data>
+  <data name="SystemTrayWindow_InGame" xml:space="preserve">
+    <value>游戏内</value>
+  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>启动器</value>
   </data>
@@ -2910,6 +2913,12 @@
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcut" xml:space="preserve">
     <value>截图快捷键</value>
+  </data>
+  <data name="HotkeySetting_GameRunningOnly" xml:space="preserve">
+    <value>仅游戏运行时生效</value>
+  </data>
+  <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
+    <value>勾选后，只在 Moonward 启动或检测到的游戏运行期间注册该快捷键，其余时间不占用这组按键。</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>打开主窗口</value>
