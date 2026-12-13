@@ -266,6 +266,15 @@
   <data name="DownloadGamePage_DownloadPaused" xml:space="preserve">
     <value>ダウンロードを一時停止</value>
   </data>
+  <data name="GachaLogHotkey_UpdateFailed" xml:space="preserve">
+    <value>ガチャ記録の更新に失敗しました</value>
+  </data>
+  <data name="GachaLogHotkey_NoRunningGame" xml:space="preserve">
+    <value>実行中のゲームが見つかりません</value>
+  </data>
+  <data name="GachaLogHotkey_GameNotSupported" xml:space="preserve">
+    <value>このゲームはガチャ記録の更新に対応していません</value>
+  </data>
   <data name="GachaLogPage_NoGachaRecords" xml:space="preserve">
     <value>ガチャの記録がありません</value>
   </data>
@@ -2857,6 +2866,12 @@
   </data>
   <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
     <value>チェックすると、Moonward で起動または検出したゲームの実行中だけショートカットを登録し、それ以外の時間はキーを占有しません。</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
+    <value>ガチャ記録を更新</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLogDescription" xml:space="preserve">
+    <value>ガチャ記録を更新：ゲーム内でガチャ履歴ページを開いてから押すと、ガチャ記録ページの「更新」と同じ処理を行い、結果をゲーム画面に表示します。</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>メインウィンドウを開く</value>

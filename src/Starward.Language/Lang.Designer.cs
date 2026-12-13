@@ -223,6 +223,33 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Failed to update gacha records 的本地化字符串。
+        /// </summary>
+        public static string GachaLogHotkey_UpdateFailed {
+            get {
+                return ResourceManager.GetString("GachaLogHotkey_UpdateFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 No running game detected 的本地化字符串。
+        /// </summary>
+        public static string GachaLogHotkey_NoRunningGame {
+            get {
+                return ResourceManager.GetString("GachaLogHotkey_NoRunningGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Updating gacha records is not supported for this game 的本地化字符串。
+        /// </summary>
+        public static string GachaLogHotkey_GameNotSupported {
+            get {
+                return ResourceManager.GetString("GachaLogHotkey_GameNotSupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Boopon 的本地化字符串。
         /// </summary>
         public static string GachaLogPage_Boopon {
@@ -6659,6 +6686,24 @@ namespace Starward.Language {
         public static string HotkeySetting_GameRunningOnlyDescription {
             get {
                 return ResourceManager.GetString("HotkeySetting_GameRunningOnlyDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Update Gacha Records 的本地化字符串。
+        /// </summary>
+        public static string HotkeySetting_UpdateGachaLog {
+            get {
+                return ResourceManager.GetString("HotkeySetting_UpdateGachaLog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Update Gacha Records: open the gacha history page in game, then press the shortcut. It works like clicking Update on the gacha records page, and the result appears on the game screen. 的本地化字符串。
+        /// </summary>
+        public static string HotkeySetting_UpdateGachaLogDescription {
+            get {
+                return ResourceManager.GetString("HotkeySetting_UpdateGachaLogDescription", resourceCulture);
             }
         }
         

@@ -266,6 +266,15 @@
   <data name="DownloadGamePage_DownloadPaused" xml:space="preserve">
     <value>다운로드 일시정지</value>
   </data>
+  <data name="GachaLogHotkey_UpdateFailed" xml:space="preserve">
+    <value>가챠 기록을 업데이트하지 못했습니다</value>
+  </data>
+  <data name="GachaLogHotkey_NoRunningGame" xml:space="preserve">
+    <value>실행 중인 게임을 찾지 못했습니다</value>
+  </data>
+  <data name="GachaLogHotkey_GameNotSupported" xml:space="preserve">
+    <value>이 게임은 가챠 기록 업데이트를 지원하지 않습니다</value>
+  </data>
   <data name="GachaLogPage_NoGachaRecords" xml:space="preserve">
     <value>뽑기 기록이 없습니다.</value>
   </data>
@@ -2858,6 +2867,12 @@
   </data>
   <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
     <value>선택하면 Moonward에서 실행했거나 감지한 게임이 실행 중일 때만 단축키를 등록하고, 그 외에는 키를 점유하지 않습니다.</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
+    <value>가챠 기록 업데이트</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLogDescription" xml:space="preserve">
+    <value>가챠 기록 업데이트: 게임에서 가챠 기록 페이지를 연 다음 누르면 가챠 기록 페이지의 "업데이트"를 누른 것과 같으며, 결과는 게임 화면에 표시됩니다.</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>메인 윈도우 열기</value>

@@ -200,6 +200,69 @@
             </Button>
             <Button Height="36"
                     HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    Command="{x:Bind ToggleUpdateGachaLogHotkeyCommand}"
+                    Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <!--  状态灯，同上一行。  -->
+                    <Grid Grid.Column="0"
+                          Width="16"
+                          Height="16"
+                          VerticalAlignment="Center">
+                        <Ellipse Width="16"
+                                 Height="16"
+                                 Fill="{ThemeResource SystemFillColorSuccessBrush}"
+                                 Opacity="0.2"
+                                 Visibility="{x:Bind ToVisibility(UpdateGachaLogHotkeyEnabled), Mode=OneWay}" />
+                        <Ellipse Width="8"
+                                 Height="8"
+                                 Fill="{ThemeResource SystemFillColorSuccessBrush}"
+                                 Visibility="{x:Bind ToVisibility(UpdateGachaLogHotkeyEnabled), Mode=OneWay}" />
+                        <Ellipse Width="16"
+                                 Height="16"
+                                 Fill="{ThemeResource SystemFillColorCriticalBrush}"
+                                 Opacity="0.2"
+                                 Visibility="{x:Bind ToVisibilityReversed(UpdateGachaLogHotkeyEnabled), Mode=OneWay}" />
+                        <Ellipse Width="8"
+                                 Height="8"
+                                 Fill="{ThemeResource SystemFillColorCriticalBrush}"
+                                 Visibility="{x:Bind ToVisibilityReversed(UpdateGachaLogHotkeyEnabled), Mode=OneWay}" />
+                    </Grid>
+                    <TextBlock Grid.Column="1"
+                               VerticalAlignment="Center"
+                               Text="{x:Bind lang:Lang.HotkeySetting_UpdateGachaLog}" />
+                    <!--  行尾：「游戏内」+ 键帽，同上一行。  -->
+                    <StackPanel Grid.Column="2"
+                                Margin="16,0,0,0"
+                                VerticalAlignment="Center"
+                                Opacity="{x:Bind ToOpacity(UpdateGachaLogHotkeyEnabled), Mode=OneWay}"
+                                Orientation="Horizontal"
+                                Spacing="6">
+                        <TextBlock VerticalAlignment="Center"
+                                   FontSize="11"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Text="{x:Bind lang:Lang.SystemTrayWindow_InGame}"
+                                   Visibility="{x:Bind ToVisibility(UpdateGachaLogHotkeyGameRunningOnly), Mode=OneWay}" />
+                        <Border Padding="6,1"
+                                VerticalAlignment="Center"
+                                Background="{ThemeResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4">
+                            <TextBlock FontSize="11"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       Text="{x:Bind UpdateGachaLogHotkeyText, Mode=OneWay}" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Button>
+            <Button Height="36"
+                    HorizontalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
                     Command="{x:Bind ExitCommand}"
                     Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">

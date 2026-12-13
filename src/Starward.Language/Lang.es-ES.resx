@@ -266,6 +266,15 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
   <data name="DownloadGamePage_DownloadPaused" xml:space="preserve">
     <value>Descarga pausada</value>
   </data>
+  <data name="GachaLogHotkey_UpdateFailed" xml:space="preserve">
+    <value>No se pudieron actualizar los registros de gacha</value>
+  </data>
+  <data name="GachaLogHotkey_NoRunningGame" xml:space="preserve">
+    <value>No se detectó ningún juego en ejecución</value>
+  </data>
+  <data name="GachaLogHotkey_GameNotSupported" xml:space="preserve">
+    <value>Este juego no permite actualizar los registros de gacha</value>
+  </data>
   <data name="GachaLogPage_NoGachaRecords" xml:space="preserve">
     <value>Sin registros de Gacha</value>
   </data>
@@ -2858,6 +2867,12 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
     <value>Si se marca, el atajo solo se registra mientras se ejecuta un juego iniciado o detectado por Moonward; el resto del tiempo las teclas quedan libres para otras aplicaciones.</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
+    <value>Actualizar registros de gacha</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLogDescription" xml:space="preserve">
+    <value>Actualizar registros de gacha: abre la página del historial de gacha en el juego y pulsa el atajo. Equivale a hacer clic en «Actualizar» en la página de registros de gacha y el resultado aparece en la pantalla del juego.</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>Abrir ventana principal</value>

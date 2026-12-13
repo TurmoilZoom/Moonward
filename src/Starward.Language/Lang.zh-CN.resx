@@ -325,6 +325,15 @@
   <data name="DownloadGamePage_DownloadPaused" xml:space="preserve">
     <value>下载已暂停</value>
   </data>
+  <data name="GachaLogHotkey_UpdateFailed" xml:space="preserve">
+    <value>抽卡记录更新失败</value>
+  </data>
+  <data name="GachaLogHotkey_NoRunningGame" xml:space="preserve">
+    <value>没有检测到正在运行的游戏</value>
+  </data>
+  <data name="GachaLogHotkey_GameNotSupported" xml:space="preserve">
+    <value>该游戏不支持更新抽卡记录</value>
+  </data>
   <data name="GachaLogPage_NoGachaRecords" xml:space="preserve">
     <value>没有抽卡记录</value>
   </data>
@@ -2919,6 +2928,12 @@
   </data>
   <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
     <value>勾选后，只在 Moonward 启动或检测到的游戏运行期间注册该快捷键，其余时间不占用这组按键。</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
+    <value>更新抽卡记录</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLogDescription" xml:space="preserve">
+    <value>更新抽卡记录：在游戏中打开抽卡记录页面后按下，相当于点击抽卡记录页的「更新」，结果显示在游戏画面上。</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>打开主窗口</value>

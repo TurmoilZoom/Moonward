@@ -265,6 +265,15 @@
   <data name="DownloadGamePage_DownloadPaused" xml:space="preserve">
     <value>หยุดดาวน์โหลดชั่วคราว</value>
   </data>
+  <data name="GachaLogHotkey_UpdateFailed" xml:space="preserve">
+    <value>อัปเดตบันทึกกาชาไม่สำเร็จ</value>
+  </data>
+  <data name="GachaLogHotkey_NoRunningGame" xml:space="preserve">
+    <value>ไม่พบเกมที่กำลังทำงาน</value>
+  </data>
+  <data name="GachaLogHotkey_GameNotSupported" xml:space="preserve">
+    <value>เกมนี้ไม่รองรับการอัปเดตบันทึกกาชา</value>
+  </data>
   <data name="GachaLogPage_NoGachaRecords" xml:space="preserve">
     <value>ไม่มีประวัติการสุ่ม</value>
   </data>
@@ -2857,6 +2866,12 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
     <value>เมื่อเลือก จะลงทะเบียนแป้นพิมพ์ลัดเฉพาะขณะที่เกมที่ Moonward เปิดหรือตรวจพบกำลังทำงาน เวลาอื่นจะไม่ยึดปุ่มเหล่านี้ไว้</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
+    <value>อัปเดตบันทึกกาชา</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLogDescription" xml:space="preserve">
+    <value>อัปเดตบันทึกกาชา: เปิดหน้าประวัติกาชาในเกมแล้วกดแป้นพิมพ์ลัด จะทำงานเหมือนกดปุ่ม "อัปเดต" ในหน้าบันทึกกาชา และแสดงผลบนหน้าจอเกม</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>เปิดหน้าต่างหลัก</value>

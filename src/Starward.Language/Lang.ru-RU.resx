@@ -266,6 +266,15 @@
   <data name="DownloadGamePage_DownloadPaused" xml:space="preserve">
     <value>Скачивание приостановлено</value>
   </data>
+  <data name="GachaLogHotkey_UpdateFailed" xml:space="preserve">
+    <value>Не удалось обновить записи гачи</value>
+  </data>
+  <data name="GachaLogHotkey_NoRunningGame" xml:space="preserve">
+    <value>Запущенная игра не обнаружена</value>
+  </data>
+  <data name="GachaLogHotkey_GameNotSupported" xml:space="preserve">
+    <value>Для этой игры обновление записей гачи не поддерживается</value>
+  </data>
   <data name="GachaLogPage_NoGachaRecords" xml:space="preserve">
     <value>Нет записей о гаче</value>
   </data>
@@ -2877,6 +2886,12 @@ ChatGPT может допускать ошибки. Проверьте важн�
   </data>
   <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
     <value>Если включено, сочетание клавиш регистрируется только пока работает игра, запущенная или обнаруженная Moonward; в остальное время клавиши свободны для других программ.</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
+    <value>Обновить записи гачи</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLogDescription" xml:space="preserve">
+    <value>Обновить записи гачи: откройте в игре страницу истории гачи и нажмите сочетание клавиш. Это то же самое, что нажать «Обновить» на странице записей гачи; результат появится на экране игры.</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>Открыть главное Окно</value>

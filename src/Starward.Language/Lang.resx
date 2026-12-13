@@ -325,6 +325,15 @@ closing the program during decompression will cause game file corruption.</value
   <data name="DownloadGamePage_DownloadPaused" xml:space="preserve">
     <value>Download Paused</value>
   </data>
+  <data name="GachaLogHotkey_UpdateFailed" xml:space="preserve">
+    <value>Failed to update gacha records</value>
+  </data>
+  <data name="GachaLogHotkey_NoRunningGame" xml:space="preserve">
+    <value>No running game detected</value>
+  </data>
+  <data name="GachaLogHotkey_GameNotSupported" xml:space="preserve">
+    <value>Updating gacha records is not supported for this game</value>
+  </data>
   <data name="GachaLogPage_NoGachaRecords" xml:space="preserve">
     <value>No Gacha Records</value>
   </data>
@@ -2919,6 +2928,12 @@ Repository:</value>
   </data>
   <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
     <value>When checked, the shortcut is registered only while a game launched or detected by Moonward is running, leaving the keys free for other apps the rest of the time.</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
+    <value>Update Gacha Records</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLogDescription" xml:space="preserve">
+    <value>Update Gacha Records: open the gacha history page in game, then press the shortcut. It works like clicking Update on the gacha records page, and the result appears on the game screen.</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>Open Main Window</value>

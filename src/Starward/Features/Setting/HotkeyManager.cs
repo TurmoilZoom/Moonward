@@ -19,6 +19,12 @@ internal static class HotkeyManager
 
 
     /// <summary>
+    /// 更新抽卡记录：在游戏里打开抽卡记录页后按下，相当于点抽卡页的「更新」。只在游戏里有用，默认仅游戏运行时生效。
+    /// </summary>
+    public static HotkeyInfo UpdateGachaLog { get; private set; } = new HotkeyInfo(nameof(AppConfig.UpdateGachaLogHotkey), nameof(AppConfig.EnableUpdateGachaLogHotkey), nameof(AppConfig.UpdateGachaLogHotkeyGameRunningOnly), 44446, User32.HotKeyModifiers.MOD_ALT, User32.VK.VK_G, defaultGameRunningOnly: true);
+
+
+    /// <summary>
     /// 承载全局热键的窗口句柄。由 <see cref="Initialize"/> 一次性设定为系统托盘窗口，
     /// 之后设置页改键也一律注册到它上面。
     /// <para>
@@ -40,7 +46,7 @@ internal static class HotkeyManager
 
 
     /// <summary>全部全局热键，供初始化遍历。</summary>
-    private static HotkeyInfo[] AllHotkeys => [ShowMainWindow, ScreenshotCapture];
+    private static HotkeyInfo[] AllHotkeys => [ShowMainWindow, ScreenshotCapture, UpdateGachaLog];
 
 
     /// <summary>
@@ -78,7 +84,7 @@ internal static class HotkeyManager
 
     private static bool IsGameRunningOnly(HotkeyInfo info)
     {
-        return AppConfig.GetValue(false, info.GameRunningOnlyConfigSetting);
+        return AppConfig.GetValue(info.DefaultGameRunningOnly, info.GameRunningOnlyConfigSetting);
     }
 
 
@@ -446,6 +452,7 @@ internal static class HotkeyManager
         {
             44444 => ShowMainWindow,
             44445 => ScreenshotCapture,
+            44446 => UpdateGachaLog,
             _ => null,
         };
     }
@@ -462,8 +469,11 @@ internal static class HotkeyManager
         /// <summary>「是否启用」配置在 <see cref="AppConfig"/> 中的键名，默认视为 <see langword="true"/>。</summary>
         public string EnabledConfigSetting { get; init; }
 
-        /// <summary>「是否仅游戏运行时生效」配置在 <see cref="AppConfig"/> 中的键名，默认视为 <see langword="false"/>。</summary>
+        /// <summary>「是否仅游戏运行时生效」配置在 <see cref="AppConfig"/> 中的键名，没存过时取 <see cref="DefaultGameRunningOnly"/>。</summary>
         public string GameRunningOnlyConfigSetting { get; init; }
+
+        /// <summary>没存过「是否仅游戏运行时生效」时的默认值。</summary>
+        public bool DefaultGameRunningOnly { get; init; }
 
         public int Id { get; init; }
 
@@ -480,7 +490,7 @@ internal static class HotkeyManager
         public User32.VK DefaultKey { get; init; }
 
 
-        public HotkeyInfo(string configSetting, string enabledConfigSetting, string gameRunningOnlyConfigSetting, int id, User32.HotKeyModifiers defaultModifiers, User32.VK defaultKey)
+        public HotkeyInfo(string configSetting, string enabledConfigSetting, string gameRunningOnlyConfigSetting, int id, User32.HotKeyModifiers defaultModifiers, User32.VK defaultKey, bool defaultGameRunningOnly = false)
         {
             ConfigSetting = configSetting;
             EnabledConfigSetting = enabledConfigSetting;
@@ -488,6 +498,7 @@ internal static class HotkeyManager
             Id = id;
             DefaultModifiers = defaultModifiers;
             DefaultKey = defaultKey;
+            DefaultGameRunningOnly = defaultGameRunningOnly;
         }
 
 

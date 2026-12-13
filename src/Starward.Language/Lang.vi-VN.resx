@@ -266,6 +266,15 @@ việc đóng ứng dụng trong khi giải nén sẽ gây ra hư hỏng tập t
   <data name="DownloadGamePage_DownloadPaused" xml:space="preserve">
     <value>Tải xuống đã tạm dừng</value>
   </data>
+  <data name="GachaLogHotkey_UpdateFailed" xml:space="preserve">
+    <value>Không thể cập nhật bản ghi gacha</value>
+  </data>
+  <data name="GachaLogHotkey_NoRunningGame" xml:space="preserve">
+    <value>Không phát hiện trò chơi đang chạy</value>
+  </data>
+  <data name="GachaLogHotkey_GameNotSupported" xml:space="preserve">
+    <value>Trò chơi này không hỗ trợ cập nhật bản ghi gacha</value>
+  </data>
   <data name="GachaLogPage_NoGachaRecords" xml:space="preserve">
     <value>Không có bản ghi gacha</value>
   </data>
@@ -2858,6 +2867,12 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
     <value>Khi được chọn, phím tắt chỉ được đăng ký khi trò chơi do Moonward khởi chạy hoặc phát hiện đang chạy; thời gian còn lại các phím được để trống cho ứng dụng khác.</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
+    <value>Cập nhật bản ghi gacha</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLogDescription" xml:space="preserve">
+    <value>Cập nhật bản ghi gacha: mở trang lịch sử gacha trong game rồi nhấn phím tắt. Tương đương với nhấn "Cập nhật" trên trang bản ghi gacha, kết quả hiển thị trên màn hình game.</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>Mở cửa sổ chính</value>

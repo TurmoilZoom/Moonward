@@ -7,6 +7,7 @@ using Microsoft.UI.Xaml;
 using Starward.Features.GameRecord.SignIn;
 using Starward.Features.GameRecord.DailyNote.Notify;
 using Starward.Features.CloudGame;
+using Starward.Features.Gacha;
 using Starward.Features.Gacha.ZZZGachaToolbox;
 using Starward.Features.Overlay;
 using Starward.Features.RedeemCode;
@@ -275,6 +276,13 @@ public sealed partial class SystemTrayWindow : WindowEx
         = HotkeyManager.IsEnabled(HotkeyManager.ScreenshotCapture.Id);
 
 
+    /// <summary>
+    /// 「更新抽卡记录」热键当前是否启用。托盘菜单里以绿/红状态灯显示。
+    /// </summary>
+    public bool UpdateGachaLogHotkeyEnabled { get; private set => SetProperty(ref field, value); }
+        = HotkeyManager.IsEnabled(HotkeyManager.UpdateGachaLog.Id);
+
+
     /// <summary>「显示主窗口」当前按键的可读文本，显示在行尾键帽里。</summary>
     public string ShowMainWindowHotkeyText { get; private set => SetProperty(ref field, value); }
         = HotkeyManager.GetHotkeyText(HotkeyManager.ShowMainWindow.Id);
@@ -285,6 +293,11 @@ public sealed partial class SystemTrayWindow : WindowEx
         = HotkeyManager.GetHotkeyText(HotkeyManager.ScreenshotCapture.Id);
 
 
+    /// <summary>「更新抽卡记录」当前按键的可读文本，显示在行尾键帽里。</summary>
+    public string UpdateGachaLogHotkeyText { get; private set => SetProperty(ref field, value); }
+        = HotkeyManager.GetHotkeyText(HotkeyManager.UpdateGachaLog.Id);
+
+
     /// <summary>「显示主窗口」热键是否仅游戏运行时生效，是则键帽前显示「游戏内」。切换在设置页。</summary>
     public bool ShowMainWindowHotkeyGameRunningOnly { get; private set => SetProperty(ref field, value); }
         = HotkeyManager.IsGameRunningOnly(HotkeyManager.ShowMainWindow.Id);
@@ -293,6 +306,11 @@ public sealed partial class SystemTrayWindow : WindowEx
     /// <summary>「游戏截图」热键是否仅游戏运行时生效，是则键帽前显示「游戏内」。切换在设置页。</summary>
     public bool ScreenshotHotkeyGameRunningOnly { get; private set => SetProperty(ref field, value); }
         = HotkeyManager.IsGameRunningOnly(HotkeyManager.ScreenshotCapture.Id);
+
+
+    /// <summary>「更新抽卡记录」热键是否仅游戏运行时生效，是则键帽前显示「游戏内」。切换在设置页。</summary>
+    public bool UpdateGachaLogHotkeyGameRunningOnly { get; private set => SetProperty(ref field, value); }
+        = HotkeyManager.IsGameRunningOnly(HotkeyManager.UpdateGachaLog.Id);
 
 
     /// <summary>
@@ -320,7 +338,7 @@ public sealed partial class SystemTrayWindow : WindowEx
 
 
     /// <summary>
-    /// 从 <see cref="HotkeyManager"/> 重新读取两个热键的启用状态、按键文本与生效时机。
+    /// 从 <see cref="HotkeyManager"/> 重新读取各热键的启用状态、按键文本与生效时机。
     /// 每次弹出菜单时调用：用户可能刚在设置页改过键，托盘收不到通知，靠这里兜底刷新。
     /// </summary>
     private void RefreshHotkeyStates()
@@ -331,6 +349,9 @@ public sealed partial class SystemTrayWindow : WindowEx
         ScreenshotHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.ScreenshotCapture.Id);
         ShowMainWindowHotkeyGameRunningOnly = HotkeyManager.IsGameRunningOnly(HotkeyManager.ShowMainWindow.Id);
         ScreenshotHotkeyGameRunningOnly = HotkeyManager.IsGameRunningOnly(HotkeyManager.ScreenshotCapture.Id);
+        UpdateGachaLogHotkeyEnabled = HotkeyManager.IsEnabled(HotkeyManager.UpdateGachaLog.Id);
+        UpdateGachaLogHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.UpdateGachaLog.Id);
+        UpdateGachaLogHotkeyGameRunningOnly = HotkeyManager.IsGameRunningOnly(HotkeyManager.UpdateGachaLog.Id);
     }
 
 
@@ -353,6 +374,18 @@ public sealed partial class SystemTrayWindow : WindowEx
     private void ToggleScreenshotHotkey()
     {
         int id = HotkeyManager.ScreenshotCapture.Id;
+        HotkeyManager.SetEnabled(id, !HotkeyManager.IsEnabled(id));
+        RefreshHotkeyStates();
+    }
+
+
+    /// <summary>
+    /// 切换「更新抽卡记录」热键：立即注册/注销并持久化，无需重启。
+    /// </summary>
+    [RelayCommand]
+    private void ToggleUpdateGachaLogHotkey()
+    {
+        int id = HotkeyManager.UpdateGachaLog.Id;
         HotkeyManager.SetEnabled(id, !HotkeyManager.IsEnabled(id));
         RefreshHotkeyStates();
     }
@@ -393,6 +426,11 @@ public sealed partial class SystemTrayWindow : WindowEx
             {
                 // 截图
                 ScreenCaptureService.Capture();
+            }
+            else if (wParam == 44446)
+            {
+                // 更新抽卡记录：后台进行，结果显示在游戏画面上，不打开主窗口
+                GachaLogHotkeyService.Update();
             }
         }
         else if (uMsg == (uint)User32.WindowMessage.WM_POWERBROADCAST)

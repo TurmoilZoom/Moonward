@@ -266,6 +266,15 @@ la chiusura del programma durante la decompressione causerà la corruzione dei f
   <data name="DownloadGamePage_DownloadPaused" xml:space="preserve">
     <value>Download In Pausa</value>
   </data>
+  <data name="GachaLogHotkey_UpdateFailed" xml:space="preserve">
+    <value>Impossibile aggiornare i registri gacha</value>
+  </data>
+  <data name="GachaLogHotkey_NoRunningGame" xml:space="preserve">
+    <value>Nessun gioco in esecuzione rilevato</value>
+  </data>
+  <data name="GachaLogHotkey_GameNotSupported" xml:space="preserve">
+    <value>Questo gioco non supporta l'aggiornamento dei registri gacha</value>
+  </data>
   <data name="GachaLogPage_NoGachaRecords" xml:space="preserve">
     <value>Nessun Registro Gacha</value>
   </data>
@@ -2858,6 +2867,12 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
     <value>Se selezionato, la scorciatoia viene registrata solo mentre è in esecuzione un gioco avviato o rilevato da Moonward; per il resto del tempo i tasti restano liberi per le altre app.</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
+    <value>Aggiorna registri gacha</value>
+  </data>
+  <data name="HotkeySetting_UpdateGachaLogDescription" xml:space="preserve">
+    <value>Aggiorna registri gacha: apri la pagina della cronologia gacha nel gioco, poi premi la scorciatoia. Equivale a fare clic su «Aggiorna» nella pagina dei registri gacha e il risultato compare sullo schermo di gioco.</value>
   </data>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>Apri finestra principale</value>
