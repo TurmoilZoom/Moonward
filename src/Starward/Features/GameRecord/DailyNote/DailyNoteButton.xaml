@@ -222,6 +222,8 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -442,20 +444,112 @@
                         </TextBlock>
 
 
+                        <!--
+                          砺行修远：位置与米游社便笺页一致（紧跟每日委托）。未解锁或不在活动期时两行都隐藏，
+                          且各元素的 Visibility 统一走同一个 helper，避免只剩半行；子元素再按属性路径细分
+                        -->
+                        <Grid Grid.Row="4"
+                              Width="20"
+                              Height="28"
+                              Visibility="{x:Bind GenshinWeekActiveVisibility(GenshinDailyNote.WeekActiveProgress)}">
+                            <Image Width="20"
+                                   Height="20"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Source="ms-appx:///static/hk4e_week_active.png" />
+                        </Grid>
+                        <TextBlock Grid.Row="4"
+                                   Grid.Column="1"
+                                   VerticalAlignment="Center"
+                                   FontSize="12"
+                                   Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_TemperThyself}"
+                                   TextTrimming="CharacterEllipsis"
+                                   Visibility="{x:Bind GenshinWeekActiveVisibility(GenshinDailyNote.WeekActiveProgress)}" />
+                        <!--  本期进度：已达成周数 / 兑换所需周数  -->
+                        <TextBlock Grid.Row="4"
+                                   Grid.Column="2"
+                                   HorizontalAlignment="Right"
+                                   VerticalAlignment="Center"
+                                   FontSize="12"
+                                   Visibility="{x:Bind GenshinWeekActiveVisibility(GenshinDailyNote.WeekActiveProgress)}">
+                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_CurrentPhase}" />
+                            <Run Text="{x:Bind GenshinDailyNote.WeekActiveProgress.PeriodProgressCurrent}" /><Run Text="/" /><Run Text="{x:Bind GenshinDailyNote.WeekActiveProgress.PeriodProgressTotal}" />
+                        </TextBlock>
+
+                        <!--  本周：周一到周日七格，已达成打勾、今天未达成描边；右侧为本周进度  -->
+                        <Grid Grid.Row="5"
+                              Grid.Column="1"
+                              Grid.ColumnSpan="2"
+                              Margin="0,0,0,4"
+                              ColumnSpacing="12"
+                              Visibility="{x:Bind GenshinWeekActiveVisibility(GenshinDailyNote.WeekActiveProgress)}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock VerticalAlignment="Center"
+                                       FontSize="12"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_ThisWeek}" />
+                            <ItemsControl Grid.Column="1"
+                                          VerticalAlignment="Center"
+                                          ItemsSource="{x:Bind GenshinDailyNote.WeekActiveProgress.Days}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" Spacing="5" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="scggd:WeekActiveDay">
+                                        <Grid Width="16"
+                                              Height="16"
+                                              Background="{ThemeResource ButtonPointerOverBackgroundThemeBrush}"
+                                              CornerRadius="4">
+                                            <FontIcon FontSize="10"
+                                                      FontWeight="Bold"
+                                                      Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                                      Glyph="&#xE8FB;"
+                                                      Visibility="{x:Bind IsFinished}" />
+                                            <Border BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="4"
+                                                    Visibility="{x:Bind IsTodayUnfinished}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <FontIcon Grid.Column="2"
+                                      HorizontalAlignment="Right"
+                                      VerticalAlignment="Center"
+                                      FontSize="14"
+                                      Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                      Glyph="&#xE930;"
+                                      Visibility="{x:Bind GenshinDailyNote.WeekActiveProgress.IsWeekFinished}" />
+                            <TextBlock Grid.Column="2"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       FontSize="12"
+                                       Visibility="{x:Bind GenshinDailyNote.WeekActiveProgress.IsWeekFinished, Converter={StaticResource BoolToVisibilityReversedConverter}}">
+                                <Run Text="{x:Bind GenshinDailyNote.WeekActiveProgress.ProgressCurrent}" /><Run Text="/" /><Run Text="{x:Bind GenshinDailyNote.WeekActiveProgress.ProgressTotal}" />
+                            </TextBlock>
+                        </Grid>
+
+
                         <!--  洞天宝钱  -->
-                        <Grid Grid.Row="4" Width="20" Height="28">
+                        <Grid Grid.Row="6" Width="20" Height="28">
                             <Image Width="20"
                                    Height="20"
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    Source="ms-appx:///Assets/Image/UI_ItemIcon_204.png" />
                         </Grid>
-                        <TextBlock Grid.Row="4"
+                        <TextBlock Grid.Row="6"
                                    Grid.Column="1"
                                    VerticalAlignment="Center"
                                    FontSize="12"
                                    Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_RealmCurrency}" />
-                        <TextBlock Grid.Row="4"
+                        <TextBlock Grid.Row="6"
                                    Grid.Column="2"
                                    HorizontalAlignment="Right"
                                    VerticalAlignment="Center"
@@ -465,19 +559,19 @@
 
 
                         <!--  探索派遣  -->
-                        <Grid Grid.Row="5" Width="20" Height="28">
+                        <Grid Grid.Row="7" Width="20" Height="28">
                             <Image Width="20"
                                    Height="20"
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    Source="ms-appx:///Assets/Image/UI_TouchIcon_Map.png" />
                         </Grid>
-                        <TextBlock Grid.Row="5"
+                        <TextBlock Grid.Row="7"
                                    Grid.Column="1"
                                    VerticalAlignment="Center"
                                    FontSize="12"
                                    Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_Expedition}" />
-                        <TextBlock Grid.Row="5"
+                        <TextBlock Grid.Row="7"
                                    Grid.Column="2"
                                    HorizontalAlignment="Right"
                                    VerticalAlignment="Center"
@@ -487,19 +581,19 @@
 
 
                         <!--  周本剩余次数（值得铭记的强敌消耗减半剩余次数）  -->
-                        <Grid Grid.Row="6" Width="20" Height="28">
+                        <Grid Grid.Row="8" Width="20" Height="28">
                             <Image Width="20"
                                    Height="20"
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    Source="ms-appx:///static/hk4e_enemies_of_note.png" />
                         </Grid>
-                        <TextBlock Grid.Row="6"
+                        <TextBlock Grid.Row="8"
                                    Grid.Column="1"
                                    VerticalAlignment="Center"
                                    FontSize="12"
                                    Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_WeeklyBossRemaining}" />
-                        <TextBlock Grid.Row="6"
+                        <TextBlock Grid.Row="8"
                                    Grid.Column="2"
                                    HorizontalAlignment="Right"
                                    VerticalAlignment="Center"
@@ -509,7 +603,7 @@
 
 
                         <!--  参量质变仪  -->
-                        <Grid Grid.Row="7"
+                        <Grid Grid.Row="9"
                               Width="20"
                               Height="28"
                               Visibility="{x:Bind GenshinDailyNote.Transformer.Obtained}">
@@ -519,13 +613,13 @@
                                    VerticalAlignment="Center"
                                    Source="ms-appx:///Assets/Image/UI_ItemIcon_220021_64.png" />
                         </Grid>
-                        <TextBlock Grid.Row="7"
+                        <TextBlock Grid.Row="9"
                                    Grid.Column="1"
                                    VerticalAlignment="Center"
                                    FontSize="12"
                                    Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_ParametricTransformer}"
                                    Visibility="{x:Bind GenshinDailyNote.Transformer.Obtained}" />
-                        <TextBlock Grid.Row="7"
+                        <TextBlock Grid.Row="9"
                                    Grid.Column="2"
                                    HorizontalAlignment="Right"
                                    VerticalAlignment="Center"
@@ -533,7 +627,7 @@
                                    Foreground="{ThemeResource SystemFillColorSuccessBrush}"
                                    Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_TransformerReady}"
                                    Visibility="{x:Bind GenshinTransformerReadyVisibility(GenshinDailyNote.Transformer)}" />
-                        <TextBlock Grid.Row="7"
+                        <TextBlock Grid.Row="9"
                                    Grid.Column="2"
                                    HorizontalAlignment="Right"
                                    VerticalAlignment="Center"

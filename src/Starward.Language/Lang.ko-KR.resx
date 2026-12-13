@@ -2478,6 +2478,15 @@
   <data name="DailyNoteButton_Genshin_TransformerReady" xml:space="preserve">
     <value>사용 가능</value>
   </data>
+  <data name="DailyNoteButton_Genshin_TemperThyself" xml:space="preserve">
+    <value>To Temper Thyself and Journey Far</value>
+  </data>
+  <data name="DailyNoteButton_Genshin_CurrentPhase" xml:space="preserve">
+    <value>이번 기간</value>
+  </data>
+  <data name="DailyNoteButton_Genshin_ThisWeek" xml:space="preserve">
+    <value>이번 주</value>
+  </data>
   <data name="DailyNoteButton_StarRail_FullTime" xml:space="preserve">
     <value>완충까지</value>
   </data>

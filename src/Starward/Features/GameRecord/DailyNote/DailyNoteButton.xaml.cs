@@ -396,6 +396,18 @@ public sealed partial class DailyNoteButton : UserControl
 
 
     /// <summary>
+    /// 砺行修远两行是否显示。
+    /// </summary>
+    /// <param name="progress">砺行修远进度，接口未返回该字段时为 null。</param>
+    /// <returns>已解锁且处于活动期内时为 <see cref="Visibility.Visible"/>。</returns>
+    public Visibility GenshinWeekActiveVisibility(WeekActiveProgress? progress)
+    {
+        // 活动期之间接口仍返回该字段（is_active_period=false），此时进度无意义，与未解锁一样整行隐藏
+        return progress is { Unlock: true, IsActivePeriod: true } ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+
+    /// <summary>
     /// 参量质变仪已冷却完毕，可再次使用。
     /// </summary>
     /// <param name="transformer">参量质变仪，未拥有时为 null。</param>

@@ -63,4 +63,46 @@ public class WeekActiveProgress
     [JsonIgnore]
     public bool IsWeekFinished => ProgressCurrent >= ProgressTotal;
 
+
+    /// <summary>
+    /// 本周一到周日每天的达成状态，与米游社便笺页的七个圆点一致
+    /// </summary>
+    [JsonIgnore]
+    public List<WeekActiveDay> Days => Enumerable.Range(1, 7).Select(day => new WeekActiveDay
+    {
+        Weekday = day,
+        IsFinished = ProgressCurrentArr?.Contains(day) ?? false,
+        IsToday = day == CurrentWeekday,
+    }).ToList();
+
+}
+
+
+
+/// <summary>
+/// 砺行修远本周某一天的达成状态
+/// </summary>
+public sealed class WeekActiveDay
+{
+
+    /// <summary>
+    /// 星期，周一为 1
+    /// </summary>
+    public int Weekday { get; init; }
+
+    /// <summary>
+    /// 当天已达成每日目标
+    /// </summary>
+    public bool IsFinished { get; init; }
+
+    /// <summary>
+    /// 是服务器当天
+    /// </summary>
+    public bool IsToday { get; init; }
+
+    /// <summary>
+    /// 今天还未达成，米游社便笺页对这一天单独标记
+    /// </summary>
+    public bool IsTodayUnfinished => IsToday && !IsFinished;
+
 }

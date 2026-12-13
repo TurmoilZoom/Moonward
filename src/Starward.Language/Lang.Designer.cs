@@ -2798,6 +2798,33 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 To Temper Thyself and Journey Far 的本地化字符串。
+        /// </summary>
+        public static string DailyNoteButton_Genshin_TemperThyself {
+            get {
+                return ResourceManager.GetString("DailyNoteButton_Genshin_TemperThyself", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Phase 的本地化字符串。
+        /// </summary>
+        public static string DailyNoteButton_Genshin_CurrentPhase {
+            get {
+                return ResourceManager.GetString("DailyNoteButton_Genshin_CurrentPhase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 This Week 的本地化字符串。
+        /// </summary>
+        public static string DailyNoteButton_Genshin_ThisWeek {
+            get {
+                return ResourceManager.GetString("DailyNoteButton_Genshin_ThisWeek", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Realm Currency 的本地化字符串。
         /// </summary>
         public static string DailyNoteButton_Genshin_RealmCurrency {

@@ -2536,6 +2536,15 @@
   <data name="DailyNoteButton_Genshin_TransformerReady" xml:space="preserve">
     <value>可使用</value>
   </data>
+  <data name="DailyNoteButton_Genshin_TemperThyself" xml:space="preserve">
+    <value>砺行修远</value>
+  </data>
+  <data name="DailyNoteButton_Genshin_CurrentPhase" xml:space="preserve">
+    <value>本期</value>
+  </data>
+  <data name="DailyNoteButton_Genshin_ThisWeek" xml:space="preserve">
+    <value>本周</value>
+  </data>
   <data name="DailyNoteButton_StarRail_FullTime" xml:space="preserve">
     <value>回满时间</value>
   </data>
