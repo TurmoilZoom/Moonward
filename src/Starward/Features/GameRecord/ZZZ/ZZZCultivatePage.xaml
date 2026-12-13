@@ -332,7 +332,29 @@
                                 </StackPanel>
                             </Grid>
 
-                            <TextBlock Style="{StaticResource ZZZCultivateCardTitleStyle}" Text="{x:Bind lang:Lang.ZZZCultivatePage_Calculator}" />
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center"
+                                           Style="{StaticResource ZZZCultivateCardTitleStyle}"
+                                           Text="{x:Bind lang:Lang.ZZZCultivatePage_Calculator}" />
+                                <!--  目标等级一键填入：游戏内培养建议 / 全部满级（打开代理人时默认全部满级）  -->
+                                <StackPanel Grid.Column="1"
+                                            Orientation="Horizontal"
+                                            Spacing="4"
+                                            Visibility="{x:Bind CurrentView.CalculatorVisibility, FallbackValue=Collapsed}">
+                                    <HyperlinkButton Padding="8,4,8,4"
+                                                     sc:InstantTooltip.Placement="Top"
+                                                     sc:InstantTooltip.Text="{x:Bind lang:Lang.ZZZCultivatePage_FillSuggestedTip}"
+                                                     Click="Button_FillSuggested_Click"
+                                                     Content="{x:Bind lang:Lang.ZZZCultivatePage_FillSuggested}" />
+                                    <HyperlinkButton Padding="8,4,8,4"
+                                                     Click="Button_FillMax_Click"
+                                                     Content="{x:Bind lang:Lang.ZZZCultivatePage_FillMax}" />
+                                </StackPanel>
+                            </Grid>
 
                             <!--  预告代理人：官方按开关算好的全套材料  -->
                             <StackPanel Spacing="4" Visibility="{x:Bind CurrentView.TeaserVisibility, FallbackValue=Collapsed}">
@@ -362,12 +384,15 @@
                                         </ItemsPanelTemplate>
                                     </ItemsControl.ItemsPanel>
                                     <ItemsControl.ItemTemplate>
+                                        <!--  已满级：不显示输入框（显示「无需提升」），计算时不产生材料；箭头列固定宽度，隐藏后「Lv.x」列不错位  -->
                                         <DataTemplate x:DataType="local:ZZZCultivateCalcRow">
-                                            <Grid Width="272" ColumnSpacing="8">
+                                            <Grid Width="272"
+                                                  MinHeight="32"
+                                                  ColumnSpacing="8">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition />
                                                     <ColumnDefinition Width="44" />
-                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="12" />
                                                     <ColumnDefinition Width="104" />
                                                 </Grid.ColumnDefinitions>
                                                 <TextBlock VerticalAlignment="Center"
@@ -380,38 +405,151 @@
                                                 <FontIcon Grid.Column="2"
                                                           FontSize="12"
                                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                          Glyph="&#xE72A;" />
+                                                          Glyph="&#xE72A;"
+                                                          Visibility="{x:Bind InputVisibility}" />
                                                 <NumberBox Grid.Column="3"
                                                            Maximum="{x:Bind Maximum}"
                                                            Minimum="{x:Bind Minimum}"
                                                            SmallChange="1"
                                                            SpinButtonPlacementMode="Compact"
+                                                           Visibility="{x:Bind InputVisibility}"
                                                            Value="{x:Bind Target, Mode=TwoWay}" />
+                                                <TextBlock Grid.Column="2"
+                                                           Grid.ColumnSpan="2"
+                                                           VerticalAlignment="Center"
+                                                           Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                                           Text="{x:Bind lang:Lang.ZZZCultivatePage_NoUpgradeNeeded}"
+                                                           Visibility="{x:Bind MaxedVisibility}" />
                                             </Grid>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
-                                <!--  音擎  -->
+                                <!--  音擎：按钮与其他行同宽，点开是卡片网格（专武、已装备、方案推荐在前，其后是同特性的全部音擎）  -->
                                 <cc:WrapPanel HorizontalSpacing="32" VerticalSpacing="8">
+                                    <!--  按钮左缘对齐其他行的「Lv.x」列：44 + 8 + 箭头 12 + 8 + 输入框 104  -->
                                     <Grid Width="272" ColumnSpacing="8">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition />
+                                            <ColumnDefinition Width="176" />
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ZZZCultivatePage_WEngine}" />
-                                        <ComboBox Grid.Column="1"
-                                                  HorizontalAlignment="Stretch"
-                                                  ItemsSource="{x:Bind CurrentView.WeaponOptions}"
-                                                  SelectedItem="{x:Bind CurrentView.SelectedWeaponOption}"
-                                                  SelectionChanged="ComboBox_Weapon_SelectionChanged" />
+                                        <TextBlock VerticalAlignment="Center"
+                                                   Text="{x:Bind lang:Lang.ZZZCultivatePage_WEngine}"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <Button x:Name="Button_Weapon"
+                                                Grid.Column="1"
+                                                Height="32"
+                                                Padding="8,0,8,0"
+                                                HorizontalAlignment="Stretch"
+                                                HorizontalContentAlignment="Stretch"
+                                                AutomationProperties.Name="{x:Bind lang:Lang.ZZZCultivatePage_WEngine}"
+                                                ToolTipService.ToolTip="{x:Bind CurrentView.SelectedWeaponOption.Name}">
+                                            <Grid ColumnSpacing="6">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid Width="22"
+                                                      Height="22"
+                                                      Visibility="{x:Bind CurrentView.SelectedWeaponOption.IconVisibility, FallbackValue=Collapsed}">
+                                                    <sc:CachedImage Source="{x:Bind CurrentView.SelectedWeaponOption.Icon}" Stretch="Uniform" />
+                                                    <Image Width="10"
+                                                           Height="10"
+                                                           HorizontalAlignment="Left"
+                                                           VerticalAlignment="Top"
+                                                           Source="{x:Bind CurrentView.SelectedWeaponOption.Rarity, Converter={StaticResource ZZZRarityToIconConverter}}" />
+                                                </Grid>
+                                                <TextBlock Grid.Column="1"
+                                                           VerticalAlignment="Center"
+                                                           Text="{x:Bind CurrentView.SelectedWeaponOption.Name}"
+                                                           TextTrimming="CharacterEllipsis" />
+                                                <FontIcon Grid.Column="2"
+                                                          FontSize="10"
+                                                          Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                          Glyph="&#xE70D;" />
+                                            </Grid>
+                                            <Button.Flyout>
+                                                <Flyout x:Name="Flyout_Weapon"
+                                                        Opening="Flyout_Weapon_Opening"
+                                                        Placement="TopEdgeAlignedLeft">
+                                                    <Grid Width="416" RowSpacing="8">
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition />
+                                                        </Grid.RowDefinitions>
+                                                        <Grid>
+                                                            <TextBlock VerticalAlignment="Center"
+                                                                       Style="{StaticResource ZZZCultivateCardTitleStyle}"
+                                                                       Text="{x:Bind lang:Lang.ZZZCultivatePage_WEngine}" />
+                                                            <HyperlinkButton x:Name="Button_SkipWeapon"
+                                                                             Padding="8,4,8,4"
+                                                                             HorizontalAlignment="Right"
+                                                                             Click="Button_SkipWeapon_Click"
+                                                                             Content="{x:Bind lang:Lang.ZZZCultivatePage_SkipWEngine}" />
+                                                        </Grid>
+                                                        <TextBlock Grid.Row="1"
+                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                   Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData}"
+                                                                   Visibility="{x:Bind CurrentView.NoWeaponChoicesVisibility, FallbackValue=Collapsed}" />
+                                                        <!--  主窗口固定约 676 高：按钮下方放不下，弹层朝上展开；272 高（约两行半卡片）才放得进按钮上方  -->
+                                                        <GridView x:Name="GridView_Weapons"
+                                                                  Grid.Row="1"
+                                                                  MaxHeight="272"
+                                                                  Margin="0,0,-12,0"
+                                                                  Padding="0,0,12,0"
+                                                                  IsItemClickEnabled="True"
+                                                                  ItemClick="GridView_Weapons_ItemClick"
+                                                                  ItemsSource="{x:Bind CurrentView.WeaponChoices}"
+                                                                  SelectionMode="Single">
+                                                            <GridView.ItemTemplate>
+                                                                <DataTemplate x:DataType="local:ZZZCultivateWeaponOption">
+                                                                    <StackPanel Width="96"
+                                                                                Padding="0,6,0,6"
+                                                                                Spacing="2"
+                                                                                ToolTipService.ToolTip="{x:Bind ToolTipText}">
+                                                                        <Grid Width="56"
+                                                                              Height="56"
+                                                                              HorizontalAlignment="Center">
+                                                                            <sc:CachedImage Source="{x:Bind Icon}" Stretch="Uniform" />
+                                                                            <Image Width="16"
+                                                                                   Height="16"
+                                                                                   HorizontalAlignment="Left"
+                                                                                   VerticalAlignment="Top"
+                                                                                   Source="{x:Bind Rarity, Converter={StaticResource ZZZRarityToIconConverter}}" />
+                                                                        </Grid>
+                                                                        <TextBlock MaxWidth="88"
+                                                                                   HorizontalAlignment="Center"
+                                                                                   FontSize="12"
+                                                                                   Text="{x:Bind Name}"
+                                                                                   TextTrimming="CharacterEllipsis" />
+                                                                        <!--  主标签（专武 / 已装备 / 方案推荐）与持有等级，全部标签见悬停说明  -->
+                                                                        <StackPanel HorizontalAlignment="Center"
+                                                                                    Orientation="Horizontal"
+                                                                                    Spacing="4">
+                                                                            <TextBlock FontSize="11"
+                                                                                       Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                                                                       Text="{x:Bind Badge}" />
+                                                                            <TextBlock FontSize="11"
+                                                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                       Text="{x:Bind LevelText}" />
+                                                                        </StackPanel>
+                                                                    </StackPanel>
+                                                                </DataTemplate>
+                                                            </GridView.ItemTemplate>
+                                                        </GridView>
+                                                    </Grid>
+                                                </Flyout>
+                                            </Button.Flyout>
+                                        </Button>
                                     </Grid>
                                     <Grid Width="272"
+                                          MinHeight="32"
                                           ColumnSpacing="8"
                                           Visibility="{x:Bind CurrentView.WeaponRowVisibility, FallbackValue=Collapsed}">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition />
                                             <ColumnDefinition Width="44" />
-                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="12" />
                                             <ColumnDefinition Width="104" />
                                         </Grid.ColumnDefinitions>
                                         <TextBlock VerticalAlignment="Center"
@@ -424,13 +562,21 @@
                                         <FontIcon Grid.Column="2"
                                                   FontSize="12"
                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                  Glyph="&#xE72A;" />
+                                                  Glyph="&#xE72A;"
+                                                  Visibility="{x:Bind CurrentView.WeaponRow.InputVisibility, FallbackValue=Collapsed}" />
                                         <NumberBox Grid.Column="3"
                                                    Maximum="{x:Bind CurrentView.WeaponRow.Maximum, FallbackValue=60}"
                                                    Minimum="{x:Bind CurrentView.WeaponRow.Minimum, FallbackValue=0}"
                                                    SmallChange="1"
                                                    SpinButtonPlacementMode="Compact"
+                                                   Visibility="{x:Bind CurrentView.WeaponRow.InputVisibility, FallbackValue=Collapsed}"
                                                    Value="{x:Bind CurrentView.WeaponRow.Target, Mode=TwoWay}" />
+                                        <TextBlock Grid.Column="2"
+                                                   Grid.ColumnSpan="2"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                                   Text="{x:Bind lang:Lang.ZZZCultivatePage_NoUpgradeNeeded}"
+                                                   Visibility="{x:Bind CurrentView.WeaponRow.MaxedVisibility, FallbackValue=Collapsed}" />
                                     </Grid>
                                 </cc:WrapPanel>
                                 <Button HorizontalAlignment="Left"
@@ -507,9 +653,10 @@
                                             <TextBlock Grid.Column="1"
                                                        Text="{x:Bind Title}"
                                                        TextTrimming="CharacterEllipsis" />
-                                            <TextBlock Grid.Column="2"
-                                                       FontWeight="SemiBold"
-                                                       Text="{x:Bind LevelText}" />
+                                            <!--  影画加成单独标出（+2 / +4），等级本身是养成等级  -->
+                                            <TextBlock Grid.Column="2" FontWeight="SemiBold">
+                                                <Run Text="{x:Bind LevelText}" /><Run Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="{x:Bind BonusText}" />
+                                            </TextBlock>
                                         </Grid>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>

@@ -37,6 +37,9 @@ public sealed partial class ZZZCultivatePage : PageBase
     /// <summary>物品目录（含持有音擎），全量且与代理人无关，本页只拉一次。</summary>
     private UpgradeGuideItemList? _itemList;
 
+    /// <summary>进行中的物品目录请求，同时打开几个代理人时共用一次。</summary>
+    private Task<UpgradeGuideItemList?>? _itemListTask;
+
     /// <summary>代理人头像表，随列表一起拉。</summary>
     private UpgradeGuidIconInfo? _iconInfo;
 
@@ -121,6 +124,7 @@ public sealed partial class ZZZCultivatePage : PageBase
     {
         _detailCache.Clear();
         _itemList = null;
+        _itemListTask = null;
         await LoadAgentListAsync(reloadDetail: true);
     }
 
@@ -291,7 +295,7 @@ public sealed partial class ZZZCultivatePage : PageBase
 
     /// <summary>
     /// 显示代理人详情：有缓存直接用，否则请求；快速切换时只显示最后一次选中的结果。
-    /// 预告代理人按两个开关请求，详情里直接带算好的材料。
+    /// 预告代理人按两个开关请求，详情里直接带算好的材料；已实装代理人同时拉物品目录，用来列出可选音擎。
     /// </summary>
     /// <param name="item">列表项。</param>
     private async Task LoadDetailAsync(ZZZCultivateAgentItem item)
@@ -305,28 +309,33 @@ public sealed partial class ZZZCultivatePage : PageBase
             TeaserSpSkill = item.IsTeaser && _teaserMaxSkills,
         };
         string key = $"{request.AvatarId}|{request.TeaserNeedWeapon}|{request.TeaserSpSkill}";
-        if (_detailCache.TryGetValue(key, out var cached))
-        {
-            ShowDetail(cached, item.IsTeaser);
-            return;
-        }
         var cts = new CancellationTokenSource();
         _detailCancellation = cts;
         try
         {
             ProgressRing_Detail.IsActive = true;
-            var detail = await _gameRecordService.GetZZZCultivateAvatarDetailAsync(gameRole, request, CurrentLanguage, cts.Token);
+            // 物品目录与详情并行请求；已拉过时直接是完成的任务
+            var itemListTask = item.IsTeaser ? Task.FromResult(_itemList) : EnsureItemListAsync(item.Id);
+            if (!_detailCache.TryGetValue(key, out var detail))
+            {
+                detail = await _gameRecordService.GetZZZCultivateAvatarDetailAsync(gameRole, request, CurrentLanguage, cts.Token);
+                if (cts.IsCancellationRequested)
+                {
+                    return;
+                }
+                if (detail?.Avatar is null)
+                {
+                    CurrentView = null;
+                    return;
+                }
+                _detailCache[key] = detail;
+            }
+            var itemList = await itemListTask;
             if (cts.IsCancellationRequested)
             {
                 return;
             }
-            if (detail?.Avatar is null)
-            {
-                CurrentView = null;
-                return;
-            }
-            _detailCache[key] = detail;
-            ShowDetail(detail, item.IsTeaser);
+            ShowDetail(detail, item.IsTeaser, itemList);
         }
         catch (OperationCanceledException) when (cts.IsCancellationRequested)
         {
@@ -351,14 +360,72 @@ public sealed partial class ZZZCultivatePage : PageBase
     /// </summary>
     /// <param name="detail">代理人详情。</param>
     /// <param name="isTeaser">是否为预告代理人。</param>
-    private void ShowDetail(ZZZCultivateAvatarDetail detail, bool isTeaser)
+    /// <param name="itemList">物品目录，可空（拿不到时音擎只列已装备与方案推荐）。</param>
+    private void ShowDetail(ZZZCultivateAvatarDetail detail, bool isTeaser, UpgradeGuideItemList? itemList)
     {
         bool sameAgent = CurrentView?.AvatarId == detail.Avatar.Id;
-        CurrentView = ZZZCultivateViewBuilder.BuildDetail(detail, isTeaser, _iconInfo);
+        CurrentView = ZZZCultivateViewBuilder.BuildDetail(detail, isTeaser, _iconInfo, itemList);
         if (!sameAgent)
         {
             ScrollViewer_Detail.ChangeView(null, 0, null, true);
         }
+    }
+
+
+
+    /// <summary>
+    /// 取物品目录：已拉过直接返回，正在拉就等同一个请求。失败只记日志并返回 null，下次再试；
+    /// 计算时 <see cref="GetWeaponCurrentAsync"/> 还会再请求一次并报错。
+    /// </summary>
+    /// <param name="avatarId">接口要求带的代理人 Id（结果与代理人无关）。</param>
+    /// <returns>物品目录，失败时为 null。</returns>
+    private Task<UpgradeGuideItemList?> EnsureItemListAsync(int avatarId)
+    {
+        if (_itemList is not null)
+        {
+            return Task.FromResult<UpgradeGuideItemList?>(_itemList);
+        }
+        // 上一次已结束却没拿到（失败）时重新请求
+        if (_itemListTask is null || _itemListTask.IsCompleted)
+        {
+            _itemListTask = LoadItemListAsync(avatarId);
+        }
+        return _itemListTask;
+    }
+
+
+
+    /// <summary>
+    /// 请求物品目录并缓存，见 <see cref="EnsureItemListAsync"/>。
+    /// </summary>
+    /// <param name="avatarId">接口要求带的代理人 Id。</param>
+    /// <returns>物品目录，失败时为 null。</returns>
+    private async Task<UpgradeGuideItemList?> LoadItemListAsync(int avatarId)
+    {
+        try
+        {
+            _itemList = await _gameRecordService.GetZZZCultivateItemListAsync(gameRole, avatarId, CurrentLanguage);
+            return _itemList;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Get cultivate item list ({gameBiz}, {uid}).", gameRole?.GameBiz, gameRole?.Uid);
+            return null;
+        }
+    }
+
+
+
+    private void Button_FillSuggested_Click(object sender, RoutedEventArgs e)
+    {
+        CurrentView?.FillSuggestedTargets();
+    }
+
+
+
+    private void Button_FillMax_Click(object sender, RoutedEventArgs e)
+    {
+        CurrentView?.FillMaxTargets();
     }
 
 
@@ -413,13 +480,17 @@ public sealed partial class ZZZCultivatePage : PageBase
             {
                 var (level, promotes) = await GetWeaponCurrentAsync(view, option.Id);
                 view.WeaponRow.Current = level;
-                request.WeaponInfo = new ZZZCultivateCalcWeapon
+                // 已满级的音擎不纳入计算（技能与代理人满级时目标等于当前，本就不产生材料）
+                if (!view.WeaponRow.IsMaxed)
                 {
-                    WeaponId = option.Id,
-                    WeaponInitLevel = level,
-                    WeaponPromotes = promotes,
-                    WeaponLevel = Math.Max(level, ClampTarget(view.WeaponRow)),
-                };
+                    request.WeaponInfo = new ZZZCultivateCalcWeapon
+                    {
+                        WeaponId = option.Id,
+                        WeaponInitLevel = level,
+                        WeaponPromotes = promotes,
+                        WeaponLevel = Math.Max(level, ClampTarget(view.WeaponRow)),
+                    };
+                }
             }
             var result = await _gameRecordService.CalculateZZZCultivateAsync(gameRole, request, CurrentLanguage);
             if (CurrentView == view)
@@ -439,14 +510,55 @@ public sealed partial class ZZZCultivatePage : PageBase
 
 
 
-    private async void ComboBox_Weapon_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    /// <summary>
+    /// 打开音擎弹层时，把卡片网格的选中项对上当前所选（选的是「不计算音擎」时不选中任何卡片）。
+    /// </summary>
+    private void Flyout_Weapon_Opening(object sender, object e)
     {
-        // SelectedItem 只单向绑定（object 无法双向绑到具体类型），选中项在这里写回
-        if (CurrentView is { } view && sender is ComboBox { SelectedItem: ZZZCultivateWeaponOption option })
+        var selected = CurrentView?.SelectedWeaponOption is { Id: not 0 } option ? option : null;
+        GridView_Weapons.SelectedItem = selected;
+        if (selected is not null)
         {
-            view.SelectedWeaponOption = option;
-            await UpdateWeaponRowAsync(view);
+            GridView_Weapons.ScrollIntoView(selected);
         }
+    }
+
+
+
+    private async void GridView_Weapons_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        if (e.ClickedItem is ZZZCultivateWeaponOption option)
+        {
+            await SelectWeaponAsync(option);
+        }
+    }
+
+
+
+    private async void Button_SkipWeapon_Click(object sender, RoutedEventArgs e)
+    {
+        if (CurrentView is { } view)
+        {
+            await SelectWeaponAsync(view.SkipWeaponOption);
+        }
+    }
+
+
+
+    /// <summary>
+    /// 选定音擎：关掉弹层，刷新音擎行的当前等级。
+    /// </summary>
+    /// <param name="option">所选音擎；Id 为 0 表示不计算音擎。</param>
+    private async Task SelectWeaponAsync(ZZZCultivateWeaponOption option)
+    {
+        Flyout_Weapon.Hide();
+        if (CurrentView is not { } view || view.SelectedWeaponOption == option)
+        {
+            return;
+        }
+        view.SelectedWeaponOption = option;
+        view.WeaponRow.Current = option.OwnedLevel;
+        await UpdateWeaponRowAsync(view);
     }
 
 

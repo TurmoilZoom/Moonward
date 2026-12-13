@@ -4979,6 +4979,27 @@ You are welcome to submit exported data to:</value>
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>มี {0} + สังเคราะห์ {1}</value>
   </data>
+  <data name="ZZZCultivatePage_NoUpgradeNeeded" xml:space="preserve">
+    <value>ไม่ต้องอัปเพิ่ม</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggested" xml:space="preserve">
+    <value>ตามที่แนะนำ</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggestedTip" xml:space="preserve">
+    <value>ตั้งเลเวลเป้าหมายตามคำแนะนำการพัฒนาในเกม: Agent และ W-Engine Lv.60, สกิลที่ควรอัปก่อน Lv.12 (เกมแนะนำ Lv.11~12), ลำดับรอง Lv.9, อัปตามต้องการ Lv.7, Core Skill Lv.7 สกิลที่ไม่อยู่ในลำดับหรือสูงกว่าคำแนะนำแล้วจะคงเลเวลเดิม</value>
+  </data>
+  <data name="ZZZCultivatePage_FillMax" xml:space="preserve">
+    <value>สูงสุดทั้งหมด</value>
+  </data>
+  <data name="ZZZCultivatePage_SignatureWEngine" xml:space="preserve">
+    <value>อาวุธประจำตัว</value>
+  </data>
+  <data name="ZZZCultivatePage_Equipped" xml:space="preserve">
+    <value>สวมใส่อยู่</value>
+  </data>
+  <data name="ZZZCultivatePage_PlanRecommended" xml:space="preserve">
+    <value>แนะนำ</value>
+  </data>
   <data name="GameSelector_InstalledGames" xml:space="preserve">
     <value>เกมที่ติดตั้งแล้ว</value>
   </data>

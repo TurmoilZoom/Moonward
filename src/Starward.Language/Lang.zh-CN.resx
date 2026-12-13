@@ -5073,6 +5073,27 @@
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>持有 {0} + 合成 {1}</value>
   </data>
+  <data name="ZZZCultivatePage_NoUpgradeNeeded" xml:space="preserve">
+    <value>无需提升</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggested" xml:space="preserve">
+    <value>按建议等级</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggestedTip" xml:space="preserve">
+    <value>按游戏内培养建议设定目标等级：代理人与音擎 Lv.60，优先升级的技能 Lv.12（游戏建议 Lv.11~12），次优先 Lv.9，按需升级 Lv.7，核心技 Lv.7。不在优先级里的技能、已高于建议的技能保持当前等级。</value>
+  </data>
+  <data name="ZZZCultivatePage_FillMax" xml:space="preserve">
+    <value>全部满级</value>
+  </data>
+  <data name="ZZZCultivatePage_SignatureWEngine" xml:space="preserve">
+    <value>专武</value>
+  </data>
+  <data name="ZZZCultivatePage_Equipped" xml:space="preserve">
+    <value>已装备</value>
+  </data>
+  <data name="ZZZCultivatePage_PlanRecommended" xml:space="preserve">
+    <value>方案推荐</value>
+  </data>
   <data name="GameSelector_InstalledGames" xml:space="preserve">
     <value>已安装的游戏</value>
   </data>

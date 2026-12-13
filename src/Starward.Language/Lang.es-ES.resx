@@ -4985,6 +4985,27 @@ You are welcome to submit exported data to:</value>
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>Tienes {0} + {1} sintetizados</value>
   </data>
+  <data name="ZZZCultivatePage_NoUpgradeNeeded" xml:space="preserve">
+    <value>No requiere mejora</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggested" xml:space="preserve">
+    <value>Niveles recomendados</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggestedTip" xml:space="preserve">
+    <value>Fija los objetivos según la recomendación de mejora del juego: agente y W-Engine Lv.60, habilidades prioritarias Lv.12 (el juego recomienda Lv.11–12), secundarias Lv.9, según necesidad Lv.7, Core Skill Lv.7. Las habilidades fuera de la prioridad o ya por encima de la recomendación mantienen su nivel actual.</value>
+  </data>
+  <data name="ZZZCultivatePage_FillMax" xml:space="preserve">
+    <value>Todo al máximo</value>
+  </data>
+  <data name="ZZZCultivatePage_SignatureWEngine" xml:space="preserve">
+    <value>Exclusivo</value>
+  </data>
+  <data name="ZZZCultivatePage_Equipped" xml:space="preserve">
+    <value>Equipado</value>
+  </data>
+  <data name="ZZZCultivatePage_PlanRecommended" xml:space="preserve">
+    <value>Recomendado</value>
+  </data>
   <data name="GameSelector_InstalledGames" xml:space="preserve">
     <value>Juegos instalados</value>
   </data>

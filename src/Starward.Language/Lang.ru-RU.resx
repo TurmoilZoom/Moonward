@@ -5005,6 +5005,27 @@ ChatGPT может допускать ошибки. Проверьте важн�
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>Есть {0} + {1} из синтеза</value>
   </data>
+  <data name="ZZZCultivatePage_NoUpgradeNeeded" xml:space="preserve">
+    <value>Не требуется</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggested" xml:space="preserve">
+    <value>Рекомендуемые</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggestedTip" xml:space="preserve">
+    <value>Задать цели по рекомендации игры: агент и W-Engine Lv.60, приоритетные навыки Lv.12 (игра советует Lv.11–12), второстепенные Lv.9, по необходимости Lv.7, Core Skill Lv.7. Навыки вне приоритета или уже выше рекомендации остаются на текущем уровне.</value>
+  </data>
+  <data name="ZZZCultivatePage_FillMax" xml:space="preserve">
+    <value>Всё на максимум</value>
+  </data>
+  <data name="ZZZCultivatePage_SignatureWEngine" xml:space="preserve">
+    <value>Сигнатурный</value>
+  </data>
+  <data name="ZZZCultivatePage_Equipped" xml:space="preserve">
+    <value>Экипировано</value>
+  </data>
+  <data name="ZZZCultivatePage_PlanRecommended" xml:space="preserve">
+    <value>Рекомендовано</value>
+  </data>
   <data name="GameSelector_InstalledGames" xml:space="preserve">
     <value>Установленные игры</value>
   </data>

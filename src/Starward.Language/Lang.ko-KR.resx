@@ -4985,6 +4985,27 @@
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>보유 {0} + 합성 {1}</value>
   </data>
+  <data name="ZZZCultivatePage_NoUpgradeNeeded" xml:space="preserve">
+    <value>강화 불필요</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggested" xml:space="preserve">
+    <value>권장 레벨</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggestedTip" xml:space="preserve">
+    <value>게임 내 육성 권장에 따라 목표 레벨을 설정합니다: 에이전트와 W-엔진 Lv.60, 우선 스킬 Lv.12(게임 권장 Lv.11~12), 차순위 Lv.9, 필요 시 Lv.7, 코어 스킬 Lv.7. 우선순위에 없는 스킬이나 이미 권장보다 높은 스킬은 현재 레벨을 유지합니다.</value>
+  </data>
+  <data name="ZZZCultivatePage_FillMax" xml:space="preserve">
+    <value>모두 최대</value>
+  </data>
+  <data name="ZZZCultivatePage_SignatureWEngine" xml:space="preserve">
+    <value>전용</value>
+  </data>
+  <data name="ZZZCultivatePage_Equipped" xml:space="preserve">
+    <value>장착 중</value>
+  </data>
+  <data name="ZZZCultivatePage_PlanRecommended" xml:space="preserve">
+    <value>추천</value>
+  </data>
   <data name="GameSelector_InstalledGames" xml:space="preserve">
     <value>설치된 게임</value>
   </data>

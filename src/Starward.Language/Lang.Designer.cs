@@ -14781,6 +14781,69 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 No upgrade needed 的本地化字符串。
+        /// </summary>
+        public static string ZZZCultivatePage_NoUpgradeNeeded {
+            get {
+                return ResourceManager.GetString("ZZZCultivatePage_NoUpgradeNeeded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Suggested levels 的本地化字符串。
+        /// </summary>
+        public static string ZZZCultivatePage_FillSuggested {
+            get {
+                return ResourceManager.GetString("ZZZCultivatePage_FillSuggested", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Set targets from the in-game build suggestion: agent and W-Engine Lv.60, priority skills Lv.12 (the game suggests Lv.11–12), secondary Lv.9, as-needed Lv.7, Core Skill Lv.7. Skills outside the priority list or already above the suggestion keep their current level. 的本地化字符串。
+        /// </summary>
+        public static string ZZZCultivatePage_FillSuggestedTip {
+            get {
+                return ResourceManager.GetString("ZZZCultivatePage_FillSuggestedTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 All max 的本地化字符串。
+        /// </summary>
+        public static string ZZZCultivatePage_FillMax {
+            get {
+                return ResourceManager.GetString("ZZZCultivatePage_FillMax", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Signature 的本地化字符串。
+        /// </summary>
+        public static string ZZZCultivatePage_SignatureWEngine {
+            get {
+                return ResourceManager.GetString("ZZZCultivatePage_SignatureWEngine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Equipped 的本地化字符串。
+        /// </summary>
+        public static string ZZZCultivatePage_Equipped {
+            get {
+                return ResourceManager.GetString("ZZZCultivatePage_Equipped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Recommended 的本地化字符串。
+        /// </summary>
+        public static string ZZZCultivatePage_PlanRecommended {
+            get {
+                return ResourceManager.GetString("ZZZCultivatePage_PlanRecommended", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Installed Games 的本地化字符串。
         /// </summary>
         public static string GameSelector_InstalledGames {

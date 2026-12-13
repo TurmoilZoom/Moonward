@@ -5074,6 +5074,27 @@ Repository:</value>
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>Have {0} + {1} crafted</value>
   </data>
+  <data name="ZZZCultivatePage_NoUpgradeNeeded" xml:space="preserve">
+    <value>No upgrade needed</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggested" xml:space="preserve">
+    <value>Suggested levels</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggestedTip" xml:space="preserve">
+    <value>Set targets from the in-game build suggestion: agent and W-Engine Lv.60, priority skills Lv.12 (the game suggests Lv.11–12), secondary Lv.9, as-needed Lv.7, Core Skill Lv.7. Skills outside the priority list or already above the suggestion keep their current level.</value>
+  </data>
+  <data name="ZZZCultivatePage_FillMax" xml:space="preserve">
+    <value>All max</value>
+  </data>
+  <data name="ZZZCultivatePage_SignatureWEngine" xml:space="preserve">
+    <value>Signature</value>
+  </data>
+  <data name="ZZZCultivatePage_Equipped" xml:space="preserve">
+    <value>Equipped</value>
+  </data>
+  <data name="ZZZCultivatePage_PlanRecommended" xml:space="preserve">
+    <value>Recommended</value>
+  </data>
   <data name="GameSelector_InstalledGames" xml:space="preserve">
     <value>Installed Games</value>
   </data>

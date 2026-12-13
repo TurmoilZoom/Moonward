@@ -4983,6 +4983,27 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>Vorhanden {0} + {1} hergestellt</value>
   </data>
+  <data name="ZZZCultivatePage_NoUpgradeNeeded" xml:space="preserve">
+    <value>Kein Ausbau nötig</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggested" xml:space="preserve">
+    <value>Empfohlene Stufen</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggestedTip" xml:space="preserve">
+    <value>Zielstufen nach der Ausbauempfehlung im Spiel setzen: Agent und W-Engine Lv.60, priorisierte Fähigkeiten Lv.12 (das Spiel empfiehlt Lv.11–12), zweite Priorität Lv.9, nach Bedarf Lv.7, Core Skill Lv.7. Fähigkeiten außerhalb der Priorität oder bereits über der Empfehlung behalten ihre aktuelle Stufe.</value>
+  </data>
+  <data name="ZZZCultivatePage_FillMax" xml:space="preserve">
+    <value>Alles maximal</value>
+  </data>
+  <data name="ZZZCultivatePage_SignatureWEngine" xml:space="preserve">
+    <value>Signatur</value>
+  </data>
+  <data name="ZZZCultivatePage_Equipped" xml:space="preserve">
+    <value>Ausgerüstet</value>
+  </data>
+  <data name="ZZZCultivatePage_PlanRecommended" xml:space="preserve">
+    <value>Empfohlen</value>
+  </data>
   <data name="GameSelector_InstalledGames" xml:space="preserve">
     <value>Installierte Spiele</value>
   </data>

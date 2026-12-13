@@ -4985,6 +4985,27 @@ You are welcome to submit exported data to:</value>
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>Có {0} + {1} hợp thành</value>
   </data>
+  <data name="ZZZCultivatePage_NoUpgradeNeeded" xml:space="preserve">
+    <value>Không cần nâng</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggested" xml:space="preserve">
+    <value>Theo đề xuất</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggestedTip" xml:space="preserve">
+    <value>Đặt cấp mục tiêu theo gợi ý bồi dưỡng trong game: đặc vụ và W-Engine Lv.60, kỹ năng ưu tiên Lv.12 (game gợi ý Lv.11~12), ưu tiên thứ hai Lv.9, nâng khi cần Lv.7, Core Skill Lv.7. Kỹ năng ngoài danh sách ưu tiên hoặc đã cao hơn gợi ý giữ nguyên cấp hiện tại.</value>
+  </data>
+  <data name="ZZZCultivatePage_FillMax" xml:space="preserve">
+    <value>Tối đa tất cả</value>
+  </data>
+  <data name="ZZZCultivatePage_SignatureWEngine" xml:space="preserve">
+    <value>Độc quyền</value>
+  </data>
+  <data name="ZZZCultivatePage_Equipped" xml:space="preserve">
+    <value>Đang trang bị</value>
+  </data>
+  <data name="ZZZCultivatePage_PlanRecommended" xml:space="preserve">
+    <value>Đề xuất</value>
+  </data>
   <data name="GameSelector_InstalledGames" xml:space="preserve">
     <value>Trò chơi đã cài đặt</value>
   </data>

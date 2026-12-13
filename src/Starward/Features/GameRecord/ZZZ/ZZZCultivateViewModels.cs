@@ -155,7 +155,11 @@ public sealed class ZZZCultivateSkillRow
 
     public string Title { get; set; } = "";
 
+    /// <summary>不含影画加成的等级，如「Lv.12/12」。</summary>
     public string LevelText { get; set; } = "";
+
+    /// <summary>影画加成（3 影 +2、5 影 +4），如「 +2」；没有加成时为空。</summary>
+    public string BonusText { get; set; } = "";
 
 }
 
@@ -295,7 +299,7 @@ public sealed class ZZZCultivatePlanView
 
 
 /// <summary>
-/// 养成计算的一行等级输入（代理人、各技能、音擎）。目标等级双向绑定到 NumberBox。
+/// 养成计算的一行等级输入（代理人、各技能、音擎）。目标等级双向绑定到 NumberBox；已满级时不显示输入框，也不产生材料。
 /// </summary>
 public sealed partial class ZZZCultivateCalcRow : ObservableObject
 {
@@ -315,6 +319,9 @@ public sealed partial class ZZZCultivateCalcRow : ObservableObject
             {
                 OnPropertyChanged(nameof(CurrentText));
                 OnPropertyChanged(nameof(Minimum));
+                OnPropertyChanged(nameof(IsMaxed));
+                OnPropertyChanged(nameof(InputVisibility));
+                OnPropertyChanged(nameof(MaxedVisibility));
             }
         }
     }
@@ -331,12 +338,22 @@ public sealed partial class ZZZCultivateCalcRow : ObservableObject
     /// <summary>NumberBox 上限（double）。</summary>
     public double Maximum => Max;
 
+    /// <summary>已到等级上限：不再输入，计算时目标等于当前（不产生材料）。</summary>
+    public bool IsMaxed => Max > 0 && Current >= Max;
+
+    public Visibility InputVisibility => IsMaxed ? Visibility.Collapsed : Visibility.Visible;
+
+    public Visibility MaxedVisibility => IsMaxed ? Visibility.Visible : Visibility.Collapsed;
+
+    /// <summary>「按建议等级」填入的目标；0 表示没有建议（代理人、音擎、不在优先级里的技能）。行内不显示，建议只写在技能优先级里。</summary>
+    public int Suggested { get; set; }
+
 }
 
 
 
 /// <summary>
-/// 养成计算可选的音擎（第一项为不计算音擎）。
+/// 养成计算可选的音擎；Id 为 0 的是「不计算音擎」。
 /// </summary>
 public sealed class ZZZCultivateWeaponOption
 {
@@ -345,6 +362,24 @@ public sealed class ZZZCultivateWeaponOption
     public int Id { get; set; }
 
     public string Name { get; set; } = "";
+
+    public string Icon { get; set; } = "";
+
+    public string Rarity { get; set; } = "";
+
+    /// <summary>持有的等级（已装备的取装备等级，否则取最高的一把）；未持有为 0。</summary>
+    public int OwnedLevel { get; set; }
+
+    /// <summary>卡片上的主标签，只取最重要的一个：专武 &gt; 已装备 &gt; 方案推荐。</summary>
+    public string Badge { get; set; } = "";
+
+    /// <summary>卡片上的持有等级，如「Lv.50」；未持有为空。</summary>
+    public string LevelText => OwnedLevel > 0 ? $"Lv.{OwnedLevel}" : "";
+
+    /// <summary>悬停说明：名称加全部标签（专武 · 已装备 · 方案推荐 · 持有 Lv.50）。</summary>
+    public string ToolTipText { get; set; } = "";
+
+    public Visibility IconVisibility => Id == 0 ? Visibility.Collapsed : Visibility.Visible;
 
     public override string ToString() => Name;
 
@@ -419,7 +454,13 @@ public sealed partial class ZZZCultivateDetailView : ObservableObject
 
     public List<ZZZCultivateCalcRow> CalcRows { get; set; } = [];
 
-    public List<ZZZCultivateWeaponOption> WeaponOptions { get; set; } = [];
+    /// <summary>弹层里的音擎卡片（不含「不计算音擎」）。</summary>
+    public List<ZZZCultivateWeaponOption> WeaponChoices { get; set; } = [];
+
+    /// <summary>「不计算音擎」，选中时按钮只显示文字。</summary>
+    public ZZZCultivateWeaponOption SkipWeaponOption { get; } = new() { Id = 0, Name = Lang.ZZZCultivatePage_SkipWEngine };
+
+    public Visibility NoWeaponChoicesVisibility => WeaponChoices.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
     /// <summary>音擎目标等级；当前等级随所选音擎变化。</summary>
     public ZZZCultivateCalcRow WeaponRow { get; set; } = new();
@@ -458,6 +499,33 @@ public sealed partial class ZZZCultivateDetailView : ObservableObject
     public Visibility AllEnoughVisibility => Result is { } result && !result.Items.Any(x => x.IsLacking) ? Visibility.Visible : Visibility.Collapsed;
 
     public bool IsCalculating { get; set => SetProperty(ref field, value); }
+
+
+    /// <summary>
+    /// 目标等级按培养建议填入：代理人与音擎 Lv.60，技能取建议等级（不在优先级里的不升），已高于建议的保持当前。
+    /// </summary>
+    public void FillSuggestedTargets()
+    {
+        foreach (var row in CalcRows)
+        {
+            int target = row.SkillType < 0 ? row.Max : row.Suggested > 0 ? row.Suggested : row.Current;
+            row.Target = Math.Clamp(target, row.Current, Math.Max(row.Current, row.Max));
+        }
+        WeaponRow.Target = WeaponRow.Max;
+    }
+
+
+    /// <summary>
+    /// 目标等级全部拉满（打开代理人时的默认值）。
+    /// </summary>
+    public void FillMaxTargets()
+    {
+        foreach (var row in CalcRows)
+        {
+            row.Target = row.Max;
+        }
+        WeaponRow.Target = WeaponRow.Max;
+    }
 
 }
 
@@ -524,6 +592,16 @@ public static class ZZZCultivateViewBuilder
     /// <summary>skill_type 显示顺序：普通攻击、闪避、支援技、特殊技、连携技、核心技（与游戏技能页一致）。</summary>
     private static readonly int[] SkillOrder = [0, 2, 6, 1, 3, 5];
 
+    /// <summary>核心技的 skill_type。</summary>
+    private const int SkillTypeCore = 5;
+
+    /// <summary>
+    /// 游戏内培养建议（米游社养成指南「智能计算」同款）：优先升级的技能 Lv.11/12（计算取 12）、次优先 Lv.9、按需 Lv.7，核心技 Lv.7。
+    /// </summary>
+    private static readonly (int Level, string Label)[] SuggestedTierLevels = [(12, "11~12"), (9, "9"), (7, "7")];
+
+    private const int SuggestedCoreLevel = 7;
+
 
     /// <summary>
     /// skill_type 对应的技能类别名。
@@ -547,7 +625,54 @@ public static class ZZZCultivateViewBuilder
     /// </summary>
     /// <param name="skillType">skill_type。</param>
     /// <returns>最高等级。</returns>
-    public static int GetSkillMaxLevel(int skillType) => skillType == 5 ? 7 : 12;
+    public static int GetSkillMaxLevel(int skillType) => skillType == SkillTypeCore ? 7 : 12;
+
+
+    /// <summary>
+    /// 影画给技能的等级加成：3 影 +2、5 影 +4，核心技不受影响。
+    /// </summary>
+    /// <param name="skillType">skill_type。</param>
+    /// <param name="rank">影画数。</param>
+    /// <returns>加成等级。</returns>
+    public static int GetMindscapeSkillBonus(int skillType, int rank)
+    {
+        return skillType == SkillTypeCore ? 0 : rank >= 5 ? 4 : rank >= 3 ? 2 : 0;
+    }
+
+
+    /// <summary>
+    /// 去掉影画加成后的技能等级。接口返回的等级含加成（3 影的 12 级技能返回 14），
+    /// 网页计算器同样先减掉加成再作为起算等级，否则会多算成满级、或传超出上限的 init_level。
+    /// </summary>
+    /// <param name="skillType">skill_type。</param>
+    /// <param name="level">接口返回的等级。</param>
+    /// <param name="rank">影画数。</param>
+    /// <returns>1 ~ 上限之间的养成等级。</returns>
+    public static int GetBaseSkillLevel(int skillType, int level, int rank)
+    {
+        return Math.Clamp(level - GetMindscapeSkillBonus(skillType, rank), 1, GetSkillMaxLevel(skillType));
+    }
+
+
+    /// <summary>
+    /// 按技能优先级给出各技能的建议等级（规则见 <see cref="SuggestedTierLevels"/>）；同一技能出现在多档时以后一档为准（与网页一致），核心技固定 Lv.7。
+    /// </summary>
+    /// <param name="upgrade">接口给的三档优先级，可空。</param>
+    /// <returns>skill_type → 建议等级；不在任何一档的技能没有建议。</returns>
+    public static Dictionary<int, int> GetSuggestedSkillLevels(ZZZCultivateSkillUpgrade? upgrade)
+    {
+        var result = new Dictionary<int, int>();
+        var tiers = new[] { upgrade?.First, upgrade?.Second, upgrade?.Third };
+        for (int i = 0; i < tiers.Length; i++)
+        {
+            foreach (int type in tiers[i] ?? [])
+            {
+                result[type] = SuggestedTierLevels[i].Level;
+            }
+        }
+        result[SkillTypeCore] = SuggestedCoreLevel;
+        return result;
+    }
 
 
     /// <summary>
@@ -695,19 +820,25 @@ public static class ZZZCultivateViewBuilder
 
 
     /// <summary>
-    /// 技能行，按游戏技能页顺序。
+    /// 技能行，按游戏技能页顺序。等级显示养成等级，影画加成单独标出。
     /// </summary>
     /// <param name="detail">代理人详情。</param>
     /// <returns>技能行。</returns>
     public static List<ZZZCultivateSkillRow> BuildSkills(ZZZCultivateAvatarDetail detail)
     {
+        int rank = detail.Avatar.Rank;
         return (detail.Avatar.Skills ?? [])
             .OrderBy(x => Array.IndexOf(SkillOrder, x.SkillType) is int i and >= 0 ? i : int.MaxValue)
-            .Select(x => new ZZZCultivateSkillRow
+            .Select(x =>
             {
-                TypeName = GetSkillTypeName(x.SkillType),
-                Title = StripSkillTypePrefix(x.Items?.FirstOrDefault()?.Title),
-                LevelText = $"Lv.{x.Level}/{GetSkillMaxLevel(x.SkillType)}",
+                int bonus = GetMindscapeSkillBonus(x.SkillType, rank);
+                return new ZZZCultivateSkillRow
+                {
+                    TypeName = GetSkillTypeName(x.SkillType),
+                    Title = StripSkillTypePrefix(x.Items?.FirstOrDefault()?.Title),
+                    LevelText = $"Lv.{GetBaseSkillLevel(x.SkillType, x.Level, rank)}/{GetSkillMaxLevel(x.SkillType)}",
+                    BonusText = bonus > 0 ? $" +{bonus}" : "",
+                };
             })
             .ToList();
     }
@@ -796,25 +927,51 @@ public static class ZZZCultivateViewBuilder
 
 
     /// <summary>
-    /// 技能升级优先级，档内用「=」、档间用「&gt;」连接。预告代理人也有这项。
+    /// 技能升级优先级，档内用「=」、档间用「&gt;」连接，每档后标出建议等级（核心技单独标 Lv.7）。预告代理人也有这项。
     /// </summary>
     /// <param name="upgrade">接口给的三档优先级。</param>
-    /// <returns>显示文字；没有数据时为空。</returns>
+    /// <returns>显示文字，如「核心技 Lv.7 = 特殊技 Lv.11~12  &gt;  支援技 Lv.9」；没有数据时为空。</returns>
     private static string BuildSkillPriority(ZZZCultivateSkillUpgrade? upgrade)
     {
         if (upgrade is null)
         {
             return "";
         }
-        var tiers = new[] { upgrade.First, upgrade.Second, upgrade.Third }
-            .Where(x => x is { Count: > 0 })
-            .Select(x => string.Join(" = ", x!.Select(GetSkillTypeName)));
-        return string.Join("  >  ", tiers);
+        string coreText = $"{GetSkillTypeName(SkillTypeCore)} Lv.{SuggestedCoreLevel}";
+        bool coreListed = false;
+        var tierTexts = new List<string>();
+        var tiers = new[] { upgrade.First, upgrade.Second, upgrade.Third };
+        for (int i = 0; i < tiers.Length; i++)
+        {
+            if (tiers[i] is not { Count: > 0 } tier)
+            {
+                continue;
+            }
+            var parts = new List<string>();
+            if (tier.Contains(SkillTypeCore))
+            {
+                parts.Add(coreText);
+                coreListed = true;
+            }
+            var normal = tier.Where(x => x != SkillTypeCore).ToList();
+            if (normal.Count > 0)
+            {
+                parts.Add($"{string.Join(" = ", normal.Select(GetSkillTypeName))} Lv.{SuggestedTierLevels[i].Label}");
+            }
+            tierTexts.Add(string.Join(" = ", parts));
+        }
+        if (tierTexts.Count == 0)
+        {
+            return "";
+        }
+        string text = string.Join("  >  ", tierTexts);
+        // 培养建议里核心技总是 Lv.7，优先级里没列出时也补上
+        return coreListed ? text : $"{text}  ·  {coreText}";
     }
 
 
     /// <summary>
-    /// 养成计算的等级输入行：代理人等级 + 六个技能，目标默认拉满。
+    /// 养成计算的等级输入行：代理人等级 + 六个技能，目标默认拉满；技能记下培养建议等级（供「按建议等级」填入）。
     /// </summary>
     /// <param name="detail">代理人详情。</param>
     /// <returns>输入行。</returns>
@@ -827,15 +984,16 @@ public static class ZZZCultivateViewBuilder
             new()
             {
                 Name = Lang.ZZZCultivatePage_AgentLevel,
-                Current = owned ? Math.Max(1, detail.Avatar.Level) : 1,
+                Current = owned ? Math.Clamp(detail.Avatar.Level, 1, 60) : 1,
                 Max = 60,
                 Target = 60,
             },
         };
         var skillLevels = (detail.Avatar.Skills ?? []).ToDictionary(x => x.SkillType, x => x.Level);
+        var suggested = GetSuggestedSkillLevels(detail.Avatar.SkillUpgrade);
         foreach (int type in SkillOrder)
         {
-            int current = owned && skillLevels.TryGetValue(type, out int level) ? Math.Max(1, level) : 1;
+            int current = owned && skillLevels.TryGetValue(type, out int level) ? GetBaseSkillLevel(type, level, detail.Avatar.Rank) : 1;
             int max = GetSkillMaxLevel(type);
             rows.Add(new ZZZCultivateCalcRow
             {
@@ -844,10 +1002,127 @@ public static class ZZZCultivateViewBuilder
                 Current = current,
                 Max = max,
                 Target = max,
+                Suggested = suggested.GetValueOrDefault(type),
             });
         }
         return rows;
     }
+
+
+    /// <summary>
+    /// 音擎候选：专武、已装备、方案推荐的排最前，其后是同特性的全部音擎（稀有度高、持有等级高、新的在前）。
+    /// 物品目录拿不到时只剩已装备与方案推荐（专武没有名称可显示）。
+    /// </summary>
+    /// <param name="detail">代理人详情。</param>
+    /// <param name="owned">是否已拥有该代理人（未拥有时不认已装备）。</param>
+    /// <param name="itemList">物品目录（含持有音擎），可空。</param>
+    /// <returns>候选列表（不含「不计算音擎」）。</returns>
+    public static List<ZZZCultivateWeaponOption> BuildWeaponOptions(ZZZCultivateAvatarDetail detail, bool owned, UpgradeGuideItemList? itemList)
+    {
+        var catalog = new Dictionary<int, UpgradeGuideWeapon>();
+        foreach (var weapon in itemList?.Weapon ?? [])
+        {
+            if (weapon is { Id: not 0 })
+            {
+                catalog.TryAdd(weapon.Id, weapon);
+            }
+        }
+        int signatureId = detail.Avatar.SignatureWeaponId;
+        var equipped = owned && detail.Weapon is { Id: not 0 } w ? w : null;
+        var planWeapons = new[] { detail.Plan?.Item?.Weapon?.Main, detail.Plan?.Item?.Weapon?.Backup }
+            .Where(x => x is { Id: not 0 })
+            .Select(x => x!)
+            .ToList();
+
+        // 持有的最高等级；接口对没持有的音擎可能给一条 0 级记录，网页也当作没持有
+        int OwnedLevel(int id) => id == equipped?.Id ? equipped.Level
+            : catalog.TryGetValue(id, out var item) ? item.UserWeaponInfo?.Where(x => x.Level > 0).Select(x => x.Level).DefaultIfEmpty(0).Max() ?? 0
+            : 0;
+
+        var options = new List<ZZZCultivateWeaponOption>();
+
+        void Add(int id)
+        {
+            if (id == 0 || options.Any(x => x.Id == id))
+            {
+                return;
+            }
+            string? name, icon, rarity;
+            if (catalog.TryGetValue(id, out var item))
+            {
+                (name, icon, rarity) = (item.Name, item.Icon, item.Rarity);
+            }
+            else if ((id == equipped?.Id ? equipped : planWeapons.FirstOrDefault(x => x.Id == id)) is { } known)
+            {
+                (name, icon, rarity) = (known.Name, known.Icon, known.Rarity);
+            }
+            else
+            {
+                return;
+            }
+            var tags = new List<string>();
+            if (id == signatureId)
+            {
+                tags.Add(Lang.ZZZCultivatePage_SignatureWEngine);
+            }
+            if (id == equipped?.Id)
+            {
+                tags.Add(Lang.ZZZCultivatePage_Equipped);
+            }
+            if (planWeapons.Any(x => x.Id == id))
+            {
+                tags.Add(Lang.ZZZCultivatePage_PlanRecommended);
+            }
+            // 卡片只放得下一个标签（按专武、已装备、方案推荐的顺序取第一个），全部写在悬停说明里
+            string badge = tags.FirstOrDefault() ?? "";
+            int level = OwnedLevel(id);
+            if (level > 0)
+            {
+                tags.Add(string.Format(Lang.ZZZCultivatePage_OwnedFormat, $"Lv.{level}"));
+            }
+            options.Add(new ZZZCultivateWeaponOption
+            {
+                Id = id,
+                Name = name ?? "",
+                Icon = icon ?? "",
+                Rarity = rarity ?? "",
+                OwnedLevel = level,
+                Badge = badge,
+                ToolTipText = tags.Count > 0 ? $"{name}\n{string.Join(" · ", tags)}" : name ?? "",
+            });
+        }
+
+        Add(signatureId);
+        Add(equipped?.Id ?? 0);
+        foreach (var weapon in planWeapons)
+        {
+            Add(weapon.Id);
+        }
+        var sameProfession = catalog.Values
+            .Where(x => x.Profession == detail.Avatar.Profession)
+            .OrderByDescending(x => GetRarityRank(x.Rarity))
+            .ThenByDescending(x => OwnedLevel(x.Id))
+            .ThenByDescending(x => x.Id);
+        foreach (var weapon in sameProfession)
+        {
+            Add(weapon.Id);
+        }
+        return options;
+    }
+
+
+    /// <summary>
+    /// 稀有度排序值：S &gt; A &gt; B。
+    /// </summary>
+    /// <param name="rarity">稀有度。</param>
+    /// <returns>越大越稀有；未知为 0。</returns>
+    private static int GetRarityRank(string? rarity) => rarity switch
+    {
+        "S" => 3,
+        "A" => 2,
+        "B" => 1,
+        _ => 0,
+    };
 
 
     /// <summary>
@@ -856,8 +1131,9 @@ public static class ZZZCultivateViewBuilder
     /// <param name="detail">代理人详情。</param>
     /// <param name="isTeaser">是否为预告代理人（以列表接口为准）。</param>
     /// <param name="icons">代理人头像表，可空。</param>
+    /// <param name="itemList">物品目录（音擎候选用），可空。</param>
     /// <returns>详情视图模型。</returns>
-    public static ZZZCultivateDetailView BuildDetail(ZZZCultivateAvatarDetail detail, bool isTeaser, UpgradeGuidIconInfo? icons)
+    public static ZZZCultivateDetailView BuildDetail(ZZZCultivateAvatarDetail detail, bool isTeaser, UpgradeGuidIconInfo? icons, UpgradeGuideItemList? itemList)
     {
         var avatar = detail.Avatar;
         bool owned = avatar.Unlock && !isTeaser;
@@ -896,24 +1172,16 @@ public static class ZZZCultivateViewBuilder
             return view;
         }
 
-        // 音擎候选：已装备的、方案主选、方案备选（去重），默认选已装备的，没有就选方案主选
-        view.WeaponOptions.Add(new ZZZCultivateWeaponOption { Id = 0, Name = Lang.ZZZCultivatePage_SkipWEngine });
-        if (view.EquippedWeaponId != 0 && detail.Weapon is not null)
-        {
-            view.WeaponOptions.Add(new ZZZCultivateWeaponOption { Id = detail.Weapon.Id, Name = detail.Weapon.Name });
-        }
-        foreach (var weapon in new[] { detail.Plan?.Item?.Weapon?.Main, detail.Plan?.Item?.Weapon?.Backup })
-        {
-            if (weapon is { Id: not 0 } && view.WeaponOptions.All(x => x.Id != weapon.Id))
-            {
-                view.WeaponOptions.Add(new ZZZCultivateWeaponOption { Id = weapon.Id, Name = weapon.Name });
-            }
-        }
-        view.SelectedWeaponOption = view.WeaponOptions.Count > 1 ? view.WeaponOptions[1] : view.WeaponOptions[0];
-        if (view.SelectedWeaponOption.Id == view.EquippedWeaponId)
-        {
-            view.WeaponRow.Current = view.EquippedWeaponLevel;
-        }
+        // 默认选已装备的；没装备选专武（与网页一致），再没有就选方案主选，都没有则不算音擎
+        view.WeaponChoices = BuildWeaponOptions(detail, owned, itemList);
+        int planMainId = detail.Plan?.Item?.Weapon?.Main?.Id ?? 0;
+        view.SelectedWeaponOption = new[] { view.EquippedWeaponId, avatar.SignatureWeaponId, planMainId }
+            .Where(id => id != 0)
+            .Select(id => view.WeaponChoices.FirstOrDefault(x => x.Id == id))
+            .FirstOrDefault(x => x is not null)
+            ?? view.SkipWeaponOption;
+        // 起算等级先按物品目录给出，计算时再按持有记录（含突破阶段）核对
+        view.WeaponRow.Current = view.SelectedWeaponOption.OwnedLevel;
         return view;
     }
 

@@ -4984,6 +4984,27 @@
   <data name="ZZZCultivatePage_OwnedSynthFormat" xml:space="preserve">
     <value>所持 {0} + 合成 {1}</value>
   </data>
+  <data name="ZZZCultivatePage_NoUpgradeNeeded" xml:space="preserve">
+    <value>強化不要</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggested" xml:space="preserve">
+    <value>推奨レベル</value>
+  </data>
+  <data name="ZZZCultivatePage_FillSuggestedTip" xml:space="preserve">
+    <value>ゲーム内の育成アドバイスに沿って目標レベルを設定します：エージェントと音動機は Lv.60、優先スキルは Lv.12（ゲームの推奨は Lv.11~12）、次点は Lv.9、必要に応じて Lv.7、コアスキルは Lv.7。優先度に含まれないスキルや、すでに推奨を超えているスキルは現在のレベルのままです。</value>
+  </data>
+  <data name="ZZZCultivatePage_FillMax" xml:space="preserve">
+    <value>すべて最大</value>
+  </data>
+  <data name="ZZZCultivatePage_SignatureWEngine" xml:space="preserve">
+    <value>モチーフ</value>
+  </data>
+  <data name="ZZZCultivatePage_Equipped" xml:space="preserve">
+    <value>装備中</value>
+  </data>
+  <data name="ZZZCultivatePage_PlanRecommended" xml:space="preserve">
+    <value>おすすめ</value>
+  </data>
   <data name="GameSelector_InstalledGames" xml:space="preserve">
     <value>インストール済みのゲーム</value>
   </data>
