@@ -28,5 +28,14 @@
                 <SolidColorBrush x:Key="BrushForThemeBackgroundColor" Color="Transparent" />
             </WebView2.Resources>
         </WebView2>
+        <!--  盖在主窗口标题栏上的一条，按住可拖动启动器；右侧让出主窗口最小化 / 关闭按钮的位置（96 减去 8 的边框）  -->
+        <Border Height="48"
+                Margin="0,0,88,0"
+                VerticalAlignment="Top"
+                Background="Transparent"
+                PointerCaptureLost="Border_TitleBarDragArea_PointerCaptureLost"
+                PointerMoved="Border_TitleBarDragArea_PointerMoved"
+                PointerPressed="Border_TitleBarDragArea_PointerPressed"
+                PointerReleased="Border_TitleBarDragArea_PointerReleased" />
     </Grid>
 </sf:WindowEx>
