@@ -5260,6 +5260,12 @@ Repository:</value>
   <data name="CustomGame_RemoveConfirm" xml:space="preserve">
     <value>Remove "{0}" from the list? The game files are not deleted.</value>
   </data>
+  <data name="CustomGame_RestorePlayTime" xml:space="preserve">
+    <value>Restore playtime of the removed "{0}"</value>
+  </data>
+  <data name="CustomGame_RestorePlayTimeTip" xml:space="preserve">
+    <value>A game with the same file name was removed earlier (previous path: {0}). Check this only if it is the same game.</value>
+  </data>
   <data name="CustomGame_Edit" xml:space="preserve">
     <value>Edit Custom Game</value>
   </data>

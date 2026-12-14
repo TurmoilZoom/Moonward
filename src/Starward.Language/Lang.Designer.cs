@@ -15184,6 +15184,24 @@ namespace Starward.Language {
                 return ResourceManager.GetString("CustomGame_RemoveConfirm", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   查找类似 Restore playtime of the removed "{0}" 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_RestorePlayTime {
+            get {
+                return ResourceManager.GetString("CustomGame_RestorePlayTime", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 A game with the same file name was removed earlier (previous path: {0}). Check this only if it is the same game. 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_RestorePlayTimeTip {
+            get {
+                return ResourceManager.GetString("CustomGame_RestorePlayTimeTip", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   查找类似 Edit Custom Game 的本地化字符串。

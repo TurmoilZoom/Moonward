@@ -64,6 +64,8 @@ public class BackupDataPolicyTests
     [InlineData("cloud_game_selected_account_nap_cn")]
     [InlineData("ZZZGachaMetadataAutoPublishEnabled")]
     [InlineData("IgnoreVersion")]
+    // 含 exe 路径，但要和整表还原的游玩记录取同一份备份
+    [InlineData("RemovedCustomGames")]
     public void NormalSetting_IsBackedUp(string key)
     {
         Assert.Equal(BackupSettingKind.Normal, BackupDataPolicy.ClassifySetting(key, out string? group));

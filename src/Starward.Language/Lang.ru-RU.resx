@@ -5191,6 +5191,12 @@ ChatGPT может допускать ошибки. Проверьте важн�
   <data name="CustomGame_RemoveConfirm" xml:space="preserve">
     <value>Убрать «{0}» из списка? Файлы игры не удаляются.</value>
   </data>
+  <data name="CustomGame_RestorePlayTime" xml:space="preserve">
+    <value>Перенести время в игре удалённой «{0}»</value>
+  </data>
+  <data name="CustomGame_RestorePlayTimeTip" xml:space="preserve">
+    <value>Ранее была удалена игра с таким же именем файла (прежний путь: {0}). Отмечайте, только если это та же игра.</value>
+  </data>
   <data name="CustomGame_Edit" xml:space="preserve">
     <value>Изменить свою игру</value>
   </data>

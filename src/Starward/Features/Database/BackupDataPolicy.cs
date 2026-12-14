@@ -81,6 +81,10 @@ internal static class BackupDataPolicy
     /// <summary>
     /// 本机路径类设置键。
     /// </summary>
+    /// <remarks>
+    /// <c>RemovedCustomGames</c> 虽然含 exe 路径，但它是已移除自定义游戏的 id 与游玩记录的对应关系，
+    /// 覆盖还原时游玩记录整表换成备份的，它也要用同一份备份，所以不在这里登记，按普通设置处理。
+    /// </remarks>
     private static readonly HashSet<string> PathSettingKeys = new(StringComparer.Ordinal)
     {
         "DefaultGameInstallationPath",

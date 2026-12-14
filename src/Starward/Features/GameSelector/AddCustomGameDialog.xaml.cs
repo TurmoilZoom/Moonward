@@ -131,6 +131,9 @@ public sealed partial class AddCustomGameDialog : ContentDialog
                 return;
             }
             ExePath = file;
+            // 只在添加时找：编辑时 id 已定，换 exe 不会接回别的记录
+            RestoreCandidate = _editing is null ? CustomGameService.FindRemovedByFileName(file) : null;
+            RestorePlayTime = false;
             if (string.IsNullOrWhiteSpace(GameName))
             {
                 GameName = GuessGameName(file);
@@ -147,6 +150,35 @@ public sealed partial class AddCustomGameDialog : ContentDialog
             ErrorMessage = Lang.CustomGame_ExeNotFound;
         }
     }
+
+
+    /// <summary>
+    /// 之前移除过、exe 文件名相同但路径不同的游戏，可以接回它的游玩记录；路径完全相同的会自动接回，不在这里。
+    /// </summary>
+    public CustomGameInfo? RestoreCandidate
+    {
+        get;
+        set
+        {
+            if (SetProperty(ref field, value))
+            {
+                OnPropertyChanged(nameof(RestoreCandidateTitle));
+                OnPropertyChanged(nameof(RestoreCandidateTip));
+            }
+        }
+    }
+
+
+    public string RestoreCandidateTitle => string.Format(Lang.CustomGame_RestorePlayTime, RestoreCandidate?.Name);
+
+
+    public string RestoreCandidateTip => string.Format(Lang.CustomGame_RestorePlayTimeTip, RestoreCandidate?.ExePath);
+
+
+    /// <summary>
+    /// 用户是否确认接回 <see cref="RestoreCandidate"/> 的游玩记录，默认不接。
+    /// </summary>
+    public bool RestorePlayTime { get; set => SetProperty(ref field, value); }
 
 
     /// <summary>
@@ -396,7 +428,8 @@ public sealed partial class AddCustomGameDialog : ContentDialog
             }
             if (_editing is null)
             {
-                Result = await CustomGameService.AddAsync(GameName, exePath, _pickedIcon, BackgroundFile);
+                string? restoreId = RestorePlayTime ? RestoreCandidate?.Id : null;
+                Result = await CustomGameService.AddAsync(GameName, exePath, _pickedIcon, BackgroundFile, restoreId);
             }
             else
             {

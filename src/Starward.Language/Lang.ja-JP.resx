@@ -5170,6 +5170,12 @@
   <data name="CustomGame_RemoveConfirm" xml:space="preserve">
     <value>「{0}」を一覧から削除しますか？ゲームのファイルは削除されません。</value>
   </data>
+  <data name="CustomGame_RestorePlayTime" xml:space="preserve">
+    <value>削除済みの「{0}」のプレイ時間を引き継ぐ</value>
+  </data>
+  <data name="CustomGame_RestorePlayTimeTip" xml:space="preserve">
+    <value>同じファイル名のゲームが以前削除されています（元のパス：{0}）。同じゲームの場合のみチェックしてください。</value>
+  </data>
   <data name="CustomGame_Edit" xml:space="preserve">
     <value>カスタムゲームを編集</value>
   </data>

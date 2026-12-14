@@ -187,6 +187,16 @@
                         CornerRadius="8" />
             </Grid>
             <TextBlock Style="{StaticResource CustomGameTipStyle}" Text="{x:Bind lang:Lang.CustomGame_ExePathTip}" />
+            <!--  之前移除过同名 exe、路径不同的游戏（多半挪过位置）：默认不勾，确认是同一个游戏才接回它的游玩记录  -->
+            <CheckBox Margin="0,4,0,0"
+                      AutomationProperties.Name="{x:Bind RestoreCandidateTitle}"
+                      IsChecked="{x:Bind RestorePlayTime, Mode=TwoWay}"
+                      Visibility="{x:Bind RestoreCandidate, Converter={StaticResource ObjectToVisibilityConverter}}">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="{x:Bind RestoreCandidateTitle}" TextWrapping="Wrap" />
+                    <TextBlock Style="{StaticResource CustomGameTipStyle}" Text="{x:Bind RestoreCandidateTip}" />
+                </StackPanel>
+            </CheckBox>
         </StackPanel>
 
 

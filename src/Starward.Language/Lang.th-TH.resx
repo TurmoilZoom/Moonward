@@ -5165,6 +5165,12 @@ You are welcome to submit exported data to:</value>
   <data name="CustomGame_RemoveConfirm" xml:space="preserve">
     <value>นำ "{0}" ออกจากรายการหรือไม่ ไฟล์เกมจะไม่ถูกลบ</value>
   </data>
+  <data name="CustomGame_RestorePlayTime" xml:space="preserve">
+    <value>นำเวลาเล่นของ "{0}" ที่ลบไปแล้วกลับมา</value>
+  </data>
+  <data name="CustomGame_RestorePlayTimeTip" xml:space="preserve">
+    <value>ก่อนหน้านี้เคยลบเกมที่มีชื่อไฟล์เดียวกันออกไป (ตำแหน่งเดิม: {0}) เลือกเฉพาะเมื่อเป็นเกมเดียวกัน</value>
+  </data>
   <data name="CustomGame_Edit" xml:space="preserve">
     <value>แก้ไขเกมที่กำหนดเอง</value>
   </data>

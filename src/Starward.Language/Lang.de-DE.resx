@@ -5169,6 +5169,12 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="CustomGame_RemoveConfirm" xml:space="preserve">
     <value>„{0}“ aus der Liste entfernen? Die Spieldateien werden nicht gelöscht.</value>
   </data>
+  <data name="CustomGame_RestorePlayTime" xml:space="preserve">
+    <value>Spielzeit des entfernten „{0}“ übernehmen</value>
+  </data>
+  <data name="CustomGame_RestorePlayTimeTip" xml:space="preserve">
+    <value>Ein Spiel mit demselben Dateinamen wurde zuvor entfernt (bisheriger Pfad: {0}). Nur aktivieren, wenn es dasselbe Spiel ist.</value>
+  </data>
   <data name="CustomGame_Edit" xml:space="preserve">
     <value>Eigenes Spiel bearbeiten</value>
   </data>

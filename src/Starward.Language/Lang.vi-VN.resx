@@ -5171,6 +5171,12 @@ You are welcome to submit exported data to:</value>
   <data name="CustomGame_RemoveConfirm" xml:space="preserve">
     <value>Xoá "{0}" khỏi danh sách? Tệp game sẽ không bị xoá.</value>
   </data>
+  <data name="CustomGame_RestorePlayTime" xml:space="preserve">
+    <value>Khôi phục thời gian chơi của “{0}” đã xóa</value>
+  </data>
+  <data name="CustomGame_RestorePlayTimeTip" xml:space="preserve">
+    <value>Trước đây đã xóa một trò chơi có cùng tên tệp (đường dẫn cũ: {0}). Chỉ chọn nếu đó là cùng một trò chơi.</value>
+  </data>
   <data name="CustomGame_Edit" xml:space="preserve">
     <value>Chỉnh sửa game tuỳ chỉnh</value>
   </data>

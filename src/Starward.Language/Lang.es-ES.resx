@@ -5171,6 +5171,12 @@ You are welcome to submit exported data to:</value>
   <data name="CustomGame_RemoveConfirm" xml:space="preserve">
     <value>¿Quitar «{0}» de la lista? Los archivos del juego no se borran.</value>
   </data>
+  <data name="CustomGame_RestorePlayTime" xml:space="preserve">
+    <value>Recuperar el tiempo de juego de «{0}» (eliminado)</value>
+  </data>
+  <data name="CustomGame_RestorePlayTimeTip" xml:space="preserve">
+    <value>Antes se eliminó un juego con el mismo nombre de archivo (ruta anterior: {0}). Márcalo solo si es el mismo juego.</value>
+  </data>
   <data name="CustomGame_Edit" xml:space="preserve">
     <value>Editar juego personalizado</value>
   </data>

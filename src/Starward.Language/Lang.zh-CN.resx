@@ -5259,6 +5259,12 @@
   <data name="CustomGame_RemoveConfirm" xml:space="preserve">
     <value>从列表里移除「{0}」？不会删除游戏文件。</value>
   </data>
+  <data name="CustomGame_RestorePlayTime" xml:space="preserve">
+    <value>接回已移除的「{0}」的游戏时长</value>
+  </data>
+  <data name="CustomGame_RestorePlayTimeTip" xml:space="preserve">
+    <value>之前移除过同名的可执行文件（原路径：{0}）。确认是同一个游戏再勾选。</value>
+  </data>
   <data name="CustomGame_Edit" xml:space="preserve">
     <value>编辑自定义游戏</value>
   </data>

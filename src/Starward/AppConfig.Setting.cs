@@ -422,6 +422,17 @@ public static partial class AppConfig
         set => SetValue(value);
     }
 
+
+    /// <summary>
+    /// 已移除的自定义游戏（<see cref="Starward.Features.CustomGame.CustomGameInfo"/> 的 JSON 数组，只用 Id、Name、ExePath）。
+    /// 游玩记录按区服留在库里，重新添加同一个 exe 时据此沿用原 id，记录才能接上。
+    /// </summary>
+    public static string? RemovedCustomGames
+    {
+        get => GetValue<string>();
+        set => SetValue(value);
+    }
+
     /// <summary>
     /// 固定待选择的游戏区服图标
     /// </summary>

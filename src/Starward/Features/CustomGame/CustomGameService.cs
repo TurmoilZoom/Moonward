@@ -167,18 +167,28 @@ public static class CustomGameService
     /// <param name="exePath">可执行文件完整路径。</param>
     /// <param name="iconSource">用户选择的图标文件；为空时从 exe 提取。</param>
     /// <param name="backgroundFile">已导入数据目录 <c>bg</c> 的背景文件名，可为空。</param>
+    /// <param name="restoreId">
+    /// 用户确认要接回的已移除游戏 id（<see cref="FindRemovedByFileName"/> 的结果）。exe 路径与移除时完全相同的会自动沿用，不必传。
+    /// </param>
     /// <returns>新建的自定义游戏。</returns>
-    public static async Task<CustomGameInfo> AddAsync(string? name, string exePath, string? iconSource, string? backgroundFile)
+    public static async Task<CustomGameInfo> AddAsync(string? name, string exePath, string? iconSource, string? backgroundFile, string? restoreId = null)
     {
         exePath = Path.GetFullPath(exePath);
+        string? removedId = FindRemovedId(exePath) ?? GetRestorableId(restoreId);
         CustomGameInfo info = new()
         {
-            Id = Guid.NewGuid().ToString("N"),
+            // 游玩记录按区服存，同一个 exe 移除后再添加时沿用原 id，旧记录才能接上
+            Id = removedId ?? Guid.NewGuid().ToString("N"),
             Name = NormalizeName(name, exePath),
             ExePath = exePath,
         };
         info.IconFile = await SaveIconAsync(info.Id, iconSource ?? exePath);
         Save([.. GetAll(), info]);
+        if (removedId is not null)
+        {
+            ForgetRemoved(removedId);
+            _logger.LogInformation("Re-added custom game reuses id {Id}", removedId);
+        }
 
         GameBiz biz = info.GameBiz;
         GameLauncherService.ChangeGameInstallPath(biz, Path.GetDirectoryName(exePath));
@@ -274,7 +284,8 @@ public static class CustomGameService
 
 
     /// <summary>
-    /// 删除自定义游戏的记录、图标与按区服的设置。不删游戏文件；游玩记录留在库里，统计里靠 <see cref="IsAvailable"/> 隐藏。
+    /// 删除自定义游戏的记录、图标与按区服的设置。不删游戏文件；游玩记录留在库里，统计里靠 <see cref="IsAvailable"/> 隐藏，
+    /// 并记下 id 与 exe 路径，重新添加同一个 exe 时接回。
     /// 导入的背景也不删：<c>bg</c> 里的文件按内容去重，可能被其他游戏共用。
     /// </summary>
     /// <param name="id">自定义游戏 id。</param>
@@ -285,6 +296,7 @@ public static class CustomGameService
             return;
         }
         Save([.. GetAll().Where(x => x.Id != id)]);
+        RememberRemoved(info);
 
         GameBiz biz = info.GameBiz;
         // 安装目录、背景、启动参数配置等按区服保存的设置一并删掉，不留无主行
@@ -295,6 +307,124 @@ public static class CustomGameService
         AppConfig.SelectedGameBizs = string.Join(',', selected);
         DeleteIconFile(info.IconFile);
     }
+
+
+    #region 已移除的游戏
+
+
+    /// <summary>
+    /// 读取已移除的自定义游戏。
+    /// </summary>
+    /// <returns>按移除先后排列的列表；没有或数据损坏时为空列表。</returns>
+    private static List<CustomGameInfo> GetRemoved()
+    {
+        string? json = AppConfig.RemovedCustomGames;
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return [];
+        }
+        try
+        {
+            return JsonSerializer.Deserialize(json, CustomGameJsonContext.Default.ListCustomGameInfo) ?? [];
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Deserialize removed custom games");
+            return [];
+        }
+    }
+
+
+    /// <summary>
+    /// 保存已移除的自定义游戏，列表为空时清掉设置值。
+    /// </summary>
+    /// <param name="list">要保存的列表。</param>
+    private static void SaveRemoved(List<CustomGameInfo> list)
+    {
+        AppConfig.RemovedCustomGames = list.Count == 0 ? null : JsonSerializer.Serialize(list, CustomGameJsonContext.Default.ListCustomGameInfo);
+    }
+
+
+    /// <summary>
+    /// 记下被移除游戏的 id 与 exe 路径；图标文件随移除删掉了，不记。
+    /// </summary>
+    /// <param name="info">被移除的自定义游戏。</param>
+    private static void RememberRemoved(CustomGameInfo info)
+    {
+        List<CustomGameInfo> removed = GetRemoved();
+        removed.RemoveAll(x => x.Id == info.Id);
+        removed.Add(new CustomGameInfo { Id = info.Id, Name = info.Name, ExePath = info.ExePath });
+        SaveRemoved(removed);
+    }
+
+
+    /// <summary>
+    /// 找同一个 exe 上次移除时的 id，路径完全相同（忽略大小写）才算。
+    /// </summary>
+    /// <param name="exePath">可执行文件完整路径。</param>
+    /// <returns>可沿用的 id；没有记录或该 id 仍在列表里时为 <see langword="null"/>。</returns>
+    private static string? FindRemovedId(string exePath)
+    {
+        // 同一个 exe 移除过多次（同时添加过几份）时取最近一次
+        return GetRemoved().LastOrDefault(x => IsReusable(x) && string.Equals(x.ExePath, exePath, StringComparison.OrdinalIgnoreCase))?.Id;
+    }
+
+
+    /// <summary>
+    /// 找 exe 文件名相同、路径不同的已移除游戏（游戏挪过位置后再添加），交给用户确认是否接回游玩记录。
+    /// 不自动沿用：Launcher.exe 这类通用文件名可能是另一个游戏，时长合并后就分不开了。
+    /// </summary>
+    /// <param name="exePath">要添加的可执行文件路径。</param>
+    /// <returns>最近一次移除的候选；路径完全相同（会自动沿用）或没有同名记录时为 <see langword="null"/>。</returns>
+    public static CustomGameInfo? FindRemovedByFileName(string exePath)
+    {
+        exePath = Path.GetFullPath(exePath);
+        if (FindRemovedId(exePath) is not null)
+        {
+            return null;
+        }
+        string fileName = Path.GetFileName(exePath);
+        return GetRemoved().LastOrDefault(x => IsReusable(x) && string.Equals(Path.GetFileName(x.ExePath), fileName, StringComparison.OrdinalIgnoreCase));
+    }
+
+
+    /// <summary>
+    /// 核对调用方传来的待接回 id 仍在已移除列表里、且没被别的游戏占用。
+    /// </summary>
+    /// <param name="id">待接回的 id。</param>
+    /// <returns>可沿用时原样返回，否则为 <see langword="null"/>。</returns>
+    private static string? GetRestorableId(string? id)
+    {
+        return GetRemoved().FirstOrDefault(x => x.Id == id && IsReusable(x))?.Id;
+    }
+
+
+    /// <summary>
+    /// 已移除记录的 id 是否可以沿用：不为空，且当前列表里没有同 id 的游戏。
+    /// </summary>
+    /// <param name="removed">已移除记录。</param>
+    /// <returns>可以沿用时返回 <see langword="true"/>。</returns>
+    private static bool IsReusable(CustomGameInfo removed)
+    {
+        return !string.IsNullOrWhiteSpace(removed.Id) && !GetAll().Any(x => x.Id == removed.Id);
+    }
+
+
+    /// <summary>
+    /// 已沿用的 id 从已移除列表里去掉。
+    /// </summary>
+    /// <param name="id">自定义游戏 id。</param>
+    private static void ForgetRemoved(string id)
+    {
+        List<CustomGameInfo> removed = GetRemoved();
+        if (removed.RemoveAll(x => x.Id == id) > 0)
+        {
+            SaveRemoved(removed);
+        }
+    }
+
+
+    #endregion
 
 
     /// <summary>
