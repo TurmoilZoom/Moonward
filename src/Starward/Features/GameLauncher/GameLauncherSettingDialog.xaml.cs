@@ -27,6 +27,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage;
@@ -86,6 +87,8 @@ public sealed partial class GameLauncherSettingDialog : ContentDialog
     private void GameLauncherSettingDialog_Unloaded(object sender, RoutedEventArgs e)
     {
         WeakReferenceMessenger.Default.UnregisterAll(this);
+        // 关掉对话框后不再遍历目录
+        _gameSizeCts?.Cancel();
     }
 
 
@@ -159,7 +162,7 @@ public sealed partial class GameLauncherSettingDialog : ContentDialog
                 CurrentGameBizIcon = new GameBizIcon(info);
             }
             InstallPath = GameLauncherService.GetGameInstallPath(CurrentGameId, out bool storageRemoved);
-            GameSize = GetSize(InstallPath);
+            _ = RefreshGameSizeAsync(InstallPath);
             if (await _gameLauncherService.GetGameProcessAsync(CurrentGameId) is null)
             {
                 // 自定义游戏没有官方卸载与修复流程，两项都不提供
@@ -193,14 +196,74 @@ public sealed partial class GameLauncherSettingDialog : ContentDialog
 
 
 
-    private static string? GetSize(string? path)
+    /// <summary>
+    /// 正在进行的目录大小计算；重新计算或关掉对话框时取消。
+    /// </summary>
+    private CancellationTokenSource? _gameSizeCts;
+
+
+    /// <summary>
+    /// 在后台计算安装目录的大小，算好后补进版本信息的「本地大小」一行。
+    /// 自定义游戏的安装目录就是 exe 所在的文件夹，可能是整个大目录，放在界面线程上会卡住整个窗口。
+    /// </summary>
+    /// <param name="installPath">安装目录；不存在时不显示大小。</param>
+    private async Task RefreshGameSizeAsync(string? installPath)
     {
-        if (!Directory.Exists(path))
+        _gameSizeCts?.Cancel();
+        var cts = new CancellationTokenSource();
+        _gameSizeCts = cts;
+        // 先清掉旧值，免得换了目录后版本信息先显示上一个目录的大小
+        GameSize = null;
+        if (!Directory.Exists(installPath))
         {
-            return null;
+            return;
         }
-        var size = new DirectoryInfo(path).EnumerateFiles("*", SearchOption.AllDirectories).Sum(f => f.Length);
-        return FormatSize(size);
+        try
+        {
+            long size = await Task.Run(() => GetDirectorySize(installPath, cts.Token), cts.Token);
+            if (cts.IsCancellationRequested)
+            {
+                return;
+            }
+            GameSize = FormatSize(size);
+            // 版本信息还没显示时不单独刷新：等它显示时一并带上大小，少一次高度跳动
+            if (_versionInfoRowsShown)
+            {
+                RefreshVersionInfoRows();
+            }
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Get game size ({biz})", CurrentGameBiz);
+        }
+    }
+
+
+    /// <summary>
+    /// 统计目录下所有文件的总大小（含子目录），跳过没有权限的子目录。
+    /// </summary>
+    /// <param name="path">目录。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>总字节数。</returns>
+    /// <exception cref="OperationCanceledException">已取消。</exception>
+    private static long GetDirectorySize(string path, CancellationToken cancellationToken = default)
+    {
+        var options = new EnumerationOptions
+        {
+            RecurseSubdirectories = true,
+            // 自定义游戏的 exe 可能放在系统目录里，遇到 System32\config 这类拒绝访问的子目录要跳过，不能整个失败
+            IgnoreInaccessible = true,
+            // 隐藏与系统文件照算，与原来 SearchOption.AllDirectories 的统计一致
+            AttributesToSkip = 0,
+        };
+        long size = 0;
+        foreach (FileInfo file in new DirectoryInfo(path).EnumerateFiles("*", options))
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            size += file.Length;
+        }
+        return size;
     }
 
 
@@ -537,6 +600,11 @@ public sealed partial class GameLauncherSettingDialog : ContentDialog
     /// </summary>
     private int _versionInfoToken;
 
+    /// <summary>
+    /// 本轮刷新的版本信息是否已经显示过；目录大小在这之后才算好时，要自己刷新一次把「本地大小」补上
+    /// </summary>
+    private bool _versionInfoRowsShown;
+
     /// <summary>本地版本（config.ini 的 game_version）；未定位游戏时为 <see langword="null"/></summary>
     private string? _localVersionText;
 
@@ -585,6 +653,7 @@ public sealed partial class GameLauncherSettingDialog : ContentDialog
     {
         int token = ++_versionInfoToken;
         string? installPath = InstallPath;
+        _versionInfoRowsShown = false;
         _localVersionText = null;
         _latestVersionText = null;
         _updateStatus = null;
@@ -896,6 +965,7 @@ public sealed partial class GameLauncherSettingDialog : ContentDialog
         Add(Lang.GameLauncherSettingDialog_FullResources, _fullResourceText);
         Add(Lang.GameLauncherSettingDialog_LocalSize, GameSize);
         VersionInfoRows = rows.Count > 0 ? rows : null;
+        _versionInfoRowsShown = true;
     }
 
 
