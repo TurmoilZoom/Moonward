@@ -209,7 +209,7 @@ public static class CustomGameService
     /// <param name="id">自定义游戏 id。</param>
     /// <param name="name">显示名称，为空时用 exe 文件名。</param>
     /// <param name="exePath">可执行文件完整路径。</param>
-    /// <param name="iconSource">新的图标来源（图片或 exe）；为 <see langword="null"/> 时保留原图标。</param>
+    /// <param name="iconSource">新的图标来源（图片或 exe）；为 <see langword="null"/> 或图片处理失败时保留原图标。</param>
     /// <returns>修改后的自定义游戏；找不到时为 <see langword="null"/>。</returns>
     public static async Task<CustomGameInfo?> UpdateAsync(string id, string? name, string exePath, string? iconSource)
     {
@@ -227,8 +227,14 @@ public static class CustomGameService
         };
         if (iconSource is not null)
         {
-            info.IconFile = await SaveIconAsync(id, iconSource);
-            DeleteIconFile(old.IconFile);
+            string? newIcon = await SaveIconAsync(id, iconSource);
+            // 选的图片处理失败时保留原图标，免得换图失败连旧的一起丢掉；
+            // 「用回可执行文件的图标」而 exe 里取不到图标时，按用户意图退回内置图标（对话框预览也是空的）
+            if (newIcon is not null || string.Equals(Path.GetFullPath(iconSource), exePath, StringComparison.OrdinalIgnoreCase))
+            {
+                info.IconFile = newIcon;
+                DeleteIconFile(old.IconFile);
+            }
         }
         Save([.. GetAll().Select(x => x.Id == id ? info : x)]);
         GameLauncherService.ChangeGameInstallPath(info.GameBiz, Path.GetDirectoryName(exePath));
