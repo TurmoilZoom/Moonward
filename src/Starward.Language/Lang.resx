@@ -4583,7 +4583,7 @@ Repository:</value>
     <value>Restore</value>
   </data>
   <data name="FileSettingPage_BackupDatabaseIntro" xml:space="preserve">
-    <value>Back up records and settings to restore them on this or another PC</value>
+    <value>Back up records to restore them on this or another PC</value>
   </data>
   <data name="FileSettingPage_BackupStatusSame" xml:space="preserve">
     <value>Last backup {0}, matches current data</value>
@@ -4601,7 +4601,7 @@ Repository:</value>
     <value>Restore from Backup</value>
   </data>
   <data name="RestoreBackupDialog_Description" xml:space="preserve">
-    <value>Signed-in accounts, device fingerprints, gacha record links and game paths on this PC are kept. The current data is backed up before restoring.</value>
+    <value>Only records are restored. Settings, signed-in accounts and gacha record links on this PC are kept. The current data is backed up before restoring.</value>
   </data>
   <data name="RestoreBackupDialog_Backups" xml:space="preserve">
     <value>Backups in the backup location</value>
@@ -4619,7 +4619,7 @@ Repository:</value>
     <value>Restore Mode</value>
   </data>
   <data name="RestoreBackupDialog_ModeOverwrite" xml:space="preserve">
-    <value>Return to the state at backup time (Moonward will restart)</value>
+    <value>Return records to the state at backup time without changing settings (Moonward will restart)</value>
   </data>
   <data name="RestoreBackupDialog_ModeMerge" xml:space="preserve">
     <value>Only add missing records (gacha, toolbox, play time) without changing settings</value>

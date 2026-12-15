@@ -37,8 +37,9 @@ public class CustomGameInfo
 
     /// <summary>
     /// 对应的游戏区服（由 <see cref="Id"/> 算出，不存盘）。
+    /// 与 <c>CustomGameService.ToGameBiz</c> 相同；不经过它，单元测试才能单独链接本文件。
     /// </summary>
     [JsonIgnore]
-    public GameBiz GameBiz => CustomGameService.ToGameBiz(Id);
+    public GameBiz GameBiz => new(GameBiz.CustomPrefix + Id);
 
 }

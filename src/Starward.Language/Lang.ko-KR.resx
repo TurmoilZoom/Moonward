@@ -4494,7 +4494,7 @@
     <value>복원</value>
   </data>
   <data name="FileSettingPage_BackupDatabaseIntro" xml:space="preserve">
-    <value>기록과 설정을 백업하여 이 PC나 다른 PC에서 복원할 수 있습니다</value>
+    <value>기록을 백업하여 이 PC나 다른 PC에서 복원할 수 있습니다</value>
   </data>
   <data name="FileSettingPage_BackupStatusSame" xml:space="preserve">
     <value>마지막 백업 {0}, 현재 데이터와 같습니다</value>
@@ -4512,7 +4512,7 @@
     <value>백업에서 복원</value>
   </data>
   <data name="RestoreBackupDialog_Description" xml:space="preserve">
-    <value>이 PC의 로그인한 계정, 기기 지문, 뽑기 기록 링크, 게임 경로는 유지됩니다. 복원하기 전에 현재 데이터를 백업합니다.</value>
+    <value>기록만 복원합니다. 이 PC의 설정, 로그인한 계정, 뽑기 기록 링크는 유지됩니다. 복원하기 전에 현재 데이터를 백업합니다.</value>
   </data>
   <data name="RestoreBackupDialog_Backups" xml:space="preserve">
     <value>백업 위치의 백업</value>
@@ -4530,7 +4530,7 @@
     <value>복원 방식</value>
   </data>
   <data name="RestoreBackupDialog_ModeOverwrite" xml:space="preserve">
-    <value>백업 시점의 상태로 되돌리기(Moonward가 다시 시작됩니다)</value>
+    <value>기록을 백업 시점의 상태로 되돌리기, 설정은 바꾸지 않음(Moonward가 다시 시작됩니다)</value>
   </data>
   <data name="RestoreBackupDialog_ModeMerge" xml:space="preserve">
     <value>빠진 기록만 추가(뽑기, 도구상자, 플레이 시간), 설정은 바꾸지 않음</value>

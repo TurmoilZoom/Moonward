@@ -13548,7 +13548,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Back up records and settings to restore them on this or another PC 的本地化字符串。
+        ///   查找类似 Back up records to restore them on this or another PC 的本地化字符串。
         /// </summary>
         public static string FileSettingPage_BackupDatabaseIntro {
             get {
@@ -13602,7 +13602,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Signed-in accounts, device fingerprints, gacha record links and game paths on this PC are kept. The current data is backed up before restoring. 的本地化字符串。
+        ///   查找类似 Only records are restored. Settings, signed-in accounts and gacha record links on this PC are kept. The current data is backed up before restoring. 的本地化字符串。
         /// </summary>
         public static string RestoreBackupDialog_Description {
             get {
@@ -13656,7 +13656,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Return to the state at backup time (Moonward will restart) 的本地化字符串。
+        ///   查找类似 Return records to the state at backup time without changing settings (Moonward will restart) 的本地化字符串。
         /// </summary>
         public static string RestoreBackupDialog_ModeOverwrite {
             get {

@@ -1,15 +1,15 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Starward.Features.Database;
 
 /// <summary>
-/// 备份与还原时，每张表、每个设置键怎么处理。只按名字判断，不碰数据库和文件，便于单元测试。
+/// 备份与还原时每张表怎么处理、哪些设置键进备份。只按名字判断，不碰数据库和文件，便于单元测试。
 /// </summary>
 /// <remarks>
 /// 备份要能拿到别的电脑上用，所以不带登录凭证、设备指纹这类会过期或绑定本机的东西，也不带本机缓存。
 /// 新增保存凭证或本机状态的表、设置键时，要在这里登记，否则会被当成普通数据备份出去。
+/// 还原只动记录、不改设置，所以本机路径之类的设置键备份进去也无妨，不用登记。
 /// </remarks>
 internal static class BackupDataPolicy
 {
@@ -36,7 +36,7 @@ internal static class BackupDataPolicy
 
 
     /// <summary>
-    /// 凭证或本机状态，不进备份、还原时保留本机值的设置键。
+    /// 凭证或本机状态，不进备份的设置键。
     /// </summary>
     private static readonly HashSet<string> LocalSettingKeys = new(StringComparer.Ordinal)
     {
@@ -79,66 +79,6 @@ internal static class BackupDataPolicy
 
 
     /// <summary>
-    /// 本机路径类设置键。
-    /// </summary>
-    /// <remarks>
-    /// <c>RemovedCustomGames</c> 虽然含 exe 路径，但它是已移除自定义游戏的 id 与游玩记录的对应关系，
-    /// 覆盖还原时游玩记录整表换成备份的，它也要用同一份备份，所以不在这里登记，按普通设置处理。
-    /// </remarks>
-    private static readonly HashSet<string> PathSettingKeys = new(StringComparer.Ordinal)
-    {
-        "DefaultGameInstallationPath",
-        "ScreenshotFolder",
-    };
-
-
-    /// <summary>
-    /// 按前缀判断的本机路径类设置键。
-    /// </summary>
-    private static readonly string[] PathSettingPrefixes =
-    [
-        "last_install_path_",
-        "third_party_tool_path_",
-        "external_screenshot_folder_",
-    ];
-
-
-    /// <summary>
-    /// 某区服安装目录这一组键的前缀。较长的前缀排在前面，免得 <c>install_path_removable_</c> 被当成 <c>install_path_</c>。
-    /// </summary>
-    private static readonly string[] InstallPathPrefixes =
-    [
-        "install_path_removable_",
-        "install_hard_link_path_",
-        "install_hard_link_",
-        "install_path_",
-    ];
-
-
-    /// <summary>
-    /// 自定义背景这一对键的前缀。
-    /// </summary>
-    private static readonly string[] CustomBackgroundPrefixes =
-    [
-        "enable_custom_bg_",
-        "custom_bg_",
-    ];
-
-
-    /// <summary>
-    /// 自定义背景文件名所在的键前缀，与 <c>AppConfig.GetCustomBg</c> 一致。
-    /// </summary>
-    public const string CustomBackgroundFilePrefix = "custom_bg_";
-
-
-    /// <summary>
-    /// 安装目录所在的键前缀，与 <c>AppConfig.GetGameInstallPath</c> 一致。
-    /// </summary>
-    public const string InstallPathPrefix = "install_path_";
-
-
-
-    /// <summary>
     /// 判断一张表在备份与还原时的处理方式。
     /// </summary>
     /// <param name="table">表名。</param>
@@ -165,48 +105,13 @@ internal static class BackupDataPolicy
 
 
     /// <summary>
-    /// 判断一个设置键在备份与还原时的处理方式。
-    /// </summary>
-    /// <param name="key">设置键。</param>
-    /// <param name="group">
-    /// <see cref="BackupSettingKind.InstallPath"/> 与 <see cref="BackupSettingKind.CustomBackground"/> 时为区服（键去掉前缀后的部分），
-    /// 同一区服的几个键要一起取舍；其他情况为 null。
-    /// </param>
-    /// <returns>处理方式。</returns>
-    public static BackupSettingKind ClassifySetting(string key, out string? group)
-    {
-        group = null;
-        if (LocalSettingKeys.Contains(key) || StartsWithAny(key, LocalSettingPrefixes, out _))
-        {
-            return BackupSettingKind.Local;
-        }
-        if (PathSettingKeys.Contains(key) || StartsWithAny(key, PathSettingPrefixes, out _))
-        {
-            return BackupSettingKind.Path;
-        }
-        if (StartsWithAny(key, InstallPathPrefixes, out string? prefix))
-        {
-            group = key[prefix.Length..];
-            return BackupSettingKind.InstallPath;
-        }
-        if (StartsWithAny(key, CustomBackgroundPrefixes, out prefix))
-        {
-            group = key[prefix.Length..];
-            return BackupSettingKind.CustomBackground;
-        }
-        return BackupSettingKind.Normal;
-    }
-
-
-
-    /// <summary>
-    /// 设置键是否会写进备份。
+    /// 设置键是否会写进备份。还原不改设置，设置键只分进不进备份。
     /// </summary>
     /// <param name="key">设置键。</param>
     /// <returns>凭证与本机状态返回 false，其余返回 true。</returns>
     public static bool IsSettingBackedUp(string key)
     {
-        return ClassifySetting(key, out _) is not BackupSettingKind.Local;
+        return !LocalSettingKeys.Contains(key) && !StartsWithAny(key, LocalSettingPrefixes);
     }
 
 
@@ -215,20 +120,17 @@ internal static class BackupDataPolicy
     /// 键是否以任一前缀开头，且前缀后面还有内容。
     /// </summary>
     /// <param name="key">设置键。</param>
-    /// <param name="prefixes">候选前缀，按顺序匹配。</param>
-    /// <param name="matched">匹配到的前缀。</param>
+    /// <param name="prefixes">候选前缀。</param>
     /// <returns>匹配到时返回 true。</returns>
-    private static bool StartsWithAny(string key, string[] prefixes, [NotNullWhen(true)] out string? matched)
+    private static bool StartsWithAny(string key, string[] prefixes)
     {
         foreach (string prefix in prefixes)
         {
             if (key.Length > prefix.Length && key.StartsWith(prefix, StringComparison.Ordinal))
             {
-                matched = prefix;
                 return true;
             }
         }
-        matched = null;
         return false;
     }
 
@@ -244,7 +146,7 @@ internal enum BackupTableKind
     /// <summary>业务数据：原样备份；覆盖还原时整表替换。</summary>
     Data,
 
-    /// <summary>设置表：按 <see cref="BackupSettingKind"/> 逐键处理。</summary>
+    /// <summary>设置表：备份时去掉凭证与本机状态的键（见 <see cref="BackupDataPolicy.IsSettingBackedUp"/>）；还原时不动本机的设置。</summary>
     Setting,
 
     /// <summary>凭证或本机缓存：备份时清空，还原时保留本机内容。</summary>
@@ -252,27 +154,4 @@ internal enum BackupTableKind
 
     /// <summary>SQLite 内部表、迁移临时表、备份信息表：不参与。</summary>
     Ignored,
-}
-
-
-
-/// <summary>
-/// 设置键在备份与还原时的处理方式。
-/// </summary>
-internal enum BackupSettingKind
-{
-    /// <summary>普通设置：备份；覆盖还原时以备份为准，备份里没有的键恢复默认值。</summary>
-    Normal,
-
-    /// <summary>凭证或本机状态：不备份；还原时保留本机的值。</summary>
-    Local,
-
-    /// <summary>本机路径：备份；还原时本机已有就不动，本机没有且备份里的路径在本机存在时才用备份的。</summary>
-    Path,
-
-    /// <summary>某区服的安装目录、可移动存储标记、硬链接记录：同 <see cref="Path"/>，按区服整组取舍，以安装目录是否存在为准。</summary>
-    InstallPath,
-
-    /// <summary>某区服的自定义背景文件名与开关：背景文件不进备份，备份里的文件在本机还在时才整对用备份的。</summary>
-    CustomBackground,
 }

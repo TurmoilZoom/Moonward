@@ -6,7 +6,7 @@ namespace Starward.Tests;
 
 /// <summary>
 /// 备份内容规则（<see cref="BackupDataPolicy"/>）与备份文件命名（<see cref="DatabaseBackupNaming"/>）：
-/// 凭证与本机状态不进备份，路径与自定义背景按区服成组，前缀之间不会互相吃掉。
+/// 凭证与本机状态不进备份，其余设置（含路径类）照常备份。
 /// </summary>
 public class BackupDataPolicyTests
 {
@@ -51,7 +51,6 @@ public class BackupDataPolicyTests
     [InlineData("BackupFolder")]
     public void LocalSetting_IsNotBackedUp(string key)
     {
-        Assert.Equal(BackupSettingKind.Local, BackupDataPolicy.ClassifySetting(key, out _));
         Assert.False(BackupDataPolicy.IsSettingBackedUp(key));
     }
 
@@ -64,67 +63,19 @@ public class BackupDataPolicyTests
     [InlineData("cloud_game_selected_account_nap_cn")]
     [InlineData("ZZZGachaMetadataAutoPublishEnabled")]
     [InlineData("IgnoreVersion")]
-    // 含 exe 路径，但要和整表还原的游玩记录取同一份备份
+    // 覆盖还原时要从备份里读出自定义游戏，接回它们的游戏时长
+    [InlineData("CustomGames")]
     [InlineData("RemovedCustomGames")]
+    // 路径类：还原不改设置，备份进去也不会覆盖本机
+    [InlineData("DefaultGameInstallationPath")]
+    [InlineData("last_install_path_hk4e_cn")]
+    [InlineData("install_path_hk4e_cn")]
+    // 本机前缀 bg_ 不能吃掉 custom_bg_
+    [InlineData("custom_bg_hkrpg_cn")]
     public void NormalSetting_IsBackedUp(string key)
     {
-        Assert.Equal(BackupSettingKind.Normal, BackupDataPolicy.ClassifySetting(key, out string? group));
-        Assert.Null(group);
         Assert.True(BackupDataPolicy.IsSettingBackedUp(key));
     }
-
-
-    [Theory]
-    [InlineData("DefaultGameInstallationPath")]
-    [InlineData("ScreenshotFolder")]
-    [InlineData("last_install_path_hk4e_cn")]
-    [InlineData("third_party_tool_path_hk4e_cn")]
-    [InlineData("external_screenshot_folder_hk4e_cn")]
-    public void PathSetting_IsBackedUp(string key)
-    {
-        Assert.Equal(BackupSettingKind.Path, BackupDataPolicy.ClassifySetting(key, out _));
-        Assert.True(BackupDataPolicy.IsSettingBackedUp(key));
-    }
-
-
-    [Theory]
-    [InlineData("install_path_hk4e_cn", "hk4e_cn")]
-    [InlineData("install_path_removable_hk4e_cn", "hk4e_cn")]
-    [InlineData("install_hard_link_hk4e_cn", "hk4e_cn")]
-    [InlineData("install_hard_link_path_hk4e_cn", "hk4e_cn")]
-    public void InstallPathKeys_GroupByBiz(string key, string biz)
-    {
-        Assert.Equal(BackupSettingKind.InstallPath, BackupDataPolicy.ClassifySetting(key, out string? group));
-        Assert.Equal(biz, group);
-    }
-
-
-    [Fact]
-    public void LastInstallPath_IsNotPartOfInstallGroup()
-    {
-        Assert.Equal(BackupSettingKind.Path, BackupDataPolicy.ClassifySetting("last_install_path_hk4e_cn", out string? group));
-        Assert.Null(group);
-    }
-
-
-    [Theory]
-    [InlineData("custom_bg_hkrpg_cn", "hkrpg_cn")]
-    [InlineData("enable_custom_bg_hkrpg_cn", "hkrpg_cn")]
-    public void CustomBackgroundKeys_GroupByBiz(string key, string biz)
-    {
-        Assert.Equal(BackupSettingKind.CustomBackground, BackupDataPolicy.ClassifySetting(key, out string? group));
-        Assert.Equal(biz, group);
-    }
-
-
-    [Fact]
-    public void BarePrefix_IsNormal()
-    {
-        // 前缀本身没有区服部分，不当成成组的键
-        Assert.Equal(BackupSettingKind.Normal, BackupDataPolicy.ClassifySetting("install_path_", out _));
-        Assert.Equal(BackupSettingKind.Normal, BackupDataPolicy.ClassifySetting("custom_bg_", out _));
-    }
-
 
 
     [Fact]

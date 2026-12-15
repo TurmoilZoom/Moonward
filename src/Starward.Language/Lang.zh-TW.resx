@@ -4494,7 +4494,7 @@
     <value>還原</value>
   </data>
   <data name="FileSettingPage_BackupDatabaseIntro" xml:space="preserve">
-    <value>備份記錄與設定，可在本機或其他電腦上還原</value>
+    <value>備份記錄，可在本機或其他電腦上還原</value>
   </data>
   <data name="FileSettingPage_BackupStatusSame" xml:space="preserve">
     <value>上次備份 {0}，與目前資料一致</value>
@@ -4512,7 +4512,7 @@
     <value>從備份還原</value>
   </data>
   <data name="RestoreBackupDialog_Description" xml:space="preserve">
-    <value>本機的帳號登入、裝置指紋、抽卡記錄連結與遊戲路徑會保留；還原前會先備份目前資料。</value>
+    <value>只還原記錄，本機的設定、帳號登入與抽卡記錄連結都會保留；還原前會先備份目前資料。</value>
   </data>
   <data name="RestoreBackupDialog_Backups" xml:space="preserve">
     <value>備份位置中的備份</value>
@@ -4530,7 +4530,7 @@
     <value>還原方式</value>
   </data>
   <data name="RestoreBackupDialog_ModeOverwrite" xml:space="preserve">
-    <value>回復到備份時的狀態（Moonward 會重新啟動）</value>
+    <value>將記錄回復到備份時的狀態，不變更設定（Moonward 會重新啟動）</value>
   </data>
   <data name="RestoreBackupDialog_ModeMerge" xml:space="preserve">
     <value>只補回缺少的記錄（抽卡、工具箱、遊戲時長），不變更設定</value>

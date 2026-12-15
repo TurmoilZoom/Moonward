@@ -4492,7 +4492,7 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
     <value>Wiederherstellen</value>
   </data>
   <data name="FileSettingPage_BackupDatabaseIntro" xml:space="preserve">
-    <value>Sichert Datensätze und Einstellungen, um sie auf diesem oder einem anderen PC wiederherzustellen</value>
+    <value>Sichert Datensätze, um sie auf diesem oder einem anderen PC wiederherzustellen</value>
   </data>
   <data name="FileSettingPage_BackupStatusSame" xml:space="preserve">
     <value>Letzte Sicherung {0}, entspricht den aktuellen Daten</value>
@@ -4510,7 +4510,7 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
     <value>Aus Sicherung wiederherstellen</value>
   </data>
   <data name="RestoreBackupDialog_Description" xml:space="preserve">
-    <value>Angemeldete Konten, Geräte-Fingerabdrücke, Gacha-Verlaufslinks und Spielpfade auf diesem PC bleiben erhalten. Vor dem Wiederherstellen werden die aktuellen Daten gesichert.</value>
+    <value>Es werden nur Datensätze wiederhergestellt. Einstellungen, angemeldete Konten und Gacha-Verlaufslinks auf diesem PC bleiben erhalten. Vor dem Wiederherstellen werden die aktuellen Daten gesichert.</value>
   </data>
   <data name="RestoreBackupDialog_Backups" xml:space="preserve">
     <value>Sicherungen am Speicherort</value>
@@ -4528,7 +4528,7 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
     <value>Art der Wiederherstellung</value>
   </data>
   <data name="RestoreBackupDialog_ModeOverwrite" xml:space="preserve">
-    <value>Zum Stand der Sicherung zurückkehren (Moonward wird neu gestartet)</value>
+    <value>Datensätze auf den Stand der Sicherung zurücksetzen, Einstellungen bleiben unverändert (Moonward wird neu gestartet)</value>
   </data>
   <data name="RestoreBackupDialog_ModeMerge" xml:space="preserve">
     <value>Nur fehlende Datensätze hinzufügen (Gacha, Werkzeugkasten, Spielzeit), Einstellungen bleiben unverändert</value>

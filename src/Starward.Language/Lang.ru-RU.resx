@@ -4514,7 +4514,7 @@ ChatGPT может допускать ошибки. Проверьте важн�
     <value>Восстановить</value>
   </data>
   <data name="FileSettingPage_BackupDatabaseIntro" xml:space="preserve">
-    <value>Сохраняет записи и настройки, чтобы восстановить их на этом или другом ПК</value>
+    <value>Сохраняет записи, чтобы восстановить их на этом или другом ПК</value>
   </data>
   <data name="FileSettingPage_BackupStatusSame" xml:space="preserve">
     <value>Последняя копия {0}, совпадает с текущими данными</value>
@@ -4532,7 +4532,7 @@ ChatGPT может допускать ошибки. Проверьте важн�
     <value>Восстановление из резервной копии</value>
   </data>
   <data name="RestoreBackupDialog_Description" xml:space="preserve">
-    <value>Входы в аккаунты, отпечатки устройства, ссылки на историю гачи и пути к играм на этом ПК сохраняются. Перед восстановлением создаётся копия текущих данных.</value>
+    <value>Восстанавливаются только записи. Настройки, входы в аккаунты и ссылки на историю гачи на этом ПК сохраняются. Перед восстановлением создаётся копия текущих данных.</value>
   </data>
   <data name="RestoreBackupDialog_Backups" xml:space="preserve">
     <value>Копии в папке резервных копий</value>
@@ -4550,7 +4550,7 @@ ChatGPT может допускать ошибки. Проверьте важн�
     <value>Способ восстановления</value>
   </data>
   <data name="RestoreBackupDialog_ModeOverwrite" xml:space="preserve">
-    <value>Вернуть состояние на момент копии (Moonward перезапустится)</value>
+    <value>Вернуть записи к состоянию на момент копии, не меняя настройки (Moonward перезапустится)</value>
   </data>
   <data name="RestoreBackupDialog_ModeMerge" xml:space="preserve">
     <value>Только добавить недостающие записи (гача, инструменты, игровое время), не меняя настройки</value>

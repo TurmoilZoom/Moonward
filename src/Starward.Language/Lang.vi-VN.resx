@@ -4494,7 +4494,7 @@ You are welcome to submit exported data to:</value>
     <value>Khôi phục</value>
   </data>
   <data name="FileSettingPage_BackupDatabaseIntro" xml:space="preserve">
-    <value>Sao lưu bản ghi và cài đặt để khôi phục trên máy này hoặc máy khác</value>
+    <value>Sao lưu bản ghi để khôi phục trên máy này hoặc máy khác</value>
   </data>
   <data name="FileSettingPage_BackupStatusSame" xml:space="preserve">
     <value>Sao lưu gần nhất {0}, khớp với dữ liệu hiện tại</value>
@@ -4512,7 +4512,7 @@ You are welcome to submit exported data to:</value>
     <value>Khôi phục từ bản sao lưu</value>
   </data>
   <data name="RestoreBackupDialog_Description" xml:space="preserve">
-    <value>Tài khoản đã đăng nhập, dấu vân tay thiết bị, liên kết lịch sử gacha và đường dẫn trò chơi trên máy này được giữ nguyên. Dữ liệu hiện tại sẽ được sao lưu trước khi khôi phục.</value>
+    <value>Chỉ khôi phục bản ghi. Cài đặt, tài khoản đã đăng nhập và liên kết lịch sử gacha trên máy này được giữ nguyên. Dữ liệu hiện tại sẽ được sao lưu trước khi khôi phục.</value>
   </data>
   <data name="RestoreBackupDialog_Backups" xml:space="preserve">
     <value>Bản sao lưu tại vị trí sao lưu</value>
@@ -4530,7 +4530,7 @@ You are welcome to submit exported data to:</value>
     <value>Cách khôi phục</value>
   </data>
   <data name="RestoreBackupDialog_ModeOverwrite" xml:space="preserve">
-    <value>Quay về trạng thái lúc sao lưu (Moonward sẽ khởi động lại)</value>
+    <value>Đưa các bản ghi về trạng thái lúc sao lưu, không thay đổi cài đặt (Moonward sẽ khởi động lại)</value>
   </data>
   <data name="RestoreBackupDialog_ModeMerge" xml:space="preserve">
     <value>Chỉ thêm các bản ghi còn thiếu (gacha, hộp công cụ, thời gian chơi), không thay đổi cài đặt</value>

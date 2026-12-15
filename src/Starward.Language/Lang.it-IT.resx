@@ -4494,7 +4494,7 @@ You are welcome to submit exported data to:</value>
     <value>Ripristina</value>
   </data>
   <data name="FileSettingPage_BackupDatabaseIntro" xml:space="preserve">
-    <value>Esegue il backup di registri e impostazioni per ripristinarli su questo o su un altro PC</value>
+    <value>Esegue il backup dei registri per ripristinarli su questo o su un altro PC</value>
   </data>
   <data name="FileSettingPage_BackupStatusSame" xml:space="preserve">
     <value>Ultimo backup {0}, corrisponde ai dati attuali</value>
@@ -4512,7 +4512,7 @@ You are welcome to submit exported data to:</value>
     <value>Ripristina da backup</value>
   </data>
   <data name="RestoreBackupDialog_Description" xml:space="preserve">
-    <value>Gli account connessi, le impronte del dispositivo, i link della cronologia Gacha e i percorsi dei giochi su questo PC vengono mantenuti. Prima del ripristino viene eseguito il backup dei dati attuali.</value>
+    <value>Vengono ripristinati solo i registri. Le impostazioni, gli account connessi e i link della cronologia Gacha su questo PC vengono mantenuti. Prima del ripristino viene eseguito il backup dei dati attuali.</value>
   </data>
   <data name="RestoreBackupDialog_Backups" xml:space="preserve">
     <value>Backup nella posizione dei backup</value>
@@ -4530,7 +4530,7 @@ You are welcome to submit exported data to:</value>
     <value>Modalità di ripristino</value>
   </data>
   <data name="RestoreBackupDialog_ModeOverwrite" xml:space="preserve">
-    <value>Torna allo stato del momento del backup (Moonward verrà riavviato)</value>
+    <value>Riporta i registri allo stato del momento del backup senza cambiare le impostazioni (Moonward verrà riavviato)</value>
   </data>
   <data name="RestoreBackupDialog_ModeMerge" xml:space="preserve">
     <value>Aggiungi solo i registri mancanti (Gacha, Strumenti, tempo di gioco) senza cambiare le impostazioni</value>

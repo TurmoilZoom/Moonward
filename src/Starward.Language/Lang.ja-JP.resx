@@ -4493,7 +4493,7 @@
     <value>復元</value>
   </data>
   <data name="FileSettingPage_BackupDatabaseIntro" xml:space="preserve">
-    <value>記録と設定をバックアップし、この PC やほかの PC で復元できます</value>
+    <value>記録をバックアップし、この PC やほかの PC で復元できます</value>
   </data>
   <data name="FileSettingPage_BackupStatusSame" xml:space="preserve">
     <value>前回のバックアップ {0}、現在のデータと同じです</value>
@@ -4511,7 +4511,7 @@
     <value>バックアップから復元</value>
   </data>
   <data name="RestoreBackupDialog_Description" xml:space="preserve">
-    <value>この PC のログイン中のアカウント、デバイス指紋、ガチャ履歴のリンク、ゲームのパスはそのまま残ります。復元の前に現在のデータをバックアップします。</value>
+    <value>復元するのは記録だけです。この PC の設定、ログイン中のアカウント、ガチャ履歴のリンクはそのまま残ります。復元の前に現在のデータをバックアップします。</value>
   </data>
   <data name="RestoreBackupDialog_Backups" xml:space="preserve">
     <value>保存先にあるバックアップ</value>
@@ -4529,7 +4529,7 @@
     <value>復元方法</value>
   </data>
   <data name="RestoreBackupDialog_ModeOverwrite" xml:space="preserve">
-    <value>バックアップ時点の状態に戻す（Moonward が再起動します）</value>
+    <value>記録をバックアップ時点の状態に戻す。設定は変更しません（Moonward が再起動します）</value>
   </data>
   <data name="RestoreBackupDialog_ModeMerge" xml:space="preserve">
     <value>足りない記録だけを追加する（ガチャ、ツールボックス、プレイ時間）。設定は変更しません</value>

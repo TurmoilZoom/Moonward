@@ -4494,7 +4494,7 @@ You are welcome to submit exported data to:</value>
     <value>Restaurar</value>
   </data>
   <data name="FileSettingPage_BackupDatabaseIntro" xml:space="preserve">
-    <value>Crea una copia de los registros y ajustes para restaurarlos en este u otro PC</value>
+    <value>Crea una copia de los registros para restaurarlos en este u otro PC</value>
   </data>
   <data name="FileSettingPage_BackupStatusSame" xml:space="preserve">
     <value>Última copia {0}, coincide con los datos actuales</value>
@@ -4512,7 +4512,7 @@ You are welcome to submit exported data to:</value>
     <value>Restaurar desde una copia</value>
   </data>
   <data name="RestoreBackupDialog_Description" xml:space="preserve">
-    <value>Se conservan las cuentas iniciadas, las huellas del dispositivo, los enlaces del historial de Gacha y las rutas de los juegos de este PC. Antes de restaurar se hace una copia de los datos actuales.</value>
+    <value>Solo se restauran los registros. Se conservan los ajustes, las cuentas iniciadas y los enlaces del historial de Gacha de este PC. Antes de restaurar se hace una copia de los datos actuales.</value>
   </data>
   <data name="RestoreBackupDialog_Backups" xml:space="preserve">
     <value>Copias en la ubicación de copias</value>
@@ -4530,7 +4530,7 @@ You are welcome to submit exported data to:</value>
     <value>Modo de restauración</value>
   </data>
   <data name="RestoreBackupDialog_ModeOverwrite" xml:space="preserve">
-    <value>Volver al estado del momento de la copia (Moonward se reiniciará)</value>
+    <value>Devolver los registros al estado del momento de la copia sin cambiar los ajustes (Moonward se reiniciará)</value>
   </data>
   <data name="RestoreBackupDialog_ModeMerge" xml:space="preserve">
     <value>Solo añadir los registros que faltan (Gacha, Toolbox, tiempo de juego) sin cambiar los ajustes</value>

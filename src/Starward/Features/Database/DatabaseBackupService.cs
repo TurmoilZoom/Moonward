@@ -2,8 +2,7 @@ using Dapper;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging;
 using SharpSevenZip;
-using Starward.Features.Background;
-using Starward.Features.GameLauncher;
+using Starward.Features.CustomGame;
 using Starward.Features.LanSync;
 using System;
 using System.Buffers.Binary;
@@ -28,8 +27,9 @@ namespace Starward.Features.Database;
 /// 自定义背景等文件不在数据库里，不进备份。
 /// </para>
 /// <para>
-/// 还原有两种：覆盖（回到备份时的状态）要重启，在启动时、设置缓存加载之前完成；合并（只补回本机缺少的记录）直接复用局域网同步的合并。
-/// 两种都不碰本机的凭证与缓存，所以还原前自动做的那份备份同样不带凭证，也足以撤销这次还原。
+/// 还原有两种，都只动记录、不改设置（游戏可能已经卸载或移除，备份里的游戏列表与路径不一定还对得上）：
+/// 覆盖（记录回到备份时的状态）要重启，在启动时、各服务启动之前完成；合并（只补回本机缺少的记录）直接复用局域网同步的合并。
+/// 两种都不碰本机的设置、凭证与缓存，所以还原前自动做的那份备份同样不带凭证，也足以撤销这次还原。
 /// </para>
 /// </remarks>
 internal static class DatabaseBackupService
@@ -600,7 +600,8 @@ internal static class DatabaseBackupService
 
 
     /// <summary>
-    /// 启动时覆盖还原。必须在设置缓存加载、各服务启动之前调用，否则内存里的旧设置会在之后写回去。
+    /// 启动时覆盖还原。必须在设置缓存加载、各服务启动之前调用：运行中的服务可能把旧记录写回去，
+    /// 改写的「已移除的自定义游戏」也要在设置缓存读到它之前落库。
     /// 失败时弹窗提示，然后照常启动。
     /// </summary>
     /// <param name="file">准备好的副本，只接受 <see cref="PrepareRestore"/> 放在临时目录里的文件。</param>
@@ -649,7 +650,7 @@ internal static class DatabaseBackupService
 
 
     /// <summary>
-    /// 覆盖还原：业务表整表换成备份里的，设置按 <see cref="BackupDataPolicy"/> 合并，凭证与缓存保持本机的。
+    /// 覆盖还原：业务表整表换成备份里的；设置、凭证与缓存都保持本机的，只把备份里本机没有的自定义游戏记进「已移除」列表。
     /// 先自动备份一次，失败则不还原。
     /// </summary>
     /// <param name="db">准备好的副本。</param>
@@ -676,7 +677,7 @@ internal static class DatabaseBackupService
                 con.Execute($"INSERT INTO main.{Quote(table)} ({columnList}) SELECT {columnList} FROM {BackupSchema}.{Quote(table)};", transaction: transaction);
             }
         }
-        RestoreSettings(con, transaction);
+        MergeRemovedCustomGames(con, transaction, backupTables);
         // 时长总计是 KVT 里的缓存，删掉后首页按钮会按还原后的记录重算
         con.Execute(@"DELETE FROM main.KVT WHERE Key LIKE 'playtime\_total\_%' ESCAPE '\';", transaction: transaction);
         transaction.Commit();
@@ -684,129 +685,24 @@ internal static class DatabaseBackupService
 
 
     /// <summary>
-    /// 按 <see cref="BackupSettingKind"/> 合并设置后整表写回。
+    /// 把备份里有、本机没有的自定义游戏记进本机的「已移除」列表，设置表的其他内容一概不动。
+    /// 游戏时长整表换成了备份的，这些游戏的时长要靠它在重新添加同一个 exe 时接上（见 <see cref="CustomGameRestore.TryMergeRemoved"/>）。
     /// </summary>
     /// <param name="con">已附加副本的连接。</param>
     /// <param name="transaction">所在事务。</param>
-    private static void RestoreSettings(SqliteConnection con, SqliteTransaction transaction)
+    /// <param name="backupTables">副本里的表。</param>
+    private static void MergeRemovedCustomGames(SqliteConnection con, SqliteTransaction transaction, HashSet<string> backupTables)
     {
-        Dictionary<string, string?> local = con.Query<(string Key, string? Value)>("SELECT Key, Value FROM main.Setting;", transaction: transaction)
-                                               .ToDictionary(x => x.Key, x => x.Value, StringComparer.Ordinal);
-        // 旧版整库备份里还有凭证，这里按规则再筛一遍
-        Dictionary<string, string?> backup = con.Query<(string Key, string? Value)>($"SELECT Key, Value FROM {BackupSchema}.Setting;", transaction: transaction)
-                                                .Where(x => BackupDataPolicy.IsSettingBackedUp(x.Key))
-                                                .ToDictionary(x => x.Key, x => x.Value, StringComparer.Ordinal);
-
-        var result = new Dictionary<string, string?>(StringComparer.Ordinal);
-        var installGroups = new HashSet<string>(StringComparer.Ordinal);
-        var backgroundGroups = new HashSet<string>(StringComparer.Ordinal);
-        foreach (string key in local.Keys.Union(backup.Keys))
+        if (!backupTables.Contains("Setting"))
         {
-            switch (BackupDataPolicy.ClassifySetting(key, out string? group))
-            {
-                case BackupSettingKind.Normal:
-                    // 备份里没有的键不写，等于恢复默认值
-                    if (backup.TryGetValue(key, out string? value))
-                    {
-                        result[key] = value;
-                    }
-                    break;
-                case BackupSettingKind.Local:
-                    result[key] = local[key];
-                    break;
-                case BackupSettingKind.Path:
-                    if (local.TryGetValue(key, out string? localPath) && !string.IsNullOrWhiteSpace(localPath))
-                    {
-                        result[key] = localPath;
-                    }
-                    else if (backup.TryGetValue(key, out string? backupPath) && PathExists(backupPath))
-                    {
-                        result[key] = backupPath;
-                    }
-                    else if (local.ContainsKey(key))
-                    {
-                        result[key] = localPath;
-                    }
-                    break;
-                case BackupSettingKind.InstallPath:
-                    installGroups.Add(group!);
-                    break;
-                case BackupSettingKind.CustomBackground:
-                    backgroundGroups.Add(group!);
-                    break;
-            }
+            return;
         }
-        foreach (string biz in installGroups)
+        const string GamesKey = nameof(AppConfig.CustomGames);
+        const string RemovedKey = nameof(AppConfig.RemovedCustomGames);
+        string? Get(string schema, string key) => con.QueryFirstOrDefault<string?>($"SELECT Value FROM {schema}.Setting WHERE Key = @key;", new { key }, transaction);
+        if (CustomGameRestore.TryMergeRemoved(Get("main", GamesKey), Get("main", RemovedKey), Get(BackupSchema, GamesKey), Get(BackupSchema, RemovedKey), out string? merged))
         {
-            // 以安装目录为准：本机装着就不动，本机没装且备份里的目录在本机存在才整组用备份的
-            string key = BackupDataPolicy.InstallPathPrefix + biz;
-            bool useBackup = string.IsNullOrWhiteSpace(local.GetValueOrDefault(key)) && PathExists(backup.GetValueOrDefault(key));
-            CopyGroup(useBackup ? backup : local, result, BackupSettingKind.InstallPath, biz);
-        }
-        foreach (string biz in backgroundGroups)
-        {
-            // 背景文件不进备份，只有备份里的文件本机也有时，才整对用备份的
-            bool useBackup = BackgroundFileExists(backup.GetValueOrDefault(BackupDataPolicy.CustomBackgroundFilePrefix + biz));
-            CopyGroup(useBackup ? backup : local, result, BackupSettingKind.CustomBackground, biz);
-        }
-
-        con.Execute("DELETE FROM main.Setting;", transaction: transaction);
-        con.Execute("INSERT INTO main.Setting (Key, Value) VALUES (@Key, @Value);", result.Select(x => new { x.Key, x.Value }), transaction);
-    }
-
-
-    /// <summary>
-    /// 把某区服一组键从 <paramref name="source"/> 抄进结果。
-    /// </summary>
-    private static void CopyGroup(Dictionary<string, string?> source, Dictionary<string, string?> result, BackupSettingKind kind, string biz)
-    {
-        foreach ((string key, string? value) in source)
-        {
-            if (BackupDataPolicy.ClassifySetting(key, out string? group) == kind && group == biz)
-            {
-                result[key] = value;
-            }
-        }
-    }
-
-
-    /// <summary>
-    /// 路径（文件或目录）在本机是否存在；便携版在可移动存储上时可能是相对路径。
-    /// </summary>
-    private static bool PathExists([NotNullWhen(true)] string? path)
-    {
-        if (string.IsNullOrWhiteSpace(path))
-        {
-            return false;
-        }
-        try
-        {
-            string full = GameLauncherService.GetFullPathIfRelativePath(path);
-            return Directory.Exists(full) || File.Exists(full);
-        }
-        catch
-        {
-            return false;
-        }
-    }
-
-
-    /// <summary>
-    /// 自定义背景文件在本机 bg 目录里是否还在；早期版本可能存的是完整路径。
-    /// </summary>
-    private static bool BackgroundFileExists([NotNullWhen(true)] string? name)
-    {
-        if (string.IsNullOrWhiteSpace(name))
-        {
-            return false;
-        }
-        try
-        {
-            return BackgroundService.BackgroundFileExists(Path.IsPathFullyQualified(name) ? name : BackgroundService.GetBgFilePath(name));
-        }
-        catch
-        {
-            return false;
+            con.Execute("INSERT OR REPLACE INTO main.Setting (Key, Value) VALUES (@Key, @Value);", new { Key = RemovedKey, Value = merged }, transaction);
         }
     }
 

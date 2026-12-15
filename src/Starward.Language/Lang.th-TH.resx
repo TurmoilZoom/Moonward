@@ -4488,7 +4488,7 @@ You are welcome to submit exported data to:</value>
     <value>กู้คืน</value>
   </data>
   <data name="FileSettingPage_BackupDatabaseIntro" xml:space="preserve">
-    <value>สำรองบันทึกและการตั้งค่า เพื่อกู้คืนบนพีซีเครื่องนี้หรือเครื่องอื่น</value>
+    <value>สำรองบันทึก เพื่อกู้คืนบนพีซีเครื่องนี้หรือเครื่องอื่น</value>
   </data>
   <data name="FileSettingPage_BackupStatusSame" xml:space="preserve">
     <value>สำรองล่าสุด {0} ตรงกับข้อมูลปัจจุบัน</value>
@@ -4506,7 +4506,7 @@ You are welcome to submit exported data to:</value>
     <value>กู้คืนจากข้อมูลสำรอง</value>
   </data>
   <data name="RestoreBackupDialog_Description" xml:space="preserve">
-    <value>บัญชีที่เข้าสู่ระบบ ลายนิ้วมืออุปกรณ์ ลิงก์ประวัติการสุ่ม และตำแหน่งเกมบนพีซีเครื่องนี้จะคงไว้ ก่อนกู้คืนจะสำรองข้อมูลปัจจุบันก่อน</value>
+    <value>กู้คืนเฉพาะบันทึก การตั้งค่า บัญชีที่เข้าสู่ระบบ และลิงก์ประวัติการสุ่มบนพีซีเครื่องนี้จะคงไว้ ก่อนกู้คืนจะสำรองข้อมูลปัจจุบันก่อน</value>
   </data>
   <data name="RestoreBackupDialog_Backups" xml:space="preserve">
     <value>ข้อมูลสำรองในตำแหน่งที่เก็บ</value>
@@ -4524,7 +4524,7 @@ You are welcome to submit exported data to:</value>
     <value>วิธีกู้คืน</value>
   </data>
   <data name="RestoreBackupDialog_ModeOverwrite" xml:space="preserve">
-    <value>กลับไปเป็นสถานะ ณ เวลาที่สำรอง (Moonward จะรีสตาร์ท)</value>
+    <value>คืนบันทึกกลับเป็นสถานะ ณ เวลาที่สำรอง โดยไม่เปลี่ยนการตั้งค่า (Moonward จะรีสตาร์ท)</value>
   </data>
   <data name="RestoreBackupDialog_ModeMerge" xml:space="preserve">
     <value>เพิ่มเฉพาะบันทึกที่ขาดหายไป (การสุ่ม กล่องเครื่องมือ เวลาเล่น) โดยไม่เปลี่ยนการตั้งค่า</value>
