@@ -168,11 +168,16 @@ internal sealed class LanSyncService
 
 
     /// <summary>
-    /// 合并快照并重算受影响游戏的时长总计。调用方须持有 <see cref="_pullLock"/>。
+    /// 合并快照、记下对方的自定义游戏，并重算受影响游戏的时长总计。调用方须持有 <see cref="_pullLock"/>。
     /// </summary>
     private LanSyncCounts MergeCore(string file, LanSyncCategories categories)
     {
-        LanSyncCounts merged = LanSyncSnapshot.Merge(file, categories, out List<string> playTimeBizs);
+        LanSyncCounts merged = LanSyncSnapshot.Merge(file, categories, AppConfig.CustomGames, AppConfig.RemovedCustomGames, out List<string> playTimeBizs, out string? removedCustomGames);
+        if (removedCustomGames is not null)
+        {
+            // 对方有、本机没有的自定义游戏：记下来，以后添加同一个 exe 时接回它的时长。运行中要经设置缓存写
+            AppConfig.RemovedCustomGames = removedCustomGames;
+        }
         if (merged.PlayTime > 0)
         {
             RefreshPlayTimeTotals(playTimeBizs);

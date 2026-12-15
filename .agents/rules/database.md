@@ -5,4 +5,4 @@
 - 迁移：`DatabaseSqls` 中每个 `Sql_vN` 一次迁移，按 `PRAGMA USER_VERSION` 跳过已执行。
 - **改 schema 只追加新 `Sql_vN` 并更新 `USER_VERSION`**，禁止改已发布迁移。
 - 自定义类型：`DapperSqlMapper`（如 `GameBiz` 存字符串）。
-- 备份与还原：`DatabaseBackupService` 按 `BackupDataPolicy` 决定每张表、每个设置键是否进备份。两种还原都只动记录、**不改设置表**（覆盖还原整表替换业务数据，唯一例外是把备份里本机没有的自定义游戏并进 `RemovedCustomGames`，见 `CustomGameRestore`；合并还原只插入缺少的记录）。**新增保存凭证（Cookie、token、设备指纹）或本机缓存的表 / 设置键时，要在 `BackupDataPolicy` 登记**，否则会被当成普通数据备份出去；同时补 `tests/Starward.Tests/BackupDataPolicyTests.cs`。
+- 备份与还原：`DatabaseBackupService` 按 `BackupDataPolicy` 决定每张表、每个设置键是否进备份。两种还原都只动记录、**不改设置表**（覆盖还原整表替换业务数据；合并还原与局域网同步只插入缺少的记录）。自定义游戏的 id 每台设备随机生成，三种合并都经 `CustomGameMerge.Plan` 按 exe 完整路径把对方的时长改记到本机的 id 下，本机没有的游戏并进 `RemovedCustomGames`（局域网快照为此在元数据里带上发送方的自定义游戏列表）。**新增保存凭证（Cookie、token、设备指纹）或本机缓存的表 / 设置键时，要在 `BackupDataPolicy` 登记**，否则会被当成普通数据备份出去；同时补 `tests/Starward.Tests/BackupDataPolicyTests.cs`。

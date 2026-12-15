@@ -1,6 +1,7 @@
 using Dapper;
 using Microsoft.Data.Sqlite;
 using Starward.Core.Gacha;
+using Starward.Features.CustomGame;
 using Starward.Features.Database;
 using Starward.Features.Gacha;
 using Starward.Features.PlayTime;
@@ -49,8 +50,9 @@ public readonly record struct LanSyncCounts(int Gacha, int GameRecord, int PlayT
 /// 同步快照：共享端把白名单表拷进一份独立的 SQLite 文件，请求端 ATTACH 后逐表只插入本机没有的行。
 /// </summary>
 /// <remarks>
-/// 只拷白名单里的表，快照不含 Setting / KVT / 米游社账号表，Cookie 与设备指纹不会离开本机。
-/// 合并只做 INSERT，不 UPDATE、不 DELETE：本机已有的同一条记录保持原样，对方的数据也不受影响。
+/// 只拷白名单里的表，快照不含 Setting / KVT / 米游社账号表，Cookie 与设备指纹不会离开本机；
+/// 设置里只有自定义游戏列表（id、名称、exe 路径）随元数据带过去，供对方把时长对应到它那边的同一个游戏。
+/// 合并只做 INSERT，不 UPDATE、不 DELETE：本机已有的同一条记录保持原样，对方的数据也不受影响（改写时长归属改的是快照里的副本）。
 /// </remarks>
 internal static class LanSyncSnapshot
 {
@@ -178,15 +180,21 @@ internal static class LanSyncSnapshot
                 VALUES (@GameBiz, @Pid, @StartTime, @EndTime, @Interruption, @Type);
                 """, sessions, transaction);
         }
+        // 自定义游戏的 id 每台设备各不相同，带上列表供对方按 exe 路径把时长对应到同一个游戏
+        string? customGames = GetSetting(con, nameof(AppConfig.CustomGames), transaction);
+        string? removedCustomGames = GetSetting(con, nameof(AppConfig.RemovedCustomGames), transaction);
         con.Execute($"CREATE TABLE {SnapshotSchema}.{MetaTable} (Key TEXT NOT NULL PRIMARY KEY, Value TEXT);", transaction: transaction);
-        con.Execute($"INSERT INTO {SnapshotSchema}.{MetaTable} (Key, Value) VALUES (@Key, @Value);", new[]
+        var meta = new Dictionary<string, string?>
         {
-            new { Key = "Protocol", Value = LanSyncProtocol.Version.ToString() },
-            new { Key = "AppVersion", Value = AppConfig.AppVersion },
-            new { Key = "DeviceName", Value = deviceName },
-            new { Key = "UserVersion", Value = DatabaseService.CurrentUserVersion.ToString() },
-            new { Key = "CreatedAt", Value = DateTimeOffset.Now.ToString("O") },
-        }, transaction);
+            ["Protocol"] = LanSyncProtocol.Version.ToString(),
+            ["AppVersion"] = AppConfig.AppVersion,
+            ["DeviceName"] = deviceName,
+            ["UserVersion"] = DatabaseService.CurrentUserVersion.ToString(),
+            ["CreatedAt"] = DateTimeOffset.Now.ToString("O"),
+            [nameof(AppConfig.CustomGames)] = customGames,
+            [nameof(AppConfig.RemovedCustomGames)] = removedCustomGames,
+        };
+        con.Execute($"INSERT INTO {SnapshotSchema}.{MetaTable} (Key, Value) VALUES (@Key, @Value);", meta.Select(x => new { x.Key, x.Value }), transaction);
         transaction.Commit();
     }
 
@@ -247,12 +255,16 @@ internal static class LanSyncSnapshot
     /// </summary>
     /// <param name="file">已解压并校验过的快照文件。</param>
     /// <param name="categories">要合并的类别。</param>
-    /// <param name="playTimeBizs">快照里出现过的时长 GameBiz，调用方据此重算缓存的总时长。</param>
+    /// <param name="localCustomGames">本机的 <c>CustomGames</c>，合并时长时用来对照对方的自定义游戏。</param>
+    /// <param name="localRemovedCustomGames">本机的 <c>RemovedCustomGames</c>。</param>
+    /// <param name="playTimeBizs">快照里出现过的时长 GameBiz（已换成本机的自定义游戏 id），调用方据此重算缓存的总时长。</param>
+    /// <param name="removedCustomGames">需要改写时为新的 <c>RemovedCustomGames</c>，由调用方保存；不用改时为 null。</param>
     /// <returns>各类别新增的行数。</returns>
     /// <exception cref="LanSyncException">文件不是 Moonward 快照。</exception>
-    public static LanSyncCounts Merge(string file, LanSyncCategories categories, out List<string> playTimeBizs)
+    public static LanSyncCounts Merge(string file, LanSyncCategories categories, string? localCustomGames, string? localRemovedCustomGames, out List<string> playTimeBizs, out string? removedCustomGames)
     {
         playTimeBizs = [];
+        removedCustomGames = null;
         // 不进连接池，关闭即释放附加的快照文件
         using var con = DatabaseService.CreateUnpooledConnection();
         con.Execute($"ATTACH DATABASE @file AS {SnapshotSchema};", new { file });
@@ -263,6 +275,18 @@ internal static class LanSyncSnapshot
 
         int gacha = 0, gameRecord = 0, playTime = 0;
         using var transaction = con.BeginTransaction();
+        if (categories.HasFlag(LanSyncCategories.PlayTime) && TableExists(con, SnapshotSchema, "PlayTimeStats", transaction))
+        {
+            // 对方的自定义游戏 id 与本机不同：同一个 exe 的时长先在快照里改记到本机的 id 下，再按常规合并；旧版快照没带列表时不处理
+            CustomGameMergePlan plan = CustomGameMerge.Plan(localCustomGames, localRemovedCustomGames,
+                                                            GetMeta(con, nameof(AppConfig.CustomGames), transaction),
+                                                            GetMeta(con, nameof(AppConfig.RemovedCustomGames), transaction));
+            foreach ((string from, string to) in plan.GameBizMap)
+            {
+                con.Execute($"UPDATE {SnapshotSchema}.PlayTimeStats SET GameBiz = @to WHERE GameBiz = @from;", new { from, to }, transaction);
+            }
+            removedCustomGames = plan.RemovedCustomGames;
+        }
         foreach (SyncTable table in Tables)
         {
             if (!categories.HasFlag(table.Category))
@@ -397,6 +421,30 @@ internal static class LanSyncSnapshot
     {
         // NOTNULL 是 SQLite 关键字，列名与别名都不能裸写
         return con.Query<TableColumn>("""SELECT name AS Name, "notnull" AS IsNotNull, dflt_value AS DefaultValue FROM pragma_table_info(@table, @schema);""", new { table, schema }, transaction).ToList();
+    }
+
+
+    /// <summary>
+    /// 读导出源库（main）的一项设置。
+    /// </summary>
+    /// <returns>没有 Setting 表或没有这一项时为 null。</returns>
+    private static string? GetSetting(SqliteConnection con, string key, SqliteTransaction? transaction)
+    {
+        if (!TableExists(con, "main", "Setting", transaction))
+        {
+            return null;
+        }
+        return con.QueryFirstOrDefault<string?>("SELECT Value FROM main.Setting WHERE Key = @key;", new { key }, transaction);
+    }
+
+
+    /// <summary>
+    /// 读快照元数据的一项。
+    /// </summary>
+    /// <returns>旧版快照没有这一项时为 null。</returns>
+    private static string? GetMeta(SqliteConnection con, string key, SqliteTransaction? transaction)
+    {
+        return con.QueryFirstOrDefault<string?>($"SELECT Value FROM {SnapshotSchema}.{MetaTable} WHERE Key = @key;", new { key }, transaction);
     }
 
 

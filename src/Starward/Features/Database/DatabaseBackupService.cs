@@ -650,7 +650,8 @@ internal static class DatabaseBackupService
 
 
     /// <summary>
-    /// 覆盖还原：业务表整表换成备份里的；设置、凭证与缓存都保持本机的，只把备份里本机没有的自定义游戏记进「已移除」列表。
+    /// 覆盖还原：业务表整表换成备份里的；设置、凭证与缓存都保持本机的。
+    /// 自定义游戏按 exe 路径对照：备份里同一个游戏的时长改记到本机的 id 下，本机没有的游戏记进「已移除」列表。
     /// 先自动备份一次，失败则不还原。
     /// </summary>
     /// <param name="db">准备好的副本。</param>
@@ -677,7 +678,7 @@ internal static class DatabaseBackupService
                 con.Execute($"INSERT INTO main.{Quote(table)} ({columnList}) SELECT {columnList} FROM {BackupSchema}.{Quote(table)};", transaction: transaction);
             }
         }
-        MergeRemovedCustomGames(con, transaction, backupTables);
+        RemapCustomGames(con, transaction, backupTables);
         // 时长总计是 KVT 里的缓存，删掉后首页按钮会按还原后的记录重算
         con.Execute(@"DELETE FROM main.KVT WHERE Key LIKE 'playtime\_total\_%' ESCAPE '\';", transaction: transaction);
         transaction.Commit();
@@ -685,13 +686,13 @@ internal static class DatabaseBackupService
 
 
     /// <summary>
-    /// 把备份里有、本机没有的自定义游戏记进本机的「已移除」列表，设置表的其他内容一概不动。
-    /// 游戏时长整表换成了备份的，这些游戏的时长要靠它在重新添加同一个 exe 时接上（见 <see cref="CustomGameRestore.TryMergeRemoved"/>）。
+    /// 对照备份与本机的自定义游戏（见 <see cref="CustomGameMerge.Plan"/>）：备份里同一个 exe 的时长改记到本机的 id 下，
+    /// 本机没有的游戏记进「已移除」列表，以后添加同一个 exe 时接回。设置表的其他内容一概不动。
     /// </summary>
     /// <param name="con">已附加副本的连接。</param>
     /// <param name="transaction">所在事务。</param>
     /// <param name="backupTables">副本里的表。</param>
-    private static void MergeRemovedCustomGames(SqliteConnection con, SqliteTransaction transaction, HashSet<string> backupTables)
+    private static void RemapCustomGames(SqliteConnection con, SqliteTransaction transaction, HashSet<string> backupTables)
     {
         if (!backupTables.Contains("Setting"))
         {
@@ -700,9 +701,20 @@ internal static class DatabaseBackupService
         const string GamesKey = nameof(AppConfig.CustomGames);
         const string RemovedKey = nameof(AppConfig.RemovedCustomGames);
         string? Get(string schema, string key) => con.QueryFirstOrDefault<string?>($"SELECT Value FROM {schema}.Setting WHERE Key = @key;", new { key }, transaction);
-        if (CustomGameRestore.TryMergeRemoved(Get("main", GamesKey), Get("main", RemovedKey), Get(BackupSchema, GamesKey), Get(BackupSchema, RemovedKey), out string? merged))
+        CustomGameMergePlan plan = CustomGameMerge.Plan(Get("main", GamesKey), Get("main", RemovedKey), Get(BackupSchema, GamesKey), Get(BackupSchema, RemovedKey));
+        foreach ((string from, string to) in plan.GameBizMap)
         {
-            con.Execute("INSERT OR REPLACE INTO main.Setting (Key, Value) VALUES (@Key, @Value);", new { Key = RemovedKey, Value = merged }, transaction);
+            // PlayTimeStats 有 (GameBiz, StartTime, Pid) 唯一索引：改不过去的是两个 id 下都有的同一段时长，删掉多出来的那份
+            con.Execute("""
+                UPDATE OR IGNORE main.PlayTimeStats SET GameBiz = @to WHERE GameBiz = @from;
+                DELETE FROM main.PlayTimeStats WHERE GameBiz = @from;
+                UPDATE main.PlayTimeItem SET GameBiz = @to WHERE GameBiz = @from;
+                """, new { from, to }, transaction);
+        }
+        if (plan.RemovedCustomGames is not null)
+        {
+            // 还原在设置缓存加载之前，直接写库即可
+            con.Execute("INSERT OR REPLACE INTO main.Setting (Key, Value) VALUES (@Key, @Value);", new { Key = RemovedKey, Value = plan.RemovedCustomGames }, transaction);
         }
     }
 
