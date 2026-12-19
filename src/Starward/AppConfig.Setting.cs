@@ -565,27 +565,9 @@ public static partial class AppConfig
     }
 
     /// <summary>
-    /// 「游戏截图」快捷键仅在游戏运行时生效：平时不向系统注册，本软件登记的游戏运行时才注册，全部退出后注销。
-    /// </summary>
-    public static bool ScreenshotCaptureHotkeyGameRunningOnly
-    {
-        get => GetValue(false);
-        set => SetValue(value);
-    }
-
-    /// <summary>
     /// 「更新抽卡记录」快捷键是否启用，可在系统托盘菜单里随时切换。
     /// </summary>
     public static bool EnableUpdateGachaLogHotkey
-    {
-        get => GetValue(true);
-        set => SetValue(value);
-    }
-
-    /// <summary>
-    /// 「更新抽卡记录」快捷键仅在游戏运行时生效。默认开启：它只在游戏里有用，平时不该占着按键。
-    /// </summary>
-    public static bool UpdateGachaLogHotkeyGameRunningOnly
     {
         get => GetValue(true);
         set => SetValue(value);

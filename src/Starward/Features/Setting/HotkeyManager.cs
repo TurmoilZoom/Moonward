@@ -15,13 +15,13 @@ internal static class HotkeyManager
     public static HotkeyInfo ShowMainWindow { get; private set; } = new HotkeyInfo(nameof(AppConfig.ShowMainWindowHotkey), nameof(AppConfig.EnableShowMainWindowHotkey), nameof(AppConfig.ShowMainWindowHotkeyGameRunningOnly), 44444, User32.HotKeyModifiers.MOD_ALT, User32.VK.VK_S);
 
 
-    public static HotkeyInfo ScreenshotCapture { get; private set; } = new HotkeyInfo(nameof(AppConfig.ScreenshotCaptureHotkey), nameof(AppConfig.EnableScreenshotCaptureHotkey), nameof(AppConfig.ScreenshotCaptureHotkeyGameRunningOnly), 44445, User32.HotKeyModifiers.MOD_ALT, User32.VK.VK_D);
+    public static HotkeyInfo ScreenshotCapture { get; private set; } = new HotkeyInfo(nameof(AppConfig.ScreenshotCaptureHotkey), nameof(AppConfig.EnableScreenshotCaptureHotkey), null, 44445, User32.HotKeyModifiers.MOD_ALT, User32.VK.VK_D, defaultGameRunningOnly: true);
 
 
     /// <summary>
-    /// 更新抽卡记录：在游戏里打开抽卡记录页后按下，相当于点抽卡页的「更新」。只在游戏里有用，默认仅游戏运行时生效。
+    /// 更新抽卡记录：在游戏里打开抽卡记录页后按下，相当于点抽卡页的「更新」。仅游戏运行时生效。
     /// </summary>
-    public static HotkeyInfo UpdateGachaLog { get; private set; } = new HotkeyInfo(nameof(AppConfig.UpdateGachaLogHotkey), nameof(AppConfig.EnableUpdateGachaLogHotkey), nameof(AppConfig.UpdateGachaLogHotkeyGameRunningOnly), 44446, User32.HotKeyModifiers.MOD_ALT, User32.VK.VK_G, defaultGameRunningOnly: true);
+    public static HotkeyInfo UpdateGachaLog { get; private set; } = new HotkeyInfo(nameof(AppConfig.UpdateGachaLogHotkey), nameof(AppConfig.EnableUpdateGachaLogHotkey), null, 44446, User32.HotKeyModifiers.MOD_ALT, User32.VK.VK_G, defaultGameRunningOnly: true);
 
 
     /// <summary>
@@ -84,7 +84,9 @@ internal static class HotkeyManager
 
     private static bool IsGameRunningOnly(HotkeyInfo info)
     {
-        return AppConfig.GetValue(info.DefaultGameRunningOnly, info.GameRunningOnlyConfigSetting);
+        return info.GameRunningOnlyConfigSetting is string configSetting
+            ? AppConfig.GetValue(info.DefaultGameRunningOnly, configSetting)
+            : info.DefaultGameRunningOnly;
     }
 
 
@@ -178,17 +180,17 @@ internal static class HotkeyManager
 
 
     /// <summary>
-    /// 设置热键是否仅游戏运行时生效：持久化后立即按当前游戏状态注册或注销，无需重启。须在 UI 线程调用。
+    /// 设置可配置热键是否仅游戏运行时生效：持久化后立即按当前游戏状态注册或注销，无需重启。须在 UI 线程调用。
     /// </summary>
     /// <param name="id">热键 Id，见 <see cref="GetHotkeyInfo"/>。</param>
     /// <param name="gameRunningOnly">是否仅游戏运行时生效。</param>
     public static void SetGameRunningOnly(int id, bool gameRunningOnly)
     {
-        if (GetHotkeyInfo(id) is not HotkeyInfo info || IsGameRunningOnly(info) == gameRunningOnly)
+        if (GetHotkeyInfo(id) is not HotkeyInfo info || info.GameRunningOnlyConfigSetting is not string configSetting || IsGameRunningOnly(info) == gameRunningOnly)
         {
             return;
         }
-        AppConfig.SetValue(gameRunningOnly, info.GameRunningOnlyConfigSetting);
+        AppConfig.SetValue(gameRunningOnly, configSetting);
         Log.Information("Hotkey {name} game running only: {value}", info.ConfigSetting, gameRunningOnly);
         try
         {
@@ -469,10 +471,10 @@ internal static class HotkeyManager
         /// <summary>「是否启用」配置在 <see cref="AppConfig"/> 中的键名，默认视为 <see langword="true"/>。</summary>
         public string EnabledConfigSetting { get; init; }
 
-        /// <summary>「是否仅游戏运行时生效」配置在 <see cref="AppConfig"/> 中的键名，没存过时取 <see cref="DefaultGameRunningOnly"/>。</summary>
-        public string GameRunningOnlyConfigSetting { get; init; }
+        /// <summary>「是否仅游戏运行时生效」配置的键名；为 null 时不可配置，固定使用 <see cref="DefaultGameRunningOnly"/>。</summary>
+        public string? GameRunningOnlyConfigSetting { get; init; }
 
-        /// <summary>没存过「是否仅游戏运行时生效」时的默认值。</summary>
+        /// <summary>「是否仅游戏运行时生效」的默认值；不可配置时为固定值。</summary>
         public bool DefaultGameRunningOnly { get; init; }
 
         public int Id { get; init; }
@@ -490,7 +492,7 @@ internal static class HotkeyManager
         public User32.VK DefaultKey { get; init; }
 
 
-        public HotkeyInfo(string configSetting, string enabledConfigSetting, string gameRunningOnlyConfigSetting, int id, User32.HotKeyModifiers defaultModifiers, User32.VK defaultKey, bool defaultGameRunningOnly = false)
+        public HotkeyInfo(string configSetting, string enabledConfigSetting, string? gameRunningOnlyConfigSetting, int id, User32.HotKeyModifiers defaultModifiers, User32.VK defaultKey, bool defaultGameRunningOnly = false)
         {
             ConfigSetting = configSetting;
             EnabledConfigSetting = enabledConfigSetting;

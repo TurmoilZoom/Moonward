@@ -1,6 +1,5 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using Starward.Frameworks;
 using Starward.Helpers;
 using System;
@@ -32,8 +31,6 @@ public sealed partial class HotkeySetting : PageBase
             HotkeyManager.InitializeHotkeyInput(HotkeyInput_ScreenshotCapture);
             HotkeyManager.InitializeHotkeyInput(HotkeyInput_UpdateGachaLog);
             CheckBox_ShowMainWindowGameRunningOnly.IsChecked = HotkeyManager.IsGameRunningOnly(HotkeyInput_ShowMainWindow.HotkeyId);
-            CheckBox_ScreenshotCaptureGameRunningOnly.IsChecked = HotkeyManager.IsGameRunningOnly(HotkeyInput_ScreenshotCapture.HotkeyId);
-            CheckBox_UpdateGachaLogGameRunningOnly.IsChecked = HotkeyManager.IsGameRunningOnly(HotkeyInput_UpdateGachaLog.HotkeyId);
         }
         catch { }
     }
@@ -48,15 +45,9 @@ public sealed partial class HotkeySetting : PageBase
     {
         try
         {
-            HotkeyInput input = sender switch
-            {
-                _ when ReferenceEquals(sender, CheckBox_ShowMainWindowGameRunningOnly) => HotkeyInput_ShowMainWindow,
-                _ when ReferenceEquals(sender, CheckBox_UpdateGachaLogGameRunningOnly) => HotkeyInput_UpdateGachaLog,
-                _ => HotkeyInput_ScreenshotCapture,
-            };
-            HotkeyManager.SetGameRunningOnly(input.HotkeyId, ((CheckBox)sender).IsChecked is true);
+            HotkeyManager.SetGameRunningOnly(HotkeyInput_ShowMainWindow.HotkeyId, CheckBox_ShowMainWindowGameRunningOnly.IsChecked is true);
             // 切换会注册或注销热键，按最新结果刷新冲突警告
-            HotkeyManager.InitializeHotkeyInput(input);
+            HotkeyManager.InitializeHotkeyInput(HotkeyInput_ShowMainWindow);
         }
         catch (Exception ex)
         {

@@ -54,10 +54,9 @@
                                    HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
                                    HotkeyEditing="HotkeyInput_HotkeyEditing"
                                    HotkeyId="44445" />
-                <CheckBox x:Name="CheckBox_ScreenshotCaptureGameRunningOnly"
-                          VerticalAlignment="Center"
-                          Click="CheckBox_GameRunningOnly_Click"
-                          Content="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}" />
+                <TextBlock VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Text="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}" />
             </StackPanel>
 
             <!--  更新抽卡记录  -->
@@ -73,25 +72,10 @@
                                    HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
                                    HotkeyEditing="HotkeyInput_HotkeyEditing"
                                    HotkeyId="44446" />
-                <CheckBox x:Name="CheckBox_UpdateGachaLogGameRunningOnly"
-                          VerticalAlignment="Center"
-                          Click="CheckBox_GameRunningOnly_Click"
-                          Content="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}" />
+                <TextBlock VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Text="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}" />
             </StackPanel>
-
-            <!--  仅游戏运行时生效：说明「游戏运行」只认本软件登记的游戏  -->
-            <TextBlock Margin="0,12,0,0"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.HotkeySetting_GameRunningOnlyDescription}"
-                       TextWrapping="Wrap" />
-
-            <!--  更新抽卡记录的用法  -->
-            <TextBlock Margin="0,8,0,0"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.HotkeySetting_UpdateGachaLogDescription}"
-                       TextWrapping="Wrap" />
-
-
 
         </StackPanel>
     </ScrollViewer>
