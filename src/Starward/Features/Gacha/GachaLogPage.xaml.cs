@@ -1402,102 +1402,14 @@ public sealed partial class GachaLogPage : PageBase
 
 
 
-    /// <summary>
-    /// 更新抽卡记录（SplitButton 主命令）。
-    /// <para><b>输入：</b><paramref name="param"/> — 可选参数：
-    /// <c>"cache"</c> 使用已缓存的 URL 更新；<c>"all"</c> 更新全部记录；<c>null</c> 从游戏 Web 缓存获取最新 URL。</para>
-    /// <para><b>副作用：</b>调用 <see cref="UpdateGachaLogInternalAsync"/> 执行网络请求；失败时通过 InAppToast 提示用户；连续失败达到阈值时建议删除缓存。</para>
-    /// </summary>
+    /// <summary>根据当前游戏的运行状态更新记录。游戏关闭时只更新点击时选中的 UID。</summary>
+    /// <param name="param">"all" 表示全量更新，其余为增量更新。</param>
     [RelayCommand]
     private async Task UpdateGachaLogAsync(string? param = null)
     {
         try
         {
-            string? url = null;
-            if (param is "cache")
-            {
-                if (SelectUid is null or 0)
-                {
-                    return;
-                }
-                url = _gachaLogService.GetGachaLogUrlByUid(SelectUid.Value);
-                if (string.IsNullOrWhiteSpace(url))
-                {
-                    // 无法找到 uid {uid} 的已缓存 URL
-                    InAppToast.MainWindow?.Warning(null, string.Format(Lang.GachaLogPage_CannotFindSavedURLOfUid, SelectUid));
-                    return;
-                }
-            }
-            else
-            {
-                var path = GameLauncherService.GetGameInstallPath(CurrentGameId);
-                if (!Directory.Exists(path))
-                {
-                    // 游戏未安装
-                    InAppToast.MainWindow?.Warning(null, Lang.GachaLogPage_GameNotInstalled);
-                    return;
-                }
-                InfoBar? validatingBar = null;
-                try
-                {
-                    // 多候选 URL 校验：优先使用仍有效的 authkey，减少误删缓存
-                    validatingBar = new InfoBar
-                    {
-                        Severity = InfoBarSeverity.Informational,
-                        Message = Lang.GachaLogPage_ValidatingGachaUrl,
-                        Background = Application.Current.Resources["CustomAcrylicBrush"] as Brush,
-                        IsOpen = true,
-                    };
-                    InAppToast.MainWindow?.Show(validatingBar);
-                    url = await _gachaLogService.GetValidatedGachaLogUrlFromWebCacheAsync(CurrentGameBiz, path);
-                }
-                catch (GachaApiException ex) when (ex.IsAuthkeyExpired)
-                {
-                    errorCount++;
-                    if (errorCount > 1 && IsGachaCacheFileExists())
-                    {
-                        errorCount = 0;
-                        InAppToast.MainWindow?.ShowWithButton(InfoBarSeverity.Warning,
-                                                              Lang.GachaLogPage_AlwaysFailedToGetGachaRecords,
-                                                              Lang.GachaLogPage_RestartGameAfterDeletingTheCacheFolder,
-                                                              Lang.GachaLogPage_DeleteCacheFolder,
-                                                              () => _ = DeleteGachaCacheFolderAsync());
-                    }
-                    else
-                    {
-                        ShowGachaFeedback(MiHoYoApiErrorFeedbackFactory.Create(ex, MiHoYoApiContext.GachaLog));
-                    }
-                    return;
-                }
-                finally
-                {
-                    // 无论成功、无候选还是异常，都关掉校验条（含外层 catch 前漏关）
-                    if (validatingBar is not null)
-                    {
-                        validatingBar.IsOpen = false;
-                    }
-                }
-                if (string.IsNullOrWhiteSpace(url))
-                {
-                    // 无法找到 URL，请在游戏中打开抽卡记录页面
-                    errorCount++;
-                    if (errorCount > 2 && IsGachaCacheFileExists())
-                    {
-                        errorCount = 0;
-                        InAppToast.MainWindow?.ShowWithButton(InfoBarSeverity.Warning,
-                                                              Lang.GachaLogPage_AlwaysFailedToGetGachaRecords,
-                                                              Lang.GachaLogPage_RestartGameAfterDeletingTheCacheFolder,
-                                                              Lang.GachaLogPage_DeleteCacheFolder,
-                                                              () => _ = DeleteGachaCacheFolderAsync());
-                    }
-                    else
-                    {
-                        InAppToast.MainWindow?.Warning(null, Lang.GachaLogPage_CannotFindURL);
-                    }
-                    return;
-                }
-            }
-            await UpdateGachaLogInternalAsync(url, param is "all");
+            await UpdateGachaLogInternalAsync(null, param is "all");
         }
         catch (Exception ex)
         {
@@ -1507,58 +1419,68 @@ public sealed partial class GachaLogPage : PageBase
     }
 
 
-
-
-    /// <summary>
-    /// 执行实际的抽卡记录网络请求（带进度 InfoBar 和取消支持）。
-    /// <para><b>输入：</b><paramref name="url"/> — 抽卡 API 完整 URL（含 authkey）；
-    /// <paramref name="all"/> — 是否拉取全部记录（默认 false 仅拉取最新）。</para>
-    /// <para><b>副作用：</b>通过 <see cref="_gachaLogService"/>.GetGachaLogAsync 拉取数据写入本地数据库；
-    /// 成功后刷新 UID 列表与统计卡片；可取消（TaskCanceledException 仅记录日志）。
-    /// 失败时关闭进度条并另弹错误反馈，避免「正在获取 UID」常驻。</para>
-    /// </summary>
-    private async Task UpdateGachaLogInternalAsync(string url, bool all = false)
+    /// <summary>校验链接并拉取记录，成功后刷新对应账号的统计。</summary>
+    /// <param name="url">手动指定的链接；为 null 时按游戏状态自动选择。</param>
+    /// <param name="all">是否全量更新。</param>
+    private async Task UpdateGachaLogInternalAsync(string? url, bool all = false)
     {
+        var gameId = CurrentGameId;
+        var gameBiz = CurrentGameBiz;
+        var selectedUid = SelectUid;
+        var service = _gachaLogService;
         InfoBar? progressInfoBar = null;
         // 成功或用户取消后短暂保留进度条（Success / 已取消文案）再自动关闭；失败则在 finally 关闭
         bool keepProgressInfoBar = false;
         try
         {
-            // 有效 authkey 时按 UID 缓存 URL；近 6 个月无记录则返回 0 且不落库
-            await _gachaLogService.GetUidFromGachaLogUrl(url);
-            var cancelSource = new CancellationTokenSource();
-            var button = new Button
-            {
-                // 取消
-                Content = Lang.Common_Cancel,
-                HorizontalAlignment = HorizontalAlignment.Right,
-            };
-            var infoBar = new InfoBar
-            {
-                Severity = InfoBarSeverity.Informational,
-                Background = Application.Current.Resources["CustomAcrylicBrush"] as Brush,
-                ActionButton = button,
-            };
-            button.Click += (_, _) =>
-            {
-                cancelSource.Cancel();
-                // 操作已取消
-                infoBar.Message = Lang.GachaLogPage_OperationCanceled;
-                infoBar.ActionButton = null;
-            };
+            using var cancelSource = new CancellationTokenSource();
+            var infoBar = ShowCancelableProgressInfoBar(cancelSource);
             progressInfoBar = infoBar;
-            InAppToast.MainWindow?.Show(infoBar);
+            GachaLogSource source;
+            if (url is null)
+            {
+                infoBar.Message = Lang.GachaLogPage_ValidatingGachaUrl;
+                using var process = await _gameLauncherService.GetGameProcessAsync(gameId);
+                var game = GachaCacheTracker.Get(gameBiz, process);
+                if (game is null && selectedUid is not > 0)
+                {
+                    InAppToast.MainWindow?.Warning(null, Lang.GachaLogPage_StartGameForFirstUpdate);
+                    return;
+                }
+                var resolved = await service.ResolveUpdateSourceAsync(gameBiz, game, selectedUid, cancelSource.Token);
+                if (resolved is null)
+                {
+                    InAppToast.MainWindow?.Warning(null, game.HasValue
+                        ? Lang.GachaLogPage_OpenCurrentAccountHistory
+                        : string.Format(Lang.GachaLogPage_CannotFindSavedURLOfUid, selectedUid));
+                    return;
+                }
+                source = resolved;
+            }
+            else
+            {
+                // 显式输入的链接可以属于新账号，不受当前选择限制。
+                source = new GachaLogSource(url, await service.GetUidFromGachaLogUrl(url));
+            }
             var progress = new Progress<string>((str) => infoBar.Message = str);
-            var newUid = await _gachaLogService.GetGachaLogAsync(url, all, CurrentLanguage, progress, cancelSource.Token);
+            var newUid = await service.GetGachaLogAsync(source, all, CurrentLanguage, progress, cancelSource.Token);
+            if (url is null && newUid > 0)
+            {
+                service.SaveGachaLogUrl(newUid, source.Url);
+            }
             // 近 6 个月无记录时服务返回 0，不要写成「Uid 0」
             infoBar.Title = newUid > 0 ? $"Uid {newUid}" : null;
             infoBar.Severity = InfoBarSeverity.Success;
             infoBar.ActionButton = null;
             keepProgressInfoBar = true;
             InAppToast.DismissAfter(infoBar);
-            ApplyFetchedGachaUid(newUid);
+            // 同一游戏内始终展示本次更新的账号，即使用户在等待时切换了 UID。
+            if (CurrentGameId == gameId)
+            {
+                ApplyFetchedGachaUid(newUid);
+            }
         }
-        catch (TaskCanceledException)
+        catch (OperationCanceledException)
         {
             _logger.LogInformation("Get gacha log canceled");
             MarkProgressInfoBarCanceled(progressInfoBar);
@@ -1568,7 +1490,7 @@ public sealed partial class GachaLogPage : PageBase
         catch (GachaApiException ex)
         {
             _logger.LogWarning("Request mihoyo api error: {error}", ex.Message);
-            if (ex.IsAuthkeyExpired)
+            if (ex.IsAuthkeyExpired && url is not null)
             {
                 // authkey timeout
                 // 请在游戏中打开抽卡记录页面后再重试

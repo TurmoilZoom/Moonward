@@ -2,12 +2,10 @@ using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using Starward.Core;
 using Starward.Core.Gacha;
-using Starward.Features.GameLauncher;
 using Starward.Features.Overlay;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.IO;
 using System.Net.Http;
 using System.Threading.Tasks;
 
@@ -94,8 +92,9 @@ internal sealed class GachaLogHotkeyService
             ShowState(GachaLogHotkeyInfoState.Error, Lang.GachaLogHotkey_UpdateFailed, Lang.GachaLogHotkey_GameNotSupported);
             return;
         }
-        string? installPath = GetInstallPath(game);
-        if (installPath is null)
+        var running = GachaCacheTracker.Get(gameBiz, game.Process);
+        var beyond = gameBiz.Game == GameBiz.hk4e ? GachaCacheTracker.Get(gameBiz, game.Process, beyond: true) : null;
+        if (running?.InstallPath is null)
         {
             _logger.LogWarning("Gacha log hotkey cannot find the install path of {GameBiz}.", gameBiz);
             ShowState(GachaLogHotkeyInfoState.Error, Lang.GachaLogHotkey_UpdateFailed, Lang.GachaLogPage_GameNotInstalled);
@@ -110,14 +109,21 @@ internal sealed class GachaLogHotkeyService
 
         try
         {
-            string? url = await service.GetValidatedGachaLogUrlFromWebCacheAsync(gameBiz, installPath);
-            if (url is not null)
+            var source = await service.ResolveUpdateSourceAsync(gameBiz, running, null);
+            if (source is not null)
             {
-                // 同页面「更新」：有效 authkey 时按 UID 缓存链接，之后可用「更新 (保存的 URL)」
-                await service.GetUidFromGachaLogUrl(url);
                 var progress = new ProgressCapture(UpdateMessage);
-                long uid = await service.GetGachaLogAsync(url, false, lang, progress);
+                long uid = await service.GetGachaLogAsync(source, false, lang, progress);
                 progress.Stop();
+                if (uid > 0)
+                {
+                    service.SaveGachaLogUrl(uid, source.Url);
+                    // 同一次快捷键更新的普通祈愿和颂愿必须属于同一账号。
+                    if (beyond is { } ode)
+                    {
+                        beyond = ode with { RequiredUid = uid };
+                    }
+                }
                 lines.Add(progress.Last ?? "");
                 // 抽卡页按游戏（不分区服）收消息，见 GachaLogPage.OnGachaLogImported
                 updated.Add((new GameBiz(gameBiz.Game), uid));
@@ -135,13 +141,13 @@ internal sealed class GachaLogHotkeyService
             try
             {
                 var beyondService = AppConfig.GetService<GenshinBeyondGachaService>();
-                string? url = await beyondService.GetValidatedGachaLogUrlFromWebCacheAsync(gameBiz, installPath);
-                if (url is not null)
+                var source = await beyondService.ResolveUpdateSourceAsync(gameBiz, beyond, null);
+                if (source is not null)
                 {
-                    await beyondService.GetUidFromGachaLogUrl(url);
                     var progress = new ProgressCapture(UpdateMessage);
-                    long uid = await beyondService.GetGachaLogAsync(url, false, lang, progress);
+                    long uid = await beyondService.GetGachaLogAsync(source, false, lang, progress);
                     progress.Stop();
+                    beyondService.SaveGachaLogUrl(uid, source.Url);
                     lines.Add($"{Lang.GenshinBeyondGachaPage_MiliastraWonderlandOde} · {progress.Last}");
                     updated.Add((new GameBiz("hk4eugc"), uid));
                     _logger.LogInformation("Beyond gacha log of {GameBiz} updated by hotkey, uid {Uid}: {Result}", gameBiz, uid, progress.Last);
@@ -177,27 +183,8 @@ internal sealed class GachaLogHotkeyService
         else
         {
             _logger.LogInformation("No gacha log URL found in the web cache of {GameBiz}.", gameBiz);
-            ShowState(GachaLogHotkeyInfoState.Error, Lang.GachaLogHotkey_UpdateFailed, Lang.GachaLogPage_CannotFindURL);
+            ShowState(GachaLogHotkeyInfoState.Error, Lang.GachaLogHotkey_UpdateFailed, Lang.GachaLogPage_OpenCurrentAccountHistory);
         }
-    }
-
-
-
-    /// <summary>
-    /// 取读网页缓存用的游戏安装目录。优先用正在运行的 exe 所在目录：同一游戏装了多份时，设置里记的路径未必是这次运行的那份。
-    /// </summary>
-    /// <param name="game">运行中的游戏。</param>
-    /// <returns>含网页缓存的安装目录；都找不到时退回设置里的安装目录，仍不存在则返回 <see langword="null"/>。</returns>
-    private static string? GetInstallPath(RunningGame game)
-    {
-        string? exeFolder = Path.GetDirectoryName(GameLauncherService.TryGetProcessImagePath(game.Process));
-        // 云游戏登记的是云游戏客户端，它的目录里没有网页缓存
-        if (!string.IsNullOrWhiteSpace(exeFolder) && Directory.Exists(GachaLogClient.GetWebCachesFolderPath(game.GameBiz, exeFolder)))
-        {
-            return exeFolder;
-        }
-        string? path = GameLauncherService.GetGameInstallPath(game.GameBiz);
-        return Directory.Exists(path) ? path : null;
     }
 
 

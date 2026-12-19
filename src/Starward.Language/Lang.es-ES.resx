@@ -338,8 +338,14 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
   <data name="GachaLogPage_Language" xml:space="preserve">
     <value>Idioma</value>
   </data>
+  <data name="GachaLogPage_OpenCurrentAccountHistory" xml:space="preserve">
+    <value>Abre el historial de tiradas de la cuenta actual en el juego y vuelve a intentarlo.</value>
+  </data>
+  <data name="GachaLogPage_StartGameForFirstUpdate" xml:space="preserve">
+    <value>Inicia el juego y abre el historial de tiradas antes de actualizar.</value>
+  </data>
   <data name="GachaLogPage_CannotFindSavedURLOfUid" xml:space="preserve">
-    <value>No se puede encontrar la URL guardada del UID {0}.</value>
+    <value>No se encontró un enlace válido para el UID {0}. Abre el historial de tiradas en el juego con esa cuenta y vuelve a intentarlo.</value>
     <comment>{0} = {uid}</comment>
   </data>
   <data name="GachaLogPage_GameNotInstalled" xml:space="preserve">

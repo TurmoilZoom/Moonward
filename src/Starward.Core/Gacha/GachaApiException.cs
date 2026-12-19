@@ -25,6 +25,10 @@ public class GachaApiException : Exception
     public bool IsAuthkeyExpired => ReturnCode is -101 or -1;
 
 
+    /// <summary>当前链接需要重新获取，包含接口拒绝当前链接的情况。</summary>
+    public bool RequiresUrlRefresh => IsAuthkeyExpired || ReturnCode == -100;
+
+
     /// <summary>
     /// 创建不含接口状态码的抽卡 API 异常。
     /// </summary>

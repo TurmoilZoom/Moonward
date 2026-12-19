@@ -166,57 +166,6 @@ internal class ZZZGachaService : GachaLogService
 
 
     /// <summary>
-    /// 通过网页缓存解析出的 gacha URL 拉取抽卡记录（客户端 API 方式）。
-    /// 逻辑与基类基本一致：先取最后一条 Id 作为增量起点，调用客户端分页获取，插入后报告新增数量，
-    /// 并按软件语言回写名称（与基类 <see cref="GachaLogService.EnsureLocalizedNamesAfterInsertAsync"/> 兜底一致）。
-    /// </summary>
-    /// <param name="url">从游戏网页缓存中提取的抽卡记录 URL。</param>
-    /// <param name="all">是否拉取全部历史记录（true 时忽略本地最新 Id）。</param>
-    /// <param name="lang">语言代码（可选），影响返回记录的名称本地化，并作为落库后名称回写目标语言。</param>
-    /// <param name="progress">进度报告回调，用于向 UI 显示“正在获取第 X 页”等信息。</param>
-    /// <param name="cancellationToken">取消令牌。</param>
-    /// <returns>成功获取的玩家 UID；若无法获取则返回 0。</returns>
-    public override async Task<long> GetGachaLogAsync(string url, bool all, string? lang = null, IProgress<string>? progress = null, CancellationToken cancellationToken = default)
-    {
-        using var dapper = DatabaseService.CreateConnection();
-        // 正在获取 uid
-        progress?.Report(Lang.GachaLogService_GettingUid);
-        var uid = await _client.GetUidByGachaUrlAsync(url);
-        if (uid == 0)
-        {
-            // 该账号最近6个月没有抽卡记录
-            progress?.Report(Lang.GachaLogService_ThisAccountHasNoGachaRecordsInTheLast6Months);
-        }
-        else
-        {
-            long endId = 0;
-            if (!all)
-            {
-                endId = dapper.QueryFirstOrDefault<long>($"SELECT Id FROM {GachaTableName} WHERE Uid = @Uid ORDER BY Id DESC LIMIT 1;", new { Uid = uid });
-                _logger.LogInformation($"Last gacha log id of uid {uid} is {endId}");
-            }
-
-            var internalProgress = new Progress<(IGachaType GachaType, int Page)>((x) => progress?.Report(string.Format(Lang.GachaLogService_GetGachaProgressText, x.GachaType.ToLocalization(), x.Page)));
-            var list = (await _client.GetGachaLogAsync(url, endId, lang, internalProgress, cancellationToken)).ToList();
-            if (cancellationToken.IsCancellationRequested)
-            {
-                throw new TaskCanceledException();
-            }
-            var oldCount = dapper.QueryFirstOrDefault<int>($"SELECT COUNT(*) FROM {GachaTableName} WHERE Uid = @Uid;", new { Uid = uid });
-            InsertGachaLogItems(list);
-            var newCount = dapper.QueryFirstOrDefault<int>($"SELECT COUNT(*) FROM {GachaTableName} WHERE Uid = @Uid;", new { Uid = uid });
-            // 获取 {list.Count} 条记录，新增 {newCount - oldCount} 条记录
-            progress?.Report(string.Format(Lang.GachaLogService_GetGachaResult, list.Count, newCount - oldCount));
-            if (list.Count > 0)
-            {
-                await EnsureLocalizedNamesAfterInsertAsync(uid, lang, cancellationToken);
-            }
-        }
-        return uid;
-    }
-
-
-    /// <summary>
     /// 通过官方战绩接口（米游社 / HoYoLAB）同步抽卡记录。
     /// 这是 ZZZ 特有的同步方式（GachaLogPage 中对应“从米游社同步”/“从 HoYoLAB 同步”菜单）。
     ///

@@ -338,8 +338,14 @@
   <data name="GachaLogPage_Language" xml:space="preserve">
     <value>Язык</value>
   </data>
+  <data name="GachaLogPage_OpenCurrentAccountHistory" xml:space="preserve">
+    <value>Откройте историю круток текущей учётной записи в игре и повторите попытку.</value>
+  </data>
+  <data name="GachaLogPage_StartGameForFirstUpdate" xml:space="preserve">
+    <value>Запустите игру и откройте историю круток перед обновлением.</value>
+  </data>
   <data name="GachaLogPage_CannotFindSavedURLOfUid" xml:space="preserve">
-    <value>Не удается найти сохраненный URL uid {0}.</value>
+    <value>Не найдена действующая ссылка для UID {0}. Откройте историю круток в игре с этой учётной записью и повторите попытку.</value>
     <comment>{0} = {uid}</comment>
   </data>
   <data name="GachaLogPage_GameNotInstalled" xml:space="preserve">

@@ -4158,7 +4158,25 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Cannot find saved URL of UID {0}. 的本地化字符串。
+        ///   查找类似 Open the gacha history for the current account in the game, then try again. 的本地化字符串。
+        /// </summary>
+        public static string GachaLogPage_OpenCurrentAccountHistory {
+            get {
+                return ResourceManager.GetString("GachaLogPage_OpenCurrentAccountHistory", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Start the game and open the gacha history page before updating. 的本地化字符串。
+        /// </summary>
+        public static string GachaLogPage_StartGameForFirstUpdate {
+            get {
+                return ResourceManager.GetString("GachaLogPage_StartGameForFirstUpdate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 No valid link found for UID {0}. Open the gacha history page in the game with this account and try again. 的本地化字符串。
         /// </summary>
         public static string GachaLogPage_CannotFindSavedURLOfUid {
             get {

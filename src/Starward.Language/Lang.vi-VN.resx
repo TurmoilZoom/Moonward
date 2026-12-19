@@ -338,8 +338,14 @@ việc đóng ứng dụng trong khi giải nén sẽ gây ra hư hỏng tập t
   <data name="GachaLogPage_Language" xml:space="preserve">
     <value>Ngôn ngữ</value>
   </data>
+  <data name="GachaLogPage_OpenCurrentAccountHistory" xml:space="preserve">
+    <value>Hãy mở lịch sử quay của tài khoản hiện tại trong trò chơi rồi thử lại.</value>
+  </data>
+  <data name="GachaLogPage_StartGameForFirstUpdate" xml:space="preserve">
+    <value>Hãy khởi động trò chơi và mở lịch sử quay trong trò chơi trước khi cập nhật.</value>
+  </data>
   <data name="GachaLogPage_CannotFindSavedURLOfUid" xml:space="preserve">
-    <value>Không thể tìm thấy URL đã lưu của UID {0}.</value>
+    <value>Không tìm thấy liên kết hợp lệ cho UID {0}. Hãy mở lịch sử quay trong trò chơi bằng tài khoản này rồi thử lại.</value>
     <comment>{0} = {uid}</comment>
   </data>
   <data name="GachaLogPage_GameNotInstalled" xml:space="preserve">

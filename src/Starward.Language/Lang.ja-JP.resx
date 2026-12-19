@@ -338,8 +338,14 @@
   <data name="GachaLogPage_Language" xml:space="preserve">
     <value>言語</value>
   </data>
+  <data name="GachaLogPage_OpenCurrentAccountHistory" xml:space="preserve">
+    <value>ゲーム内で現在のアカウントのガチャ履歴を開いてから、もう一度お試しください。</value>
+  </data>
+  <data name="GachaLogPage_StartGameForFirstUpdate" xml:space="preserve">
+    <value>ゲームを起動し、ゲーム内でガチャ履歴を開いてから更新してください。</value>
+  </data>
   <data name="GachaLogPage_CannotFindSavedURLOfUid" xml:space="preserve">
-    <value>UID {0} の保存URLが見つかりません。</value>
+    <value>UID {0} の有効なリンクが見つかりません。このアカウントでゲーム内のガチャ履歴を開いてから、もう一度お試しください。</value>
     <comment>{0} = {uid}</comment>
   </data>
   <data name="GachaLogPage_GameNotInstalled" xml:space="preserve">

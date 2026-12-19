@@ -338,8 +338,14 @@ la chiusura del programma durante la decompressione causerà la corruzione dei f
   <data name="GachaLogPage_Language" xml:space="preserve">
     <value>Lingua</value>
   </data>
+  <data name="GachaLogPage_OpenCurrentAccountHistory" xml:space="preserve">
+    <value>Apri la cronologia delle estrazioni dell’account attuale nel gioco e riprova.</value>
+  </data>
+  <data name="GachaLogPage_StartGameForFirstUpdate" xml:space="preserve">
+    <value>Avvia il gioco e apri la cronologia delle estrazioni prima di aggiornare.</value>
+  </data>
   <data name="GachaLogPage_CannotFindSavedURLOfUid" xml:space="preserve">
-    <value>Impossibile trovare l'URL salvato del tuo UID {0}.</value>
+    <value>Nessun link valido per l’UID {0}. Apri la cronologia delle estrazioni nel gioco con questo account e riprova.</value>
     <comment>{0} = {uid}</comment>
   </data>
   <data name="GachaLogPage_GameNotInstalled" xml:space="preserve">

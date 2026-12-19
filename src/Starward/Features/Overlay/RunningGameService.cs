@@ -1,4 +1,5 @@
 using Starward.Core;
+using Starward.Features.Gacha;
 using Starward.Features.GameLauncher;
 using Starward.Features.GamepadControl;
 using Starward.Features.Setting;
@@ -52,6 +53,7 @@ internal static class RunningGameService
                     runningGame.WinEventHook = User32.SetWinEventHook(User32.EventConstant.EVENT_SYSTEM_FOREGROUND, User32.EventConstant.EVENT_SYSTEM_FOREGROUND, HINSTANCE.NULL, hookProc, (uint)process.Id, 0, User32.WINEVENT.WINEVENT_OUTOFCONTEXT);
                     _runningGames.Add(runningGame);
                     _latestActiveGame = runningGame;
+                    GachaCacheTracker.Start(gameBiz, process);
                     Debug.WriteLine($"Added running game: {runningGame.Name} ({runningGame.Pid})");
                 }
                 GamepadController.DisableGamepadGuideButtonForGameBarBecauseOfGameStart();
@@ -100,6 +102,7 @@ internal static class RunningGameService
                 {
                     User32.UnhookWinEvent(runningGame.WinEventHook);
                     _runningGames.RemoveAt(i);
+                    GachaCacheTracker.Stop(runningGame.GameBiz, runningGame.Pid);
                     if (_latestActiveGame?.Pid == runningGame.Pid)
                     {
                         _latestActiveGame = null;

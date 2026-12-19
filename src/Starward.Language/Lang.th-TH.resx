@@ -337,8 +337,14 @@
   <data name="GachaLogPage_Language" xml:space="preserve">
     <value>ภาษา</value>
   </data>
+  <data name="GachaLogPage_OpenCurrentAccountHistory" xml:space="preserve">
+    <value>โปรดเปิดหน้าประวัติการสุ่มของบัญชีปัจจุบันในเกมแล้วลองอีกครั้ง</value>
+  </data>
+  <data name="GachaLogPage_StartGameForFirstUpdate" xml:space="preserve">
+    <value>กรุณาเปิดเกมและไปที่หน้าประวัติการสุ่มในเกมก่อนอัปเดต</value>
+  </data>
   <data name="GachaLogPage_CannotFindSavedURLOfUid" xml:space="preserve">
-    <value>ไม่พบบันทึกการสุ่มของ UID {0}</value>
+    <value>ไม่พบลิงก์ที่ใช้ได้สำหรับ UID {0} กรุณาเปิดหน้าประวัติการสุ่มในเกมด้วยบัญชีนี้แล้วลองอีกครั้ง</value>
     <comment>{0} = {uid}</comment>
   </data>
   <data name="GachaLogPage_GameNotInstalled" xml:space="preserve">

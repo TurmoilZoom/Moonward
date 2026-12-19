@@ -324,7 +324,7 @@ internal static class MiHoYoApiErrorFeedbackFactory
     /// <returns>对应的错误反馈。</returns>
     private static MiHoYoApiErrorFeedback CreateGachaFeedback(GachaApiException exception)
     {
-        if (exception.IsAuthkeyExpired || exception.ReturnCode is -100)
+        if (exception.RequiresUrlRefresh)
         {
             return CreateKnownFeedback("MiHoYoApiError_AuthkeyExpired", exception.ReturnCode, MiHoYoApiRecoveryAction.RefreshUrl);
         }

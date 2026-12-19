@@ -337,8 +337,14 @@
   <data name="GachaLogPage_Language" xml:space="preserve">
     <value>語言</value>
   </data>
+  <data name="GachaLogPage_OpenCurrentAccountHistory" xml:space="preserve">
+    <value>請在遊戲內開啟目前帳號的抽卡紀錄頁面後再試。</value>
+  </data>
+  <data name="GachaLogPage_StartGameForFirstUpdate" xml:space="preserve">
+    <value>請先啟動遊戲，在遊戲內開啟抽卡紀錄頁面後再更新。</value>
+  </data>
   <data name="GachaLogPage_CannotFindSavedURLOfUid" xml:space="preserve">
-    <value>搵唔到 Uid {0} save 咗嘅抽卡記錄。</value>
+    <value>找不到 UID {0} 的有效連結，請使用該帳號在遊戲內開啟抽卡紀錄頁面後再試。</value>
     <comment>{0} = {uid}</comment>
   </data>
   <data name="GachaLogPage_GameNotInstalled" xml:space="preserve">

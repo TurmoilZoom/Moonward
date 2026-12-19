@@ -338,8 +338,14 @@
   <data name="GachaLogPage_Language" xml:space="preserve">
     <value>언어</value>
   </data>
+  <data name="GachaLogPage_OpenCurrentAccountHistory" xml:space="preserve">
+    <value>게임에서 현재 계정의 뽑기 기록 화면을 연 후 다시 시도하세요.</value>
+  </data>
+  <data name="GachaLogPage_StartGameForFirstUpdate" xml:space="preserve">
+    <value>게임을 실행하고 게임 내 뽑기 기록을 연 다음 업데이트하세요.</value>
+  </data>
   <data name="GachaLogPage_CannotFindSavedURLOfUid" xml:space="preserve">
-    <value> Uid {0} 에 저장된 기록이 없습니다.</value>
+    <value>UID {0}의 유효한 링크를 찾을 수 없습니다. 해당 계정으로 게임 내 뽑기 기록을 열고 다시 시도하세요.</value>
     <comment>{0} = {uid}</comment>
   </data>
   <data name="GachaLogPage_GameNotInstalled" xml:space="preserve">

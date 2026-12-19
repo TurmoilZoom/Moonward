@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -156,51 +157,19 @@ internal abstract partial class GachaLogService
 
 
 
-    /// <summary>
-    /// 从网页缓存提取多个候选 URL，并依次用官方接口校验 authkey，返回第一个有效的 URL。
-    /// 全部候选因 authkey 过期失败时抛出最后一次 <see cref="GachaApiException"/>，供 UI 引导清理缓存。
-    /// </summary>
-    /// <param name="gameBiz">游戏业务线。</param>
-    /// <param name="path">游戏安装根目录。</param>
+    /// <summary>根据游戏状态及点击时选中的 UID 选择链接，校验过程不写入数据库。</summary>
+    /// <param name="gameBiz">当前区服。</param>
+    /// <param name="game">当前游戏的识别线索，未运行时为 null。</param>
+    /// <param name="selectedUid">抽卡页选中的 UID。</param>
     /// <param name="cancellationToken">取消令牌。</param>
-    /// <returns>校验通过的 URL；无任何候选时返回 null。</returns>
-    /// <exception cref="GachaApiException">所有候选均 authkey 超时时抛出。</exception>
-    public virtual async Task<string?> GetValidatedGachaLogUrlFromWebCacheAsync(GameBiz gameBiz, string path, CancellationToken cancellationToken = default)
+    /// <returns>链接及已核对的 UID，未找到时为 null。</returns>
+    public Task<GachaLogSource?> ResolveUpdateSourceAsync(GameBiz gameBiz, RunningGachaGame? game,
+        long? selectedUid, CancellationToken cancellationToken = default)
     {
-        var candidates = GachaLogClient.GetGachaUrlCandidatesFromWebCache(gameBiz, path);
-        if (candidates.Count == 0)
-        {
-            return null;
-        }
-
-        GachaApiException? lastAuthError = null;
-        foreach (var url in candidates)
-        {
-            cancellationToken.ThrowIfCancellationRequested();
-            try
-            {
-                // uid==0 仍表示 authkey 有效（近 6 个月无记录）；过期会抛 GachaApiException
-                await _client.GetUidByGachaUrlAsync(url);
-                return url;
-            }
-            catch (GachaApiException ex) when (ex.IsAuthkeyExpired)
-            {
-                _logger.LogInformation("Gacha authkey candidate expired, try next: {Message}", ex.Message);
-                lastAuthError = ex;
-            }
-            catch (ArgumentException ex)
-            {
-                _logger.LogDebug(ex, "Skip unparsable gacha URL candidate");
-            }
-        }
-
-        if (lastAuthError is not null)
-        {
-            throw lastAuthError;
-        }
-        return null;
+        return GachaLogUrlResolver.ResolveAsync(game, selectedUid, GetGachaLogUrlByUid,
+            () => GachaCacheTracker.Read(gameBiz, game, beyond: false),
+            _client.GetUidByGachaUrlAsync, cancellationToken);
     }
-
 
 
     /// <summary>
@@ -294,10 +263,25 @@ internal abstract partial class GachaLogService
     /// <exception cref="TaskCanceledException">当 cancellationToken 被触发时抛出。</exception>
     public virtual async Task<long> GetGachaLogAsync(string url, bool all, string? lang = null, IProgress<string>? progress = null, CancellationToken cancellationToken = default)
     {
-        using var dapper = DatabaseService.CreateConnection();
-        // 正在获取 uid
         progress?.Report(Lang.GachaLogService_GettingUid);
-        var uid = await _client.GetUidByGachaUrlAsync(url);
+        var source = new GachaLogSource(url, await _client.GetUidByGachaUrlAsync(url));
+        return await GetGachaLogAsync(source, all, lang, progress, cancellationToken);
+    }
+
+
+    /// <summary>复用已校验的 UID 拉取记录，写入前核对整批数据的归属。</summary>
+    /// <param name="source">已验证的链接及 UID。</param>
+    /// <param name="all">是否拉取全部历史记录。</param>
+    /// <param name="lang">物品名称语言。</param>
+    /// <param name="progress">进度回调。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>本次更新的 UID，近期无记录时为 0。</returns>
+    /// <exception cref="InvalidOperationException">返回的记录与链接所属 UID 不一致。</exception>
+    public async Task<long> GetGachaLogAsync(GachaLogSource source, bool all, string? lang = null,
+        IProgress<string>? progress = null, CancellationToken cancellationToken = default)
+    {
+        using var dapper = DatabaseService.CreateConnection();
+        long uid = source.Uid;
         if (uid == 0)
         {
             // 该账号最近6个月没有抽卡记录
@@ -313,10 +297,14 @@ internal abstract partial class GachaLogService
             }
 
             var internalProgress = new Progress<(IGachaType GachaType, int Page)>((x) => progress?.Report(string.Format(Lang.GachaLogService_GetGachaProgressText, x.GachaType.ToLocalization(), x.Page)));
-            var list = (await _client.GetGachaLogAsync(url, endId, lang, internalProgress, cancellationToken)).ToList();
+            var list = (await _client.GetGachaLogAsync(source.Url, endId, lang, internalProgress, cancellationToken)).ToList();
             if (cancellationToken.IsCancellationRequested)
             {
                 throw new TaskCanceledException();
+            }
+            if (list.Any(item => item.Uid != uid))
+            {
+                throw new InvalidOperationException(string.Format(Lang.GachaLogPage_CannotFindSavedURLOfUid, uid));
             }
             var oldCount = dapper.QueryFirstOrDefault<int>($"SELECT COUNT(*) FROM {GachaTableName} WHERE Uid = @Uid;", new { Uid = uid });
             InsertGachaLogItems(list);
