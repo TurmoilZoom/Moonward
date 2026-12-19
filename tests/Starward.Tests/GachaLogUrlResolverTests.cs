@@ -125,9 +125,81 @@ public class GachaLogUrlResolverTests
     [InlineData("at-start")]
     public async Task Running_NoNewLinkDoesNotQueryAccount(string url)
     {
-        var game = Running(["at-start"], [GachaCacheSnapshot.Fingerprint("previous")]);
+        var game = Running(["at-start", "old?timestamp=1699999999"], [GachaCacheSnapshot.Fingerprint("previous")]);
         Assert.Null(await GachaLogUrlResolver.ResolveAsync(game, A,
             _ => throw new InvalidOperationException(), () => [url], _ => throw new InvalidOperationException()));
+    }
+
+
+    /// <summary>原神打开记录页时可能沿用数天前的时间戳，只有本次新出现的指纹可以参与更新。</summary>
+    [Theory]
+    [InlineData("1699740800")]
+    [InlineData("1699740800000")]
+    public async Task Running_NewFingerprintWithPreLaunchTimestampIsUsable(string timestamp)
+    {
+        string old = $"old?timestamp={timestamp}";
+        string opened = $"opened?timestamp={timestamp}";
+        var game = Running([old], [GachaCacheSnapshot.Fingerprint("previous")]);
+        for (int i = 0; i < 2; i++)
+        {
+            var result = await GachaLogUrlResolver.ResolveAsync(game, A,
+                _ => throw new InvalidOperationException(), () => [old, "previous", opened],
+                url => Task.FromResult(url == opened ? B : throw new InvalidOperationException()));
+            Assert.Equal(B, result?.Uid);
+        }
+    }
+
+
+    /// <summary>切号后新链接携带早于启动时间的时间戳，不能因此继续更新旧账号。</summary>
+    [Fact]
+    public async Task Running_PreLaunchTimestampCannotKeepPreviousAccountSelected()
+    {
+        const string first = "first?timestamp=1700000030";
+        const string second = "second?timestamp=1699740800";
+        var snapshot = await Running().Snapshot;
+        Assert.Equal([first], snapshot.SelectCandidates([first]));
+        Assert.Equal([second], snapshot.SelectCandidates([first, second]));
+        Assert.Empty(snapshot.SelectCandidates([first]));
+    }
+
+
+    /// <summary>上次退出的旧链接即使在本次启动扫描后重新出现也不能使用。</summary>
+    [Fact]
+    public async Task Running_PreviousExitFingerprintIsNotNew()
+    {
+        const string previous = "previous?timestamp=1699740800";
+        var snapshot = await Running(previous: [GachaCacheSnapshot.Fingerprint(previous)]).Snapshot;
+        Assert.Empty(snapshot.SelectCandidates([previous]));
+    }
+
+
+    /// <summary>区分缓存为空、无新增、多条待尝试和成功选中，重复更新不重复计数。</summary>
+    [Fact]
+    public void Running_ScanReportsOnlyCountsAndSelection()
+    {
+        const string old = "old?timestamp=1699740800";
+        const string next = "next?timestamp=1699740800";
+        var reports = new List<(int Candidates, int Added, bool Selected)>();
+        var snapshot = new GachaCacheSnapshot(DateTimeOffset.FromUnixTimeSeconds(1700000000), [], [old],
+            (count, added, selected) => reports.Add((count, added, selected)));
+        snapshot.SelectCandidates([]);
+        snapshot.SelectCandidates([old, "unknown1", "unknown2"]);
+        snapshot.SelectCandidates([old, next]);
+        snapshot.SelectCandidates([next, old]);
+
+        Assert.Equal([(1, 0, false), (0, 0, false), (3, 2, true), (2, 1, true), (2, 0, true)], reports);
+    }
+
+
+    /// <summary>读不到进程启动时间时也不能让旧账号的时间戳压过新的指纹。</summary>
+    [Fact]
+    public void Running_UnknownStartUsesFingerprintChangesOnly()
+    {
+        const string first = "first?timestamp=1700000030";
+        const string second = "second?timestamp=1699740800";
+        var snapshot = new GachaCacheSnapshot(null, [], []);
+        Assert.Equal([first], snapshot.SelectCandidates([first]));
+        Assert.Equal([second], snapshot.SelectCandidates([first, second]));
     }
 
 
@@ -220,18 +292,156 @@ public class GachaLogUrlResolverTests
     }
 
 
-    /// <summary>新链接先后不明确时停止，重新打开记录页产生唯一变化后可以恢复。</summary>
+    /// <summary>同批新链接先后不明时按缓存顺序尝试，后续仅复用已成功的链接。</summary>
     [Theory]
     [InlineData("first", "second")]
     [InlineData("first?timestamp=bad", "second?timestamp=1700000001")]
     [InlineData("first?timestamp=1700000001", "second?timestamp=1700000001000")]
-    public async Task Running_AmbiguityRequiresAnotherChange(string first, string second)
+    [InlineData("first?timestamp=1699740800", "second?timestamp=1699740800")]
+    [InlineData("first?timestamp=1699740800", "second?timestamp=1699740801")]
+    [InlineData("first?timestamp=1699740800", "second?timestamp=1700000001")]
+    public async Task Running_UnorderedBatchTriesNextUntilSuccess(string first, string second)
+    {
+        var game = Running(["baseline"]);
+        var attempts = new List<string>();
+        var result = await GachaLogUrlResolver.ResolveAsync(game, A,
+            _ => throw new InvalidOperationException(), () => [first, "baseline", second],
+            url =>
+            {
+                attempts.Add(url);
+                return Task.FromResult(url == first ? throw new GachaApiException(-101, null) : B);
+            });
+        Assert.Equal([first, second], attempts);
+        Assert.Equal(B, result?.Uid);
+        var snapshot = await game.Snapshot;
+        Assert.Equal([second], snapshot.SelectCandidates([first, second]));
+        Assert.Equal(["opened"], snapshot.SelectCandidates([second, "opened", first]));
+    }
+
+
+    /// <summary>同批先后不明时直接使用首个成功结果，包含近期无记录。</summary>
+    [Theory]
+    [InlineData(0L)]
+    [InlineData(B)]
+    public async Task Running_FirstSuccessStopsFurtherRequests(long uid)
+    {
+        var game = Running();
+        var result = await GachaLogUrlResolver.ResolveAsync(game, A, _ => null, () => ["first", "second"],
+            url => Task.FromResult(url == "first" ? uid : throw new InvalidOperationException()));
+        Assert.Equal(uid, result?.Uid);
+        Assert.Equal("first", result?.Url);
+    }
+
+
+    /// <summary>只尝试并列最新的链接，分页拉取时才过期也可以换用同批的另一条。</summary>
+    [Fact]
+    public async Task Running_RefreshDuringDownloadTriesOnlyTiedNewest()
+    {
+        const string old = "old?timestamp=1700000001";
+        const string first = "first?timestamp=1700000002";
+        const string second = "second?timestamp=1700000002000";
+        var game = Running();
+        var downloads = new List<string>();
+        var result = await GachaLogUrlResolver.ResolveAsync(game, A, _ => null, () => [old, first, second],
+            url => Task.FromResult(url == old ? throw new InvalidOperationException() : B),
+            source =>
+            {
+                downloads.Add(source.Url);
+                return source.Url == first ? throw new GachaApiException(-100, null) : Task.CompletedTask;
+            });
+        Assert.Equal([first, second], downloads);
+        Assert.Equal(second, result?.Url);
+        var snapshot = await game.Snapshot;
+        Assert.Empty(snapshot.SelectCandidates([old, first]));
+    }
+
+
+    /// <summary>同批全部失败时保留错误，下次重试仍限于原批次，不恢复之前的成功链接。</summary>
+    [Fact]
+    public async Task Running_AllFailedRetriesSameBatchOnly()
     {
         var game = Running();
         var snapshot = await game.Snapshot;
-        Assert.Null(snapshot.SelectLatest([first, second]));
-        Assert.Null(snapshot.SelectLatest([second, first]));
-        Assert.Equal("opened", snapshot.SelectLatest([second, "opened", first]));
+        Assert.Equal(["before"], snapshot.SelectCandidates(["before"]));
+        var attempts = new List<string>();
+        await Assert.ThrowsAsync<HttpRequestException>(() => GachaLogUrlResolver.ResolveAsync(game, A, _ => null,
+            () => ["before", "broken", "expired"], url =>
+            {
+                attempts.Add(url);
+                if (url == "broken")
+                {
+                    throw new ArgumentException();
+                }
+                throw new HttpRequestException(null, null, System.Net.HttpStatusCode.Unauthorized);
+            }));
+        Assert.Equal(["broken", "expired"], attempts);
+        Assert.Equal(["broken", "expired"], snapshot.SelectCandidates(["expired", "before", "broken"]));
+    }
+
+
+    /// <summary>快捷键同步颂愿时同批另一个账号不能抢在普通祈愿的账号之前。</summary>
+    [Fact]
+    public async Task Running_OdeRequiresMatchingUidBeforeDownloading()
+    {
+        var game = Running() with { RequiredUid = B };
+        var result = await GachaLogUrlResolver.ResolveAsync(game, A, _ => null, () => ["other", "match"],
+            url => Task.FromResult(url == "other" ? A : B),
+            source => source.Uid == B ? Task.CompletedTask : throw new InvalidOperationException());
+        Assert.Equal("match", result?.Url);
+    }
+
+
+    /// <summary>取消和非链接错误不应重试，避免重复写入或在断网时反复请求。</summary>
+    [Theory]
+    [InlineData("cancel")]
+    [InlineData("network")]
+    [InlineData("write")]
+    [InlineData("api")]
+    public async Task Running_NonLinkFailuresStopBatch(string reason)
+    {
+        using var cancel = new CancellationTokenSource();
+        var attempted = new List<string>();
+        var task = GachaLogUrlResolver.ResolveAsync(Running(), A, _ => null, () => ["first", "second"],
+            url =>
+            {
+                attempted.Add(url);
+                return Task.FromResult(B);
+            },
+            _ =>
+            {
+                if (reason == "cancel")
+                {
+                    cancel.Cancel();
+                    throw new GachaApiException(-101, null);
+                }
+                throw reason switch
+                {
+                    "network" => new HttpRequestException(),
+                    "write" => new ArgumentException(),
+                    _ => new GachaApiException(123, null),
+                };
+            }, cancel.Token);
+        var exception = await Record.ExceptionAsync(() => task);
+        Assert.Equal(reason switch
+        {
+            "cancel" => typeof(OperationCanceledException),
+            "network" => typeof(HttpRequestException),
+            "write" => typeof(ArgumentException),
+            _ => typeof(GachaApiException),
+        }, exception?.GetType());
+        Assert.Equal(["first"], attempted);
+    }
+
+
+    /// <summary>先完成较早批次的网络请求不能覆盖之后新发现的链接。</summary>
+    [Fact]
+    public async Task Running_LateCompletionCannotOverwriteNewerBatch()
+    {
+        var snapshot = await Running().Snapshot;
+        Assert.Equal(["first", "second"], snapshot.SelectCandidates(["first", "second"]));
+        Assert.Equal(["new"], snapshot.SelectCandidates(["first", "second", "new"]));
+        snapshot.Confirm("second");
+        Assert.Equal(["new"], snapshot.SelectCandidates(["first", "second", "new"]));
     }
 
 
@@ -243,8 +453,8 @@ public class GachaLogUrlResolverTests
     {
         const string old = "old?timestamp=1700000010";
         var snapshot = new GachaCacheSnapshot(null, [], failed ? null : [old]);
-        Assert.Null(snapshot.SelectLatest([old]));
-        Assert.Equal("new", snapshot.SelectLatest([old, "new"]));
+        Assert.Empty(snapshot.SelectCandidates([old]));
+        Assert.Equal(["new"], snapshot.SelectCandidates([old, "new"]));
     }
 
 
@@ -280,12 +490,12 @@ public class GachaLogUrlResolverTests
         const string current = "current?timestamp=1700000030";
         const string old = "old?timestamp=1700000010";
         var snapshot = await Running().Snapshot;
-        Assert.Equal(current, snapshot.SelectLatest([current]));
-        Assert.Equal(current, snapshot.SelectLatest([old, current]));
-        Assert.Equal(current, snapshot.SelectLatest([current, old]));
-        Assert.Null(snapshot.SelectLatest([old]));
-        Assert.Null(snapshot.SelectLatest([current, old, "earlier?timestamp=1700000020"]));
-        Assert.Equal("new?timestamp=1700000040", snapshot.SelectLatest(["new?timestamp=1700000040", old]));
+        Assert.Equal([current], snapshot.SelectCandidates([current]));
+        Assert.Equal([current], snapshot.SelectCandidates([old, current]));
+        Assert.Equal([current], snapshot.SelectCandidates([current, old]));
+        Assert.Empty(snapshot.SelectCandidates([old]));
+        Assert.Empty(snapshot.SelectCandidates([current, old, "earlier?timestamp=1700000020"]));
+        Assert.Equal(["new?timestamp=1700000040"], snapshot.SelectCandidates(["new?timestamp=1700000040", old]));
     }
 
 
@@ -295,7 +505,7 @@ public class GachaLogUrlResolverTests
     {
         const string first = "first?timestamp=1700000030";
         var snapshot = await Running([first]).Snapshot;
-        Assert.Equal("next", snapshot.SelectLatest([first, "next"]));
+        Assert.Equal(["next"], snapshot.SelectCandidates([first, "next"]));
     }
 
 
@@ -305,10 +515,10 @@ public class GachaLogUrlResolverTests
     {
         var normal = await Running(["existing"]).Snapshot;
         var beyond = await Running().Snapshot;
-        Assert.Null(normal.SelectLatest(["existing"]));
-        Assert.Equal("existing", beyond.SelectLatest(["existing"]));
-        Assert.Equal("new", normal.SelectLatest(["new", "existing"]));
-        Assert.Equal("existing", beyond.SelectLatest(["existing"]));
+        Assert.Empty(normal.SelectCandidates(["existing"]));
+        Assert.Equal(["existing"], beyond.SelectCandidates(["existing"]));
+        Assert.Equal(["new"], normal.SelectCandidates(["new", "existing"]));
+        Assert.Equal(["existing"], beyond.SelectCandidates(["existing"]));
     }
 
 
@@ -320,7 +530,7 @@ public class GachaLogUrlResolverTests
         var pending = new TaskCompletionSource<GachaCacheSnapshot>(TaskCreationOptions.RunContinuationsAsynchronously);
         var task = GachaLogUrlResolver.ResolveAsync(new RunningGachaGame(pending.Task), A,
             _ => throw new InvalidOperationException(), () => throw new InvalidOperationException(),
-            _ => throw new InvalidOperationException(), cancel.Token);
+            _ => throw new InvalidOperationException(), cancellationToken: cancel.Token);
         cancel.Cancel();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => task);
     }
@@ -357,6 +567,6 @@ public class GachaLogUrlResolverTests
             {
                 cancel.Cancel();
                 return Task.FromResult(A);
-            }, cancel.Token));
+            }, cancellationToken: cancel.Token));
     }
 }

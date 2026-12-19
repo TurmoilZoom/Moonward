@@ -109,20 +109,15 @@ internal sealed class GachaLogHotkeyService
 
         try
         {
-            var source = await service.ResolveUpdateSourceAsync(gameBiz, running, null);
-            if (source is not null)
+            var progress = new ProgressCapture(UpdateMessage);
+            var result = await service.UpdateFromCacheAsync(gameBiz, running, null, false, lang, progress);
+            progress.Stop();
+            if (result is long uid)
             {
-                var progress = new ProgressCapture(UpdateMessage);
-                long uid = await service.GetGachaLogAsync(source, false, lang, progress);
-                progress.Stop();
-                if (uid > 0)
+                // 同一次快捷键更新的普通祈愿和颂愿必须属于同一账号。
+                if (uid > 0 && beyond is { } ode)
                 {
-                    service.SaveGachaLogUrl(uid, source.Url);
-                    // 同一次快捷键更新的普通祈愿和颂愿必须属于同一账号。
-                    if (beyond is { } ode)
-                    {
-                        beyond = ode with { RequiredUid = uid };
-                    }
+                    beyond = ode with { RequiredUid = uid };
                 }
                 lines.Add(progress.Last ?? "");
                 // 抽卡页按游戏（不分区服）收消息，见 GachaLogPage.OnGachaLogImported
@@ -141,13 +136,11 @@ internal sealed class GachaLogHotkeyService
             try
             {
                 var beyondService = AppConfig.GetService<GenshinBeyondGachaService>();
-                var source = await beyondService.ResolveUpdateSourceAsync(gameBiz, beyond, null);
-                if (source is not null)
+                var progress = new ProgressCapture(UpdateMessage);
+                var result = await beyondService.UpdateFromCacheAsync(gameBiz, beyond, null, false, lang, progress);
+                progress.Stop();
+                if (result is long uid)
                 {
-                    var progress = new ProgressCapture(UpdateMessage);
-                    long uid = await beyondService.GetGachaLogAsync(source, false, lang, progress);
-                    progress.Stop();
-                    beyondService.SaveGachaLogUrl(uid, source.Url);
                     lines.Add($"{Lang.GenshinBeyondGachaPage_MiliastraWonderlandOde} · {progress.Last}");
                     updated.Add((new GameBiz("hk4eugc"), uid));
                     _logger.LogInformation("Beyond gacha log of {GameBiz} updated by hotkey, uid {Uid}: {Result}", gameBiz, uid, progress.Last);
@@ -182,7 +175,7 @@ internal sealed class GachaLogHotkeyService
         }
         else
         {
-            _logger.LogInformation("No gacha log URL found in the web cache of {GameBiz}.", gameBiz);
+            _logger.LogInformation("No eligible gacha log URL for the current game session of {GameBiz}.", gameBiz);
             ShowState(GachaLogHotkeyInfoState.Error, Lang.GachaLogHotkey_UpdateFailed, Lang.GachaLogPage_OpenCurrentAccountHistory);
         }
     }

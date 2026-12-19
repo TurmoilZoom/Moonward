@@ -54,18 +54,27 @@ internal class GenshinBeyondGachaService
 
 
 
-    /// <summary>根据游戏状态及点击时选中的 UID 选择链接，校验过程不写入数据库。</summary>
+    /// <summary>自动选择来源并更新抽卡记录，仅保存实际成功的链接。</summary>
     /// <param name="gameBiz">当前区服。</param>
     /// <param name="game">当前游戏的识别线索，未运行时为 null。</param>
     /// <param name="selectedUid">抽卡页选中的 UID。</param>
+    /// <param name="all">是否拉取全部记录。</param>
+    /// <param name="lang">物品名称语言。</param>
+    /// <param name="progress">更新进度。</param>
     /// <param name="cancellationToken">取消令牌。</param>
-    /// <returns>链接及已核对的 UID，未找到时为 null。</returns>
-    public Task<GachaLogSource?> ResolveUpdateSourceAsync(GameBiz gameBiz, RunningGachaGame? game,
-        long? selectedUid, CancellationToken cancellationToken = default)
+    /// <returns>实际更新的 UID，无记录时为 0，找不到来源时为 null。</returns>
+    public async Task<long?> UpdateFromCacheAsync(GameBiz gameBiz, RunningGachaGame? game, long? selectedUid,
+        bool all, string? lang, IProgress<string>? progress, CancellationToken cancellationToken = default)
     {
-        return GachaLogUrlResolver.ResolveAsync(game, selectedUid, GetGachaLogUrlByUid,
+        var source = await GachaLogUrlResolver.ResolveAsync(game, selectedUid, GetGachaLogUrlByUid,
             () => GachaCacheTracker.Read(gameBiz, game, beyond: true),
-            _client.GetUidByGachaUrlAsync, cancellationToken);
+            _client.GetUidByGachaUrlAsync, candidate => GetGachaLogAsync(candidate, all, lang, progress, cancellationToken),
+            cancellationToken);
+        if (source is { Uid: > 0 })
+        {
+            SaveGachaLogUrl(source.Uid, source.Url);
+        }
+        return source?.Uid;
     }
 
 

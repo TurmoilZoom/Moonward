@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
+using System.Runtime.ExceptionServices;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -29,37 +30,64 @@ internal static class GachaLogUrlResolver
     /// <param name="getSaved">按 UID 读取本地链接。</param>
     /// <param name="getCandidates">按新到旧的顺序读取游戏缓存，只有需要时才调用。</param>
     /// <param name="getUid">校验链接并返回 UID，不写入本地数据。</param>
+    /// <param name="update">执行实际更新。未提供时仅校验来源。</param>
     /// <param name="cancellationToken">取消后停止校验后续链接。</param>
     /// <returns>符合更新条件的来源，找不到时返回 null。</returns>
     /// <exception cref="GachaApiException">非过期的接口错误，或运行时最新链接已过期。</exception>
     /// <exception cref="HttpRequestException">网络请求失败或运行时最新链接返回 401。</exception>
     public static async Task<GachaLogSource?> ResolveAsync(RunningGachaGame? game, long? selectedUid,
         Func<long, string?> getSaved, Func<IReadOnlyList<string>> getCandidates,
-        Func<string, Task<long>> getUid, CancellationToken cancellationToken = default)
+        Func<string, Task<long>> getUid, Func<GachaLogSource, Task>? update = null, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
         if (game is { } running)
         {
             var snapshot = await running.Snapshot.WaitAsync(cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
-            string? latest = await Task.Run(() => snapshot.SelectLatest(getCandidates()), cancellationToken);
-            cancellationToken.ThrowIfCancellationRequested();
-            if (latest is null)
+            var urls = await Task.Run(() => snapshot.SelectCandidates(getCandidates()), cancellationToken);
+            Exception? lastError = null;
+            foreach (string url in urls)
             {
-                return null;
-            }
-            // 旧链接可能属于上一个账号。最新链接失效、无记录或与同次祈愿冲突时都不能再向前查找。
-            try
-            {
-                long uid = await getUid(latest);
                 cancellationToken.ThrowIfCancellationRequested();
-                return uid == 0 || running.RequiredUid is null || uid == running.RequiredUid
-                    ? new GachaLogSource(latest, uid) : null;
+                try
+                {
+                    long uid;
+                    try
+                    {
+                        uid = await getUid(url);
+                    }
+                    catch (ArgumentException)
+                    {
+                        // 只有解析链接失败时可跳过，不能吞掉后续数据处理中的参数错误。
+                        continue;
+                    }
+                    cancellationToken.ThrowIfCancellationRequested();
+                    if (uid > 0 && running.RequiredUid is long required && uid != required)
+                    {
+                        continue;
+                    }
+
+                    // 无记录也是有效结果，不再尝试其他账号。
+                    var source = new GachaLogSource(url, uid);
+                    if (update is not null)
+                    {
+                        await update(source);
+                    }
+                    snapshot.Confirm(url);
+                    return source;
+                }
+                catch (Exception ex) when (IsLinkExpired(ex))
+                {
+                    // 校验通过后，分页拉取时链接仍可能失效。仅尝试同一批可能最新的链接。
+                    lastError = ex;
+                }
             }
-            catch (ArgumentException)
+            cancellationToken.ThrowIfCancellationRequested();
+            if (lastError is not null)
             {
-                return null;
+                ExceptionDispatchInfo.Throw(lastError);
             }
+            return null;
         }
 
         if (selectedUid is not > 0)
@@ -70,24 +98,36 @@ internal static class GachaLogUrlResolver
         foreach (string url in Candidates(saved, getCandidates))
         {
             cancellationToken.ThrowIfCancellationRequested();
+            long uid;
             try
             {
-                long uid = await getUid(url);
-                cancellationToken.ThrowIfCancellationRequested();
-                if (uid == selectedUid || (uid == 0 && url == saved))
-                {
-                    return new GachaLogSource(url, uid);
-                }
+                uid = await getUid(url);
             }
-            catch (Exception ex) when (ex is GachaApiException { RequiresUrlRefresh: true }
-                or HttpRequestException { StatusCode: HttpStatusCode.Unauthorized } or ArgumentException)
+            catch (Exception ex) when (IsLinkExpired(ex) || ex is ArgumentException)
             {
-                // 游戏关闭时有明确目标 UID，可以继续检查其他链接。
+                continue;
+            }
+            cancellationToken.ThrowIfCancellationRequested();
+            if (uid == selectedUid || (uid == 0 && url == saved))
+            {
+                var source = new GachaLogSource(url, uid);
+                if (update is not null)
+                {
+                    await update(source);
+                }
+                return source;
             }
         }
         cancellationToken.ThrowIfCancellationRequested();
         return null;
     }
+
+
+    /// <summary>仅链接失效允许换用其他候选，网络故障、取消及写入错误直接交给调用方。</summary>
+    /// <param name="error">校验或拉取期间发生的异常。</param>
+    /// <returns>是否需要重新选择链接。</returns>
+    private static bool IsLinkExpired(Exception error) => error is GachaApiException { RequiresUrlRefresh: true }
+        or HttpRequestException { StatusCode: HttpStatusCode.Unauthorized };
 
 
     /// <summary>仅在已保存的链接不可用时扫描缓存。</summary>

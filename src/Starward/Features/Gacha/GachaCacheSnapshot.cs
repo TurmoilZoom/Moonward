@@ -15,7 +15,8 @@ internal sealed class GachaCacheSnapshot
     private readonly Lock _lock = new();
     private readonly HashSet<string> _seen;
     private readonly long? _start;
-    private string? _latest;
+    private readonly Action<int, int, bool>? _reportScan;
+    private string[] _latest = [];
     private long? _latestTime;
     private bool _needsBaseline = true;
 
@@ -24,60 +25,82 @@ internal sealed class GachaCacheSnapshot
     /// <param name="startedAt">进程的实际启动时间，无法读取时只依据快照之后的变化。</param>
     /// <param name="previous">上一次退出时保存的指纹。</param>
     /// <param name="initial">首次扫描得到的链接，读取失败时传 null。</param>
-    public GachaCacheSnapshot(DateTimeOffset? startedAt, IEnumerable<string> previous, IReadOnlyList<string>? initial)
+    /// <param name="reportScan">可选的诊断回调，仅报告候选数、参与筛选的新指纹数和是否有可尝试的链接。</param>
+    public GachaCacheSnapshot(DateTimeOffset? startedAt, IEnumerable<string> previous, IReadOnlyList<string>? initial,
+        Action<int, int, bool>? reportScan = null)
     {
         _start = startedAt?.ToUnixTimeSeconds() * 1000;
         _seen = new(previous, StringComparer.Ordinal);
+        _reportScan = reportScan;
         if (initial is not null)
         {
-            SelectLatest(initial);
+            SelectCandidates(initial);
         }
     }
 
 
-    /// <summary>选取本次启动后最新的链接。无法比较先后时等待下一次变化，不退回旧账号。</summary>
+    /// <summary>选择本批可能最新的链接。时间无法区分时保留首次发现的缓存顺序。</summary>
     /// <param name="urls">当前缓存中的链接。</param>
-    /// <returns>本次可校验的链接，无法确认时为 null。</returns>
-    public string? SelectLatest(IReadOnlyList<string> urls)
+    /// <returns>本次可尝试的链接，不包含已确认更早的候选。</returns>
+    public IReadOnlyList<string> SelectCandidates(IReadOnlyList<string> urls)
     {
+        string[] selected;
+        int addedCount;
         lock (_lock)
         {
             var current = urls.Select(url => (Url: url, Id: Fingerprint(url), Time: ReadTimestamp(url))).ToArray();
             var added = new List<(string Id, long? Time)>();
             foreach (var item in current)
             {
-                // 首次发现游戏时已有的无时间链接不能证明属于本次启动。
-                if (!_seen.Add(item.Id) || item.Time < _start || (_needsBaseline && (_start is null || item.Time is null)))
+                if (!_seen.Add(item.Id))
                 {
                     continue;
                 }
-                added.Add((item.Id, item.Time));
+                // 原神新写入的链接可能沿用几天前的时间戳。它不能用于排序，也不能否定快照之后的新增指纹。
+                long? time = item.Time >= _start ? item.Time : null;
+                if (_needsBaseline && time is null)
+                {
+                    continue;
+                }
+                added.Add((item.Id, time));
             }
             _needsBaseline = false;
+            addedCount = added.Count;
             if (added.Count > 0)
             {
-                // 多条新链接必须能排出唯一的最新一条。缓存轮换重新露出旧链接时保留已有的时间上限。
+                // 同批中只保留时间并列最新和无法判断时间的候选，不因缓存重排退回更早的账号。
                 long? newest = added.Max(x => x.Time);
-                bool ambiguous = added.Count > 1 && (added.Any(x => x.Time is null) || added.Count(x => x.Time == newest) > 1);
-                if (ambiguous)
-                {
-                    _latest = null;
-                }
-                else if (!(newest < _latestTime))
-                {
-                    _latest = added.First(x => x.Time == newest).Id;
-                }
-                if (newest.HasValue && (_latestTime is null || newest > _latestTime))
+                if (newest > _latestTime || _latestTime is null)
                 {
                     _latestTime = newest;
                 }
+                var ids = added.Where(x => x.Time is null || x.Time == _latestTime).Select(x => x.Id).ToArray();
+                if (ids.Length > 0)
+                {
+                    _latest = ids;
+                }
             }
-            string? selected = current.FirstOrDefault(x => x.Id == _latest).Url;
-            if (selected is null)
+
+            // 不保留已从缓存消失的指纹，避免链接再次出现时被误用。
+            _latest = _latest.Where(id => current.Any(x => x.Id == id)).ToArray();
+            selected = _latest.Select(id => current.First(x => x.Id == id).Url).ToArray();
+        }
+        _reportScan?.Invoke(urls.Count, addedCount, selected.Length > 0);
+        return selected;
+    }
+
+
+    /// <summary>更新成功后仅复用成功链接。较早的请求完成时不得覆盖新一批候选。</summary>
+    /// <param name="url">实际完成更新的链接。</param>
+    public void Confirm(string url)
+    {
+        string id = Fingerprint(url);
+        lock (_lock)
+        {
+            if (Array.IndexOf(_latest, id) >= 0)
             {
-                _latest = null;
+                _latest = [id];
             }
-            return selected;
         }
     }
 

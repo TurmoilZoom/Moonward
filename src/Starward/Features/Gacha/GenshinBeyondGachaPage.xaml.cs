@@ -936,7 +936,8 @@ public sealed partial class GenshinBeyondGachaPage : PageBase
             };
             progressInfoBar = infoBar;
             InAppToast.MainWindow?.Show(infoBar);
-            GachaLogSource source;
+            var progress = new Progress<string>(str => infoBar.Message = str);
+            long newUid;
             if (url is null)
             {
                 infoBar.Message = Lang.GachaLogPage_ValidatingGachaUrl;
@@ -947,27 +948,24 @@ public sealed partial class GenshinBeyondGachaPage : PageBase
                     InAppToast.MainWindow?.Warning(null, Lang.GachaLogPage_StartGameForFirstUpdate);
                     return;
                 }
-                var resolved = await service.ResolveUpdateSourceAsync(gameBiz, game, selectedUid, cancelSource.Token);
-                if (resolved is null)
+                var result = await service.UpdateFromCacheAsync(gameBiz, game, selectedUid, all,
+                    System.Globalization.CultureInfo.CurrentUICulture.Name, progress, cancelSource.Token);
+                if (result is null)
                 {
                     InAppToast.MainWindow?.Warning(null, game.HasValue
                         ? Lang.GachaLogPage_OpenCurrentAccountHistory
                         : string.Format(Lang.GachaLogPage_CannotFindSavedURLOfUid, selectedUid));
                     return;
                 }
-                source = resolved;
+                newUid = result.Value;
             }
             else
             {
                 // 显式输入的链接可以属于新账号，不受当前选择限制。
-                source = new GachaLogSource(url, await service.GetUidFromGachaLogUrl(url));
+                var source = new GachaLogSource(url, await service.GetUidFromGachaLogUrl(url));
+                newUid = await service.GetGachaLogAsync(source, all, System.Globalization.CultureInfo.CurrentUICulture.Name, progress, cancelSource.Token);
             }
-            var progress = new Progress<string>((str) => infoBar.Message = str);
-            var newUid = await service.GetGachaLogAsync(source, all, System.Globalization.CultureInfo.CurrentUICulture.Name, progress, cancelSource.Token);
-            if (url is null && newUid > 0)
-            {
-                service.SaveGachaLogUrl(newUid, source.Url);
-            }
+            // 近 6 个月无记录时服务返回 0，不要写成「Uid 0」
             infoBar.Title = newUid > 0 ? $"Uid {newUid}" : null;
             infoBar.Severity = InfoBarSeverity.Success;
             infoBar.ActionButton = null;

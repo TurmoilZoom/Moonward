@@ -179,6 +179,14 @@ internal sealed class GachaCacheTracker
     /// <returns>当前进程的初始快照。</returns>
     private GachaCacheSnapshot Capture(bool beyond)
     {
+        // 保留诊断所需的数量，避免将链接、指纹或账号写入日志。
+        void ReportScan(int candidates, int added, bool selected)
+        {
+            AppConfig.GetLogger<GachaCacheTracker>().LogInformation(
+                "Gacha cache scan for {Biz} (beyond: {Beyond}): candidates={Candidates}, new={Added}, selected={Selected}",
+                _biz, beyond, candidates, added, selected);
+        }
+
         string[] previous = [];
         try
         {
@@ -187,12 +195,12 @@ internal sealed class GachaCacheTracker
             {
                 previous = File.ReadAllLines(file);
             }
-            return new GachaCacheSnapshot(_startedAt, previous, ReadCache(_biz, _path, beyond));
+            return new GachaCacheSnapshot(_startedAt, previous, ReadCache(_biz, _path, beyond), ReportScan);
         }
         catch (Exception ex)
         {
             AppConfig.GetLogger<GachaCacheTracker>().LogWarning("Cannot initialize gacha snapshot for {Biz}: {Error}", _biz, ex.GetType().Name);
-            return new GachaCacheSnapshot(_startedAt, previous, null);
+            return new GachaCacheSnapshot(_startedAt, previous, null, ReportScan);
         }
     }
 
