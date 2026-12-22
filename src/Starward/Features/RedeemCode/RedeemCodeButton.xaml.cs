@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml.Media;
 using Starward.Core;
 using Starward.Core.HoYoPlay;
 using Starward.Core.MiyoLive;
+using Starward.Features.GameLauncher;
 using Starward.Features.Setting;
 using Starward.Helpers;
 using Starward.Language;
@@ -38,6 +39,7 @@ public sealed partial class RedeemCodeButton : UserControl
     public RedeemCodeButton()
     {
         this.InitializeComponent();
+        RightToolbarItemCatalog.InitializePlayer(Lottie_RedeemCode, RightToolbarItem.RedeemCode, Button_RedeemCode);
         this.Visibility = Visibility.Collapsed;
     }
 
@@ -194,8 +196,6 @@ public sealed partial class RedeemCodeButton : UserControl
         {
             WeakReferenceMessenger.Default.Register<LanguageChangedMessage>(this, OnLanguageChanged);
         }
-        // 静止显示首帧，避免 AutoPlay 常驻动画
-        Lottie_RedeemCode.SetProgress(0);
         InitializeForCurrentGame();
     }
 
@@ -203,7 +203,6 @@ public sealed partial class RedeemCodeButton : UserControl
     private void Button_RedeemCode_Unloaded(object sender, RoutedEventArgs e)
     {
         WeakReferenceMessenger.Default.Unregister<LanguageChangedMessage>(this);
-        Lottie_RedeemCode.Stop();
         StopRefreshTimer();
         CancelLoad();
         Codes.Clear();
@@ -211,25 +210,6 @@ public sealed partial class RedeemCodeButton : UserControl
         ShowEmptyMessage = false;
         _notStarted = false;
         _loadFailed = false;
-    }
-
-
-    /// <summary>
-    /// 悬浮时播放一次 Lottie 后停在末帧；离开后回到首帧。
-    /// </summary>
-    private void Button_RedeemCode_PointerEntered(object sender, PointerRoutedEventArgs e)
-    {
-        _ = Lottie_RedeemCode.PlayAsync(fromProgress: 0, toProgress: 1, looped: false);
-    }
-
-
-    /// <summary>
-    /// 指针离开后停止动画并回到首帧。
-    /// </summary>
-    private void Button_RedeemCode_PointerExited(object sender, PointerRoutedEventArgs e)
-    {
-        Lottie_RedeemCode.Stop();
-        Lottie_RedeemCode.SetProgress(0);
     }
 
 

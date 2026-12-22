@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Starward.Core;
 using Starward.Core.HoYoPlay;
+using Starward.Features.GameLauncher;
 using Starward.Features.Setting;
 using Starward.Helpers;
 using System;
@@ -29,6 +30,7 @@ public sealed partial class MapToolButton : UserControl
     public MapToolButton()
     {
         this.InitializeComponent();
+        RightToolbarItemCatalog.InitializePlayer(Lottie_MapTool, RightToolbarItem.MapTool, Button_MapTool);
         this.Visibility = Visibility.Collapsed;
     }
 
@@ -72,7 +74,6 @@ public sealed partial class MapToolButton : UserControl
         {
             WeakReferenceMessenger.Default.Register<LanguageChangedMessage>(this, OnLanguageChanged);
         }
-        Lottie_MapTool.SetProgress(0);
         InitializeForCurrentGame();
     }
 
@@ -80,27 +81,7 @@ public sealed partial class MapToolButton : UserControl
     private void Button_MapTool_Unloaded(object sender, RoutedEventArgs e)
     {
         WeakReferenceMessenger.Default.Unregister<LanguageChangedMessage>(this);
-        Lottie_MapTool.Stop();
         Options.Clear();
-    }
-
-
-    /// <summary>
-    /// 悬浮时播放一次 Lottie 后停在末帧；离开后回到首帧。
-    /// </summary>
-    private void Button_MapTool_PointerEntered(object sender, PointerRoutedEventArgs e)
-    {
-        _ = Lottie_MapTool.PlayAsync(fromProgress: 0, toProgress: 1, looped: false);
-    }
-
-
-    /// <summary>
-    /// 指针离开后停止动画并回到首帧。
-    /// </summary>
-    private void Button_MapTool_PointerExited(object sender, PointerRoutedEventArgs e)
-    {
-        Lottie_MapTool.Stop();
-        Lottie_MapTool.SetProgress(0);
     }
 
 

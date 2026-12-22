@@ -19,9 +19,7 @@
           BorderBrush="Transparent"
           BorderThickness="1"
           ColumnSpacing="12"
-          CornerRadius="6"
-          PointerEntered="Grid_Root_PointerEntered"
-          PointerExited="Grid_Root_PointerExited">
+          CornerRadius="6">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="Auto" />

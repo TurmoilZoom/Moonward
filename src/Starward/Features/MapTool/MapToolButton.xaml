@@ -3,7 +3,6 @@
 <UserControl x:Class="Starward.Features.MapTool.MapToolButton"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:animatedvisuals="using:Starward.AnimatedVisuals"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:lang="using:Starward.Language"
              xmlns:local="using:Starward.Features.MapTool"
@@ -19,22 +18,15 @@
             BorderThickness="0"
             CornerRadius="8"
             Loaded="Button_MapTool_Loaded"
-            PointerEntered="Button_MapTool_PointerEntered"
-            PointerExited="Button_MapTool_PointerExited"
             sc:InstantTooltip.Placement="Left"
             sc:InstantTooltip.Text="{x:Bind lang:Lang.MapToolButton_Title}"
             Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
             Unloaded="Button_MapTool_Unloaded">
 
-        <!--  Lottie 地球：与相邻工具栏图标一致，32px + Margin 4，默认静止、悬浮播放  -->
         <AnimatedVisualPlayer x:Name="Lottie_MapTool"
                               Width="32"
                               Height="32"
-                              Margin="4"
-                              AutoPlay="False"
-                              Stretch="Uniform">
-            <animatedvisuals:Doodle_color_27_globe_hover_rotate />
-        </AnimatedVisualPlayer>
+                              Margin="4" />
 
         <Button.Flyout>
             <Flyout Placement="LeftEdgeAlignedTop"

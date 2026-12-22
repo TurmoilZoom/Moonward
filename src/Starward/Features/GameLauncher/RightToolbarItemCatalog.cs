@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Starward.AnimatedVisuals;
+using Starward.Controls;
 using Starward.Core;
 using System;
 using System.Collections.Generic;
@@ -10,7 +11,7 @@ using System.Linq;
 namespace Starward.Features.GameLauncher;
 
 /// <summary>
-/// 首页右侧功能栏各功能项的元信息：哪些区服支持、显示名称与图标。供自定义功能栏对话框使用。
+/// 首页右侧功能栏各功能项的元信息：哪些区服支持、显示名称与图标。供首页和自定义功能栏对话框共用。
 /// </summary>
 internal static class RightToolbarItemCatalog
 {
@@ -99,23 +100,15 @@ internal static class RightToolbarItemCatalog
 
 
     /// <summary>
-    /// 创建与首页按钮相同的图标，放进 32×32 的格子；各图标之间的大小比例与首页 40 的按钮里一致。
+    /// 为自定义功能栏创建缩小的预览，保持与首页相同的图标和悬停行为。
     /// </summary>
     /// <param name="item">功能项。</param>
-    /// <param name="game">游戏（<see cref="GameBiz.Game"/>），少数功能按游戏换图标（星布谷地的签到）。</param>
-    /// <param name="player">Lottie 图标的播放器（悬停时播放用）；图片图标为 null。</param>
-    /// <returns>图标元素。</returns>
-    public static FrameworkElement CreateIcon(RightToolbarItem item, string game, out AnimatedVisualPlayer? player)
+    /// <param name="game">所属游戏，星布谷地签到使用专属图片。</param>
+    /// <param name="hoverTarget">接收指针事件的整行。</param>
+    /// <returns>放入 32×32 预览格的图标。</returns>
+    public static FrameworkElement CreateIcon(RightToolbarItem item, string game, UIElement hoverTarget)
     {
-        player = null;
-        string? imageUri = (item, game) switch
-        {
-            (RightToolbarItem.CloudGame, _) => "ms-appx:///Assets/Image/icon_cloudgame.png",
-            // 与首页 SignInButton 一致：星布谷地用米游社星布谷地页「签到」入口的图标
-            (RightToolbarItem.SignIn, GameBiz.hyg) => "ms-appx:///static/hyg_signin.png",
-            _ => null,
-        };
-        if (imageUri is not null)
+        if (item == RightToolbarItem.SignIn && game == GameBiz.hyg)
         {
             return new Image
             {
@@ -125,28 +118,53 @@ internal static class RightToolbarItemCatalog
                 {
                     DecodePixelHeight = 22,
                     DecodePixelType = DecodePixelType.Logical,
-                    UriSource = new Uri(imageUri),
+                    UriSource = new Uri("ms-appx:///static/hyg_signin.png"),
                 },
             };
         }
-        IAnimatedVisualSource source = item switch
+        var player = new AnimatedVisualPlayer { Width = 26, Height = 26 };
+        InitializePlayer(player, item, hoverTarget);
+        return player;
+    }
+
+
+    /// <summary>
+    /// 初始化工具栏图标。按钮和预览行各在构造时调用一次，重排或重新加载时不重复挂接事件。
+    /// </summary>
+    /// <param name="player">与宿主同生命周期的播放器。</param>
+    /// <param name="item">功能项。</param>
+    /// <param name="hoverTarget">整个按钮或预览行，图标本身不参与命中测试。</param>
+    /// <exception cref="ArgumentOutOfRangeException">未定义图标的功能项。</exception>
+    public static void InitializePlayer(AnimatedVisualPlayer player, RightToolbarItem item, UIElement hoverTarget)
+    {
+        player.AutoPlay = false;
+        player.IsHitTestVisible = false;
+        player.Stretch = Microsoft.UI.Xaml.Media.Stretch.Uniform;
+        player.Source = item switch
         {
-            RightToolbarItem.DailyNote => new Doodle_color_1821_moon_stars_hover_pinch(),
-            RightToolbarItem.TimeNode => new Wired_lineal_2947_calendar_24_dec_hover_flutter(),
-            RightToolbarItem.MapTool => new Doodle_color_27_globe_hover_rotate(),
-            RightToolbarItem.RedeemCode => new Wired_lineal_412_gift_morph_open(),
-            RightToolbarItem.SignIn => new Wired_lineal_37_check_hover_wobble(),
+            RightToolbarItem.CloudGame => new ToolbarCloudGame(),
+            RightToolbarItem.DailyNote => new ToolbarDailyNote(),
+            RightToolbarItem.TimeNode => new ToolbarTimeNode(),
+            RightToolbarItem.MapTool => new ToolbarMapTool(),
+            RightToolbarItem.RedeemCode => new ToolbarRedeemCode(),
+            RightToolbarItem.SignIn => new ToolbarSignIn(),
             _ => throw new ArgumentOutOfRangeException(nameof(item)),
         };
-        player = new AnimatedVisualPlayer
+        player.Loaded += static (sender, _) => ((AnimatedVisualPlayer)sender).SetProgress(0);
+        player.Unloaded += static (sender, _) => ((AnimatedVisualPlayer)sender).Stop();
+        hoverTarget.PointerEntered += (_, _) =>
         {
-            Width = 26,
-            Height = 26,
-            AutoPlay = false,
-            Stretch = Microsoft.UI.Xaml.Media.Stretch.Uniform,
-            Source = source,
+            // 星布谷地签到隐藏了播放器，此时只显示专属图片。
+            if (player.Visibility == Visibility.Visible && !player.IsPlaying && EntranceAnimation.AnimationsEnabled())
+            {
+                _ = player.PlayAsync(fromProgress: 0, toProgress: 1, looped: false);
+            }
         };
-        return player;
+        hoverTarget.PointerExited += (_, _) =>
+        {
+            player.Stop();
+            player.SetProgress(0);
+        };
     }
 
 

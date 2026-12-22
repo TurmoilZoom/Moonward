@@ -2,7 +2,6 @@
 <UserControl x:Class="Starward.Features.GameRecord.DailyNote.DailyNoteButton"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:animatedvisuals="using:Starward.AnimatedVisuals"
              xmlns:cc="using:CommunityToolkit.WinUI.Controls"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:lang="using:Starward.Language"
@@ -21,22 +20,15 @@
             BorderThickness="0"
             CornerRadius="8"
             Loaded="Button_DailyNote_Loaded"
-            PointerEntered="Button_DailyNote_PointerEntered"
-            PointerExited="Button_DailyNote_PointerExited"
             sc:InstantTooltip.Placement="Left"
             sc:InstantTooltip.Text="{x:Bind lang:Lang.DailyNoteButton_Title}"
             Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
             Unloaded="Button_DailyNote_Unloaded">
 
-        <!--  Lottie 月亮星星：统一图标，默认静止、悬浮播放  -->
         <AnimatedVisualPlayer x:Name="Lottie_DailyNote"
                               Width="32"
                               Height="32"
-                              Margin="4"
-                              AutoPlay="False"
-                              Stretch="Uniform">
-            <animatedvisuals:Doodle_color_1821_moon_stars_hover_pinch />
-        </AnimatedVisualPlayer>
+                              Margin="4" />
 
 
         <Button.Flyout>

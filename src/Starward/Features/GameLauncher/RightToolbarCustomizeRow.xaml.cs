@@ -1,6 +1,5 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using System;
 
@@ -11,8 +10,6 @@ namespace Starward.Features.GameLauncher;
 /// </summary>
 public sealed partial class RightToolbarCustomizeRow : UserControl
 {
-
-    private readonly AnimatedVisualPlayer? _player;
 
     /// <summary>构造时给开关赋初值也会触发 Toggled，构造完成前不往外报。</summary>
     private readonly bool _initialized;
@@ -36,11 +33,9 @@ public sealed partial class RightToolbarCustomizeRow : UserControl
             TextBlock_Subtitle.Text = subtitle;
             TextBlock_Subtitle.Visibility = Visibility.Visible;
         }
-        Border_Icon.Child = RightToolbarItemCatalog.CreateIcon(item, game, out _player);
+        Border_Icon.Child = RightToolbarItemCatalog.CreateIcon(item, game, Grid_Root);
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(ToggleSwitch_Shown, title);
         ToggleSwitch_Shown.IsOn = isShown;
-        Loaded += RightToolbarCustomizeRow_Loaded;
-        Unloaded += RightToolbarCustomizeRow_Unloaded;
         _initialized = true;
     }
 
@@ -126,41 +121,6 @@ public sealed partial class RightToolbarCustomizeRow : UserControl
         {
             IsShownChanged?.Invoke(this, EventArgs.Empty);
         }
-    }
-
-
-    /// <summary>
-    /// 悬停时播放一次 Lottie，与首页按钮一致。
-    /// </summary>
-    private void Grid_Root_PointerEntered(object sender, PointerRoutedEventArgs e)
-    {
-        _ = _player?.PlayAsync(fromProgress: 0, toProgress: 1, looped: false);
-    }
-
-
-    /// <summary>
-    /// 离开后回到首帧。
-    /// </summary>
-    private void Grid_Root_PointerExited(object sender, PointerRoutedEventArgs e)
-    {
-        if (_player is not null)
-        {
-            _player.Stop();
-            _player.SetProgress(0);
-        }
-    }
-
-
-    private void RightToolbarCustomizeRow_Loaded(object sender, RoutedEventArgs e)
-    {
-        // 静止显示首帧，同首页按钮
-        _player?.SetProgress(0);
-    }
-
-
-    private void RightToolbarCustomizeRow_Unloaded(object sender, RoutedEventArgs e)
-    {
-        _player?.Stop();
     }
 
 

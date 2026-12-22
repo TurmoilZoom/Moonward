@@ -4,7 +4,6 @@ using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Input;
 using Starward.Core;
 using Starward.Core.GameRecord;
 using Starward.Core.GameRecord.BH3.DailyNote;
@@ -12,6 +11,7 @@ using Starward.Core.GameRecord.Genshin.DailyNote;
 using Starward.Core.GameRecord.StarRail.DailyNote;
 using Starward.Core.GameRecord.ZZZ.DailyNote;
 using Starward.Core.HoYoPlay;
+using Starward.Features.GameLauncher;
 using Starward.Features.GameRecord.DailyNote.Notify;
 using Starward.Features.GameRecord.HomeRole;
 using Starward.Features.Setting;
@@ -38,6 +38,7 @@ public sealed partial class DailyNoteButton : UserControl
     public DailyNoteButton()
     {
         this.InitializeComponent();
+        RightToolbarItemCatalog.InitializePlayer(Lottie_DailyNote, RightToolbarItem.DailyNote, Button_DailyNote);
         this.Visibility = Visibility.Collapsed;
         HomeRolePicker_DailyNote.RoleSelected += HomeRolePicker_DailyNote_RoleSelected;
     }
@@ -139,8 +140,6 @@ public sealed partial class DailyNoteButton : UserControl
         {
             WeakReferenceMessenger.Default.Register<LanguageChangedMessage>(this, OnLanguageChanged);
         }
-        // 静止显示首帧，避免 AutoPlay 常驻动画
-        Lottie_DailyNote.SetProgress(0);
         if (CurrentGameId is null)
         {
             return;
@@ -158,32 +157,12 @@ public sealed partial class DailyNoteButton : UserControl
     {
         WeakReferenceMessenger.Default.Unregister<HomeGameRecordRoleChangedMessage>(this);
         WeakReferenceMessenger.Default.Unregister<LanguageChangedMessage>(this);
-        Lottie_DailyNote.Stop();
         GameRecordRole = null;
         BH3DailyNote = null!;
         GenshinDailyNote = null!;
         StarRailDailyNote = null!;
         ZZZDailyNote = null!;
         ClearRecoveryState();
-    }
-
-
-    /// <summary>
-    /// 悬浮时播放一次 Lottie 后停在末帧；离开后回到首帧。
-    /// </summary>
-    private void Button_DailyNote_PointerEntered(object sender, PointerRoutedEventArgs e)
-    {
-        _ = Lottie_DailyNote.PlayAsync(fromProgress: 0, toProgress: 1, looped: false);
-    }
-
-
-    /// <summary>
-    /// 指针离开后停止动画并回到首帧。
-    /// </summary>
-    private void Button_DailyNote_PointerExited(object sender, PointerRoutedEventArgs e)
-    {
-        Lottie_DailyNote.Stop();
-        Lottie_DailyNote.SetProgress(0);
     }
 
 

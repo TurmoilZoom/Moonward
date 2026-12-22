@@ -38,6 +38,7 @@ public sealed partial class CloudGameButton : UserControl
     public CloudGameButton()
     {
         this.InitializeComponent();
+        RightToolbarItemCatalog.InitializePlayer(Lottie_CloudGame, RightToolbarItem.CloudGame, Button_CloudGame);
     }
 
 

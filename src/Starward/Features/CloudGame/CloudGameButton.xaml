@@ -21,9 +21,10 @@
             Loaded="Button_CloudGame_Loaded"
             Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
             Unloaded="Button_CloudGame_Unloaded">
-        <Image Width="28"
-               Height="28"
-               Source="ms-appx:///Assets/Image/icon_cloudgame.png" />
+        <AnimatedVisualPlayer x:Name="Lottie_CloudGame"
+                              Width="32"
+                              Height="32"
+                              Margin="4" />
 
         <Button.Flyout>
             <Flyout Opened="Flyout_Opened"

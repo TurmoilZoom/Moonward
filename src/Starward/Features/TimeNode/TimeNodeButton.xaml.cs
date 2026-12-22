@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Starward.Core;
 using Starward.Core.HoYoPlay;
+using Starward.Features.GameLauncher;
 using Starward.Features.Setting;
 using Starward.Helpers;
 using Starward.Language;
@@ -39,6 +40,7 @@ public sealed partial class TimeNodeButton : UserControl
     public TimeNodeButton()
     {
         this.InitializeComponent();
+        RightToolbarItemCatalog.InitializePlayer(Lottie_TimeNode, RightToolbarItem.TimeNode, Button_TimeNode);
         this.Visibility = Visibility.Collapsed;
     }
 
@@ -94,8 +96,6 @@ public sealed partial class TimeNodeButton : UserControl
         {
             WeakReferenceMessenger.Default.Register<LanguageChangedMessage>(this, OnLanguageChanged);
         }
-        // 静止显示首帧，避免 AutoPlay 常驻动画
-        Lottie_TimeNode.SetProgress(0);
         InitializeForCurrentGame();
     }
 
@@ -103,31 +103,11 @@ public sealed partial class TimeNodeButton : UserControl
     private void Button_TimeNode_Unloaded(object sender, RoutedEventArgs e)
     {
         WeakReferenceMessenger.Default.Unregister<LanguageChangedMessage>(this);
-        Lottie_TimeNode.Stop();
         StopCountdownTimer();
         CancelLoad();
         Sections.Clear();
         ErrorMessage = null;
         IsEmpty = false;
-    }
-
-
-    /// <summary>
-    /// 悬浮时播放一次 Lottie 后停在末帧；离开后回到首帧。
-    /// </summary>
-    private void Button_TimeNode_PointerEntered(object sender, PointerRoutedEventArgs e)
-    {
-        _ = Lottie_TimeNode.PlayAsync(fromProgress: 0, toProgress: 1, looped: false);
-    }
-
-
-    /// <summary>
-    /// 指针离开后停止动画并回到首帧。
-    /// </summary>
-    private void Button_TimeNode_PointerExited(object sender, PointerRoutedEventArgs e)
-    {
-        Lottie_TimeNode.Stop();
-        Lottie_TimeNode.SetProgress(0);
     }
 
 
