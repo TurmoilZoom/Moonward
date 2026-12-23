@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Starward.Features.GameRecord.SignIn;
@@ -131,17 +132,92 @@ public sealed partial class SystemTrayWindow : WindowEx
         // 设置页改键/删键不会通知托盘，每次弹出时兜底重读一遍
         RefreshHotkeyStates();
         RootGrid.RequestedTheme = ShouldSystemUseDarkMode() ? ElementTheme.Dark : ElementTheme.Light;
-        RootGrid.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        // 每次弹出都从收起开始。宽度取展开时的：快捷键行比其他行宽，按收起时量的话，展开那一下菜单会突然变宽
+        SetHotkeyGroupExpanded(true);
+        double menuWidth = MeasureMenu().Width;
+        SetHotkeyGroupExpanded(false);
         SIZE windowSize = new()
         {
-            Width = (int)(RootGrid.DesiredSize.Width * UIScale),
-            Height = (int)(RootGrid.DesiredSize.Height * UIScale)
+            Width = (int)(menuWidth * UIScale),
+            Height = (int)(MeasureMenu().Height * UIScale)
         };
         User32.GetCursorPos(out POINT point);
         User32.CalculatePopupWindowPosition(point, windowSize, User32.TrackPopupMenuFlags.TPM_RIGHTALIGN | User32.TrackPopupMenuFlags.TPM_BOTTOMALIGN | User32.TrackPopupMenuFlags.TPM_WORKAREA, null, out RECT windowPos);
         User32.MoveWindow(WindowHandle, windowPos.X, windowPos.Y, windowPos.Width, windowPos.Height, true);
         base.Show();
         RaiseMenuEvents(true);
+    }
+
+
+    /// <summary>「全局快捷键」分组当前是否展开。</summary>
+    private bool _hotkeyGroupExpanded;
+
+    /// <summary>展开前的窗口矩形（物理像素）：展开时底边与左右边不变，收起时原样恢复。</summary>
+    private RECT _collapsedMenuRect;
+
+
+    /// <summary>
+    /// 展开或收起「全局快捷键」分组，窗口高度随之变化，底边不动。
+    /// </summary>
+    [RelayCommand]
+    private void ToggleHotkeyGroup()
+    {
+        // 不能在点击事件里同步改布局再 MoveWindow，会直接 fail-fast（0xC000027B），须推到本轮布局之后
+        DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () =>
+        {
+            // 排队期间菜单可能已因失焦收起，下次 Show() 会重新量
+            if (!AppWindow.IsVisible)
+            {
+                return;
+            }
+            if (_hotkeyGroupExpanded)
+            {
+                SetHotkeyGroupExpanded(false);
+                MoveMenu(_collapsedMenuRect);
+                return;
+            }
+            // 现读而不是沿用 Show() 算出的位置：弹到缩放不同的屏幕时，系统会在弹出后再调整一次窗口大小
+            User32.GetWindowRect(WindowHandle, out _collapsedMenuRect);
+            SetHotkeyGroupExpanded(true);
+            int height = (int)(MeasureMenu().Height * UIScale);
+            // 上方放不下时（任务栏在屏幕顶部）顶边停在工作区上沿，改为向下长
+            int workAreaTop = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Nearest).WorkArea.Y;
+            int top = Math.Max(_collapsedMenuRect.Bottom - height, Math.Min(workAreaTop, _collapsedMenuRect.Top));
+            MoveMenu(new RECT(_collapsedMenuRect.Left, top, _collapsedMenuRect.Right, top + height));
+        });
+    }
+
+
+    /// <summary>
+    /// 切换快捷键列表的显示与标题行箭头，不改窗口尺寸。
+    /// </summary>
+    /// <param name="expanded">是否展开。</param>
+    private void SetHotkeyGroupExpanded(bool expanded)
+    {
+        _hotkeyGroupExpanded = expanded;
+        StackPanel_Hotkeys.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
+        FontIcon_HotkeyGroupChevron.Glyph = expanded ? "\uE70D" : "\uE70E";
+    }
+
+
+    /// <summary>
+    /// 按当前展开状态量菜单内容。
+    /// </summary>
+    /// <returns>内容需要的尺寸（逻辑像素）。</returns>
+    private Size MeasureMenu()
+    {
+        RootGrid.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        return RootGrid.DesiredSize;
+    }
+
+
+    /// <summary>
+    /// 把菜单窗口移到指定位置并改为对应大小。
+    /// </summary>
+    /// <param name="rect">目标矩形（物理像素）。</param>
+    private void MoveMenu(RECT rect)
+    {
+        User32.MoveWindow(WindowHandle, rect.Left, rect.Top, rect.Width, rect.Height, true);
     }
 
 
