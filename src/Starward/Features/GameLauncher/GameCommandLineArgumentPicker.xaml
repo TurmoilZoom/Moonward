@@ -10,162 +10,149 @@
              x:DefaultBindMode="OneWay"
              mc:Ignorable="d">
 
-    <!--  488 + 宿主卡片内边距 16×2 = 520，比启动参数配置对话框（600）窄，叠在其上时两侧各露出 40 的压暗对话框，层级一眼可辨  -->
-    <Grid Width="488" RowSpacing="12">
+    <!--  启动参数配置对话框的第二页：铺满页面宽度，左右 24 与对话框内容区对齐；滚动条落在右侧留白里，不叠在取值输入框上  -->
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <TextBlock FontSize="16"
-                   FontWeight="SemiBold"
-                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                   Text="{x:Bind lang:Lang.CmdArg_PickerTitle}"
-                   TextWrapping="Wrap" />
+        <!--  组合结果：固定在列表上方，勾选后马上能看到；与第一页的命令行参数输入框同步  -->
+        <TextBox MinHeight="36"
+                 Margin="24,0,24,12"
+                 Padding="10,8,6,8"
+                 AcceptsReturn="False"
+                 AutomationProperties.Name="{x:Bind lang:Lang.CmdArg_CombinedResult}"
+                 FontFamily="Consolas"
+                 FontSize="12"
+                 IsSpellCheckEnabled="False"
+                 VerticalContentAlignment="Center"
+                 PlaceholderText="{x:Bind lang:Lang.CmdArg_CombinedResultPlaceholder}"
+                 Text="{x:Bind CombinedArgument, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                 TextChanged="CombinedArgument_TextChanged" />
 
-        <!--  右侧 Padding 预留给纵向滚动条，避免叠在分辨率等取值输入框上  -->
-        <ScrollViewer Grid.Row="1"
-                      MaxHeight="360"
-                      Padding="0,0,16,0"
+        <!--  占满剩余高度，滚动到对话框下边缘；说明与文档链接跟在列表末尾，不常驻占位  -->
+        <ScrollViewer x:Name="ScrollViewer_Options"
+                      Grid.Row="1"
                       HorizontalScrollBarVisibility="Disabled"
                       VerticalScrollBarVisibility="Auto">
-            <ItemsControl ItemsSource="{x:Bind Groups}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="local:GameCommandLineArgumentGroup">
-                        <StackPanel Margin="0,0,0,12" Spacing="6">
-                            <TextBlock FontSize="13"
-                                       FontWeight="SemiBold"
-                                       Text="{x:Bind Title}" />
-                            <ItemsControl ItemsSource="{x:Bind Options}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="local:GameCommandLineArgumentOption">
-                                        <Grid Margin="0,0,0,8"
-                                              ColumnSpacing="8"
-                                              RowSpacing="6">
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto" />
-                                                <RowDefinition Height="Auto" />
-                                            </Grid.RowDefinitions>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
+            <StackPanel Margin="24,4,24,20">
+                <ItemsControl ItemsSource="{x:Bind Groups}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="local:GameCommandLineArgumentGroup">
+                            <StackPanel Margin="0,0,0,12" Spacing="6">
+                                <TextBlock FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Text="{x:Bind Title}" />
+                                <ItemsControl ItemsSource="{x:Bind Options}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="local:GameCommandLineArgumentOption">
+                                            <Grid Margin="0,0,0,8"
+                                                  ColumnSpacing="8"
+                                                  RowSpacing="6">
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                </Grid.RowDefinitions>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
 
-                                            <CheckBox MinHeight="0"
-                                                      VerticalAlignment="Top"
-                                                      Checked="Option_CheckedChanged"
-                                                      IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
-                                                      IsEnabled="{x:Bind IsEnabled, Mode=OneWay}"
-                                                      Unchecked="Option_CheckedChanged">
-                                                <StackPanel Spacing="2">
-                                                    <StackPanel Orientation="Horizontal" Spacing="8">
-                                                        <TextBlock Text="{x:Bind Title}" TextWrapping="WrapWholeWords" />
-                                                        <TextBlock VerticalAlignment="Center"
-                                                                   FontFamily="Consolas"
-                                                                   FontSize="12"
-                                                                   Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                                                                   Text="{x:Bind TokenPreview, Mode=OneWay}" />
+                                                <CheckBox MinHeight="0"
+                                                          VerticalAlignment="Top"
+                                                          Checked="Option_CheckedChanged"
+                                                          IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
+                                                          IsEnabled="{x:Bind IsEnabled, Mode=OneWay}"
+                                                          Unchecked="Option_CheckedChanged">
+                                                    <StackPanel Spacing="2">
+                                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                                            <TextBlock Text="{x:Bind Title}" TextWrapping="WrapWholeWords" />
+                                                            <TextBlock VerticalAlignment="Center"
+                                                                       FontFamily="Consolas"
+                                                                       FontSize="12"
+                                                                       Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                                                       Text="{x:Bind TokenPreview, Mode=OneWay}" />
+                                                        </StackPanel>
+                                                        <TextBlock FontSize="12"
+                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                   Text="{x:Bind Description}"
+                                                                   TextWrapping="WrapWholeWords"
+                                                                   Visibility="{x:Bind sh:BindConverter.BoolToVisibility(HasDescription)}" />
                                                     </StackPanel>
-                                                    <TextBlock MaxWidth="420"
-                                                               FontSize="12"
-                                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                               Text="{x:Bind Description}"
-                                                               TextWrapping="WrapWholeWords"
-                                                               Visibility="{x:Bind sh:BindConverter.BoolToVisibility(HasDescription)}" />
-                                                </StackPanel>
-                                            </CheckBox>
+                                                </CheckBox>
 
-                                            <!--  窄输入：分辨率宽高、显示器序号  -->
-                                            <TextBox Grid.Column="1"
-                                                     Width="88"
-                                                     Margin="0,0,4,0"
-                                                     Padding="10,8,6,8"
-                                                     VerticalAlignment="Bottom"
-                                                     VerticalContentAlignment="Center"
-                                                     IsEnabled="{x:Bind IsEnabled, Mode=OneWay}"
-                                                     IsSpellCheckEnabled="False"
-                                                     PlaceholderText="{x:Bind ValuePlaceholder}"
-                                                     Text="{x:Bind Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                     Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowCompactValueEditor)}" />
+                                                <!--  窄输入：分辨率宽高、显示器序号  -->
+                                                <TextBox Grid.Column="1"
+                                                         Width="88"
+                                                         Padding="10,8,6,8"
+                                                         VerticalAlignment="Center"
+                                                         VerticalContentAlignment="Center"
+                                                         IsEnabled="{x:Bind IsEnabled, Mode=OneWay}"
+                                                         IsSpellCheckEnabled="False"
+                                                         PlaceholderText="{x:Bind ValuePlaceholder}"
+                                                         Text="{x:Bind Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                         Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowCompactValueEditor)}" />
 
-                                            <!--  宽输入：BetterGI 配置名 / 调度器组名  -->
-                                            <TextBox Grid.Row="1"
-                                                     Grid.Column="0"
-                                                     Grid.ColumnSpan="2"
-                                                     MinHeight="36"
-                                                     Margin="32,0,4,0"
-                                                     Padding="10,8,6,8"
-                                                     HorizontalAlignment="Stretch"
-                                                     FontFamily="Consolas"
-                                                     FontSize="12"
-                                                     IsEnabled="{x:Bind IsEnabled, Mode=OneWay}"
-                                                     IsSpellCheckEnabled="False"
-                                                     VerticalContentAlignment="Center"
-                                                     PlaceholderText="{x:Bind ValuePlaceholder}"
-                                                     Text="{x:Bind Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                     Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowWideValueEditor)}" />
-                                        </Grid>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+                                                <!--  宽输入：BetterGI 配置名 / 调度器组名  -->
+                                                <TextBox Grid.Row="1"
+                                                         Grid.Column="0"
+                                                         Grid.ColumnSpan="2"
+                                                         MinHeight="36"
+                                                         Margin="32,0,0,0"
+                                                         Padding="10,8,6,8"
+                                                         HorizontalAlignment="Stretch"
+                                                         FontFamily="Consolas"
+                                                         FontSize="12"
+                                                         IsEnabled="{x:Bind IsEnabled, Mode=OneWay}"
+                                                         IsSpellCheckEnabled="False"
+                                                         VerticalContentAlignment="Center"
+                                                         PlaceholderText="{x:Bind ValuePlaceholder}"
+                                                         Text="{x:Bind Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                         Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowWideValueEditor)}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <StackPanel Spacing="4">
+                    <TextBlock FontSize="11"
+                               Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                               Text="{x:Bind lang:Lang.CmdArg_PickerHint}"
+                               TextWrapping="Wrap" />
+                    <HyperlinkButton Padding="0"
+                                     FontSize="11"
+                                     NavigateUri="https://docs.unity3d.com/Manual/PlayerCommandLineArguments.html">
+                        <TextBlock Text="{x:Bind lang:Lang.GameLauncherSettingDialog_SeeMoreInformationAboutCommandLineArgument}"
+                                   TextWrapping="Wrap" />
+                    </HyperlinkButton>
+                    <HyperlinkButton Padding="0"
+                                     FontSize="11"
+                                     NavigateUri="https://www.bettergi.com/feats/command/introduce.html"
+                                     Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowBetterGIDocs)}">
+                        <TextBlock Text="{x:Bind lang:Lang.CmdArg_BetterGI_SeeDocs}"
+                                   TextWrapping="Wrap" />
+                    </HyperlinkButton>
+                    <HyperlinkButton Padding="0"
+                                     FontSize="11"
+                                     NavigateUri="https://one-dragon.com/zzz/zh/quickstart.html"
+                                     Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowOneDragonDocs)}">
+                        <TextBlock Text="{x:Bind lang:Lang.CmdArg_OneDragon_SeeDocs}"
+                                   TextWrapping="Wrap" />
+                    </HyperlinkButton>
+                    <HyperlinkButton Padding="0"
+                                     FontSize="11"
+                                     NavigateUri="https://github.com/moesnow/March7thAssistant"
+                                     Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowMarch7thDocs)}">
+                        <TextBlock Text="{x:Bind lang:Lang.CmdArg_March7th_SeeDocs}"
+                                   TextWrapping="Wrap" />
+                    </HyperlinkButton>
+                </StackPanel>
+            </StackPanel>
         </ScrollViewer>
-
-        <!--  组合结果：与父对话框命令行输入框同步  -->
-        <StackPanel Grid.Row="2" Spacing="6">
-            <TextBlock FontSize="12"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.CmdArg_CombinedResult}" />
-            <TextBox MinHeight="36"
-                     Padding="10,8,6,8"
-                     AcceptsReturn="False"
-                     FontFamily="Consolas"
-                     FontSize="12"
-                     IsSpellCheckEnabled="False"
-                     VerticalContentAlignment="Center"
-                     PlaceholderText="{x:Bind lang:Lang.CmdArg_CombinedResultPlaceholder}"
-                     Text="{x:Bind CombinedArgument, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                     TextChanged="CombinedArgument_TextChanged" />
-        </StackPanel>
-
-        <StackPanel Grid.Row="3" Spacing="4">
-            <TextBlock FontSize="11"
-                       Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                       Text="{x:Bind lang:Lang.CmdArg_PickerHint}"
-                       TextWrapping="Wrap" />
-            <HyperlinkButton Padding="0"
-                             FontSize="11"
-                             NavigateUri="https://docs.unity3d.com/Manual/PlayerCommandLineArguments.html">
-                <TextBlock Text="{x:Bind lang:Lang.GameLauncherSettingDialog_SeeMoreInformationAboutCommandLineArgument}"
-                           TextWrapping="Wrap" />
-            </HyperlinkButton>
-            <HyperlinkButton Padding="0"
-                             FontSize="11"
-                             NavigateUri="https://www.bettergi.com/feats/command/introduce.html"
-                             Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowBetterGIDocs)}">
-                <TextBlock Text="{x:Bind lang:Lang.CmdArg_BetterGI_SeeDocs}"
-                           TextWrapping="Wrap" />
-            </HyperlinkButton>
-            <HyperlinkButton Padding="0"
-                             FontSize="11"
-                             NavigateUri="https://one-dragon.com/zzz/zh/quickstart.html"
-                             Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowOneDragonDocs)}">
-                <TextBlock Text="{x:Bind lang:Lang.CmdArg_OneDragon_SeeDocs}"
-                           TextWrapping="Wrap" />
-            </HyperlinkButton>
-            <HyperlinkButton Padding="0"
-                             FontSize="11"
-                             NavigateUri="https://github.com/moesnow/March7thAssistant"
-                             Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowMarch7thDocs)}">
-                <TextBlock Text="{x:Bind lang:Lang.CmdArg_March7th_SeeDocs}"
-                           TextWrapping="Wrap" />
-            </HyperlinkButton>
-        </StackPanel>
     </Grid>
 
 </UserControl>

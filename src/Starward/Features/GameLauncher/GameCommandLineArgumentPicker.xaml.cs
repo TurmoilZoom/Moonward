@@ -113,6 +113,15 @@ public sealed partial class GameCommandLineArgumentPicker : UserControl
 
 
     /// <summary>
+    /// 参数列表滚回顶部（无动画）。面板会被重复使用，每次进入都从头看起；须已完成布局才生效。
+    /// </summary>
+    public void ScrollToTop()
+    {
+        ScrollViewer_Options.ChangeView(null, 0, null, disableAnimation: true);
+    }
+
+
+    /// <summary>
     /// 按当前游戏重建可勾选项与分组，并更新底部工具文档链接可见性。
     /// </summary>
     private void ResetOptions(GameBiz gameBiz)
