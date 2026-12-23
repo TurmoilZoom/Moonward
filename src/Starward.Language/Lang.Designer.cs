@@ -15834,5 +15834,104 @@ namespace Starward.Language {
                 return ResourceManager.GetString("ComputerInfoSetting_NotDetected", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   查找类似 Press it while a game is running to capture the game screen 的本地化字符串。
+        /// </summary>
+        public static string ScreenshotSetting_ScreenshotShortcutDescription {
+            get {
+                return ResourceManager.GetString("ScreenshotSetting_ScreenshotShortcutDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Game recordings are saved here too 的本地化字符串。
+        /// </summary>
+        public static string ScreenshotSetting_RecordingsSavedHere {
+            get {
+                return ResourceManager.GetString("ScreenshotSetting_RecordingsSavedHere", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Screenshot Options 的本地化字符串。
+        /// </summary>
+        public static string ScreenshotSetting_ScreenshotOptions {
+            get {
+                return ResourceManager.GetString("ScreenshotSetting_ScreenshotOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Image Format 的本地化字符串。
+        /// </summary>
+        public static string ScreenshotSetting_ImageFormat {
+            get {
+                return ResourceManager.GetString("ScreenshotSetting_ImageFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Image Quality 的本地化字符串。
+        /// </summary>
+        public static string ScreenshotSetting_ImageQuality {
+            get {
+                return ResourceManager.GetString("ScreenshotSetting_ImageQuality", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Higher quality makes larger files 的本地化字符串。
+        /// </summary>
+        public static string ScreenshotSetting_ImageQualityDescription {
+            get {
+                return ResourceManager.GetString("ScreenshotSetting_ImageQualityDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Saves the color profile of the display in the image, so that colors are more accurate in apps that support color management 的本地化字符串。
+        /// </summary>
+        public static string ScreenshotSetting_ColorManagementDescription {
+            get {
+                return ResourceManager.GetString("ScreenshotSetting_ColorManagementDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The file is copied to the clipboard after a screenshot is taken, ready to paste 的本地化字符串。
+        /// </summary>
+        public static string ScreenshotSetting_AutoCopyScreenshotFileDescription {
+            get {
+                return ResourceManager.GetString("ScreenshotSetting_AutoCopyScreenshotFileDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Captures the screen this window is on and saves the image with the current settings 的本地化字符串。
+        /// </summary>
+        public static string ScreenshotSetting_TestScreenshotDescription {
+            get {
+                return ResourceManager.GetString("ScreenshotSetting_TestScreenshotDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Test 的本地化字符串。
+        /// </summary>
+        public static string ScreenshotSetting_Test {
+            get {
+                return ResourceManager.GetString("ScreenshotSetting_Test", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Thumbnails are created again when needed; the original images are not affected 的本地化字符串。
+        /// </summary>
+        public static string ScreenshotSetting_ClearThumbnailCacheDescription {
+            get {
+                return ResourceManager.GetString("ScreenshotSetting_ClearThumbnailCacheDescription", resourceCulture);
+            }
+        }
     }
 }

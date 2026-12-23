@@ -5383,4 +5383,37 @@ You are welcome to submit exported data to:</value>
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>ตรวจไม่พบ</value>
   </data>
+  <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
+    <value>กดขณะเกมกำลังทำงานเพื่อจับภาพหน้าจอเกม</value>
+  </data>
+  <data name="ScreenshotSetting_RecordingsSavedHere" xml:space="preserve">
+    <value>วิดีโอบันทึกเกมก็เก็บไว้ที่นี่เช่นกัน</value>
+  </data>
+  <data name="ScreenshotSetting_ScreenshotOptions" xml:space="preserve">
+    <value>ตัวเลือกภาพหน้าจอ</value>
+  </data>
+  <data name="ScreenshotSetting_ImageFormat" xml:space="preserve">
+    <value>รูปแบบภาพ</value>
+  </data>
+  <data name="ScreenshotSetting_ImageQuality" xml:space="preserve">
+    <value>คุณภาพของภาพ</value>
+  </data>
+  <data name="ScreenshotSetting_ImageQualityDescription" xml:space="preserve">
+    <value>ยิ่งคุณภาพสูง ไฟล์ยิ่งใหญ่</value>
+  </data>
+  <data name="ScreenshotSetting_ColorManagementDescription" xml:space="preserve">
+    <value>บันทึกโปรไฟล์สีของจอภาพลงในรูปภาพ เพื่อให้สีแม่นยำขึ้นในแอปที่รองรับการจัดการสี</value>
+  </data>
+  <data name="ScreenshotSetting_AutoCopyScreenshotFileDescription" xml:space="preserve">
+    <value>หลังจับภาพ ไฟล์จะถูกคัดลอกไปยังคลิปบอร์ดและวางได้ทันที</value>
+  </data>
+  <data name="ScreenshotSetting_TestScreenshotDescription" xml:space="preserve">
+    <value>จับภาพหน้าจอที่หน้าต่างนี้อยู่ และบันทึกตามการตั้งค่าปัจจุบัน</value>
+  </data>
+  <data name="ScreenshotSetting_Test" xml:space="preserve">
+    <value>ทดสอบ</value>
+  </data>
+  <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
+    <value>รูปขนาดย่อจะถูกสร้างใหม่เมื่อจำเป็น โดยไม่กระทบต่อภาพต้นฉบับ</value>
+  </data>
 </root>

@@ -5389,4 +5389,37 @@
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>감지되지 않음</value>
   </data>
+  <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
+    <value>게임 실행 중에 누르면 현재 게임 화면을 캡처합니다</value>
+  </data>
+  <data name="ScreenshotSetting_RecordingsSavedHere" xml:space="preserve">
+    <value>게임 녹화 파일도 여기에 저장됩니다</value>
+  </data>
+  <data name="ScreenshotSetting_ScreenshotOptions" xml:space="preserve">
+    <value>스크린샷 옵션</value>
+  </data>
+  <data name="ScreenshotSetting_ImageFormat" xml:space="preserve">
+    <value>이미지 포맷</value>
+  </data>
+  <data name="ScreenshotSetting_ImageQuality" xml:space="preserve">
+    <value>이미지 품질</value>
+  </data>
+  <data name="ScreenshotSetting_ImageQualityDescription" xml:space="preserve">
+    <value>품질이 높을수록 파일이 커집니다</value>
+  </data>
+  <data name="ScreenshotSetting_ColorManagementDescription" xml:space="preserve">
+    <value>디스플레이의 색상 정보를 이미지에 저장하여 색상 관리를 지원하는 앱에서 색이 더 정확하게 표시됩니다</value>
+  </data>
+  <data name="ScreenshotSetting_AutoCopyScreenshotFileDescription" xml:space="preserve">
+    <value>스크린샷을 찍으면 파일이 클립보드에 복사되어 바로 붙여넣을 수 있습니다</value>
+  </data>
+  <data name="ScreenshotSetting_TestScreenshotDescription" xml:space="preserve">
+    <value>이 창이 있는 화면을 캡처하고 현재 설정으로 저장합니다</value>
+  </data>
+  <data name="ScreenshotSetting_Test" xml:space="preserve">
+    <value>테스트</value>
+  </data>
+  <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
+    <value>썸네일은 필요할 때 다시 만들어지며 원본 이미지에는 영향을 주지 않습니다</value>
+  </data>
 </root>

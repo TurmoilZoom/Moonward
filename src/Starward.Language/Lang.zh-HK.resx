@@ -5388,4 +5388,37 @@
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>未能識別</value>
   </data>
+  <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
+    <value>遊戲執行時按下，擷取目前嘅遊戲畫面</value>
+  </data>
+  <data name="ScreenshotSetting_RecordingsSavedHere" xml:space="preserve">
+    <value>遊戲錄影嘅影片都保存係呢度</value>
+  </data>
+  <data name="ScreenshotSetting_ScreenshotOptions" xml:space="preserve">
+    <value>Cap 圖選項</value>
+  </data>
+  <data name="ScreenshotSetting_ImageFormat" xml:space="preserve">
+    <value>圖片格式</value>
+  </data>
+  <data name="ScreenshotSetting_ImageQuality" xml:space="preserve">
+    <value>圖片質素</value>
+  </data>
+  <data name="ScreenshotSetting_ImageQualityDescription" xml:space="preserve">
+    <value>質素越高，檔案越大</value>
+  </data>
+  <data name="ScreenshotSetting_ColorManagementDescription" xml:space="preserve">
+    <value>將顯示器嘅色彩資訊寫入圖片，喺支援色彩管理嘅軟件入面顏色更準確</value>
+  </data>
+  <data name="ScreenshotSetting_AutoCopyScreenshotFileDescription" xml:space="preserve">
+    <value>Cap 圖後將檔案複製到剪貼簿，可以直接貼上</value>
+  </data>
+  <data name="ScreenshotSetting_TestScreenshotDescription" xml:space="preserve">
+    <value>擷取本視窗所在嘅螢幕，按目前設定保存</value>
+  </data>
+  <data name="ScreenshotSetting_Test" xml:space="preserve">
+    <value>測試</value>
+  </data>
+  <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
+    <value>縮圖會喺需要時重新產生，唔影響原圖</value>
+  </data>
 </root>

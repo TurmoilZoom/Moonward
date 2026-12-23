@@ -5409,4 +5409,37 @@ ChatGPT может допускать ошибки. Проверьте важн�
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>Не определено</value>
   </data>
+  <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
+    <value>Нажмите во время игры, чтобы сделать снимок игрового экрана</value>
+  </data>
+  <data name="ScreenshotSetting_RecordingsSavedHere" xml:space="preserve">
+    <value>Записи игры тоже сохраняются здесь</value>
+  </data>
+  <data name="ScreenshotSetting_ScreenshotOptions" xml:space="preserve">
+    <value>Параметры скриншотов</value>
+  </data>
+  <data name="ScreenshotSetting_ImageFormat" xml:space="preserve">
+    <value>Формат изображения</value>
+  </data>
+  <data name="ScreenshotSetting_ImageQuality" xml:space="preserve">
+    <value>Качество изображения</value>
+  </data>
+  <data name="ScreenshotSetting_ImageQualityDescription" xml:space="preserve">
+    <value>Чем выше качество, тем больше файлы</value>
+  </data>
+  <data name="ScreenshotSetting_ColorManagementDescription" xml:space="preserve">
+    <value>Сохраняет в изображении цветовой профиль экрана, чтобы цвета были точнее в приложениях с поддержкой управления цветом</value>
+  </data>
+  <data name="ScreenshotSetting_AutoCopyScreenshotFileDescription" xml:space="preserve">
+    <value>После снимка файл копируется в буфер обмена, его можно сразу вставить</value>
+  </data>
+  <data name="ScreenshotSetting_TestScreenshotDescription" xml:space="preserve">
+    <value>Делает снимок экрана, на котором находится это окно, и сохраняет его с текущими настройками</value>
+  </data>
+  <data name="ScreenshotSetting_Test" xml:space="preserve">
+    <value>Тест</value>
+  </data>
+  <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
+    <value>Миниатюры создаются заново при необходимости; исходные изображения не затрагиваются</value>
+  </data>
 </root>

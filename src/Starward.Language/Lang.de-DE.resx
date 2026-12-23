@@ -5387,4 +5387,37 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>Nicht erkannt</value>
   </data>
+  <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
+    <value>Während ein Spiel läuft drücken, um das Spielbild aufzunehmen</value>
+  </data>
+  <data name="ScreenshotSetting_RecordingsSavedHere" xml:space="preserve">
+    <value>Auch Spielaufnahmen werden hier gespeichert</value>
+  </data>
+  <data name="ScreenshotSetting_ScreenshotOptions" xml:space="preserve">
+    <value>Screenshot-Optionen</value>
+  </data>
+  <data name="ScreenshotSetting_ImageFormat" xml:space="preserve">
+    <value>Bildformat</value>
+  </data>
+  <data name="ScreenshotSetting_ImageQuality" xml:space="preserve">
+    <value>Bildqualität</value>
+  </data>
+  <data name="ScreenshotSetting_ImageQualityDescription" xml:space="preserve">
+    <value>Je höher die Qualität, desto größer die Dateien</value>
+  </data>
+  <data name="ScreenshotSetting_ColorManagementDescription" xml:space="preserve">
+    <value>Speichert das Farbprofil des Bildschirms im Bild, damit die Farben in Apps mit Farbverwaltung genauer sind</value>
+  </data>
+  <data name="ScreenshotSetting_AutoCopyScreenshotFileDescription" xml:space="preserve">
+    <value>Nach der Aufnahme wird die Datei in die Zwischenablage kopiert und kann direkt eingefügt werden</value>
+  </data>
+  <data name="ScreenshotSetting_TestScreenshotDescription" xml:space="preserve">
+    <value>Nimmt den Bildschirm auf, auf dem sich dieses Fenster befindet, und speichert das Bild mit den aktuellen Einstellungen</value>
+  </data>
+  <data name="ScreenshotSetting_Test" xml:space="preserve">
+    <value>Testen</value>
+  </data>
+  <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
+    <value>Miniaturansichten werden bei Bedarf neu erstellt; die Originalbilder bleiben unverändert</value>
+  </data>
 </root>

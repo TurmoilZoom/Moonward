@@ -5388,4 +5388,37 @@
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>検出できませんでした</value>
   </data>
+  <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
+    <value>ゲームの実行中に押すと、ゲーム画面を撮影します</value>
+  </data>
+  <data name="ScreenshotSetting_RecordingsSavedHere" xml:space="preserve">
+    <value>ゲームの録画もここに保存されます</value>
+  </data>
+  <data name="ScreenshotSetting_ScreenshotOptions" xml:space="preserve">
+    <value>スクショのオプション</value>
+  </data>
+  <data name="ScreenshotSetting_ImageFormat" xml:space="preserve">
+    <value>画像フォーマット</value>
+  </data>
+  <data name="ScreenshotSetting_ImageQuality" xml:space="preserve">
+    <value>画質</value>
+  </data>
+  <data name="ScreenshotSetting_ImageQualityDescription" xml:space="preserve">
+    <value>画質が高いほどファイルは大きくなります</value>
+  </data>
+  <data name="ScreenshotSetting_ColorManagementDescription" xml:space="preserve">
+    <value>ディスプレイの色情報を画像に書き込み、カラーマネジメント対応のアプリで色がより正確に表示されます</value>
+  </data>
+  <data name="ScreenshotSetting_AutoCopyScreenshotFileDescription" xml:space="preserve">
+    <value>撮影後にファイルをクリップボードへコピーするので、そのまま貼り付けられます</value>
+  </data>
+  <data name="ScreenshotSetting_TestScreenshotDescription" xml:space="preserve">
+    <value>このウィンドウがある画面を撮影し、現在の設定で保存します</value>
+  </data>
+  <data name="ScreenshotSetting_Test" xml:space="preserve">
+    <value>テスト</value>
+  </data>
+  <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
+    <value>サムネイルは必要なときに再作成され、元の画像には影響しません</value>
+  </data>
 </root>

@@ -5,7 +5,6 @@ using Microsoft.Graphics.Canvas.Effects;
 using Microsoft.Graphics.Display;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using Starward.Codec.ICC;
 using Starward.Features.Codec;
 using Starward.Features.Screenshot;
@@ -173,7 +172,8 @@ public sealed partial class ScreenshotSetting : PageBase
     {
         get; set
         {
-            if (SetProperty(ref field, value))
+            // 控件重建选项时会先写回 -1，不能存进设置
+            if (value >= 0 && SetProperty(ref field, value))
             {
                 OnPropertyChanged(nameof(ScreenshotQualityVisibility));
                 AppConfig.ScreenCaptureSavedFormat = value;
@@ -187,7 +187,8 @@ public sealed partial class ScreenshotSetting : PageBase
     {
         get; set
         {
-            if (SetProperty(ref field, value))
+            // 同上，不存 -1
+            if (value >= 0 && SetProperty(ref field, value))
             {
                 AppConfig.ScreenCaptureEncodeQuality = value;
             }
@@ -402,15 +403,6 @@ public sealed partial class ScreenshotSetting : PageBase
         {
             _logger.LogError(ex, "Failed to clear thumbnail cache");
             InAppToast.MainWindow?.Error(ex, Lang.ScreenshotSetting_ClearFailed);
-        }
-    }
-
-
-    private void TextBlock_IsTextTrimmedChanged(TextBlock sender, IsTextTrimmedChangedEventArgs args)
-    {
-        if (sender.FontSize > 12)
-        {
-            sender.FontSize -= 1;
         }
     }
 

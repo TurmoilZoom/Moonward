@@ -5389,4 +5389,37 @@ You are welcome to submit exported data to:</value>
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>Không phát hiện được</value>
   </data>
+  <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
+    <value>Nhấn khi game đang chạy để chụp màn hình game</value>
+  </data>
+  <data name="ScreenshotSetting_RecordingsSavedHere" xml:space="preserve">
+    <value>Video quay trò chơi cũng được lưu ở đây</value>
+  </data>
+  <data name="ScreenshotSetting_ScreenshotOptions" xml:space="preserve">
+    <value>Tùy chọn chụp màn hình</value>
+  </data>
+  <data name="ScreenshotSetting_ImageFormat" xml:space="preserve">
+    <value>Định dạng ảnh</value>
+  </data>
+  <data name="ScreenshotSetting_ImageQuality" xml:space="preserve">
+    <value>Chất lượng ảnh</value>
+  </data>
+  <data name="ScreenshotSetting_ImageQualityDescription" xml:space="preserve">
+    <value>Chất lượng càng cao, tệp càng lớn</value>
+  </data>
+  <data name="ScreenshotSetting_ColorManagementDescription" xml:space="preserve">
+    <value>Lưu hồ sơ màu của màn hình vào ảnh để màu sắc chính xác hơn trong các ứng dụng hỗ trợ quản lý màu</value>
+  </data>
+  <data name="ScreenshotSetting_AutoCopyScreenshotFileDescription" xml:space="preserve">
+    <value>Sau khi chụp, tệp được sao chép vào bộ nhớ tạm và có thể dán ngay</value>
+  </data>
+  <data name="ScreenshotSetting_TestScreenshotDescription" xml:space="preserve">
+    <value>Chụp màn hình đang chứa cửa sổ này và lưu ảnh theo cài đặt hiện tại</value>
+  </data>
+  <data name="ScreenshotSetting_Test" xml:space="preserve">
+    <value>Thử</value>
+  </data>
+  <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
+    <value>Ảnh thu nhỏ được tạo lại khi cần, không ảnh hưởng đến ảnh gốc</value>
+  </data>
 </root>

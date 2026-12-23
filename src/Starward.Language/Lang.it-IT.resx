@@ -5389,4 +5389,37 @@ You are welcome to submit exported data to:</value>
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>Non rilevato</value>
   </data>
+  <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
+    <value>Premila mentre un gioco è in esecuzione per catturare la schermata del gioco</value>
+  </data>
+  <data name="ScreenshotSetting_RecordingsSavedHere" xml:space="preserve">
+    <value>Anche le registrazioni di gioco vengono salvate qui</value>
+  </data>
+  <data name="ScreenshotSetting_ScreenshotOptions" xml:space="preserve">
+    <value>Opzioni screenshot</value>
+  </data>
+  <data name="ScreenshotSetting_ImageFormat" xml:space="preserve">
+    <value>Formato immagine</value>
+  </data>
+  <data name="ScreenshotSetting_ImageQuality" xml:space="preserve">
+    <value>Qualità immagine</value>
+  </data>
+  <data name="ScreenshotSetting_ImageQualityDescription" xml:space="preserve">
+    <value>Maggiore è la qualità, più grandi sono i file</value>
+  </data>
+  <data name="ScreenshotSetting_ColorManagementDescription" xml:space="preserve">
+    <value>Salva il profilo colore dello schermo nell'immagine, per colori più accurati nelle app che supportano la gestione del colore</value>
+  </data>
+  <data name="ScreenshotSetting_AutoCopyScreenshotFileDescription" xml:space="preserve">
+    <value>Dopo lo screenshot il file viene copiato negli appunti, pronto da incollare</value>
+  </data>
+  <data name="ScreenshotSetting_TestScreenshotDescription" xml:space="preserve">
+    <value>Cattura lo schermo in cui si trova questa finestra e salva l'immagine con le impostazioni attuali</value>
+  </data>
+  <data name="ScreenshotSetting_Test" xml:space="preserve">
+    <value>Prova</value>
+  </data>
+  <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
+    <value>Le miniature vengono ricreate quando servono; le immagini originali non vengono modificate</value>
+  </data>
 </root>
