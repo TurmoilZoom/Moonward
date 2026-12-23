@@ -19,7 +19,32 @@ internal static class ScreenshotHelper
 
 
 
-    public static List<string> WatcherFilters { get; } = new List<string> { "*.jpg", "*.png", "*.jxr", "*.webp", "*.heic", "*.avif", "*.jxl" };
+    /// <summary>
+    /// 数据目录下默认的截图与录像文件夹名。卸载软件时会保留它，见 <see cref="Setting.AppUninstallService"/>。
+    /// </summary>
+    public const string DefaultFolderName = "Screenshots";
+
+
+    /// <summary>
+    /// 截图与录像的保存位置，其中按游戏进程名分目录。用户选的文件夹不存在时用数据目录下的 <see cref="DefaultFolderName"/>，不保证已创建。
+    /// </summary>
+    public static string GetScreenshotFolder()
+    {
+        string? folder = AppConfig.ScreenshotFolder;
+        return Directory.Exists(folder) ? folder : Path.Join(AppConfig.UserDataFolder, DefaultFolderName);
+    }
+
+
+
+    /// <summary>是否为录像。</summary>
+    public static bool IsRecording(string file)
+    {
+        return Path.GetExtension(file).Equals(".mp4", StringComparison.OrdinalIgnoreCase);
+    }
+
+
+
+    public static List<string> WatcherFilters { get; } = new List<string> { "*.jpg", "*.png", "*.jxr", "*.webp", "*.heic", "*.avif", "*.jxl", "*.mp4" };
 
 
 

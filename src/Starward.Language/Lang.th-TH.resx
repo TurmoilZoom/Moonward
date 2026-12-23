@@ -2724,7 +2724,7 @@ You are welcome to submit exported data to:</value>
     <value>บันทึกภาพหน้าจอแล้ว</value>
   </data>
   <data name="ScreenshotPage_ManageScreenshotFolders" xml:space="preserve">
-    <value>จัดการโฟลเดอร์ภาพหน้าจอ</value>
+    <value>จัดการโฟลเดอร์</value>
   </data>
   <data name="ScreenshotFolderManageDialog_AddFolder" xml:space="preserve">
     <value>เพิ่มโฟลเดอร์</value>
@@ -2748,7 +2748,7 @@ You are welcome to submit exported data to:</value>
     <value>อย่าเปลี่ยนการตั้งค่า "คุณภาพกราฟิก" ในเกม มิฉะนั้นการตั้งค่า FPS อาจไม่ทำงาน หากคุณตั้งค่า 120 FPS แต่เห็น 30 FPS ในการตั้งค่าเกม นั่นเป็นเรื่องปกติ</value>
   </data>
   <data name="ScreenshotFolderManageDialog_ImagesFromTheFollowingFoldersWillBeDisplayedInTheGallery" xml:space="preserve">
-    <value>รูปภาพจากโฟลเดอร์ต่อไปนี้จะแสดงในแกลเลอรี</value>
+    <value>รูปภาพและวิดีโอจากโฟลเดอร์ต่อไปนี้จะแสดงในแกลเลอรี</value>
   </data>
   <data name="ImageViewWindow2_OpenInExplorer" xml:space="preserve">
     <value>เปิดใน Explorer</value>
@@ -2883,7 +2883,7 @@ You are welcome to submit exported data to:</value>
     <value>ลงทะเบียนแป้นพิมพ์ลัดไม่สำเร็จ</value>
   </data>
   <data name="ScreenshotSetting_TheBuiltInScreenshotFeatureWillSaveImagesToTheFollowingFolder" xml:space="preserve">
-    <value>ฟีเจอร์ภาพหน้าจอในตัวจะบันทึกรูปภาพไปยังโฟลเดอร์ต่อไปนี้</value>
+    <value>ฟีเจอร์ภาพหน้าจอในตัวจะบันทึกรูปภาพไปยังโฟลเดอร์ต่อไปนี้ วิดีโอบันทึกเกมก็เก็บไว้ที่นี่เช่นกัน</value>
   </data>
   <data name="Common_ChangeFolder" xml:space="preserve">
     <value>เปลี่ยนโฟลเดอร์</value>
@@ -4791,7 +4791,7 @@ You are welcome to submit exported data to:</value>
     <value>คัดลอกชื่อไฟล์</value>
   </data>
   <data name="ScreenshotPage_NoScreenshots" xml:space="preserve">
-    <value>ยังไม่มีภาพหน้าจอ</value>
+    <value>ยังไม่มีภาพหน้าจอหรือวิดีโอ</value>
   </data>
   <data name="HoyolabToolboxPage_PasswordLogin" xml:space="preserve">
     <value>เข้าสู่ระบบด้วยรหัสผ่าน</value>
@@ -5179,5 +5179,133 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="CustomGame_Edit" xml:space="preserve">
     <value>แก้ไขเกมที่กำหนดเอง</value>
+  </data>
+  <data name="ScreenRecord_GameRecording" xml:space="preserve">
+    <value>บันทึกวิดีโอเกม</value>
+  </data>
+  <data name="ScreenRecord_RecordingStarted" xml:space="preserve">
+    <value>เริ่มบันทึกแล้ว</value>
+  </data>
+  <data name="ScreenRecord_Press0ToStop" xml:space="preserve">
+    <value>กด {0} เพื่อหยุด</value>
+  </data>
+  <data name="ScreenRecord_SoundIsNotRecorded" xml:space="preserve">
+    <value>ไม่มีแหล่งเสียงที่ใช้ได้ จึงไม่ได้บันทึกเสียงเกม</value>
+  </data>
+  <data name="ScreenRecord_AllSystemSoundsAreRecorded" xml:space="preserve">
+    <value>ไม่สามารถบันทึกเสียงเกมแยกได้ วิดีโอจะมีเสียงทั้งหมดของระบบ</value>
+  </data>
+  <data name="ScreenRecord_RecordingSaved" xml:space="preserve">
+    <value>บันทึกวิดีโอแล้ว</value>
+  </data>
+  <data name="ScreenRecord_RecordingFailed" xml:space="preserve">
+    <value>บันทึกวิดีโอไม่สำเร็จ</value>
+  </data>
+  <data name="ScreenRecord_RecordedPartIsKept" xml:space="preserve">
+    <value>การบันทึกถูกขัดจังหวะ ส่วนที่บันทึกไว้แล้วยังคงอยู่</value>
+  </data>
+  <data name="ScreenRecord_GameWindowIsMinimized" xml:space="preserve">
+    <value>หน้าต่างเกมถูกย่ออยู่</value>
+  </data>
+  <data name="ScreenRecord_NotSupportedOnThisSystem" xml:space="preserve">
+    <value>Windows เวอร์ชันนี้ไม่รองรับการบันทึกวิดีโอ</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordGameSound" xml:space="preserve">
+    <value>บันทึกเสียงเกม</value>
+  </data>
+  <data name="ScreenRecordSetting_Description" xml:space="preserve">
+    <value>• วิดีโอบันทึกเป็น MP4 (H.264) และเข้ารหัสด้วยการ์ดจอเมื่อทำได้
+• บันทึกเฉพาะหน้าต่างเกม ไม่รวมหน้าต่างอื่น
+• ยังไม่รองรับ HDR เกมที่เป็น HDR จะบันทึกเป็น SDR</value>
+  </data>
+  <data name="ScreenRecord_MicrophoneIsNotRecorded" xml:space="preserve">
+    <value>ใช้ไมโครโฟนไม่ได้ จึงไม่ได้บันทึกเสียงพูด</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordMicrophone" xml:space="preserve">
+    <value>บันทึกไมโครโฟน</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordMicrophoneDescription" xml:space="preserve">
+    <value>เสียงไมโครโฟนจะรวมกับเสียงเกม หากใช้หูฟังบลูทูธ การเปิดไมโครโฟนจะทำให้คุณภาพเสียงของหูฟังลดลง</value>
+  </data>
+  <data name="ScreenRecordSetting_ShowIndicator" xml:space="preserve">
+    <value>แสดงเวลาบันทึก</value>
+  </data>
+  <data name="InstantReplay_NothingToSave" xml:space="preserve">
+    <value>ยังไม่มีภาพที่บันทึกไว้ในเบื้องหลัง</value>
+  </data>
+  <data name="InstantReplay_Description" xml:space="preserve">
+    <value>บันทึกเกมในเบื้องหลังตลอดเวลาที่เกมทำงาน โดยเก็บเฉพาะช่วงล่าสุดไว้ในหน่วยความจำ และบันทึกเป็นไฟล์เมื่อกดแป้นพิมพ์ลัดเท่านั้น</value>
+  </data>
+  <data name="ScreenshotPage_Screenshots" xml:space="preserve">
+    <value>ภาพหน้าจอ</value>
+  </data>
+  <data name="ScreenshotPage_Recordings" xml:space="preserve">
+    <value>วิดีโอ</value>
+  </data>
+  <data name="InstantReplay_InstantReplay" xml:space="preserve">
+    <value>รีเพลย์ทันที</value>
+  </data>
+  <data name="MainPage_ScreenshotsAndRecordings" xml:space="preserve">
+    <value>ภาพหน้าจอและวิดีโอ</value>
+  </data>
+  <data name="ScreenRecordSetting_SavedWithScreenshots" xml:space="preserve">
+    <value>โฟลเดอร์เดียวกับภาพหน้าจอ เปลี่ยนได้ที่หน้า "{0}"</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordingShortcut" xml:space="preserve">
+    <value>แป้นพิมพ์ลัดบันทึกวิดีโอ</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordingShortcutDescription" xml:space="preserve">
+    <value>กดขณะเกมกำลังทำงานเพื่อเริ่มบันทึก และกดอีกครั้งเพื่อหยุด</value>
+  </data>
+  <data name="ScreenRecordSetting_ShowIndicatorDescription" xml:space="preserve">
+    <value>แสดงบนหน้าจอเกมขณะบันทึก และจะไม่ปรากฏในวิดีโอ</value>
+  </data>
+  <data name="InstantReplay_EnableInstantReplay" xml:space="preserve">
+    <value>เปิดใช้รีเพลย์ทันที</value>
+  </data>
+  <data name="InstantReplay_ResourceUsage" xml:space="preserve">
+    <value>จะใช้ตัวเข้ารหัสวิดีโอของการ์ดจอและหน่วยความจำบางส่วนตลอดเวลา</value>
+  </data>
+  <data name="InstantReplay_ReplayShortcut" xml:space="preserve">
+    <value>แป้นพิมพ์ลัดรีเพลย์</value>
+  </data>
+  <data name="InstantReplay_ReplayShortcutDescription" xml:space="preserve">
+    <value>บันทึกเหตุการณ์ที่เพิ่งเกิดขึ้นในเกมเป็นวิดีโอ</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordingOptions" xml:space="preserve">
+    <value>ตัวเลือกการบันทึก</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordingOptionsDescription" xml:space="preserve">
+    <value>ใช้กับทั้งการบันทึกวิดีโอเกมและรีเพลย์ทันที</value>
+  </data>
+  <data name="ScreenRecordSetting_FpsDescription" xml:space="preserve">
+    <value>60 FPS ลื่นไหลกว่า แต่ไฟล์จะใหญ่ขึ้น</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordGameSoundDescription" xml:space="preserve">
+    <value>หาก Windows บันทึกเสียงเกมแยกไม่ได้ จะบันทึกเสียงทั้งหมดของระบบ</value>
+  </data>
+  <data name="ScreenRecordSetting_SaveLocation" xml:space="preserve">
+    <value>ตำแหน่งที่บันทึก</value>
+  </data>
+  <data name="InstantReplay_ReplayLength" xml:space="preserve">
+    <value>ความยาวรีเพลย์</value>
+  </data>
+  <data name="InstantReplay_ReplayLengthDescription" xml:space="preserve">
+    <value>ที่ {0}, {1} FPS ใช้หน่วยความจำประมาณ {2} ยิ่งยาวยิ่งใช้มาก</value>
+  </data>
+  <data name="InstantReplay_Seconds" xml:space="preserve">
+    <value>{0} วินาที</value>
+  </data>
+  <data name="InstantReplay_Minutes" xml:space="preserve">
+    <value>{0} นาที</value>
+  </data>
+  <data name="InstantReplay_Saving" xml:space="preserve">
+    <value>กำลังบันทึกวิดีโอ…</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordCursor" xml:space="preserve">
+    <value>บันทึกตัวชี้เมาส์</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordCursorDescription" xml:space="preserve">
+    <value>เมื่อเกมซ่อนตัวชี้ ตัวชี้จะไม่ปรากฏในวิดีโอเช่นกัน</value>
   </data>
 </root>

@@ -1,5 +1,6 @@
 using Microsoft.UI.Dispatching;
 using Serilog;
+using Starward.Features.ScreenRecord;
 using Starward.Features.Overlay;
 using Starward.Helpers;
 using System;
@@ -25,6 +26,20 @@ internal static class HotkeyManager
 
 
     /// <summary>
+    /// 游戏录屏：按下开始录制，再按一次停止。仅游戏运行时生效。
+    /// 不用 Alt + R：NVIDIA 和 AMD 的显卡软件默认占用它。
+    /// </summary>
+    public static HotkeyInfo ScreenRecord { get; private set; } = new HotkeyInfo(nameof(AppConfig.ScreenRecordHotkey), nameof(AppConfig.EnableScreenRecordHotkey), null, 44447, User32.HotKeyModifiers.MOD_ALT, User32.VK.VK_V, defaultGameRunningOnly: true);
+
+
+    /// <summary>
+    /// 即时回放：把后台缓冲的录像保存为文件。仅游戏运行时生效。
+    /// 默认关闭：它的启用状态同时是后台录制的开关，见 <see cref="InstantReplayService"/>。
+    /// </summary>
+    public static HotkeyInfo InstantReplay { get; private set; } = new HotkeyInfo(nameof(AppConfig.InstantReplayHotkey), nameof(AppConfig.EnableInstantReplay), null, 44448, User32.HotKeyModifiers.MOD_ALT, User32.VK.VK_B, defaultGameRunningOnly: true, defaultEnabled: false);
+
+
+    /// <summary>
     /// 承载全局热键的窗口句柄。由 <see cref="Initialize"/> 一次性设定为系统托盘窗口，
     /// 之后设置页改键也一律注册到它上面。
     /// <para>
@@ -46,7 +61,7 @@ internal static class HotkeyManager
 
 
     /// <summary>全部全局热键，供初始化遍历。</summary>
-    private static HotkeyInfo[] AllHotkeys => [ShowMainWindow, ScreenshotCapture, UpdateGachaLog];
+    private static HotkeyInfo[] AllHotkeys => [ShowMainWindow, ScreenshotCapture, UpdateGachaLog, ScreenRecord, InstantReplay];
 
 
     /// <summary>
@@ -68,7 +83,7 @@ internal static class HotkeyManager
 
     private static bool IsEnabled(HotkeyInfo info)
     {
-        return AppConfig.GetValue(true, info.EnabledConfigSetting);
+        return AppConfig.GetValue(info.DefaultEnabled, info.EnabledConfigSetting);
     }
 
 
@@ -140,6 +155,7 @@ internal static class HotkeyManager
                 LoadHotkeyFromConfig(item);
                 RegisterAndReportFailure(item);
             }
+            InstantReplayService.Update();
         }
         catch (Exception ex)
         {
@@ -171,6 +187,10 @@ internal static class HotkeyManager
                 UnregisterHotkey(id);
             }
             Log.Information("Hotkey {name} {state}", info.ConfigSetting, enabled ? "enabled" : "disabled");
+            if (id == InstantReplay.Id)
+            {
+                InstantReplayService.Update();
+            }
         }
         catch (Exception ex)
         {
@@ -234,6 +254,7 @@ internal static class HotkeyManager
                     Log.Error(ex, "Sync hotkey {name} with running games", item.ConfigSetting);
                 }
             }
+            InstantReplayService.Update();
         });
     }
 
@@ -424,6 +445,40 @@ internal static class HotkeyManager
     }
 
 
+    /// <summary>
+    /// 用户在输入框里改完按键后注册新按键，并在输入框上显示成功或警告；按键冲突或注册失败时弹提示。
+    /// </summary>
+    /// <param name="hotkeyInput">改键的输入框。</param>
+    /// <param name="e">改键结果。</param>
+    public static void ApplyEditedHotkey(HotkeyInput hotkeyInput, HotkeyEditFinishedEventArg e)
+    {
+        if (!e.HotkeyAvaliable)
+        {
+            return;
+        }
+        Win32Error error = RegisterHotkey(e.HotkeyId, (User32.HotKeyModifiers)e.fsModifiers, (User32.VK)e.Key);
+        if (!e.HotkeyChanged)
+        {
+            if (GetHotkeyInfo(e.HotkeyId)?.Error.Failed ?? false)
+            {
+                hotkeyInput.State = HoykeyInputState.Warning;
+            }
+            return;
+        }
+        if (error.Succeeded)
+        {
+            hotkeyInput.State = HoykeyInputState.Success;
+            return;
+        }
+        string? hotkey = HotkeyInput.GetHotkeyText(e.fsModifiers, (uint)e.Key);
+        string message = error == Win32Error.ERROR_HOTKEY_ALREADY_REGISTERED
+            ? Lang.HotkeyManager_TheShortcutKeys0IsAlreadyInUse
+            : Lang.HotkeyManager_FailedToRegisterTheShortcutKeys0;
+        InAppToast.MainWindow?.Warning(null, string.Format(message, hotkey));
+        hotkeyInput.State = HoykeyInputState.Warning;
+    }
+
+
     private static (User32.HotKeyModifiers Modifiers, User32.VK Key)? GetModifiersKey(string? value)
     {
         if (string.IsNullOrWhiteSpace(value))
@@ -455,6 +510,8 @@ internal static class HotkeyManager
             44444 => ShowMainWindow,
             44445 => ScreenshotCapture,
             44446 => UpdateGachaLog,
+            44447 => ScreenRecord,
+            44448 => InstantReplay,
             _ => null,
         };
     }
@@ -468,8 +525,11 @@ internal static class HotkeyManager
         /// <summary>按键配置在 <see cref="AppConfig"/> 中的键名（形如 <c>"{modifiers}+{key}"</c>）。</summary>
         public string ConfigSetting { get; init; }
 
-        /// <summary>「是否启用」配置在 <see cref="AppConfig"/> 中的键名，默认视为 <see langword="true"/>。</summary>
+        /// <summary>「是否启用」配置在 <see cref="AppConfig"/> 中的键名，没有存过时用 <see cref="DefaultEnabled"/>。</summary>
         public string EnabledConfigSetting { get; init; }
+
+        /// <summary>「是否启用」的默认值。</summary>
+        public bool DefaultEnabled { get; init; }
 
         /// <summary>「是否仅游戏运行时生效」配置的键名；为 null 时不可配置，固定使用 <see cref="DefaultGameRunningOnly"/>。</summary>
         public string? GameRunningOnlyConfigSetting { get; init; }
@@ -492,7 +552,7 @@ internal static class HotkeyManager
         public User32.VK DefaultKey { get; init; }
 
 
-        public HotkeyInfo(string configSetting, string enabledConfigSetting, string? gameRunningOnlyConfigSetting, int id, User32.HotKeyModifiers defaultModifiers, User32.VK defaultKey, bool defaultGameRunningOnly = false)
+        public HotkeyInfo(string configSetting, string enabledConfigSetting, string? gameRunningOnlyConfigSetting, int id, User32.HotKeyModifiers defaultModifiers, User32.VK defaultKey, bool defaultGameRunningOnly = false, bool defaultEnabled = true)
         {
             ConfigSetting = configSetting;
             EnabledConfigSetting = enabledConfigSetting;
@@ -501,6 +561,7 @@ internal static class HotkeyManager
             DefaultModifiers = defaultModifiers;
             DefaultKey = defaultKey;
             DefaultGameRunningOnly = defaultGameRunningOnly;
+            DefaultEnabled = defaultEnabled;
         }
 
 

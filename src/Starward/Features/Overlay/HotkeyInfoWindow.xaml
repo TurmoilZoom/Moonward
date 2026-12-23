@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<sf:WindowEx x:Class="Starward.Features.Gacha.GachaLogHotkeyInfoWindow"
+<sf:WindowEx x:Class="Starward.Features.Overlay.HotkeyInfoWindow"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:sf="using:Starward.Frameworks"
-             Title="GachaLogHotkeyInfoWindow"
+             Title="HotkeyInfoWindow"
              mc:Ignorable="d">
 
     <!--  背景固定深色，文字跟着固定深色主题，浅色系统主题下也不会白底白字  -->
@@ -19,6 +19,7 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition />
+            <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
 
         <Grid Width="48"
@@ -28,6 +29,16 @@
                           Width="28"
                           Height="28"
                           IsIndeterminate="True" />
+            <!--  录制中  -->
+            <Grid x:Name="Grid_Recording"
+                  Width="28"
+                  Height="28"
+                  Visibility="Collapsed">
+                <Ellipse Stroke="{ThemeResource SystemFillColorCriticalBrush}" StrokeThickness="2" />
+                <Ellipse Width="14"
+                         Height="14"
+                         Fill="{ThemeResource SystemFillColorCriticalBrush}" />
+            </Grid>
             <FontIcon x:Name="FontIcon_Success"
                       FontSize="28"
                       Foreground="{ThemeResource SystemFillColorSuccessBrush}"
@@ -56,6 +67,27 @@
                        TextTrimming="CharacterEllipsis"
                        TextWrapping="Wrap" />
         </StackPanel>
+
+        <!--  打开  -->
+        <Button x:Name="Button_Open"
+                Grid.Column="2"
+                VerticalAlignment="Center"
+                Click="Button_Open_Click"
+                Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
+                UseSystemFocusVisuals="False"
+                Visibility="Collapsed">
+            <StackPanel Spacing="8">
+                <FontIcon HorizontalAlignment="Center"
+                          Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                          Glyph="&#xE8A7;"
+                          IsTextScaleFactorEnabled="False" />
+                <TextBlock x:Name="TextBlock_Open"
+                           HorizontalAlignment="Center"
+                           FontSize="12"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           IsTextScaleFactorEnabled="False" />
+            </StackPanel>
+        </Button>
 
     </Grid>
 

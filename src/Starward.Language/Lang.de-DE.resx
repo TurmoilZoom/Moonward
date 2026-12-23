@@ -2723,7 +2723,7 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
     <value>Screenshot gespeichert</value>
   </data>
   <data name="ScreenshotPage_ManageScreenshotFolders" xml:space="preserve">
-    <value>Screenshot-Ordner verwalten</value>
+    <value>Ordner verwalten</value>
   </data>
   <data name="ScreenshotFolderManageDialog_AddFolder" xml:space="preserve">
     <value>Ordner hinzufügen</value>
@@ -2747,7 +2747,7 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
     <value>Ändern Sie nicht die Voreinstellung "Grafikqualität" im Spiel, da die FPS-Einstellung sonst möglicherweise nicht funktioniert. Wenn Sie 120 FPS einstellen, aber in den Spieleinstellungen 30 FPS angezeigt werden, ist das normal.</value>
   </data>
   <data name="ScreenshotFolderManageDialog_ImagesFromTheFollowingFoldersWillBeDisplayedInTheGallery" xml:space="preserve">
-    <value>Bilder aus den folgenden Ordnern werden in der Galerie angezeigt.</value>
+    <value>Bilder und Aufnahmen aus den folgenden Ordnern werden in der Galerie angezeigt.</value>
   </data>
   <data name="ImageViewWindow2_OpenInExplorer" xml:space="preserve">
     <value>Im Explorer öffnen</value>
@@ -2882,7 +2882,7 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
     <value>Registrierung der Tastenkombination fehlgeschlagen.</value>
   </data>
   <data name="ScreenshotSetting_TheBuiltInScreenshotFeatureWillSaveImagesToTheFollowingFolder" xml:space="preserve">
-    <value>Die integrierte Screenshot-Funktion speichert Bilder im folgenden Ordner.</value>
+    <value>Die integrierte Screenshot-Funktion speichert Bilder im folgenden Ordner. Auch Spielaufnahmen werden dort gespeichert.</value>
   </data>
   <data name="Common_ChangeFolder" xml:space="preserve">
     <value>Ordner ändern</value>
@@ -4795,7 +4795,7 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
     <value>Dateinamen kopieren</value>
   </data>
   <data name="ScreenshotPage_NoScreenshots" xml:space="preserve">
-    <value>Noch keine Screenshots</value>
+    <value>Noch keine Screenshots oder Aufnahmen</value>
   </data>
   <data name="HoyolabToolboxPage_PasswordLogin" xml:space="preserve">
     <value>Passwort-Anmeldung</value>
@@ -5183,5 +5183,133 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   </data>
   <data name="CustomGame_Edit" xml:space="preserve">
     <value>Eigenes Spiel bearbeiten</value>
+  </data>
+  <data name="ScreenRecord_GameRecording" xml:space="preserve">
+    <value>Spielaufnahme</value>
+  </data>
+  <data name="ScreenRecord_RecordingStarted" xml:space="preserve">
+    <value>Aufnahme gestartet</value>
+  </data>
+  <data name="ScreenRecord_Press0ToStop" xml:space="preserve">
+    <value>{0} drücken, um zu stoppen</value>
+  </data>
+  <data name="ScreenRecord_SoundIsNotRecorded" xml:space="preserve">
+    <value>Keine Tonquelle verfügbar, der Spielton wird nicht aufgenommen</value>
+  </data>
+  <data name="ScreenRecord_AllSystemSoundsAreRecorded" xml:space="preserve">
+    <value>Der Spielton kann nicht separat aufgenommen werden, alle Systemklänge sind enthalten</value>
+  </data>
+  <data name="ScreenRecord_RecordingSaved" xml:space="preserve">
+    <value>Aufnahme gespeichert</value>
+  </data>
+  <data name="ScreenRecord_RecordingFailed" xml:space="preserve">
+    <value>Aufnahme fehlgeschlagen</value>
+  </data>
+  <data name="ScreenRecord_RecordedPartIsKept" xml:space="preserve">
+    <value>Die Aufnahme wurde unterbrochen. Der bereits aufgenommene Teil bleibt erhalten.</value>
+  </data>
+  <data name="ScreenRecord_GameWindowIsMinimized" xml:space="preserve">
+    <value>Das Spielfenster ist minimiert</value>
+  </data>
+  <data name="ScreenRecord_NotSupportedOnThisSystem" xml:space="preserve">
+    <value>Diese Windows-Version unterstützt keine Aufnahme</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordGameSound" xml:space="preserve">
+    <value>Spielton aufnehmen</value>
+  </data>
+  <data name="ScreenRecordSetting_Description" xml:space="preserve">
+    <value>• Videos werden als MP4 (H.264) gespeichert und nach Möglichkeit von der Grafikkarte codiert.
+• Es wird nur das Spielfenster aufgenommen, ohne andere Fenster.
+• HDR wird noch nicht unterstützt. HDR-Spiele werden in SDR aufgenommen.</value>
+  </data>
+  <data name="ScreenRecord_MicrophoneIsNotRecorded" xml:space="preserve">
+    <value>Das Mikrofon ist nicht verfügbar, deine Stimme wird nicht aufgenommen</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordMicrophone" xml:space="preserve">
+    <value>Mikrofon aufnehmen</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordMicrophoneDescription" xml:space="preserve">
+    <value>Das Mikrofon wird mit dem Spielton gemischt; bei Bluetooth-Kopfhörern verschlechtert ein aktives Mikrofon die Klangqualität</value>
+  </data>
+  <data name="ScreenRecordSetting_ShowIndicator" xml:space="preserve">
+    <value>Aufnahmedauer anzeigen</value>
+  </data>
+  <data name="InstantReplay_NothingToSave" xml:space="preserve">
+    <value>Im Hintergrund wurde noch nichts aufgenommen</value>
+  </data>
+  <data name="InstantReplay_Description" xml:space="preserve">
+    <value>Das Spiel wird während der Laufzeit im Hintergrund aufgenommen; nur der letzte Abschnitt bleibt im Arbeitsspeicher und wird erst mit der Tastenkombination als Datei gespeichert</value>
+  </data>
+  <data name="ScreenshotPage_Screenshots" xml:space="preserve">
+    <value>Screenshots</value>
+  </data>
+  <data name="ScreenshotPage_Recordings" xml:space="preserve">
+    <value>Aufnahmen</value>
+  </data>
+  <data name="InstantReplay_InstantReplay" xml:space="preserve">
+    <value>Sofortige Wiederholung</value>
+  </data>
+  <data name="MainPage_ScreenshotsAndRecordings" xml:space="preserve">
+    <value>Screenshots &amp; Aufnahmen</value>
+  </data>
+  <data name="ScreenRecordSetting_SavedWithScreenshots" xml:space="preserve">
+    <value>Derselbe Ordner wie für Screenshots; er kann auf der Seite „{0}“ geändert werden</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordingShortcut" xml:space="preserve">
+    <value>Tastenkombination für die Aufnahme</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordingShortcutDescription" xml:space="preserve">
+    <value>Während ein Spiel läuft, einmal drücken, um die Aufnahme zu starten, und erneut, um sie zu stoppen</value>
+  </data>
+  <data name="ScreenRecordSetting_ShowIndicatorDescription" xml:space="preserve">
+    <value>Wird während der Aufnahme über dem Spiel angezeigt und ist im Video nicht zu sehen</value>
+  </data>
+  <data name="InstantReplay_EnableInstantReplay" xml:space="preserve">
+    <value>Sofortige Wiederholung aktivieren</value>
+  </data>
+  <data name="InstantReplay_ResourceUsage" xml:space="preserve">
+    <value>Der Video-Encoder der Grafikkarte und ein Teil des Arbeitsspeichers sind dabei dauerhaft belegt</value>
+  </data>
+  <data name="InstantReplay_ReplayShortcut" xml:space="preserve">
+    <value>Tastenkombination für die Wiederholung</value>
+  </data>
+  <data name="InstantReplay_ReplayShortcutDescription" xml:space="preserve">
+    <value>Speichert das gerade Geschehene als Video</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordingOptions" xml:space="preserve">
+    <value>Aufnahmeoptionen</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordingOptionsDescription" xml:space="preserve">
+    <value>Gelten für die Spielaufnahme und die sofortige Wiederholung.</value>
+  </data>
+  <data name="ScreenRecordSetting_FpsDescription" xml:space="preserve">
+    <value>60 FPS sind flüssiger, die Dateien werden aber größer</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordGameSoundDescription" xml:space="preserve">
+    <value>Kann Windows den Spielton nicht separat aufnehmen, werden alle Systemklänge aufgenommen</value>
+  </data>
+  <data name="ScreenRecordSetting_SaveLocation" xml:space="preserve">
+    <value>Speicherort</value>
+  </data>
+  <data name="InstantReplay_ReplayLength" xml:space="preserve">
+    <value>Länge der Wiederholung</value>
+  </data>
+  <data name="InstantReplay_ReplayLengthDescription" xml:space="preserve">
+    <value>Belegt bei {0} und {1} FPS etwa {2} Arbeitsspeicher; je länger, desto mehr</value>
+  </data>
+  <data name="InstantReplay_Seconds" xml:space="preserve">
+    <value>{0} Sek.</value>
+  </data>
+  <data name="InstantReplay_Minutes" xml:space="preserve">
+    <value>{0} Min.</value>
+  </data>
+  <data name="InstantReplay_Saving" xml:space="preserve">
+    <value>Aufnahme wird gespeichert …</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordCursor" xml:space="preserve">
+    <value>Mauszeiger aufnehmen</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordCursorDescription" xml:space="preserve">
+    <value>Blendet das Spiel den Zeiger aus, erscheint er auch nicht im Video</value>
   </data>
 </root>

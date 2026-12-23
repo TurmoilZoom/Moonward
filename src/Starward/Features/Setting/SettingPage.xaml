@@ -68,6 +68,12 @@
                         <FontIcon Glyph="&#xE91B;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <!--  录屏  -->
+                <NavigationViewItem Content="{x:Bind lang:Lang.ScreenRecord_GameRecording}" Tag="ScreenRecordSetting">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE714;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <!--  快捷键  -->
                 <NavigationViewItem Content="{x:Bind lang:Lang.SettingPage_KeyboardShortcuts}" Tag="HotkeySetting">
                     <NavigationViewItem.Icon>

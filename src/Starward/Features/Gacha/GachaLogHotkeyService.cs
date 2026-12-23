@@ -22,7 +22,7 @@ internal sealed class GachaLogHotkeyService
 
     private static readonly ILogger<GachaLogHotkeyService> _logger = AppConfig.GetLogger<GachaLogHotkeyService>();
 
-    private static GachaLogHotkeyInfoWindow? _infoWindow;
+    private static HotkeyInfoWindow? _infoWindow;
 
     // 下面两个字段只在 UI 线程读写：热键消息和各个 await 的续体都回到托盘窗口所在的 UI 线程
     private static bool _isUpdating;
@@ -52,7 +52,7 @@ internal sealed class GachaLogHotkeyService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Update gacha log by hotkey");
-            ShowState(GachaLogHotkeyInfoState.Error, Lang.GachaLogHotkey_UpdateFailed, Lang.ScreenCaptureInfoWindow_CheckTheLogForMoreInformation);
+            ShowState(HotkeyInfoState.Error, Lang.GachaLogHotkey_UpdateFailed, Lang.ScreenCaptureInfoWindow_CheckTheLogForMoreInformation);
         }
         finally
         {
@@ -74,7 +74,7 @@ internal sealed class GachaLogHotkeyService
             // 关掉「仅游戏运行时生效」后，没有游戏时也能按到这里
             _logger.LogInformation("Gacha log hotkey pressed but no running game is tracked.");
             _gameWindow = 0;
-            ShowState(GachaLogHotkeyInfoState.Error, Lang.GachaLogHotkey_UpdateFailed, Lang.GachaLogHotkey_NoRunningGame);
+            ShowState(HotkeyInfoState.Error, Lang.GachaLogHotkey_UpdateFailed, Lang.GachaLogHotkey_NoRunningGame);
             return;
         }
         _gameWindow = game.WindowHandle;
@@ -89,7 +89,7 @@ internal sealed class GachaLogHotkeyService
         if (service is null)
         {
             _logger.LogInformation("Gacha log hotkey does not support {GameBiz}.", gameBiz);
-            ShowState(GachaLogHotkeyInfoState.Error, Lang.GachaLogHotkey_UpdateFailed, Lang.GachaLogHotkey_GameNotSupported);
+            ShowState(HotkeyInfoState.Error, Lang.GachaLogHotkey_UpdateFailed, Lang.GachaLogHotkey_GameNotSupported);
             return;
         }
         var running = GachaCacheTracker.Get(gameBiz, game.Process);
@@ -97,11 +97,11 @@ internal sealed class GachaLogHotkeyService
         if (running?.InstallPath is null)
         {
             _logger.LogWarning("Gacha log hotkey cannot find the install path of {GameBiz}.", gameBiz);
-            ShowState(GachaLogHotkeyInfoState.Error, Lang.GachaLogHotkey_UpdateFailed, Lang.GachaLogPage_GameNotInstalled);
+            ShowState(HotkeyInfoState.Error, Lang.GachaLogHotkey_UpdateFailed, Lang.GachaLogPage_GameNotInstalled);
             return;
         }
 
-        ShowState(GachaLogHotkeyInfoState.Working, Lang.HotkeySetting_UpdateGachaLog, Lang.GachaLogPage_ValidatingGachaUrl);
+        ShowState(HotkeyInfoState.Working, Lang.HotkeySetting_UpdateGachaLog, Lang.GachaLogPage_ValidatingGachaUrl);
         string lang = CultureInfo.CurrentUICulture.Name;
         var lines = new List<string>();
         var updated = new List<(GameBiz Game, long Uid)>();
@@ -159,7 +159,7 @@ internal sealed class GachaLogHotkeyService
             long shownUid = updated.Find(x => x.Uid > 0).Uid;
             // 近 6 个月无记录时 UID 为 0，标题不写成「Uid 0」
             string title = shownUid > 0 ? $"Uid {shownUid}" : Lang.HotkeySetting_UpdateGachaLog;
-            ShowState(GachaLogHotkeyInfoState.Success, title, string.Join('\n', lines));
+            ShowState(HotkeyInfoState.Success, title, string.Join('\n', lines));
             var refreshed = updated.FindAll(x => x.Uid > 0);
             if (refreshed.Count > 0)
             {
@@ -171,12 +171,12 @@ internal sealed class GachaLogHotkeyService
             var feedback = MiHoYoApiErrorFeedbackFactory.Create(error, MiHoYoApiContext.GachaLog);
             // 链接失效这类反馈只有说明（标题为空），标题行补上「更新失败」
             string title = string.IsNullOrWhiteSpace(feedback.Title) ? Lang.GachaLogHotkey_UpdateFailed : feedback.Title;
-            ShowState(GachaLogHotkeyInfoState.Error, title, feedback.Message);
+            ShowState(HotkeyInfoState.Error, title, feedback.Message);
         }
         else
         {
             _logger.LogInformation("No eligible gacha log URL for the current game session of {GameBiz}.", gameBiz);
-            ShowState(GachaLogHotkeyInfoState.Error, Lang.GachaLogHotkey_UpdateFailed, Lang.GachaLogPage_OpenCurrentAccountHistory);
+            ShowState(HotkeyInfoState.Error, Lang.GachaLogHotkey_UpdateFailed, Lang.GachaLogPage_OpenCurrentAccountHistory);
         }
     }
 
@@ -188,11 +188,11 @@ internal sealed class GachaLogHotkeyService
     /// <param name="state">状态。</param>
     /// <param name="title">标题。</param>
     /// <param name="message">说明。</param>
-    private static void ShowState(GachaLogHotkeyInfoState state, string title, string? message)
+    private static void ShowState(HotkeyInfoState state, string title, string? message)
     {
         if (_infoWindow?.AppWindow is null)
         {
-            _infoWindow = new GachaLogHotkeyInfoWindow();
+            _infoWindow = new HotkeyInfoWindow();
         }
         _infoWindow.ShowState(_gameWindow, state, title, message);
     }

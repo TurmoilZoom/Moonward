@@ -3,7 +3,6 @@ using Microsoft.UI.Xaml;
 using Starward.Frameworks;
 using Starward.Helpers;
 using System;
-using Vanara.PInvoke;
 
 
 namespace Starward.Features.Setting;
@@ -30,6 +29,9 @@ public sealed partial class HotkeySetting : PageBase
             HotkeyManager.InitializeHotkeyInput(HotkeyInput_ShowMainWindow);
             HotkeyManager.InitializeHotkeyInput(HotkeyInput_ScreenshotCapture);
             HotkeyManager.InitializeHotkeyInput(HotkeyInput_UpdateGachaLog);
+            HotkeyManager.InitializeHotkeyInput(HotkeyInput_ScreenRecord);
+            HotkeyManager.InitializeHotkeyInput(HotkeyInput_InstantReplay);
+            TextBlock_InstantReplayState.Text = HotkeyManager.IsEnabled(HotkeyInput_InstantReplay.HotkeyId) ? Lang.HotkeySetting_GameRunningOnly : Lang.Common_Disabled;
             CheckBox_ShowMainWindowGameRunningOnly.IsChecked = HotkeyManager.IsGameRunningOnly(HotkeyInput_ShowMainWindow.HotkeyId);
         }
         catch { }
@@ -84,39 +86,7 @@ public sealed partial class HotkeySetting : PageBase
         try
         {
             this.XamlRoot.Content.Focus(FocusState.Programmatic);
-            if (e.HotkeyAvaliable)
-            {
-                Win32Error error = HotkeyManager.RegisterHotkey(e.HotkeyId, (User32.HotKeyModifiers)e.fsModifiers, (User32.VK)e.Key);
-                if (error.Succeeded && e.HotkeyChanged)
-                {
-                    ((HotkeyInput)sender).State = HoykeyInputState.Success;
-                }
-                else
-                {
-                    if (e.HotkeyChanged)
-                    {
-                        string? hotkey = HotkeyInput.GetHotkeyText(e.fsModifiers, (uint)e.Key);
-                        if (error == Win32Error.ERROR_HOTKEY_ALREADY_REGISTERED)
-                        {
-                            InAppToast.MainWindow?.Warning(null, string.Format(Lang.HotkeyManager_TheShortcutKeys0IsAlreadyInUse, hotkey));
-                        }
-                        else
-                        {
-                            InAppToast.MainWindow?.Warning(null, string.Format(Lang.HotkeyManager_FailedToRegisterTheShortcutKeys0, hotkey));
-                        }
-                        ((HotkeyInput)sender).State = HoykeyInputState.Warning;
-                    }
-                    else
-                    {
-                        var info = HotkeyManager.GetHotkeyInfo(e.HotkeyId);
-                        if (info?.Error.Failed ?? false)
-                        {
-                            ((HotkeyInput)sender).State = HoykeyInputState.Warning;
-                        }
-                    }
-
-                }
-            }
+            HotkeyManager.ApplyEditedHotkey((HotkeyInput)sender, e);
         }
         catch (Exception ex)
         {

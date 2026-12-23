@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using CommunityToolkit.WinUI;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
@@ -9,6 +10,7 @@ using Microsoft.UI.Xaml.Navigation;
 using Starward.Core;
 using Starward.Features.GameLauncher;
 using Starward.Features.HoYoPlay;
+using Starward.Features.ScreenRecord;
 using Starward.Frameworks;
 using Starward.Helpers;
 using System;
@@ -68,6 +70,7 @@ public sealed partial class ScreenshotPage : PageBase
     protected override async void OnLoaded()
     {
         await Task.Delay(16);
+        WeakReferenceMessenger.Default.Register<ScreenRecordSavedMessage>(this, OnScreenRecordSaved);
         Initialize();
         _imagesScrollViewer = GridView_Images.FindDescendant<ScrollViewer>();
         if (_imagesScrollViewer is not null)
@@ -85,6 +88,7 @@ public sealed partial class ScreenshotPage : PageBase
     {
         try
         {
+            WeakReferenceMessenger.Default.UnregisterAll(this);
             if (_imagesScrollViewer is not null)
             {
                 _imagesScrollViewer.ViewChanged -= ScrollViewer_Images_ViewChanged;
@@ -102,6 +106,7 @@ public sealed partial class ScreenshotPage : PageBase
             _screenshotDict.Clear();
             _screenshotDict = null!;
             _screenshotItems = null;
+            _recordItems.Clear();
             ScreenshotGroups = null!;
             ScreenshotViewSource.Source = null;
         }
@@ -129,7 +134,30 @@ public sealed partial class ScreenshotPage : PageBase
 
     private Dictionary<string, ScreenshotItem> _screenshotDict = new();
 
+    /// <summary>全部截图，不含录像：图片查看器直接用它翻页。</summary>
     private ObservableCollection<ScreenshotItem>? _screenshotItems;
+
+    private readonly List<ScreenshotItem> _recordItems = new();
+
+
+    /// <summary>是否有录像，没有时不显示筛选。</summary>
+    public bool HasRecording { get; set => SetProperty(ref field, value); }
+
+
+    /// <summary>筛选：0 全部，1 截图，2 录像。</summary>
+    public int FilterIndex
+    {
+        get; set
+        {
+            // 控件重建选项时会先写回 -1
+            if (value >= 0 && SetProperty(ref field, value) && _screenshotsLoaded)
+            {
+                UpdateGroups();
+                UpdateSelectCountText();
+            }
+        }
+    }
+
 
     public CollectionViewSource ScreenshotViewSource { get; set => SetProperty(ref field, value); } = new() { IsSourceGrouped = true };
 
@@ -182,6 +210,7 @@ public sealed partial class ScreenshotPage : PageBase
             _watchers.Clear();
             _folders.Clear();
             _screenshotDict.Clear();
+            _recordItems.Clear();
             ScreenshotGroups = null!;
 
             (string? defaultFolder, string? inGameFolder) = await GetGameScreenshotPathAsync();
@@ -243,12 +272,18 @@ public sealed partial class ScreenshotPage : PageBase
                         screenshots.Add(item);
                         _screenshotDict[name] = item;
                     }
+                    else if (ScreenshotHelper.IsRecording(file) && !ScreenRecordService.IsWriting(file))
+                    {
+                        var item = new ScreenshotItem(file);
+                        _recordItems.Add(item);
+                        _screenshotDict[name] = item;
+                    }
                 }
             }
 
             _screenshotItems = new(screenshots.OrderByDescending(x => x.CreationTime).ToList());
-            var groups = _screenshotItems.GroupBy(x => x.TimeMonthDay).Select(x => new ScreenshotItemGroup(x.Key, x)).ToList();
-            ScreenshotGroups = new(groups);
+            UpdateHasRecording();
+            UpdateGroups();
         }
         catch (Exception ex)
         {
@@ -256,6 +291,115 @@ public sealed partial class ScreenshotPage : PageBase
         }
         _screenshotsLoaded = true;
         UpdateEmptyState();
+    }
+
+
+    /// <summary>录像写完后加入列表。开始录制时文件就已创建，但那时还不能播放，所以不能只靠文件监视。</summary>
+    private void OnScreenRecordSaved(object recipient, ScreenRecordSavedMessage message)
+    {
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            try
+            {
+                // 不在显示的文件夹里的是别的游戏的录像
+                string? folder = Path.GetDirectoryName(message.FilePath);
+                if (_folders?.Exists(x => string.Equals(x.Folder, folder, StringComparison.OrdinalIgnoreCase)) is true)
+                {
+                    AddItem(new ScreenshotItem(message.FilePath));
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Add saved recording");
+            }
+        });
+    }
+
+
+    /// <summary>按时间顺序插入一项，已存在时忽略。须在 UI 线程调用。</summary>
+    private void AddItem(ScreenshotItem item)
+    {
+        // 页面卸载后为 null
+        if (_screenshotDict is null || !_screenshotDict.TryAdd(item.FileName, item))
+        {
+            return;
+        }
+        if (item.IsVideo)
+        {
+            _recordItems.Add(item);
+            UpdateHasRecording();
+        }
+        else
+        {
+            _screenshotItems ??= new();
+            _screenshotItems.Insert(GetInsertIndex(_screenshotItems, item), item);
+        }
+        if (FilterIndex == 0 || item.IsVideo == (FilterIndex == 2))
+        {
+            ScreenshotGroups ??= new();
+            if (ScreenshotGroups.FirstOrDefault(x => x.Header == item.TimeMonthDay) is ScreenshotItemGroup group)
+            {
+                group.Insert(GetInsertIndex(group, item), item);
+            }
+            else
+            {
+                int index = ScreenshotGroups.TakeWhile(x => string.CompareOrdinal(x.Header, item.TimeMonthDay) > 0).Count();
+                ScreenshotGroups.Insert(index, new ScreenshotItemGroup(item.TimeMonthDay, [item]));
+            }
+        }
+        UpdateSelectCountText();
+    }
+
+
+    /// <summary>在按时间倒序的列表里的插入位置。录像按开始时间排，录完时可能已有更新的截图。</summary>
+    private static int GetInsertIndex(IEnumerable<ScreenshotItem> items, ScreenshotItem item)
+    {
+        return items.TakeWhile(x => x.CreationTime > item.CreationTime).Count();
+    }
+
+
+    /// <summary>从列表移除一项，不删除文件。须在 UI 线程调用。</summary>
+    private void RemoveItem(ScreenshotItem item)
+    {
+        _screenshotDict?.Remove(item.FileName);
+        _screenshotItems?.Remove(item);
+        if (ScreenshotGroups?.FirstOrDefault(x => x.Header == item.TimeMonthDay) is ScreenshotItemGroup group)
+        {
+            group.Remove(item);
+            if (group.Count == 0)
+            {
+                ScreenshotGroups.Remove(group);
+            }
+        }
+        if (_recordItems.Remove(item))
+        {
+            UpdateHasRecording();
+        }
+    }
+
+
+    private void UpdateHasRecording()
+    {
+        HasRecording = _recordItems.Count > 0;
+        if (!HasRecording)
+        {
+            // 筛选控件会随之隐藏，停在「录像」就切不回来了
+            FilterIndex = 0;
+        }
+    }
+
+
+    /// <summary>按当前筛选重新分组。</summary>
+    private void UpdateGroups()
+    {
+        IEnumerable<ScreenshotItem> items = FilterIndex switch
+        {
+            1 => _screenshotItems ?? [],
+            2 => _recordItems,
+            _ => _recordItems.Concat(_screenshotItems ?? []),
+        };
+        var groups = items.OrderByDescending(x => x.CreationTime).GroupBy(x => x.TimeMonthDay).Select(x => new ScreenshotItemGroup(x.Key, x)).ToList();
+        ScreenshotGroups = new(groups);
     }
 
 
@@ -294,12 +438,7 @@ public sealed partial class ScreenshotPage : PageBase
                     relativePath ??= config.GameScreenshotDir;
                 }
             }
-            string? folder = AppConfig.ScreenshotFolder;
-            if (!Directory.Exists(folder))
-            {
-                folder = Path.Join(AppConfig.UserDataFolder, "Screenshots");
-            }
-            folder = Path.Join(folder, name);
+            string folder = Path.Join(ScreenshotHelper.GetScreenshotFolder(), name);
             Directory.CreateDirectory(folder);
             backupFolder = folder;
             string? installPath = GameLauncherService.GetGameInstallPath(CurrentGameId);
@@ -344,27 +483,13 @@ public sealed partial class ScreenshotPage : PageBase
                 {
                     return;
                 }
-                if (ScreenshotHelper.IsSupportedExtension(e.FullPath) && File.Exists(e.FullPath))
+                // 正在录制的录像写完后由 OnScreenRecordSaved 加入
+                bool supported = ScreenshotHelper.IsSupportedExtension(e.FullPath) || (ScreenshotHelper.IsRecording(e.FullPath) && !ScreenRecordService.IsWriting(e.FullPath));
+                if (supported && File.Exists(e.FullPath))
                 {
                     await ScreenshotHelper.WaitForFileReleaseAsync(e.FullPath, CancellationToken.None);
                     var item = new ScreenshotItem(e.FullPath);
-                    _screenshotDict[name] = item;
-                    DispatcherQueue.TryEnqueue(() =>
-                    {
-                        ScreenshotGroups ??= new();
-                        _screenshotItems ??= new();
-                        _screenshotItems.Insert(0, item);
-                        if (ScreenshotGroups.FirstOrDefault(x => x.Header == item.TimeMonthDay) is ScreenshotItemGroup group)
-                        {
-                            group.Insert(0, item);
-                        }
-                        else
-                        {
-                            var newGroup = new ScreenshotItemGroup(item.TimeMonthDay, [item]);
-                            ScreenshotGroups.Insert(0, newGroup);
-                        }
-                        UpdateSelectCountText();
-                    });
+                    DispatcherQueue.TryEnqueue(() => AddItem(item));
                 }
             }
         }
@@ -384,23 +509,11 @@ public sealed partial class ScreenshotPage : PageBase
             {
                 if (e.FullPath == item.FilePath)
                 {
-                    if (ScreenshotGroups?.FirstOrDefault(x => x.Header == item.TimeMonthDay) is ScreenshotItemGroup group)
+                    DispatcherQueue.TryEnqueue(() =>
                     {
-                        if (group.Contains(item))
-                        {
-                            _screenshotDict.Remove(item.Name);
-                            DispatcherQueue.TryEnqueue(() =>
-                            {
-                                _screenshotItems?.Remove(item);
-                                group.Remove(item);
-                                if (group.Count == 0)
-                                {
-                                    ScreenshotGroups.Remove(group);
-                                }
-                                UpdateSelectCountText();
-                            });
-                        }
-                    }
+                        RemoveItem(item);
+                        UpdateSelectCountText();
+                    });
                 }
             }
         }
@@ -414,7 +527,7 @@ public sealed partial class ScreenshotPage : PageBase
     {
         try
         {
-            var list = MutliSelect ? GridView_Images.SelectedItems.Cast<ScreenshotItem>().ToList() : [];
+            var list = MutliSelect ? GridView_Images.SelectedItems.Cast<ScreenshotItem>().Where(x => x.IsImage).ToList() : [];
             new ImageBatchConvertWindow().Activate(list);
         }
         catch (Exception ex)
@@ -456,11 +569,25 @@ public sealed partial class ScreenshotPage : PageBase
             {
                 if (e.ClickedItem is ScreenshotItem item)
                 {
-                    _ = new ImageViewWindow2().ShowWindowAsync(this.XamlRoot.ContentIslandEnvironment.AppWindowId, item, _screenshotItems);
+                    OpenItem(item);
                 }
             }
         }
         catch { }
+    }
+
+
+    /// <summary>截图用图片查看器打开，录像用系统默认的播放器打开。</summary>
+    private void OpenItem(ScreenshotItem item)
+    {
+        if (item.IsVideo)
+        {
+            _ = OpenWithDefaultAppAsync(item);
+        }
+        else
+        {
+            _ = new ImageViewWindow2().ShowWindowAsync(this.XamlRoot.ContentIslandEnvironment.AppWindowId, item, _screenshotItems);
+        }
     }
 
 
@@ -626,13 +753,14 @@ public sealed partial class ScreenshotPage : PageBase
     {
         try
         {
+            int count = ScreenshotGroups?.Sum(x => x.Count) ?? 0;
             if (MutliSelect)
             {
-                SelectCountText = $"{GridView_Images.SelectedItems.Count}/{_screenshotItems?.Count ?? 0}";
+                SelectCountText = $"{GridView_Images.SelectedItems.Count}/{count}";
             }
             else
             {
-                SelectCountText = $"{_screenshotItems?.Count ?? 0}";
+                SelectCountText = $"{count}";
             }
         }
         catch { }
@@ -662,7 +790,7 @@ public sealed partial class ScreenshotPage : PageBase
         {
             if (sender is FrameworkElement { DataContext: ScreenshotItem item })
             {
-                _ = new ImageViewWindow2().ShowWindowAsync(this.XamlRoot.ContentIslandEnvironment.AppWindowId, item, _screenshotItems);
+                OpenItem(item);
             }
         }
         catch { }
@@ -805,19 +933,26 @@ public sealed partial class ScreenshotPage : PageBase
 
     private async void MenuFlyoutItem_OpenWithDefault_Click(object sender, RoutedEventArgs e)
     {
+        if (sender is FrameworkElement { DataContext: ScreenshotItem item })
+        {
+            await OpenWithDefaultAppAsync(item);
+        }
+    }
+
+
+    /// <summary>用系统默认应用打开。</summary>
+    private async Task OpenWithDefaultAppAsync(ScreenshotItem item)
+    {
         try
         {
-            if (sender is FrameworkElement fe && fe.DataContext is ScreenshotItem item)
+            if (File.Exists(item.FilePath))
             {
-                if (File.Exists(item.FilePath))
-                {
-                    var file = await StorageFile.GetFileFromPathAsync(item.FilePath);
-                    await Launcher.LaunchFileAsync(file);
-                }
-                else
-                {
-                    InAppToast.MainWindow?.Warning(Lang.ImageViewWindow2_FileDoesNotExist, item.FilePath, 3000);
-                }
+                var file = await StorageFile.GetFileFromPathAsync(item.FilePath);
+                await Launcher.LaunchFileAsync(file);
+            }
+            else
+            {
+                InAppToast.MainWindow?.Warning(Lang.ImageViewWindow2_FileDoesNotExist, item.FilePath, 3000);
             }
         }
         catch (Exception ex)
@@ -866,18 +1001,7 @@ public sealed partial class ScreenshotPage : PageBase
                         var file = await StorageFile.GetFileFromPathAsync(item.FilePath);
                         await file.DeleteAsync();
                     }
-                    _screenshotItems?.Remove(item);
-                    if (ScreenshotGroups?.FirstOrDefault(x => x.Header == item.TimeMonthDay) is ScreenshotItemGroup group)
-                    {
-                        if (group.Remove(item))
-                        {
-                            _screenshotDict.Remove(item.FileName);
-                            if (group.Count == 0)
-                            {
-                                ScreenshotGroups.Remove(group);
-                            }
-                        }
-                    }
+                    RemoveItem(item);
                 }
             }
             else if (sender is FrameworkElement fe && fe.DataContext is ScreenshotItem item)
@@ -887,18 +1011,7 @@ public sealed partial class ScreenshotPage : PageBase
                     var file = await StorageFile.GetFileFromPathAsync(item.FilePath);
                     await file.DeleteAsync();
                 }
-                _screenshotItems?.Remove(item);
-                if (ScreenshotGroups?.FirstOrDefault(x => x.Header == item.TimeMonthDay) is ScreenshotItemGroup group)
-                {
-                    if (group.Remove(item))
-                    {
-                        _screenshotDict.Remove(item.FileName);
-                        if (group.Count == 0)
-                        {
-                            ScreenshotGroups.Remove(group);
-                        }
-                    }
-                }
+                RemoveItem(item);
             }
         }
         catch (UnauthorizedAccessException ex)

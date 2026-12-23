@@ -1,11 +1,15 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Starward.Features.Codec;
+using Starward.Features.ScreenRecord;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using Windows.Storage;
+using Windows.Storage.FileProperties;
 
 namespace Starward.Features.Screenshot;
 
@@ -26,12 +30,34 @@ public partial class ScreenshotItem : ObservableObject
 
     public string TimeMonthDay { get; set; }
 
+    /// <summary>是否为录像。录像不能用图片查看器打开，也不能转换格式。</summary>
+    public bool IsVideo { get; }
+
+    public bool IsImage => !IsVideo;
+
+
+    /// <summary>录像时长。绑定到界面时才读取，列表是虚拟化的，不会一次读完所有录像。</summary>
+    public string? DurationText
+    {
+        get
+        {
+            if (IsVideo && !_videoInfoRequested)
+            {
+                _videoInfoRequested = true;
+                _ = UpdateVideoInfoAsync();
+            }
+            return field;
+        }
+        private set => SetProperty(ref field, value);
+    }
+
 
     public ScreenshotItem(string file)
     {
         FilePath = file;
         FileName = Path.GetFileName(file);
         Name = Path.GetFileNameWithoutExtension(file);
+        IsVideo = ScreenshotHelper.IsRecording(file);
         if (TryParseCreationTime(Name, out var time))
         {
             CreationTime = time;
@@ -122,6 +148,31 @@ public partial class ScreenshotItem : ObservableObject
 
     private bool _updatedPixelSize = false;
 
+    private bool _videoInfoRequested = false;
+
+
+    /// <summary>读取录像的时长和分辨率。须在 UI 线程调用，读完后更新绑定的属性。</summary>
+    private async Task UpdateVideoInfoAsync()
+    {
+        try
+        {
+            StorageFile file = await StorageFile.GetFileFromPathAsync(FilePath);
+            VideoProperties properties = await file.Properties.GetVideoPropertiesAsync();
+            if (properties.Duration > TimeSpan.Zero)
+            {
+                DurationText = ScreenRecordService.FormatDuration(properties.Duration);
+            }
+            if (properties.Width > 0 && properties.Height > 0 && !_updatedPixelSize)
+            {
+                FileInfo = $"{FileInfo ?? GetFileInfo(new FileInfo(FilePath))}  {properties.Width} x {properties.Height}";
+                _fileInfoSet = true;
+                _updatedPixelSize = true;
+            }
+        }
+        catch { }
+    }
+
+
     public async void UpdatePixelSize()
     {
         try
@@ -135,6 +186,11 @@ public partial class ScreenshotItem : ObservableObject
                 var info = new FileInfo(FilePath);
                 FileInfo = GetFileInfo(info);
                 _fileInfoSet = true;
+            }
+            if (IsVideo)
+            {
+                await UpdateVideoInfoAsync();
+                return;
             }
             (uint width, uint height) = await ImageLoader.GetImagePixelSizeAsync(FilePath);
             if (width > 0 && height > 0)

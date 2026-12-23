@@ -247,6 +247,122 @@
             </Button>
             <Button Height="36"
                     HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    Command="{x:Bind ToggleScreenRecordHotkeyCommand}"
+                    Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <!--  状态灯，同上一行。  -->
+                    <Grid Grid.Column="0"
+                          Width="16"
+                          Height="16"
+                          VerticalAlignment="Center">
+                        <Ellipse Width="16"
+                                 Height="16"
+                                 Fill="{ThemeResource SystemFillColorSuccessBrush}"
+                                 Opacity="0.2"
+                                 Visibility="{x:Bind ToVisibility(ScreenRecordHotkeyEnabled), Mode=OneWay}" />
+                        <Ellipse Width="8"
+                                 Height="8"
+                                 Fill="{ThemeResource SystemFillColorSuccessBrush}"
+                                 Visibility="{x:Bind ToVisibility(ScreenRecordHotkeyEnabled), Mode=OneWay}" />
+                        <Ellipse Width="16"
+                                 Height="16"
+                                 Fill="{ThemeResource SystemFillColorCriticalBrush}"
+                                 Opacity="0.2"
+                                 Visibility="{x:Bind ToVisibilityReversed(ScreenRecordHotkeyEnabled), Mode=OneWay}" />
+                        <Ellipse Width="8"
+                                 Height="8"
+                                 Fill="{ThemeResource SystemFillColorCriticalBrush}"
+                                 Visibility="{x:Bind ToVisibilityReversed(ScreenRecordHotkeyEnabled), Mode=OneWay}" />
+                    </Grid>
+                    <TextBlock Grid.Column="1"
+                               VerticalAlignment="Center"
+                               Text="{x:Bind lang:Lang.ScreenRecord_GameRecording}" />
+                    <!--  行尾：键帽，同上一行。  -->
+                    <StackPanel Grid.Column="2"
+                                Margin="16,0,0,0"
+                                VerticalAlignment="Center"
+                                Opacity="{x:Bind ToOpacity(ScreenRecordHotkeyEnabled), Mode=OneWay}"
+                                Orientation="Horizontal"
+                                Spacing="6">
+                        <Border Padding="6,1"
+                                VerticalAlignment="Center"
+                                Background="{ThemeResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4">
+                            <TextBlock FontSize="11"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       Text="{x:Bind ScreenRecordHotkeyText, Mode=OneWay}" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Button>
+            <Button Height="36"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    Command="{x:Bind ToggleInstantReplayHotkeyCommand}"
+                    Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <!--  状态灯，同上一行。  -->
+                    <Grid Grid.Column="0"
+                          Width="16"
+                          Height="16"
+                          VerticalAlignment="Center">
+                        <Ellipse Width="16"
+                                 Height="16"
+                                 Fill="{ThemeResource SystemFillColorSuccessBrush}"
+                                 Opacity="0.2"
+                                 Visibility="{x:Bind ToVisibility(InstantReplayHotkeyEnabled), Mode=OneWay}" />
+                        <Ellipse Width="8"
+                                 Height="8"
+                                 Fill="{ThemeResource SystemFillColorSuccessBrush}"
+                                 Visibility="{x:Bind ToVisibility(InstantReplayHotkeyEnabled), Mode=OneWay}" />
+                        <Ellipse Width="16"
+                                 Height="16"
+                                 Fill="{ThemeResource SystemFillColorCriticalBrush}"
+                                 Opacity="0.2"
+                                 Visibility="{x:Bind ToVisibilityReversed(InstantReplayHotkeyEnabled), Mode=OneWay}" />
+                        <Ellipse Width="8"
+                                 Height="8"
+                                 Fill="{ThemeResource SystemFillColorCriticalBrush}"
+                                 Visibility="{x:Bind ToVisibilityReversed(InstantReplayHotkeyEnabled), Mode=OneWay}" />
+                    </Grid>
+                    <TextBlock Grid.Column="1"
+                               VerticalAlignment="Center"
+                               Text="{x:Bind lang:Lang.InstantReplay_InstantReplay}" />
+                    <!--  行尾：键帽，同上一行。  -->
+                    <StackPanel Grid.Column="2"
+                                Margin="16,0,0,0"
+                                VerticalAlignment="Center"
+                                Opacity="{x:Bind ToOpacity(InstantReplayHotkeyEnabled), Mode=OneWay}"
+                                Orientation="Horizontal"
+                                Spacing="6">
+                        <Border Padding="6,1"
+                                VerticalAlignment="Center"
+                                Background="{ThemeResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4">
+                            <TextBlock FontSize="11"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       Text="{x:Bind InstantReplayHotkeyText, Mode=OneWay}" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Button>
+            <Button Height="36"
+                    HorizontalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
                     Command="{x:Bind ExitCommand}"
                     Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">

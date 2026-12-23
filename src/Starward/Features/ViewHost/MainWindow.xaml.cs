@@ -10,6 +10,7 @@ using Microsoft.Windows.AppLifecycle;
 using Starward.Features.Background;
 using Starward.Features.GameLauncher;
 using Starward.Features.Overlay;
+using Starward.Features.ScreenRecord;
 using Starward.Features.Screenshot;
 using Starward.Frameworks;
 using Starward.Helpers;
@@ -492,12 +493,22 @@ public sealed partial class MainWindow : WindowEx
         WeakReferenceMessenger.Default.Send(new MainWindowStateChangedMessage { Hide = true, CurrentTime = DateTimeOffset.Now });
         base.Hide();
         AppBackground.Current?.BeginShuffleWhileHidden();
-        MemoryTrimmer.TrimLater(IsInvisible);
+        MemoryTrimmer.TrimLater(CanTrimMemory);
     }
 
 
     /// <summary>
-    /// 窗口当前是否不可见（隐藏到托盘或最小化）。延迟回收内存前用它确认用户没把窗口开回来。
+    /// 延迟回收内存前的确认：用户没把窗口开回来，也没有在录屏。
+    /// 回收时的阻塞式 GC 会停住所有托管线程约 0.1 秒，正在录的画面会顿一下。
+    /// </summary>
+    private bool CanTrimMemory()
+    {
+        return IsInvisible() && !ScreenRecordService.IsRecording;
+    }
+
+
+    /// <summary>
+    /// 窗口当前是否不可见（隐藏到托盘或最小化）。
     /// </summary>
     /// <returns>窗口已隐藏或最小化时为 true。</returns>
     private bool IsInvisible()
@@ -646,7 +657,7 @@ public sealed partial class MainWindow : WindowEx
             {
                 // 窗口最小化，通知暂停/释放背景视频资源
                 WeakReferenceMessenger.Default.Send(new MainWindowStateChangedMessage { Hide = true, CurrentTime = DateTimeOffset.Now });
-                MemoryTrimmer.TrimLater(IsInvisible);
+                MemoryTrimmer.TrimLater(CanTrimMemory);
             }
         }
         else if (uMsg == (uint)User32.WindowMessage.WM_DEVICECHANGE)

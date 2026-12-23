@@ -102,16 +102,16 @@
                         </Border>
                     </NavigationViewItem.Content>
                 </NavigationViewItem>
-                <!--  游戏截图  -->
+                <!--  截图与录像  -->
                 <NavigationViewItem Name="NavigationViewItem_Screenshot"
-                                    sc:InstantTooltip.Text="{x:Bind lang:Lang.MainPage_GameScreenshot}"
+                                    sc:InstantTooltip.Text="{x:Bind lang:Lang.MainPage_ScreenshotsAndRecordings}"
                                     Tag="ScreenshotPage">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE91B;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.Content>
                         <Border Height="40">
-                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.MainPage_GameScreenshot}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.MainPage_ScreenshotsAndRecordings}" />
                         </Border>
                     </NavigationViewItem.Content>
                 </NavigationViewItem>

@@ -6,6 +6,8 @@
 		<LangVersion>preview</LangVersion>
 		<IsPackable>false</IsPackable>
 		<IsTestProject>true</IsTestProject>
+		<!-- 链接的 ReplayBuffer 用非托管内存存录像 -->
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -52,6 +54,13 @@
 		<Compile Include="..\..\src\Starward\Features\GameLauncher\RightToolbarLayout.cs" Link="Linked\GameLauncher\RightToolbarLayout.cs" />
 		<Compile Include="..\..\src\Starward\Features\RedeemCode\RedeemCodeNotifySchedule.cs" Link="Linked\RedeemCode\RedeemCodeNotifySchedule.cs" />
 		<Compile Include="..\..\src\Starward\Features\GameRecord\ZZZ\ZZZCultivateMaterialPlanner.cs" Link="Linked\GameRecord\ZZZCultivateMaterialPlanner.cs" />
+		<Compile Include="..\..\src\Starward\Features\ScreenRecord\FrameRateLimiter.cs" Link="Linked\ScreenRecord\FrameRateLimiter.cs" />
+		<Compile Include="..\..\src\Starward\Features\ScreenRecord\AudioTimeline.cs" Link="Linked\ScreenRecord\AudioTimeline.cs" />
+		<Compile Include="..\..\src\Starward\Features\ScreenRecord\AudioMixer.cs" Link="Linked\ScreenRecord\AudioMixer.cs" />
+		<Compile Include="..\..\src\Starward\Features\ScreenRecord\Mp4Box.cs" Link="Linked\ScreenRecord\Mp4Box.cs" />
+		<Compile Include="..\..\src\Starward\Features\ScreenRecord\ReplayBuffer.cs" Link="Linked\ScreenRecord\ReplayBuffer.cs" />
+		<Compile Include="..\..\src\Starward\Features\ScreenRecord\ReplayTrack.cs" Link="Linked\ScreenRecord\ReplayTrack.cs" />
+		<Compile Include="..\..\src\Starward\Features\ScreenRecord\ReplayFileWriter.cs" Link="Linked\ScreenRecord\ReplayFileWriter.cs" />
 	</ItemGroup>
 
 </Project>

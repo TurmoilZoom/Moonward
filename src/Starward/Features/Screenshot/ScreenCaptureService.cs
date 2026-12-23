@@ -297,16 +297,7 @@ internal class ScreenCaptureService
     {
         return await Task.Run(async () =>
         {
-            string screenshotFolder;
-            string? targetFolder = AppConfig.ScreenshotFolder;
-            if (Directory.Exists(targetFolder))
-            {
-                screenshotFolder = Path.GetFullPath(Path.Join(targetFolder, runningGame.Process.ProcessName));
-            }
-            else
-            {
-                screenshotFolder = Path.GetFullPath(Path.Join(AppConfig.UserDataFolder, "Screenshots", runningGame.Process.ProcessName));
-            }
+            string screenshotFolder = Path.GetFullPath(Path.Join(ScreenshotHelper.GetScreenshotFolder(), runningGame.Process.ProcessName));
             Directory.CreateDirectory(screenshotFolder);
 
             string extension = (captureItem.HDR, AppConfig.ScreenCaptureSavedFormat) switch

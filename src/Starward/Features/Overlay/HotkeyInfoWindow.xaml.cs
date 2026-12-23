@@ -14,31 +14,32 @@ using Vanara.PInvoke;
 using Windows.Graphics;
 
 
-namespace Starward.Features.Gacha;
+namespace Starward.Features.Overlay;
 
 
 /// <summary>
-/// 提示窗的状态：进行中不自动隐藏，成功与失败显示一会儿后滑出。
+/// 提示窗的状态：进行中不自动隐藏，其余显示一会儿后滑出。
 /// </summary>
-internal enum GachaLogHotkeyInfoState
+internal enum HotkeyInfoState
 {
     Working,
+    Recording,
     Success,
     Error,
 }
 
 
 /// <summary>
-/// 「更新抽卡记录」快捷键的游戏内提示窗：置顶、不抢焦点，从游戏画面右侧滑入，样式同截图提示。
+/// 快捷键操作的游戏内提示窗（更新抽卡记录、游戏录屏）：置顶、不抢焦点，从游戏画面右侧滑入，样式同截图提示。
 /// </summary>
-public sealed partial class GachaLogHotkeyInfoWindow : WindowEx
+public sealed partial class HotkeyInfoWindow : WindowEx
 {
 
     private const int WindowWidth = 340;
 
     private const int WindowHeight = 96;
 
-    private readonly ILogger<GachaLogHotkeyInfoWindow> _logger = AppConfig.GetLogger<GachaLogHotkeyInfoWindow>();
+    private readonly ILogger<HotkeyInfoWindow> _logger = AppConfig.GetLogger<HotkeyInfoWindow>();
 
     private CancellationTokenSource? _hideCancellationTokenSource;
 
@@ -47,8 +48,10 @@ public sealed partial class GachaLogHotkeyInfoWindow : WindowEx
     // 已开始滑出、还没隐藏：这时来了新状态要重新滑入，否则内容停在窗口外
     private bool _isSlidingOut;
 
+    private Action? _openAction;
 
-    public GachaLogHotkeyInfoWindow()
+
+    public HotkeyInfoWindow()
     {
         InitializeComponent();
         SystemBackdrop = new TransparentBackdrop();
@@ -85,31 +88,47 @@ public sealed partial class GachaLogHotkeyInfoWindow : WindowEx
     /// <param name="state">状态，决定图标与是否自动隐藏。</param>
     /// <param name="title">标题行。</param>
     /// <param name="message">说明文字，最多三行，可为空。</param>
-    internal void ShowState(nint gameWindow, GachaLogHotkeyInfoState state, string title, string? message)
+    /// <param name="openAction">点「打开」时执行的操作，为空时不显示按钮。</param>
+    internal void ShowState(nint gameWindow, HotkeyInfoState state, string title, string? message, Action? openAction = null)
     {
         try
         {
-            ProgressRing_Working.Visibility = state is GachaLogHotkeyInfoState.Working ? Visibility.Visible : Visibility.Collapsed;
-            FontIcon_Success.Visibility = state is GachaLogHotkeyInfoState.Success ? Visibility.Visible : Visibility.Collapsed;
-            Image_Error.Visibility = state is GachaLogHotkeyInfoState.Error ? Visibility.Visible : Visibility.Collapsed;
+            ProgressRing_Working.Visibility = state is HotkeyInfoState.Working ? Visibility.Visible : Visibility.Collapsed;
+            Grid_Recording.Visibility = state is HotkeyInfoState.Recording ? Visibility.Visible : Visibility.Collapsed;
+            FontIcon_Success.Visibility = state is HotkeyInfoState.Success ? Visibility.Visible : Visibility.Collapsed;
+            Image_Error.Visibility = state is HotkeyInfoState.Error ? Visibility.Visible : Visibility.Collapsed;
             TextBlock_Title.Text = title;
             TextBlock_Message.Text = message ?? "";
             TextBlock_Message.Visibility = string.IsNullOrWhiteSpace(message) ? Visibility.Collapsed : Visibility.Visible;
 
+            _openAction = openAction;
+            TextBlock_Open.Text = Lang.Common_Open;
+            Button_Open.Visibility = openAction is null ? Visibility.Collapsed : Visibility.Visible;
+
             _hideCancellationTokenSource?.Cancel();
             _hideCancellationTokenSource = null;
             ShowWindow(gameWindow);
-            if (state is not GachaLogHotkeyInfoState.Working)
+            if (state is not HotkeyInfoState.Working)
             {
                 _hideCancellationTokenSource = new CancellationTokenSource();
-                // 失败的说明更长，多留一会儿
-                _ = HideAfterDelayAsync(state is GachaLogHotkeyInfoState.Error ? 5000 : 3000, _hideCancellationTokenSource.Token);
+                // 失败的说明更长，有按钮时要留出去点的时间
+                _ = HideAfterDelayAsync(state is HotkeyInfoState.Error || openAction is not null ? 5000 : 3000, _hideCancellationTokenSource.Token);
             }
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Failed to show gacha log hotkey info window.");
+            _logger.LogError(ex, "Failed to show hotkey info window.");
         }
+    }
+
+
+
+    private void Button_Open_Click(object sender, RoutedEventArgs e)
+    {
+        _openAction?.Invoke();
+        _hideCancellationTokenSource?.Cancel();
+        _hideCancellationTokenSource = new CancellationTokenSource();
+        _ = HideAfterDelayAsync(0, _hideCancellationTokenSource.Token);
     }
 
 
@@ -132,7 +151,7 @@ public sealed partial class GachaLogHotkeyInfoWindow : WindowEx
         }
         catch (Exception ex)
         {
-            _logger.LogWarning(ex, "Failed to update gacha log hotkey info message.");
+            _logger.LogWarning(ex, "Failed to update hotkey info message.");
         }
     }
 
@@ -150,7 +169,7 @@ public sealed partial class GachaLogHotkeyInfoWindow : WindowEx
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Failed to reveal gacha log hotkey info window.");
+            _logger.LogError(ex, "Failed to reveal hotkey info window.");
         }
     }
 
@@ -202,7 +221,7 @@ public sealed partial class GachaLogHotkeyInfoWindow : WindowEx
         catch (TaskCanceledException) { }
         catch (Exception ex)
         {
-            _logger.LogWarning(ex, "Failed to hide gacha log hotkey info window.");
+            _logger.LogWarning(ex, "Failed to hide hotkey info window.");
         }
     }
 

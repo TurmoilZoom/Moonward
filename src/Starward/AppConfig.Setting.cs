@@ -574,6 +574,24 @@ public static partial class AppConfig
     }
 
     /// <summary>
+    /// 「游戏录屏」快捷键是否启用，可在系统托盘菜单里随时切换。
+    /// </summary>
+    public static bool EnableScreenRecordHotkey
+    {
+        get => GetValue(true);
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 是否开启「即时回放」，也决定它的快捷键是否启用。默认关闭：开启后游戏运行期间一直在后台录制。
+    /// </summary>
+    public static bool EnableInstantReplay
+    {
+        get => GetValue(false);
+        set => SetValue(value);
+    }
+
+    /// <summary>
     /// 显示主窗口快捷键
     /// </summary>
     public static string? ShowMainWindowHotkey
@@ -600,6 +618,80 @@ public static partial class AppConfig
     {
         // Alt + G
         get => GetValue("1+71");
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 游戏录屏快捷键
+    /// </summary>
+    public static string? ScreenRecordHotkey
+    {
+        // Alt + V
+        get => GetValue("1+86");
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 即时回放的快捷键
+    /// </summary>
+    public static string? InstantReplayHotkey
+    {
+        // Alt + B
+        get => GetValue("1+66");
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 即时回放保留最近多少秒，可选值见 InstantReplayService.SecondsOptions
+    /// </summary>
+    public static int InstantReplaySeconds
+    {
+        get => GetValue(30);
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 录屏帧率，30 或 60
+    /// </summary>
+    public static int ScreenRecordFps
+    {
+        get => GetValue(60);
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 录屏时是否把鼠标指针录进画面
+    /// </summary>
+    public static bool ScreenRecordCursor
+    {
+        get => GetValue(false);
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 录屏时是否录制游戏声音
+    /// </summary>
+    public static bool ScreenRecordAudio
+    {
+        get => GetValue(true);
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 录屏时是否录制麦克风。默认关闭，避免在用户不知情时录下说话声
+    /// </summary>
+    public static bool ScreenRecordMicrophone
+    {
+        get => GetValue(false);
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 录屏时是否在游戏画面上显示录制中标识
+    /// </summary>
+    public static bool ScreenRecordShowIndicator
+    {
+        get => GetValue(true);
         set => SetValue(value);
     }
 

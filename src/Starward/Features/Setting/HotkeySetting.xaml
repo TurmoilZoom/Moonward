@@ -77,6 +77,43 @@
                            Text="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}" />
             </StackPanel>
 
+            <!--  游戏录屏  -->
+            <StackPanel Margin="0,8,0,0"
+                        Orientation="Horizontal"
+                        Spacing="12">
+                <TextBlock MinWidth="200"
+                           VerticalAlignment="Center"
+                           Text="{x:Bind lang:Lang.ScreenRecord_GameRecording}" />
+                <local:HotkeyInput x:Name="HotkeyInput_ScreenRecord"
+                                   MinWidth="200"
+                                   HotkeyDeleted="HotkeyInput_HotkeyDeleted"
+                                   HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
+                                   HotkeyEditing="HotkeyInput_HotkeyEditing"
+                                   HotkeyId="44447" />
+                <TextBlock VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Text="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}" />
+            </StackPanel>
+
+            <!--  即时回放  -->
+            <StackPanel Margin="0,8,0,0"
+                        Orientation="Horizontal"
+                        Spacing="12">
+                <TextBlock MinWidth="200"
+                           VerticalAlignment="Center"
+                           Text="{x:Bind lang:Lang.InstantReplay_InstantReplay}" />
+                <local:HotkeyInput x:Name="HotkeyInput_InstantReplay"
+                                   MinWidth="200"
+                                   HotkeyDeleted="HotkeyInput_HotkeyDeleted"
+                                   HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
+                                   HotkeyEditing="HotkeyInput_HotkeyEditing"
+                                   HotkeyId="44448" />
+                <!--  默认关闭，关闭时按键不起作用，要写出来  -->
+                <TextBlock x:Name="TextBlock_InstantReplayState"
+                           VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+
         </StackPanel>
     </ScrollViewer>
 

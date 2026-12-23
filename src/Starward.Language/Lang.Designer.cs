@@ -8917,7 +8917,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Images from the following folders will be displayed in the gallery. 的本地化字符串。
+        ///   查找类似 Images and recordings from the following folders will be displayed in the gallery. 的本地化字符串。
         /// </summary>
         public static string ScreenshotFolderManageDialog_ImagesFromTheFollowingFoldersWillBeDisplayedInTheGallery {
             get {
@@ -8963,7 +8963,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Manage Screenshot Folders 的本地化字符串。
+        ///   查找类似 Manage Folders 的本地化字符串。
         /// </summary>
         public static string ScreenshotPage_ManageScreenshotFolders {
             get {
@@ -9158,7 +9158,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 The built-in screenshot feature will save images to the following folder. 的本地化字符串。
+        ///   查找类似 The built-in screenshot feature will save images to the following folder. Game recordings are saved there too. 的本地化字符串。
         /// </summary>
         public static string ScreenshotSetting_TheBuiltInScreenshotFeatureWillSaveImagesToTheFollowingFolder {
             get {
@@ -14259,7 +14259,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 No screenshots yet 的本地化字符串。
+        ///   查找类似 No screenshots or recordings yet 的本地化字符串。
         /// </summary>
         public static string ScreenshotPage_NoScreenshots {
             get {
@@ -15227,6 +15227,386 @@ namespace Starward.Language {
         public static string CustomGame_Edit {
             get {
                 return ResourceManager.GetString("CustomGame_Edit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Game Recording 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecord_GameRecording {
+            get {
+                return ResourceManager.GetString("ScreenRecord_GameRecording", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Recording started 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecord_RecordingStarted {
+            get {
+                return ResourceManager.GetString("ScreenRecord_RecordingStarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Press {0} to stop 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecord_Press0ToStop {
+            get {
+                return ResourceManager.GetString("ScreenRecord_Press0ToStop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 No sound source is available, so the game sound is not recorded 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecord_SoundIsNotRecorded {
+            get {
+                return ResourceManager.GetString("ScreenRecord_SoundIsNotRecorded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The game cannot be recorded separately, so all system sounds are included 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecord_AllSystemSoundsAreRecorded {
+            get {
+                return ResourceManager.GetString("ScreenRecord_AllSystemSoundsAreRecorded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Recording saved 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecord_RecordingSaved {
+            get {
+                return ResourceManager.GetString("ScreenRecord_RecordingSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Recording failed 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecord_RecordingFailed {
+            get {
+                return ResourceManager.GetString("ScreenRecord_RecordingFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Recording was interrupted. The part already recorded is kept. 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecord_RecordedPartIsKept {
+            get {
+                return ResourceManager.GetString("ScreenRecord_RecordedPartIsKept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The game window is minimized 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecord_GameWindowIsMinimized {
+            get {
+                return ResourceManager.GetString("ScreenRecord_GameWindowIsMinimized", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Recording is not supported on this version of Windows 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecord_NotSupportedOnThisSystem {
+            get {
+                return ResourceManager.GetString("ScreenRecord_NotSupportedOnThisSystem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Record Game Sound 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_RecordGameSound {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_RecordGameSound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 • Videos are saved as MP4 (H.264), encoded by the graphics card whenever possible.
+        ///• Only the game window is recorded, without other windows.
+        ///• HDR is not supported yet. HDR games are recorded in SDR. 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_Description {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The microphone is unavailable, so your voice is not recorded 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecord_MicrophoneIsNotRecorded {
+            get {
+                return ResourceManager.GetString("ScreenRecord_MicrophoneIsNotRecorded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Record Microphone 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_RecordMicrophone {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_RecordMicrophone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The microphone is mixed with the game sound; with Bluetooth headphones, turning on the microphone lowers their sound quality 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_RecordMicrophoneDescription {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_RecordMicrophoneDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Show Recording Time 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_ShowIndicator {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_ShowIndicator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Nothing has been recorded in the background yet 的本地化字符串。
+        /// </summary>
+        public static string InstantReplay_NothingToSave {
+            get {
+                return ResourceManager.GetString("InstantReplay_NothingToSave", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The game is recorded in the background while it is running; only the most recent part is kept in memory, and it is saved as a file only when you press the shortcut 的本地化字符串。
+        /// </summary>
+        public static string InstantReplay_Description {
+            get {
+                return ResourceManager.GetString("InstantReplay_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Screenshots 的本地化字符串。
+        /// </summary>
+        public static string ScreenshotPage_Screenshots {
+            get {
+                return ResourceManager.GetString("ScreenshotPage_Screenshots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Recordings 的本地化字符串。
+        /// </summary>
+        public static string ScreenshotPage_Recordings {
+            get {
+                return ResourceManager.GetString("ScreenshotPage_Recordings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Instant Replay 的本地化字符串。
+        /// </summary>
+        public static string InstantReplay_InstantReplay {
+            get {
+                return ResourceManager.GetString("InstantReplay_InstantReplay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Screenshots &amp; Recordings 的本地化字符串。
+        /// </summary>
+        public static string MainPage_ScreenshotsAndRecordings {
+            get {
+                return ResourceManager.GetString("MainPage_ScreenshotsAndRecordings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Same folder as screenshots; you can change it on the "{0}" page 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_SavedWithScreenshots {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_SavedWithScreenshots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Recording Shortcut 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_RecordingShortcut {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_RecordingShortcut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Press it while a game is running to start recording, and press it again to stop 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_RecordingShortcutDescription {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_RecordingShortcutDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Shown over the game while recording; it does not appear in the video 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_ShowIndicatorDescription {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_ShowIndicatorDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Enable Instant Replay 的本地化字符串。
+        /// </summary>
+        public static string InstantReplay_EnableInstantReplay {
+            get {
+                return ResourceManager.GetString("InstantReplay_EnableInstantReplay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 It keeps using the video encoder of the graphics card and some memory 的本地化字符串。
+        /// </summary>
+        public static string InstantReplay_ResourceUsage {
+            get {
+                return ResourceManager.GetString("InstantReplay_ResourceUsage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Replay Shortcut 的本地化字符串。
+        /// </summary>
+        public static string InstantReplay_ReplayShortcut {
+            get {
+                return ResourceManager.GetString("InstantReplay_ReplayShortcut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Saves what just happened in the game as a video 的本地化字符串。
+        /// </summary>
+        public static string InstantReplay_ReplayShortcutDescription {
+            get {
+                return ResourceManager.GetString("InstantReplay_ReplayShortcutDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Recording Options 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_RecordingOptions {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_RecordingOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 These apply to both game recording and instant replay. 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_RecordingOptionsDescription {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_RecordingOptionsDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 60 FPS is smoother, but the files are larger 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_FpsDescription {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_FpsDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 If Windows cannot record the game sound separately, all system sounds are recorded 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_RecordGameSoundDescription {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_RecordGameSoundDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Save Location 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_SaveLocation {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_SaveLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Replay Length 的本地化字符串。
+        /// </summary>
+        public static string InstantReplay_ReplayLength {
+            get {
+                return ResourceManager.GetString("InstantReplay_ReplayLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Uses about {2} of memory at {0}, {1} FPS; the longer the replay, the more memory it uses 的本地化字符串。
+        /// </summary>
+        public static string InstantReplay_ReplayLengthDescription {
+            get {
+                return ResourceManager.GetString("InstantReplay_ReplayLengthDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} sec 的本地化字符串。
+        /// </summary>
+        public static string InstantReplay_Seconds {
+            get {
+                return ResourceManager.GetString("InstantReplay_Seconds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} min 的本地化字符串。
+        /// </summary>
+        public static string InstantReplay_Minutes {
+            get {
+                return ResourceManager.GetString("InstantReplay_Minutes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Saving the recording… 的本地化字符串。
+        /// </summary>
+        public static string InstantReplay_Saving {
+            get {
+                return ResourceManager.GetString("InstantReplay_Saving", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Record Mouse Pointer 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_RecordCursor {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_RecordCursor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 When the game hides the pointer, it does not appear in the video either 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_RecordCursorDescription {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_RecordCursorDescription", resourceCulture);
             }
         }
     }

@@ -2783,7 +2783,7 @@ Repository:</value>
     <value>Screenshot Saved</value>
   </data>
   <data name="ScreenshotPage_ManageScreenshotFolders" xml:space="preserve">
-    <value>Manage Screenshot Folders</value>
+    <value>Manage Folders</value>
   </data>
   <data name="ScreenshotFolderManageDialog_AddFolder" xml:space="preserve">
     <value>Add Folder</value>
@@ -2807,7 +2807,7 @@ Repository:</value>
     <value>Don't change the in-game "Graphics Quality" preset, or the FPS setting may not work. If you set 120 FPS but see 30 FPS in the game settings, that's expected.</value>
   </data>
   <data name="ScreenshotFolderManageDialog_ImagesFromTheFollowingFoldersWillBeDisplayedInTheGallery" xml:space="preserve">
-    <value>Images from the following folders will be displayed in the gallery.</value>
+    <value>Images and recordings from the following folders will be displayed in the gallery.</value>
   </data>
   <data name="ImageViewWindow2_OpenInExplorer" xml:space="preserve">
     <value>Open in Explorer</value>
@@ -2945,7 +2945,7 @@ Repository:</value>
     <value>Failed to register the shortcut keys.</value>
   </data>
   <data name="ScreenshotSetting_TheBuiltInScreenshotFeatureWillSaveImagesToTheFollowingFolder" xml:space="preserve">
-    <value>The built-in screenshot feature will save images to the following folder.</value>
+    <value>The built-in screenshot feature will save images to the following folder. Game recordings are saved there too.</value>
   </data>
   <data name="Common_ChangeFolder" xml:space="preserve">
     <value>Change Folder</value>
@@ -4886,7 +4886,7 @@ Repository:</value>
     <value>Copy File Name</value>
   </data>
   <data name="ScreenshotPage_NoScreenshots" xml:space="preserve">
-    <value>No screenshots yet</value>
+    <value>No screenshots or recordings yet</value>
   </data>
   <data name="HoyolabToolboxPage_PasswordLogin" xml:space="preserve">
     <value>Password Login</value>
@@ -5274,5 +5274,133 @@ Repository:</value>
   </data>
   <data name="CustomGame_Edit" xml:space="preserve">
     <value>Edit Custom Game</value>
+  </data>
+  <data name="ScreenRecord_GameRecording" xml:space="preserve">
+    <value>Game Recording</value>
+  </data>
+  <data name="ScreenRecord_RecordingStarted" xml:space="preserve">
+    <value>Recording started</value>
+  </data>
+  <data name="ScreenRecord_Press0ToStop" xml:space="preserve">
+    <value>Press {0} to stop</value>
+  </data>
+  <data name="ScreenRecord_SoundIsNotRecorded" xml:space="preserve">
+    <value>No sound source is available, so the game sound is not recorded</value>
+  </data>
+  <data name="ScreenRecord_AllSystemSoundsAreRecorded" xml:space="preserve">
+    <value>The game cannot be recorded separately, so all system sounds are included</value>
+  </data>
+  <data name="ScreenRecord_RecordingSaved" xml:space="preserve">
+    <value>Recording saved</value>
+  </data>
+  <data name="ScreenRecord_RecordingFailed" xml:space="preserve">
+    <value>Recording failed</value>
+  </data>
+  <data name="ScreenRecord_RecordedPartIsKept" xml:space="preserve">
+    <value>Recording was interrupted. The part already recorded is kept.</value>
+  </data>
+  <data name="ScreenRecord_GameWindowIsMinimized" xml:space="preserve">
+    <value>The game window is minimized</value>
+  </data>
+  <data name="ScreenRecord_NotSupportedOnThisSystem" xml:space="preserve">
+    <value>Recording is not supported on this version of Windows</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordGameSound" xml:space="preserve">
+    <value>Record Game Sound</value>
+  </data>
+  <data name="ScreenRecordSetting_Description" xml:space="preserve">
+    <value>• Videos are saved as MP4 (H.264), encoded by the graphics card whenever possible.
+• Only the game window is recorded, without other windows.
+• HDR is not supported yet. HDR games are recorded in SDR.</value>
+  </data>
+  <data name="ScreenRecord_MicrophoneIsNotRecorded" xml:space="preserve">
+    <value>The microphone is unavailable, so your voice is not recorded</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordMicrophone" xml:space="preserve">
+    <value>Record Microphone</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordMicrophoneDescription" xml:space="preserve">
+    <value>The microphone is mixed with the game sound; with Bluetooth headphones, turning on the microphone lowers their sound quality</value>
+  </data>
+  <data name="ScreenRecordSetting_ShowIndicator" xml:space="preserve">
+    <value>Show Recording Time</value>
+  </data>
+  <data name="InstantReplay_NothingToSave" xml:space="preserve">
+    <value>Nothing has been recorded in the background yet</value>
+  </data>
+  <data name="InstantReplay_Description" xml:space="preserve">
+    <value>The game is recorded in the background while it is running; only the most recent part is kept in memory, and it is saved as a file only when you press the shortcut</value>
+  </data>
+  <data name="ScreenshotPage_Screenshots" xml:space="preserve">
+    <value>Screenshots</value>
+  </data>
+  <data name="ScreenshotPage_Recordings" xml:space="preserve">
+    <value>Recordings</value>
+  </data>
+  <data name="InstantReplay_InstantReplay" xml:space="preserve">
+    <value>Instant Replay</value>
+  </data>
+  <data name="MainPage_ScreenshotsAndRecordings" xml:space="preserve">
+    <value>Screenshots &amp; Recordings</value>
+  </data>
+  <data name="ScreenRecordSetting_SavedWithScreenshots" xml:space="preserve">
+    <value>Same folder as screenshots; you can change it on the "{0}" page</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordingShortcut" xml:space="preserve">
+    <value>Recording Shortcut</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordingShortcutDescription" xml:space="preserve">
+    <value>Press it while a game is running to start recording, and press it again to stop</value>
+  </data>
+  <data name="ScreenRecordSetting_ShowIndicatorDescription" xml:space="preserve">
+    <value>Shown over the game while recording; it does not appear in the video</value>
+  </data>
+  <data name="InstantReplay_EnableInstantReplay" xml:space="preserve">
+    <value>Enable Instant Replay</value>
+  </data>
+  <data name="InstantReplay_ResourceUsage" xml:space="preserve">
+    <value>It keeps using the video encoder of the graphics card and some memory</value>
+  </data>
+  <data name="InstantReplay_ReplayShortcut" xml:space="preserve">
+    <value>Replay Shortcut</value>
+  </data>
+  <data name="InstantReplay_ReplayShortcutDescription" xml:space="preserve">
+    <value>Saves what just happened in the game as a video</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordingOptions" xml:space="preserve">
+    <value>Recording Options</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordingOptionsDescription" xml:space="preserve">
+    <value>These apply to both game recording and instant replay.</value>
+  </data>
+  <data name="ScreenRecordSetting_FpsDescription" xml:space="preserve">
+    <value>60 FPS is smoother, but the files are larger</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordGameSoundDescription" xml:space="preserve">
+    <value>If Windows cannot record the game sound separately, all system sounds are recorded</value>
+  </data>
+  <data name="ScreenRecordSetting_SaveLocation" xml:space="preserve">
+    <value>Save Location</value>
+  </data>
+  <data name="InstantReplay_ReplayLength" xml:space="preserve">
+    <value>Replay Length</value>
+  </data>
+  <data name="InstantReplay_ReplayLengthDescription" xml:space="preserve">
+    <value>Uses about {2} of memory at {0}, {1} FPS; the longer the replay, the more memory it uses</value>
+  </data>
+  <data name="InstantReplay_Seconds" xml:space="preserve">
+    <value>{0} sec</value>
+  </data>
+  <data name="InstantReplay_Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="InstantReplay_Saving" xml:space="preserve">
+    <value>Saving the recording…</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordCursor" xml:space="preserve">
+    <value>Record Mouse Pointer</value>
+  </data>
+  <data name="ScreenRecordSetting_RecordCursorDescription" xml:space="preserve">
+    <value>When the game hides the pointer, it does not appear in the video either</value>
   </data>
 </root>

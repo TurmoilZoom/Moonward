@@ -97,39 +97,7 @@ public sealed partial class ScreenshotSetting : PageBase
         try
         {
             this.XamlRoot.Content.Focus(FocusState.Programmatic);
-            if (e.HotkeyAvaliable)
-            {
-                Win32Error error = HotkeyManager.RegisterHotkey(e.HotkeyId, (User32.HotKeyModifiers)e.fsModifiers, (User32.VK)e.Key);
-                if (error.Succeeded && e.HotkeyChanged)
-                {
-                    ((HotkeyInput)sender).State = HoykeyInputState.Success;
-                }
-                else
-                {
-                    if (e.HotkeyChanged)
-                    {
-                        string? hotkey = HotkeyInput.GetHotkeyText(e.fsModifiers, (uint)e.Key);
-                        if (error == Win32Error.ERROR_HOTKEY_ALREADY_REGISTERED)
-                        {
-                            InAppToast.MainWindow?.Warning(null, string.Format(Lang.HotkeyManager_TheShortcutKeys0IsAlreadyInUse, hotkey), 5000);
-                        }
-                        else
-                        {
-                            InAppToast.MainWindow?.Warning(null, string.Format(Lang.HotkeyManager_FailedToRegisterTheShortcutKeys0, hotkey), 5000);
-                        }
-                        ((HotkeyInput)sender).State = HoykeyInputState.Warning;
-                    }
-                    else
-                    {
-                        var info = HotkeyManager.GetHotkeyInfo(e.HotkeyId);
-                        if (info?.Error.Failed ?? false)
-                        {
-                            ((HotkeyInput)sender).State = HoykeyInputState.Warning;
-                        }
-                    }
-
-                }
-            }
+            HotkeyManager.ApplyEditedHotkey((HotkeyInput)sender, e);
         }
         catch (Exception ex)
         {
@@ -153,16 +121,8 @@ public sealed partial class ScreenshotSetting : PageBase
     {
         try
         {
-            string? folder = AppConfig.ScreenshotFolder;
-            if (Directory.Exists(folder))
-            {
-                ScreenshotFolder = folder;
-            }
-            else
-            {
-                ScreenshotFolder = Path.Join(AppConfig.UserDataFolder, "Screenshots");
-                Directory.CreateDirectory(ScreenshotFolder);
-            }
+            ScreenshotFolder = ScreenshotHelper.GetScreenshotFolder();
+            Directory.CreateDirectory(ScreenshotFolder);
         }
         catch (Exception ex)
         {

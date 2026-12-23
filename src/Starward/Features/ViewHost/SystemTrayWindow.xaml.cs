@@ -11,6 +11,7 @@ using Starward.Features.Gacha;
 using Starward.Features.Gacha.ZZZGachaToolbox;
 using Starward.Features.Overlay;
 using Starward.Features.RedeemCode;
+using Starward.Features.ScreenRecord;
 using Starward.Features.Screenshot;
 using Starward.Features.Setting;
 using Starward.Features.Startup;
@@ -283,6 +284,20 @@ public sealed partial class SystemTrayWindow : WindowEx
         = HotkeyManager.IsEnabled(HotkeyManager.UpdateGachaLog.Id);
 
 
+    /// <summary>
+    /// 「游戏录屏」热键当前是否启用。托盘菜单里以绿/红状态灯显示。
+    /// </summary>
+    public bool ScreenRecordHotkeyEnabled { get; private set => SetProperty(ref field, value); }
+        = HotkeyManager.IsEnabled(HotkeyManager.ScreenRecord.Id);
+
+
+    /// <summary>
+    /// 「即时回放」是否开启。托盘菜单里以绿/红状态灯显示。
+    /// </summary>
+    public bool InstantReplayHotkeyEnabled { get; private set => SetProperty(ref field, value); }
+        = HotkeyManager.IsEnabled(HotkeyManager.InstantReplay.Id);
+
+
     /// <summary>「显示主窗口」当前按键的可读文本，显示在行尾键帽里。</summary>
     public string ShowMainWindowHotkeyText { get; private set => SetProperty(ref field, value); }
         = HotkeyManager.GetHotkeyText(HotkeyManager.ShowMainWindow.Id);
@@ -296,6 +311,16 @@ public sealed partial class SystemTrayWindow : WindowEx
     /// <summary>「更新抽卡记录」当前按键的可读文本，显示在行尾键帽里。</summary>
     public string UpdateGachaLogHotkeyText { get; private set => SetProperty(ref field, value); }
         = HotkeyManager.GetHotkeyText(HotkeyManager.UpdateGachaLog.Id);
+
+
+    /// <summary>「游戏录屏」当前按键的可读文本，显示在行尾键帽里。</summary>
+    public string ScreenRecordHotkeyText { get; private set => SetProperty(ref field, value); }
+        = HotkeyManager.GetHotkeyText(HotkeyManager.ScreenRecord.Id);
+
+
+    /// <summary>「即时回放」当前按键的可读文本，显示在行尾键帽里。</summary>
+    public string InstantReplayHotkeyText { get; private set => SetProperty(ref field, value); }
+        = HotkeyManager.GetHotkeyText(HotkeyManager.InstantReplay.Id);
 
 
     /// <summary>
@@ -334,6 +359,10 @@ public sealed partial class SystemTrayWindow : WindowEx
         ScreenshotHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.ScreenshotCapture.Id);
         UpdateGachaLogHotkeyEnabled = HotkeyManager.IsEnabled(HotkeyManager.UpdateGachaLog.Id);
         UpdateGachaLogHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.UpdateGachaLog.Id);
+        ScreenRecordHotkeyEnabled = HotkeyManager.IsEnabled(HotkeyManager.ScreenRecord.Id);
+        ScreenRecordHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.ScreenRecord.Id);
+        InstantReplayHotkeyEnabled = HotkeyManager.IsEnabled(HotkeyManager.InstantReplay.Id);
+        InstantReplayHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.InstantReplay.Id);
     }
 
 
@@ -368,6 +397,30 @@ public sealed partial class SystemTrayWindow : WindowEx
     private void ToggleUpdateGachaLogHotkey()
     {
         int id = HotkeyManager.UpdateGachaLog.Id;
+        HotkeyManager.SetEnabled(id, !HotkeyManager.IsEnabled(id));
+        RefreshHotkeyStates();
+    }
+
+
+    /// <summary>
+    /// 切换「游戏录屏」热键：立即注册/注销并持久化，无需重启。
+    /// </summary>
+    [RelayCommand]
+    private void ToggleScreenRecordHotkey()
+    {
+        int id = HotkeyManager.ScreenRecord.Id;
+        HotkeyManager.SetEnabled(id, !HotkeyManager.IsEnabled(id));
+        RefreshHotkeyStates();
+    }
+
+
+    /// <summary>
+    /// 切换「即时回放」：注册/注销热键并持久化，游戏正在运行时立即开始或停止后台录制。
+    /// </summary>
+    [RelayCommand]
+    private void ToggleInstantReplayHotkey()
+    {
+        int id = HotkeyManager.InstantReplay.Id;
         HotkeyManager.SetEnabled(id, !HotkeyManager.IsEnabled(id));
         RefreshHotkeyStates();
     }
@@ -414,6 +467,16 @@ public sealed partial class SystemTrayWindow : WindowEx
                 // 更新抽卡记录：后台进行，结果显示在游戏画面上，不打开主窗口
                 GachaLogHotkeyService.Update();
             }
+            else if (wParam == 44447)
+            {
+                // 开始或停止录屏
+                ScreenRecordService.Toggle();
+            }
+            else if (wParam == 44448)
+            {
+                // 保存刚才这段画面
+                InstantReplayService.Save();
+            }
         }
         else if (uMsg == (uint)User32.WindowMessage.WM_POWERBROADCAST)
         {
@@ -428,6 +491,11 @@ public sealed partial class SystemTrayWindow : WindowEx
                 AppConfig.GetService<ZZZGachaMetadataAutoPublishService>().NotifySystemResumed();
                 AppConfig.GetService<DailyNoteNotifyService>().NotifySystemResumed();
                 AppConfig.GetService<RedeemCodeNotifyService>().NotifySystemResumed();
+            }
+            else if (power is User32.PowerBroadcastType.PBT_APMSUSPEND)
+            {
+                ScreenRecordService.OnSystemSuspending();
+                InstantReplayService.OnSystemSuspending();
             }
         }
         return base.WindowSubclassProc(hWnd, uMsg, wParam, lParam, uIdSubclass, dwRefData);
