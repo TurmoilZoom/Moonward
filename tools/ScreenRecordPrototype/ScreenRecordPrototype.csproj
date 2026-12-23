@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- 录屏的命令行测试工具：直接编译主项目 Features/ScreenRecord 里的录制核心，不启动界面就能测性能、音画同步和异常情况。不进 Starward.slnx -->
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+		<!-- 高于主项目：这里直接用 TryCreateFromWindowId 取窗口（需 20348），主项目用的是兼容更早系统的 ScreenCaptureHelper -->
+		<TargetPlatformMinVersion>10.0.20348.0</TargetPlatformMinVersion>
+		<LangVersion>preview</LangVersion>
+		<Nullable>enable</Nullable>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<PlatformTarget>x64</PlatformTarget>
+		<RootNamespace>Starward.Features.ScreenRecord</RootNamespace>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Include="..\..\src\Starward\Features\ScreenRecord\*.cs" Exclude="..\..\src\Starward\Features\ScreenRecord\*Service.cs;..\..\src\Starward\Features\ScreenRecord\*Window.xaml.cs" LinkBase="Core" />
+		<Compile Include="..\..\src\Starward\Features\Codec\MediaFoundationInterop.cs" Link="Linked\MediaFoundationInterop.cs" />
+	</ItemGroup>
+
+</Project>
