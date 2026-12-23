@@ -1,6 +1,8 @@
 using Microsoft.Win32;
+using Starward.Features.Screenshot;
 using System;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Threading;
 
@@ -14,8 +16,8 @@ namespace Starward.Features.Setting;
 /// <c>moonward://</c> 协议注册（<c>HKCU\Software\Classes\Moonward</c>），以及开机启动 Run 键。
 /// </para>
 /// <para>
-/// 本类负责清理这些残留。卸载策略<b>固定</b>：清空用户数据目录，<b>仅保留数据库 db 文件</b>
-/// （<c>StarwardDatabase.db</c> 及其 <c>-wal</c>/<c>-shm</c> 边车），方便用户重装后手动导入历史记录；
+/// 本类负责清理这些残留。卸载策略<b>固定</b>：清空用户数据目录，<b>仅保留数据库 db 文件与截图、录像</b>。
+/// 数据库（<c>StarwardDatabase.db</c> 及其 <c>-wal</c>/<c>-shm</c> 边车）方便用户重装后手动导入历史记录，截图和录像删了无法找回；
 /// 同时删除 <c>moonward://</c> 协议键、Moonward 配置键与开机启动项。清理流程在 Velopack 卸载钩子
 /// <c>OnBeforeUninstallFastCallback</c> 中调用 <see cref="PerformUninstallCleanup"/>。
 /// </para>
@@ -39,14 +41,14 @@ internal static class AppUninstallService
     private const string ProtocolKeyPath = @"Software\Classes\Moonward";
 
     /// <summary>
-    /// 数据库主文件名（位于统一数据目录根下）。卸载时保留它及其 WAL/SHM 边车，其余数据全部清除。
+    /// 数据库主文件名（位于统一数据目录根下）。卸载时保留它及其 WAL/SHM 边车。
     /// </summary>
     private const string DatabaseFileName = "StarwardDatabase.db";
 
 
     /// <summary>
     /// 在 Velopack 卸载钩子（<c>OnBeforeUninstallFastCallback</c>）中调用：
-    /// 清空用户数据目录但保留数据库 db 文件，并删除 <c>moonward://</c> 协议键、系统通知登记、Moonward 配置键与开机启动项。
+    /// 清空用户数据目录但保留数据库 db 文件与截图、录像，并删除 <c>moonward://</c> 协议键、系统通知登记、Moonward 配置键与开机启动项。
     /// 必须保持静默、无 UI、尽快返回（钩子 30 秒超时）。
     /// </summary>
     public static void PerformUninstallCleanup()
@@ -64,8 +66,8 @@ internal static class AppUninstallService
             }
 
             Log($"Uninstall cleanup start: dataFolder='{dataFolder}'");
-            // 固定策略：仅保留数据库 db 文件，清空数据目录其余内容。
-            TryCleanUserDataFolderKeepDatabase(dataFolder);
+            // 固定策略：仅保留数据库 db 文件与截图、录像，清空数据目录其余内容。
+            TryCleanUserDataFolder(dataFolder);
             // moonward:// 协议注册（HKCU\Software\Classes\Moonward），卸载后已无意义。
             TryDeleteSubKeyTree(Registry.CurrentUser, ProtocolKeyPath, "protocol key");
             // 系统通知的身份（AUMID）、点击协议与系统为它建的通知设置键
@@ -89,11 +91,11 @@ internal static class AppUninstallService
 
 
     /// <summary>
-    /// 尽力清空用户数据目录（<c>&lt;所选目录&gt;\data</c>），<b>仅保留数据库 db 文件</b>
-    /// （<c>StarwardDatabase.db</c> 及其 <c>-wal</c>/<c>-shm</c> 边车，确保保留下来的数据库完整可用）。
+    /// 尽力清空用户数据目录（<c>&lt;所选目录&gt;\data</c>），<b>仅保留数据库 db 文件与截图、录像</b>
+    /// （<c>StarwardDatabase.db</c> 及其 <c>-wal</c>/<c>-shm</c> 边车，确保保留下来的数据库完整可用；<c>Screenshots</c> 文件夹）。
     /// 带安全校验避免误删，并对短暂占用的文件/目录做有限重试。
     /// </summary>
-    private static void TryCleanUserDataFolderKeepDatabase(string? dataFolder)
+    private static void TryCleanUserDataFolder(string? dataFolder)
     {
         if (string.IsNullOrWhiteSpace(dataFolder))
         {
@@ -121,9 +123,14 @@ internal static class AppUninstallService
             }
 
             var dir = new DirectoryInfo(full);
-            // 删除全部子目录（bg / cache / webview / log / game / DatabaseBackup 等）。
+            // 删除除截图与录像外的全部子目录（bg / cache / webview / log / game / DatabaseBackup 等）。
             foreach (DirectoryInfo sub in dir.GetDirectories())
             {
+                if (IsScreenshotFolderToKeep(sub))
+                {
+                    Log($"Keep screenshots and recordings: '{sub.FullName}'");
+                    continue;
+                }
                 TryDeleteDirectory(sub);
             }
             // 删除除数据库 db 文件外的所有文件。
@@ -152,6 +159,28 @@ internal static class AppUninstallService
         return fileName.Equals(DatabaseFileName, StringComparison.OrdinalIgnoreCase)
             || fileName.Equals(DatabaseFileName + "-wal", StringComparison.OrdinalIgnoreCase)
             || fileName.Equals(DatabaseFileName + "-shm", StringComparison.OrdinalIgnoreCase);
+    }
+
+
+    /// <summary>
+    /// 是否为需要保留的截图与录像文件夹。打开截图页就会建好空的子目录，里面没有任何文件时不必留下。
+    /// </summary>
+    private static bool IsScreenshotFolderToKeep(DirectoryInfo dir)
+    {
+        if (!dir.Name.Equals(ScreenshotHelper.DefaultFolderName, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+        try
+        {
+            return dir.EnumerateFiles("*", SearchOption.AllDirectories).Any();
+        }
+        catch (Exception ex)
+        {
+            // 看不到里面的内容时宁可留下
+            Log($"Check screenshot folder failed: {ex.Message}");
+            return true;
+        }
     }
 
 

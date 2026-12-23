@@ -26,11 +26,11 @@ public static class DataMigrationService
     /// 需要搬运的 Starward 数据子目录（白名单）。
     /// 须与所有 <c>Path.Combine(AppConfig.CacheFolder, "...")</c> 的子目录保持同步：
     /// bg（背景图）、cache（FileCache/截图缓存）、webview（WebView2）、log（日志）、game（游戏下载临时）、
-    /// thumb（缩略图缓存，ImageThumbnail）、crash、update；外加 UserDataFolder 下的 DatabaseBackup。
+    /// thumb（缩略图缓存，ImageThumbnail）、crash、update；外加 UserDataFolder 下的 DatabaseBackup、Screenshots（截图与录像）。
     /// </summary>
     private static readonly string[] DataDirectoryNames =
     [
-        "bg", "cache", "webview", "log", "game", "thumb", "crash", "update", "DatabaseBackup",
+        "bg", "cache", "webview", "log", "game", "thumb", "crash", "update", "DatabaseBackup", "Screenshots",
     ];
 
     /// <summary>
