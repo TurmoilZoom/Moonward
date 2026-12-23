@@ -82,8 +82,8 @@ public sealed partial class ScreenRecordSetting : PageBase
     public string FolderDescription => string.Format(Lang.ScreenRecordSetting_SavedWithScreenshots, Lang.MainPage_GameScreenshot);
 
 
-    /// <summary>页面底部的格式与限制说明，最后一条是单键快捷键需要管理员权限，与其他设置快捷键的页面共用文案。</summary>
-    public string Notes => $"{Lang.ScreenRecordSetting_Description}\n• {Lang.HotkeySetting_SingleKeyShortcutsTips}";
+    /// <summary>页面底部的格式与限制说明。单键快捷键需要管理员权限这一条与其他设置快捷键的页面共用文案。</summary>
+    public string Notes => $"{Lang.ScreenRecordSetting_Description}\n• {Lang.HotkeySetting_SingleKeyShortcutsTips}\n{string.Format(Lang.ScreenRecordSetting_ControllerTips, Lang.SettingPage_ControllerEnhancement)}";
 
 
     /// <summary>帧率选项的序号，0 为 30 帧，1 为 60 帧。</summary>

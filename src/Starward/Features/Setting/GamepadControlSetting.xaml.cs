@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Starward.Features.GamepadControl;
 using Starward.Frameworks;
+using System.Collections.Generic;
 
 
 namespace Starward.Features.Setting;
@@ -16,6 +17,14 @@ public sealed partial class GamepadControlSetting : PageBase
 
     public GamepadControlSetting()
     {
+        ButtonMappings =
+        [
+            new(GamepadButtonMapping.GuidePress, "\uE9A1", Lang.GamepadControlSetting_GuideButton),
+            new(GamepadButtonMapping.GuideDoublePress, "\uE9A1", Lang.GamepadControlSetting_GuideButtonDoublePress, Lang.GamepadControlSetting_DoublePressDesc),
+            _guideLongPress,
+            new(GamepadButtonMapping.SharePress, "\uE7D4", Lang.GamepadControlSetting_ShareButton),
+        ];
+        UpdateButtonMappings();
         InitializeComponent();
         DetectedGameInputRedist();
     }
@@ -29,8 +38,16 @@ public sealed partial class GamepadControlSetting : PageBase
         {
             if (SetProperty(ref field, value))
             {
-                GamepadController.Initialize();
                 AppConfig.EnableGamepadController = value;
+                if (value)
+                {
+                    GamepadController.Initialize();
+                }
+                else
+                {
+                    GamepadController.Disable();
+                }
+                UpdateButtonMappings();
             }
         }
     } = AppConfig.EnableGamepadController;
@@ -48,9 +65,10 @@ public sealed partial class GamepadControlSetting : PageBase
             {
                 GamepadController.EnableGamepadSimulateInput = value;
                 AppConfig.EnableGamepadSimulateInput = value;
+                UpdateButtonMappings();
             }
         }
-    } = GamepadController.EnableGamepadSimulateInput;
+    } = AppConfig.EnableGamepadSimulateInput;
 
 
 
@@ -77,116 +95,37 @@ public sealed partial class GamepadControlSetting : PageBase
 
 
 
-    #region Guide Button Mapping
+    #region Button Mapping
 
 
-    public int GamepadGuideButtonMode
+    private readonly GamepadButtonMappingItem _guideLongPress = new(GamepadButtonMapping.GuideLongPress, "\uE9A1", Lang.GamepadControlSetting_GuideButtonLongPress);
+
+
+    /// <summary>各按键的映射。</summary>
+    public List<GamepadButtonMappingItem> ButtonMappings { get; }
+
+
+    /// <summary>按键映射的补充说明。</summary>
+    public string RecordingDescription => string.Format(Lang.GamepadControlSetting_ButtonMappingRecordingDesc, Lang.ScreenRecord_GameRecording);
+
+
+    /// <summary>手柄增强或模拟输入的开关变化后，更新各行能否修改。</summary>
+    private void UpdateButtonMappings()
     {
-        get;
-        set
+        foreach (GamepadButtonMappingItem item in ButtonMappings)
         {
-            if (SetProperty(ref field, value))
-            {
-                GamepadController.GamepadGuideButtonMode = value;
-                AppConfig.GamepadGuideButtonMode = value;
-                if (value is 2)
-                {
-                    GamepadGuideButtonModeIsKeyboard = true;
-                }
-                else
-                {
-                    GamepadGuideButtonModeIsKeyboard = false;
-                    GamepadGuideButtonKeyTextEditSuccess = false;
-                }
-            }
+            item.IsEnabled = EnableGamepadController;
         }
-    } = GamepadController.GamepadGuideButtonMode;
-
-
-    public string GamepadGuideButtonKeyText
-    {
-        get; set
+        if (EnableGamepadSimulateInput)
         {
-            if (SetProperty(ref field, value))
-            {
-                if (GamepadController.SetGamepadGuideButtonMapKeys(value, out string? error))
-                {
-                    GamepadGuideButtonKeyTextEditSuccess = true;
-                    GamepadGuideButtonKeyTextEditError = "";
-                }
-                else
-                {
-                    GamepadGuideButtonKeyTextEditSuccess = false;
-                    GamepadGuideButtonKeyTextEditError = $"{Lang.GamepadControlSetting_UnrecognizedKey}: {error}";
-                }
-            }
+            _guideLongPress.IsEnabled = false;
+            _guideLongPress.Description = Lang.GamepadControlSetting_LongPressReservedDesc;
         }
-    } = GamepadController.GetGamepadGuideButtonMapKeysText();
-
-
-    public bool GamepadGuideButtonModeIsKeyboard { get; set => SetProperty(ref field, value); } = GamepadController.GamepadGuideButtonMode is 2;
-
-    public bool GamepadGuideButtonKeyTextEditSuccess { get; set => SetProperty(ref field, value); }
-
-    public string GamepadGuideButtonKeyTextEditError { get; set => SetProperty(ref field, value); }
-
-
-    #endregion
-
-
-
-    #region Share Button Mapping
-
-
-    public int GamepadShareButtonMode
-    {
-        get => field;
-        set
+        else
         {
-            if (SetProperty(ref field, value))
-            {
-                GamepadController.GamepadShareButtonMode = value;
-                AppConfig.GamepadShareButtonMode = value;
-                if (value is 2)
-                {
-                    GamepadShareButtonModeIsKeyboard = true;
-                }
-                else
-                {
-                    GamepadShareButtonModeIsKeyboard = false;
-                    GamepadShareButtonKeyTextEditSuccess = false;
-                }
-            }
+            _guideLongPress.Description = Lang.GamepadControlSetting_LongPressDesc;
         }
-    } = GamepadController.GamepadShareButtonMode;
-
-
-    public string GamepadShareButtonKeyText
-    {
-        get; set
-        {
-            if (SetProperty(ref field, value))
-            {
-                if (GamepadController.SetGamepadShareButtonMapKeys(value, out string? error))
-                {
-                    GamepadShareButtonKeyTextEditSuccess = true;
-                    GamepadShareButtonKeyTextEditError = "";
-                }
-                else
-                {
-                    GamepadShareButtonKeyTextEditSuccess = false;
-                    GamepadShareButtonKeyTextEditError = $"{Lang.GamepadControlSetting_UnrecognizedKey}: {error}";
-                }
-            }
-        }
-    } = GamepadController.GetGamepadShareButtonMapKeysText();
-
-
-    public bool GamepadShareButtonModeIsKeyboard { get; set => SetProperty(ref field, value); } = GamepadController.GamepadShareButtonMode is 2;
-
-    public bool GamepadShareButtonKeyTextEditSuccess { get; set => SetProperty(ref field, value); }
-
-    public string GamepadShareButtonKeyTextEditError { get; set => SetProperty(ref field, value); }
+    }
 
 
     #endregion

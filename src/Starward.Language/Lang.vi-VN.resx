@@ -5308,6 +5308,36 @@ You are welcome to submit exported data to:</value>
   <data name="InstantReplay_Saving" xml:space="preserve">
     <value>Đang lưu video…</value>
   </data>
+  <data name="GamepadControlSetting_GuideButtonDoublePress" xml:space="preserve">
+    <value>Nhấn đúp nút Guide</value>
+  </data>
+  <data name="GamepadControlSetting_GuideButtonLongPress" xml:space="preserve">
+    <value>Nhấn giữ nút Guide</value>
+  </data>
+  <data name="GamepadControlSetting_DoublePressDesc" xml:space="preserve">
+    <value>Khi đã đặt, thao tác nhấn một lần sẽ phản hồi chậm hơn khoảng 0,3 giây</value>
+  </data>
+  <data name="GamepadControlSetting_LongPressDesc" xml:space="preserve">
+    <value>Giữ khoảng 0,6 giây</value>
+  </data>
+  <data name="GamepadControlSetting_LongPressReservedDesc" xml:space="preserve">
+    <value>Khi bật "Mô phỏng nhập liệu", thao tác này luôn mở cửa sổ chính của Moonward</value>
+  </data>
+  <data name="GamepadControlSetting_ButtonMappingNoShareDesc" xml:space="preserve">
+    <value>• Nếu tay cầm không có nút chia sẻ (như tay cầm Xbox 360), hãy dùng thao tác nhấn một lần, nhấn đúp hoặc nhấn giữ nút Guide.</value>
+  </data>
+  <data name="GamepadControlSetting_ButtonMappingRecordingDesc" xml:space="preserve">
+    <value>• Quay màn hình game: thao tác một lần để bắt đầu, lặp lại để dừng. Cần bật phát lại tức thì trên trang "{0}" trước.</value>
+  </data>
+  <data name="ScreenRecordSetting_ControllerTips" xml:space="preserve">
+    <value>• Để dùng tay cầm, hãy thiết lập gán nút trên trang "{0}".</value>
+  </data>
+  <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
+    <value>Lặp lại thao tác vừa rồi trên tay cầm để dừng</value>
+  </data>
+  <data name="InstantReplay_TurnedOff" xml:space="preserve">
+    <value>Chưa được bật. Bạn có thể bật trong phần cài đặt.</value>
+  </data>
   <data name="ScreenRecordSetting_RecordCursor" xml:space="preserve">
     <value>Quay con trỏ chuột</value>
   </data>

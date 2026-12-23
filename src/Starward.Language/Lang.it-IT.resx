@@ -5308,6 +5308,36 @@ You are welcome to submit exported data to:</value>
   <data name="InstantReplay_Saving" xml:space="preserve">
     <value>Salvataggio della registrazione…</value>
   </data>
+  <data name="GamepadControlSetting_GuideButtonDoublePress" xml:space="preserve">
+    <value>Premere due volte il pulsante Guida</value>
+  </data>
+  <data name="GamepadControlSetting_GuideButtonLongPress" xml:space="preserve">
+    <value>Tenere premuto il pulsante Guida</value>
+  </data>
+  <data name="GamepadControlSetting_DoublePressDesc" xml:space="preserve">
+    <value>Se impostato, la pressione singola risponde circa 0,3 secondi dopo</value>
+  </data>
+  <data name="GamepadControlSetting_LongPressDesc" xml:space="preserve">
+    <value>Tienilo premuto per circa 0,6 secondi</value>
+  </data>
+  <data name="GamepadControlSetting_LongPressReservedDesc" xml:space="preserve">
+    <value>Con "Simula input" attivo, apre sempre la finestra principale di Moonward</value>
+  </data>
+  <data name="GamepadControlSetting_ButtonMappingNoShareDesc" xml:space="preserve">
+    <value>• Se il controller non ha il pulsante Condividi (come quello di Xbox 360), usa la pressione singola, doppia o prolungata del pulsante Guida.</value>
+  </data>
+  <data name="GamepadControlSetting_ButtonMappingRecordingDesc" xml:space="preserve">
+    <value>• Registrazione del gioco: una volta per iniziare, un’altra per fermare. Il replay istantaneo va prima attivato nella pagina "{0}".</value>
+  </data>
+  <data name="ScreenRecordSetting_ControllerTips" xml:space="preserve">
+    <value>• Per usare un controller, configura la mappatura dei pulsanti nella pagina "{0}".</value>
+  </data>
+  <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
+    <value>Ripeti la stessa azione sul controller per fermare</value>
+  </data>
+  <data name="InstantReplay_TurnedOff" xml:space="preserve">
+    <value>Non ancora attivato. Puoi attivarlo nelle impostazioni.</value>
+  </data>
   <data name="ScreenRecordSetting_RecordCursor" xml:space="preserve">
     <value>Registra il puntatore del mouse</value>
   </data>

@@ -5308,6 +5308,36 @@ You are welcome to submit exported data to:</value>
   <data name="InstantReplay_Saving" xml:space="preserve">
     <value>Guardando la grabación…</value>
   </data>
+  <data name="GamepadControlSetting_GuideButtonDoublePress" xml:space="preserve">
+    <value>Pulsar dos veces el botón Guía</value>
+  </data>
+  <data name="GamepadControlSetting_GuideButtonLongPress" xml:space="preserve">
+    <value>Mantener pulsado el botón Guía</value>
+  </data>
+  <data name="GamepadControlSetting_DoublePressDesc" xml:space="preserve">
+    <value>Si se configura, una pulsación simple responde unos 0,3 segundos más tarde</value>
+  </data>
+  <data name="GamepadControlSetting_LongPressDesc" xml:space="preserve">
+    <value>Mantenlo pulsado unos 0,6 segundos</value>
+  </data>
+  <data name="GamepadControlSetting_LongPressReservedDesc" xml:space="preserve">
+    <value>Con «Simular entrada» activado, siempre abre la ventana principal de Moonward</value>
+  </data>
+  <data name="GamepadControlSetting_ButtonMappingNoShareDesc" xml:space="preserve">
+    <value>• Si el mando no tiene botón Compartir (como el de Xbox 360), usa una pulsación simple, doble o larga del botón Guía.</value>
+  </data>
+  <data name="GamepadControlSetting_ButtonMappingRecordingDesc" xml:space="preserve">
+    <value>• Grabación del juego: hazlo una vez para empezar y otra para detener. La repetición instantánea debe activarse antes en la página «{0}».</value>
+  </data>
+  <data name="ScreenRecordSetting_ControllerTips" xml:space="preserve">
+    <value>• Para usar un mando, configura la asignación de botones en la página «{0}».</value>
+  </data>
+  <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
+    <value>Repite la misma acción en el mando para detener</value>
+  </data>
+  <data name="InstantReplay_TurnedOff" xml:space="preserve">
+    <value>Aún no está activada. Puedes activarla en Ajustes.</value>
+  </data>
   <data name="ScreenRecordSetting_RecordCursor" xml:space="preserve">
     <value>Grabar el puntero del ratón</value>
   </data>

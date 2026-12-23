@@ -112,71 +112,91 @@
             <!--  按键映射  -->
             <TextBlock FontSize="20" Text="{x:Bind lang:Lang.GamepadControlSetting_ButtonMapping}" />
 
-            <!--  导航键  -->
-            <StackPanel Margin="0,12,0,0"
-                        Orientation="Horizontal"
-                        Spacing="12">
-                <FontIcon FontFamily="{ThemeResource XboxFluent2}" Glyph="&#xE9A1;" />
-                <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.GamepadControlSetting_GuideButton}" />
-                <ComboBox MinWidth="160"
-                          VerticalAlignment="Center"
-                          IsEnabled="{x:Bind EnableGamepadController}"
-                          SelectedIndex="{x:Bind GamepadGuideButtonMode, Mode=TwoWay}">
-                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_NoAction}" />
-                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_GameScreenshot}" />
-                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_KeyboardKeys}" />
-                </ComboBox>
-                <TextBox MinWidth="160"
-                         HorizontalAlignment="Left"
-                         IsEnabled="{x:Bind EnableGamepadController}"
-                         PlaceholderText="{x:Bind lang:Lang.GamepadControlSetting_EnterKeyText}"
-                         Text="{x:Bind GamepadGuideButtonKeyText, Mode=TwoWay}"
-                         Visibility="{x:Bind GamepadGuideButtonModeIsKeyboard}" />
-                <FontIcon VerticalAlignment="Center"
-                          FontSize="16"
-                          Foreground="{ThemeResource SystemFillColorSuccessBrush}"
-                          Glyph="&#xE930;"
-                          Visibility="{x:Bind GamepadGuideButtonKeyTextEditSuccess}" />
-                <TextBlock VerticalAlignment="Center"
-                           Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                           Text="{x:Bind GamepadGuideButtonKeyTextEditError}"
-                           Visibility="{x:Bind GamepadGuideButtonModeIsKeyboard}" />
-            </StackPanel>
+            <!--  导航键的单击、双击、长按和分享键  -->
+            <ItemsControl Margin="0,12,0,0"
+                          IsTabStop="False"
+                          ItemsSource="{x:Bind ButtonMappings, Mode=OneTime}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="8" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:GamepadButtonMappingItem">
+                        <Border MinHeight="64"
+                                Padding="16,10"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <FontIcon Width="24"
+                                          VerticalAlignment="Center"
+                                          FontFamily="{ThemeResource XboxFluent2}"
+                                          Glyph="{x:Bind Glyph, Mode=OneTime}" />
+                                <StackPanel Grid.Column="1"
+                                            VerticalAlignment="Center"
+                                            Spacing="2">
+                                    <TextBlock Text="{x:Bind Title, Mode=OneTime}" TextWrapping="Wrap" />
+                                    <TextBlock FontSize="12"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                               Text="{x:Bind Description, Mode=OneWay}"
+                                               TextWrapping="Wrap"
+                                               Visibility="{x:Bind HasDescription, Mode=OneWay}" />
+                                    <TextBlock FontSize="12"
+                                               Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                               Text="{x:Bind KeysError, Mode=OneWay}"
+                                               TextWrapping="Wrap"
+                                               Visibility="{x:Bind HasKeysError, Mode=OneWay}" />
+                                </StackPanel>
+                                <FontIcon Grid.Column="2"
+                                          VerticalAlignment="Center"
+                                          FontSize="16"
+                                          Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                          Glyph="&#xE930;"
+                                          Visibility="{x:Bind IsKeysSaved, Mode=OneWay}" />
+                                <TextBox Grid.Column="3"
+                                         Width="160"
+                                         VerticalAlignment="Center"
+                                         AutomationProperties.Name="{x:Bind lang:Lang.GamepadControlSetting_KeyboardKeys}"
+                                         IsEnabled="{x:Bind IsEnabled, Mode=OneWay}"
+                                         PlaceholderText="{x:Bind lang:Lang.GamepadControlSetting_EnterKeyText}"
+                                         Text="{x:Bind KeysText, Mode=TwoWay}"
+                                         Visibility="{x:Bind IsKeyboardKeys, Mode=OneWay}" />
+                                <ComboBox Grid.Column="4"
+                                          MinWidth="180"
+                                          VerticalAlignment="Center"
+                                          AutomationProperties.Name="{x:Bind Title, Mode=OneTime}"
+                                          IsEnabled="{x:Bind IsEnabled, Mode=OneWay}"
+                                          ItemsSource="{x:Bind ActionOptions, Mode=OneTime}"
+                                          SelectedIndex="{x:Bind ActionIndex, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
 
-            <!--  分享键  -->
-            <StackPanel Margin="0,12,0,0"
-                        Orientation="Horizontal"
-                        Spacing="12">
-                <FontIcon FontFamily="{ThemeResource XboxFluent2}" Glyph="&#xE7D4;" />
-                <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.GamepadControlSetting_ShareButton}" />
-                <ComboBox MinWidth="160"
-                          VerticalAlignment="Center"
-                          IsEnabled="{x:Bind EnableGamepadController}"
-                          SelectedIndex="{x:Bind GamepadShareButtonMode, Mode=TwoWay}">
-                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_NoAction}" />
-                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_GameScreenshot}" />
-                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_KeyboardKeys}" />
-                </ComboBox>
-                <TextBox MinWidth="160"
-                         HorizontalAlignment="Left"
-                         IsEnabled="{x:Bind EnableGamepadController}"
-                         PlaceholderText="{x:Bind lang:Lang.GamepadControlSetting_EnterKeyText}"
-                         Text="{x:Bind GamepadShareButtonKeyText, Mode=TwoWay}"
-                         Visibility="{x:Bind GamepadShareButtonModeIsKeyboard}" />
-                <FontIcon VerticalAlignment="Center"
-                          FontSize="16"
-                          Foreground="{ThemeResource SystemFillColorSuccessBrush}"
-                          Glyph="&#xE930;"
-                          Visibility="{x:Bind GamepadShareButtonKeyTextEditSuccess}" />
-                <TextBlock VerticalAlignment="Center"
-                           Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                           Text="{x:Bind GamepadShareButtonKeyTextEditError}"
-                           Visibility="{x:Bind GamepadShareButtonModeIsKeyboard}" />
-            </StackPanel>
-
+            <!--  没有分享键的手柄怎么用、录屏与即时回放的说明  -->
+            <TextBlock Margin="0,12,0,0"
+                       FontSize="12"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Text="{x:Bind lang:Lang.GamepadControlSetting_ButtonMappingNoShareDesc}"
+                       TextWrapping="Wrap" />
+            <TextBlock Margin="0,2,0,0"
+                       FontSize="12"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Text="{x:Bind RecordingDescription}"
+                       TextWrapping="Wrap" />
 
             <!--  导航键快捷操作说明  -->
-            <TextBlock Margin="0,12,0,0"
+            <TextBlock Margin="0,2,0,0"
                        FontSize="12"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        Text="{x:Bind lang:Lang.GamepadControlSetting_ButtonMappingGuideDesc}"

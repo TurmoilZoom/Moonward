@@ -5307,6 +5307,36 @@
   <data name="InstantReplay_Saving" xml:space="preserve">
     <value>録画を保存しています…</value>
   </data>
+  <data name="GamepadControlSetting_GuideButtonDoublePress" xml:space="preserve">
+    <value>ガイドボタンを 2 回押す</value>
+  </data>
+  <data name="GamepadControlSetting_GuideButtonLongPress" xml:space="preserve">
+    <value>ガイドボタンを長押しする</value>
+  </data>
+  <data name="GamepadControlSetting_DoublePressDesc" xml:space="preserve">
+    <value>設定すると、1 回押しの反応が約 0.3 秒遅くなります</value>
+  </data>
+  <data name="GamepadControlSetting_LongPressDesc" xml:space="preserve">
+    <value>約 0.6 秒押し続けると反応します</value>
+  </data>
+  <data name="GamepadControlSetting_LongPressReservedDesc" xml:space="preserve">
+    <value>「入力のシミュレーション」が有効な間は、常に Moonward のメインウィンドウを開きます</value>
+  </data>
+  <data name="GamepadControlSetting_ButtonMappingNoShareDesc" xml:space="preserve">
+    <value>• 共有ボタンのないコントローラー（Xbox 360 コントローラーなど）では、ガイドボタンの 1 回押し、2 回押し、長押しを使えます。</value>
+  </data>
+  <data name="GamepadControlSetting_ButtonMappingRecordingDesc" xml:space="preserve">
+    <value>• ゲーム録画：1 回の操作で開始し、もう一度の操作で停止します。インスタントリプレイは、先に「{0}」ページで有効にする必要があります。</value>
+  </data>
+  <data name="ScreenRecordSetting_ControllerTips" xml:space="preserve">
+    <value>• コントローラーで操作するには、「{0}」ページでボタンの割り当てを設定してください。</value>
+  </data>
+  <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
+    <value>コントローラーで同じ操作をもう一度行うと停止します</value>
+  </data>
+  <data name="InstantReplay_TurnedOff" xml:space="preserve">
+    <value>まだ有効になっていません。設定で有効にできます</value>
+  </data>
   <data name="ScreenRecordSetting_RecordCursor" xml:space="preserve">
     <value>マウスポインターを録画する</value>
   </data>

@@ -54,6 +54,7 @@
 		<Compile Include="..\..\src\Starward\Features\GameLauncher\RightToolbarLayout.cs" Link="Linked\GameLauncher\RightToolbarLayout.cs" />
 		<Compile Include="..\..\src\Starward\Features\RedeemCode\RedeemCodeNotifySchedule.cs" Link="Linked\RedeemCode\RedeemCodeNotifySchedule.cs" />
 		<Compile Include="..\..\src\Starward\Features\GameRecord\ZZZ\ZZZCultivateMaterialPlanner.cs" Link="Linked\GameRecord\ZZZCultivateMaterialPlanner.cs" />
+		<Compile Include="..\..\src\Starward\Features\GamepadControl\ButtonGestureRecognizer.cs" Link="Linked\GamepadControl\ButtonGestureRecognizer.cs" />
 		<Compile Include="..\..\src\Starward\Features\ScreenRecord\FrameRateLimiter.cs" Link="Linked\ScreenRecord\FrameRateLimiter.cs" />
 		<Compile Include="..\..\src\Starward\Features\ScreenRecord\AudioTimeline.cs" Link="Linked\ScreenRecord\AudioTimeline.cs" />
 		<Compile Include="..\..\src\Starward\Features\ScreenRecord\AudioMixer.cs" Link="Linked\ScreenRecord\AudioMixer.cs" />

@@ -1,6 +1,7 @@
 using Microsoft.Win32;
 using SharpGameInput.V0;
 using Starward.Features.Overlay;
+using Starward.Features.ScreenRecord;
 using Starward.Features.Screenshot;
 using Starward.Features.ViewHost;
 using System;
@@ -9,8 +10,6 @@ using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
 using Windows.System;
 using WindowsInput;
 
@@ -30,10 +29,21 @@ internal static class GamepadController
     public static IGameInput? GameInputInstance => _gameInput;
 
 
+    /// <summary>
+    /// 按设置开启手柄增强。已初始化过时只重新启用，不会重复注册回调（重复注册会让每次按键触发多次）。
+    /// </summary>
+    /// <param name="dispatcherQueue">UI 线程调度器，为 null 时取当前线程的。</param>
     public static void Initialize(Microsoft.UI.Dispatching.DispatcherQueue? dispatcherQueue = null)
     {
         try
         {
+            Enabled = true;
+            if (Initialized)
+            {
+                UpdateGuideButtonTakeover();
+                DeviceOrEnableChanged();
+                return;
+            }
             _dispatcherQueue ??= dispatcherQueue ?? Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
             bool win11 = Environment.OSVersion.Version.Build >= 22000;
             string GameInputRedist = Path.Combine(Environment.SystemDirectory, "GameInputRedist.dll");
@@ -75,11 +85,8 @@ internal static class GamepadController
                     }
                 }
                 EnableGamepadSimulateInput = AppConfig.EnableGamepadSimulateInput;
-                GamepadGuideButtonMode = AppConfig.GamepadGuideButtonMode;
-                GamepadShareButtonMode = AppConfig.GamepadShareButtonMode;
-                SetGamepadGuideButtonMapKeys(AppConfig.GamepadGuideButtonMapKeys, out _);
-                SetGamepadShareButtonMapKeys(AppConfig.GamepadShareButtonMapKeys, out _);
                 Initialized = true;
+                UpdateGuideButtonTakeover();
                 DeviceOrEnableChanged();
             }
         }
@@ -89,6 +96,19 @@ internal static class GamepadController
         }
     }
 
+
+
+    /// <summary>关闭手柄增强：按键不再触发动作，并把导航键还给 Xbox Game Bar。</summary>
+    public static void Disable()
+    {
+        Enabled = false;
+        RestoreGamepadGuideButtonOnExit();
+        DeviceOrEnableChanged();
+    }
+
+
+    /// <summary>手柄增强是否开启。GameInput 的回调注册后不注销，关闭期间收到的按键靠它忽略。</summary>
+    public static bool Enabled { get; private set; }
 
 
     public static bool Initialized { get; private set; }
@@ -101,48 +121,31 @@ internal static class GamepadController
     public static bool GameInputRedistOutdate { get; private set; }
 
 
-    public static bool EnableGamepadSimulateInput { get; set { field = value; DeviceOrEnableChanged(); } }
+    public static bool EnableGamepadSimulateInput { get; set { field = value; DeviceOrEnableChanged(); UpdateGuideButtonTakeover(); } }
 
 
     public static bool GamepadConnected { get; set { field = value; DeviceOrEnableChanged(); } }
 
 
-    public static int GamepadGuideButtonMode
+    /// <summary>读取实际生效的动作。</summary>
+    /// <param name="mapping">手柄操作。</param>
+    private static GamepadButtonAction GetAction(GamepadButtonMapping mapping)
     {
-        get; set
-        {
-            field = value;
-            if (value is 1)
-            {
-                if (RunningGameService.GetRunningGameCount() == 0)
-                {
-                    RestoreGamepadGuideButtonForGameBarBecauseOfGameExit();
-                }
-                else
-                {
-                    DisableGamepadGuideButtonForGameBarBecauseOfGameStart();
-                }
-            }
-            else if (value is 2)
-            {
-                DisableGamepadGuideButtonForGameBar();
-            }
-            else
-            {
-                RestoreGamepadGuideButtonForGameBar();
-            }
-        }
+        // 开启模拟输入时，长按导航键固定用来打开主窗口
+        return mapping == GamepadButtonMapping.GuideLongPress && EnableGamepadSimulateInput ? GamepadButtonAction.None : mapping.Action;
     }
 
 
-    public static int GamepadShareButtonMode { get; set; }
-
-
-    public static (VirtualKeyCode[] Modifiers, VirtualKeyCode[] Keys) GamepadGuideButtonMapKeys { get; set; }
-
-
-    public static (VirtualKeyCode[] Modifiers, VirtualKeyCode[] Keys) GamepadShareButtonMapKeys { get; set; }
-
+    /// <summary>手柄增强开启时，是否有按键设为了这个动作。</summary>
+    /// <param name="action">动作。</param>
+    public static bool IsActionMapped(GamepadButtonAction action)
+    {
+        return Enabled && Initialized
+               && (GetAction(GamepadButtonMapping.GuidePress) == action
+                   || GetAction(GamepadButtonMapping.GuideDoublePress) == action
+                   || GetAction(GamepadButtonMapping.GuideLongPress) == action
+                   || GetAction(GamepadButtonMapping.SharePress) == action);
+    }
 
 
     private static void DeviceOrEnableChanged()
@@ -151,7 +154,7 @@ internal static class GamepadController
         {
             return;
         }
-        if (GamepadConnected && EnableGamepadSimulateInput)
+        if (Enabled && GamepadConnected && EnableGamepadSimulateInput)
         {
             Start();
         }
@@ -210,49 +213,21 @@ internal static class GamepadController
     }
 
 
-    public static bool SetGamepadGuideButtonMapKeys(string? value, [NotNullWhen(true)] out string? keysTextOrErrorKey)
+    /// <summary>检查并保存映射的键盘按键，有无法识别的按键时不保存。</summary>
+    /// <param name="mapping">手柄操作。</param>
+    /// <param name="value">用空格分隔的按键文本。</param>
+    /// <param name="errorKey">无法识别的按键。</param>
+    /// <returns>是否已保存。</returns>
+    public static bool TrySetMapKeys(GamepadButtonMapping mapping, string? value, [NotNullWhen(false)] out string? errorKey)
     {
-        if (GetKeyMaps(value, out keysTextOrErrorKey, out List<VirtualKeyCode> modifiers, out List<VirtualKeyCode> keysList))
+        if (GetKeyMaps(value, out string keysTextOrErrorKey, out _, out _))
         {
-            GamepadGuideButtonMapKeys = (modifiers.ToArray(), keysList.ToArray());
-            AppConfig.GamepadGuideButtonMapKeys = keysTextOrErrorKey;
+            mapping.KeysText = keysTextOrErrorKey;
+            errorKey = null;
             return true;
         }
+        errorKey = keysTextOrErrorKey;
         return false;
-    }
-
-
-    public static bool SetGamepadShareButtonMapKeys(string? value, [NotNullWhen(true)] out string? keysTextOrErrorKey)
-    {
-        if (GetKeyMaps(value, out keysTextOrErrorKey, out List<VirtualKeyCode> modifiers, out List<VirtualKeyCode> keysList))
-        {
-            GamepadShareButtonMapKeys = (modifiers.ToArray(), keysList.ToArray());
-            AppConfig.GamepadShareButtonMapKeys = keysTextOrErrorKey;
-            return true;
-        }
-        return false;
-    }
-
-
-    public static string GetGamepadGuideButtonMapKeysText()
-    {
-        if (!Initialized)
-        {
-            return "";
-        }
-        return string.Join(" ", GamepadGuideButtonMapKeys.Modifiers.Concat(GamepadGuideButtonMapKeys.Keys)
-            .Select(x => VirtualKeyToKeyName.GetValueOrDefault((VirtualKey)x)));
-    }
-
-
-    public static string GetGamepadShareButtonMapKeysText()
-    {
-        if (!Initialized)
-        {
-            return "";
-        }
-        return string.Join(" ", GamepadShareButtonMapKeys.Modifiers.Concat(GamepadShareButtonMapKeys.Keys)
-            .Select(x => VirtualKeyToKeyName.GetValueOrDefault((VirtualKey)x)));
     }
 
 
@@ -539,6 +514,10 @@ internal static class GamepadController
 
     private static void GameInputSystemButtonCallback(LightGameInputCallbackToken callbackToken, object? context, LightIGameInputDevice device, ulong timestamp, GameInputSystemButtons currentState, GameInputSystemButtons previousState)
     {
+        if (!Enabled)
+        {
+            return;
+        }
         try
         {
             bool currentGuide = currentState.HasFlag(GameInputSystemButtons.Guide);
@@ -549,18 +528,19 @@ internal static class GamepadController
             {
                 if (currentGuide)
                 {
-                    OnGuideDown();
+                    _guideGesture.Down(GetAction(GamepadButtonMapping.GuideDoublePress) is not GamepadButtonAction.None,
+                                       EnableGamepadSimulateInput || GetAction(GamepadButtonMapping.GuideLongPress) is not GamepadButtonAction.None);
                 }
                 else
                 {
-                    OnGuideUp();
+                    _guideGesture.Up();
                 }
             }
             if (currentShare ^ previousShare)
             {
                 if (currentShare)
                 {
-                    OnShareDown();
+                    RunAction(GamepadButtonMapping.SharePress);
                 }
             }
         }
@@ -569,58 +549,53 @@ internal static class GamepadController
 
 
 
-    private static CancellationTokenSource guideButtonCancellationTokenSource;
+    private static readonly ButtonGestureRecognizer _guideGesture = new(OnGuideGesture);
 
-    private static bool guideLongPressTriggered;
 
-    private static async void OnGuideDown()
+    private static void OnGuideGesture(ButtonGesture gesture)
     {
-        if (EnableGamepadSimulateInput)
+        if (gesture is ButtonGesture.LongPress && EnableGamepadSimulateInput)
         {
-            guideButtonCancellationTokenSource?.Cancel();
-            guideButtonCancellationTokenSource = new();
-            CancellationToken token = guideButtonCancellationTokenSource.Token;
-            guideLongPressTriggered = false;
-            await Task.Delay(600);
-            if (token.IsCancellationRequested)
-            {
-                return;
-            }
-            guideLongPressTriggered = true;
             GuideLongPress();
+            return;
         }
-        else
+        RunAction(gesture switch
         {
-            GuideClick();
-        }
+            ButtonGesture.DoublePress => GamepadButtonMapping.GuideDoublePress,
+            ButtonGesture.LongPress => GamepadButtonMapping.GuideLongPress,
+            _ => GamepadButtonMapping.GuidePress,
+        });
     }
 
 
-    private static void OnGuideUp()
+    /// <summary>执行手柄操作对应的动作。</summary>
+    /// <param name="mapping">手柄操作。</param>
+    private static void RunAction(GamepadButtonMapping mapping)
     {
-        if (EnableGamepadSimulateInput)
+        try
         {
-            guideButtonCancellationTokenSource?.Cancel();
-            if (!guideLongPressTriggered)
+            switch (GetAction(mapping))
             {
-                GuideClick();
+                case GamepadButtonAction.Screenshot:
+                    _dispatcherQueue.TryEnqueue(ScreenCaptureService.Capture);
+                    break;
+                case GamepadButtonAction.ScreenRecord:
+                    _dispatcherQueue.TryEnqueue(() => ScreenRecordService.Toggle(byGamepad: true));
+                    break;
+                case GamepadButtonAction.InstantReplay:
+                    _dispatcherQueue.TryEnqueue(InstantReplayService.Save);
+                    break;
+                case GamepadButtonAction.KeyboardKeys:
+                    if (GetKeyMaps(mapping.KeysText, out _, out List<VirtualKeyCode> modifiers, out List<VirtualKeyCode> keys) && modifiers.Count + keys.Count > 0)
+                    {
+                        _inputSimulator.Keyboard.ModifiedKeyStroke(modifiers, keys);
+                    }
+                    break;
             }
         }
-    }
-
-
-    private static void GuideClick()
-    {
-        if (GamepadGuideButtonMode is 1)
+        catch (Exception ex)
         {
-            _dispatcherQueue.TryEnqueue(ScreenCaptureService.Capture);
-        }
-        else if (GamepadGuideButtonMode is 2)
-        {
-            if (GamepadGuideButtonMapKeys.Modifiers.Length > 0 || GamepadGuideButtonMapKeys.Keys.Length > 0)
-            {
-                _inputSimulator.Keyboard.ModifiedKeyStroke(GamepadGuideButtonMapKeys.Modifiers, GamepadGuideButtonMapKeys.Keys);
-            }
+            Serilog.Log.Error(ex, "Run gamepad button action");
         }
     }
 
@@ -638,23 +613,6 @@ internal static class GamepadController
             _simulateInputEnabled = true;
         });
     }
-
-
-    private static void OnShareDown()
-    {
-        if (GamepadShareButtonMode is 1)
-        {
-            _dispatcherQueue.TryEnqueue(ScreenCaptureService.Capture);
-        }
-        else if (GamepadShareButtonMode is 2)
-        {
-            if (GamepadShareButtonMapKeys.Modifiers.Length > 0 || GamepadShareButtonMapKeys.Keys.Length > 0)
-            {
-                _inputSimulator.Keyboard.ModifiedKeyStroke(GamepadShareButtonMapKeys.Modifiers, GamepadShareButtonMapKeys.Keys);
-            }
-        }
-    }
-
 
 
     #endregion
@@ -916,6 +874,45 @@ internal static class GamepadController
     #region Xbox Game Bar
 
 
+    /// <summary>需要接管导航键、不让它打开 Xbox Game Bar 的时机。</summary>
+    private enum GuideButtonTakeover
+    {
+        None,
+        WhileGameRunning,
+        Always,
+    }
+
+
+    /// <summary>根据导航键各操作的动作决定何时接管：键盘按键在任何时候都有用，其他动作只对正在运行的游戏有用。</summary>
+    private static GuideButtonTakeover GetGuideButtonTakeover()
+    {
+        GamepadButtonAction[] actions = [GetAction(GamepadButtonMapping.GuidePress), GetAction(GamepadButtonMapping.GuideDoublePress), GetAction(GamepadButtonMapping.GuideLongPress)];
+        if (actions.Contains(GamepadButtonAction.KeyboardKeys))
+        {
+            return GuideButtonTakeover.Always;
+        }
+        return actions.Any(x => x is not GamepadButtonAction.None) ? GuideButtonTakeover.WhileGameRunning : GuideButtonTakeover.None;
+    }
+
+
+    /// <summary>修改导航键的动作后调用，按最新设置接管或还原导航键。</summary>
+    public static void UpdateGuideButtonTakeover()
+    {
+        if (!Enabled || !Initialized)
+        {
+            return;
+        }
+        GuideButtonTakeover takeover = GetGuideButtonTakeover();
+        if (takeover is GuideButtonTakeover.Always || (takeover is GuideButtonTakeover.WhileGameRunning && RunningGameService.GetRunningGameCount() > 0))
+        {
+            DisableGamepadGuideButtonForGameBar();
+        }
+        else
+        {
+            RestoreGamepadGuideButtonForGameBar();
+        }
+    }
+
 
     public static void DisableGamepadGuideButtonForGameBar()
     {
@@ -941,7 +938,7 @@ internal static class GamepadController
 
 
     /// <summary>
-    /// 退出应用时还原引导键：仅当接管标记还在时才还原。
+    /// 退出应用或关闭手柄增强时还原引导键：仅当接管标记还在时才还原。
     /// 无条件还原会把用户自己在 GameBar 里关掉的引导键又打开。
     /// </summary>
     public static void RestoreGamepadGuideButtonOnExit()
@@ -965,7 +962,7 @@ internal static class GamepadController
         {
             return;
         }
-        if (AppConfig.EnableGamepadController && AppConfig.GamepadGuideButtonMode is 2)
+        if (AppConfig.EnableGamepadController && GetGuideButtonTakeover() is GuideButtonTakeover.Always)
         {
             return;
         }
@@ -975,7 +972,7 @@ internal static class GamepadController
 
     public static void DisableGamepadGuideButtonForGameBarBecauseOfGameStart()
     {
-        if (GamepadGuideButtonMode is 1 && RunningGameService.GetRunningGameCount() > 0)
+        if (Enabled && Initialized && GetGuideButtonTakeover() is GuideButtonTakeover.WhileGameRunning && RunningGameService.GetRunningGameCount() > 0)
         {
             DisableGamepadGuideButtonForGameBar();
         }
@@ -984,7 +981,7 @@ internal static class GamepadController
 
     public static void RestoreGamepadGuideButtonForGameBarBecauseOfGameExit()
     {
-        if (GamepadGuideButtonMode is 1 && RunningGameService.GetRunningGameCount() == 0)
+        if (Enabled && Initialized && GetGuideButtonTakeover() is GuideButtonTakeover.WhileGameRunning && RunningGameService.GetRunningGameCount() == 0)
         {
             RestoreGamepadGuideButtonForGameBar();
         }

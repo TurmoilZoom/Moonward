@@ -2917,7 +2917,7 @@
     <value>輸入按鍵文本</value>
   </data>
   <data name="GamepadControlSetting_ShareButton" xml:space="preserve">
-    <value>輸入按鍵文本</value>
+    <value>分享鍵</value>
   </data>
   <data name="GamepadControlSetting_ButtonMapping" xml:space="preserve">
     <value>按鍵映射</value>
@@ -5307,6 +5307,36 @@
   </data>
   <data name="InstantReplay_Saving" xml:space="preserve">
     <value>正在儲存影片…</value>
+  </data>
+  <data name="GamepadControlSetting_GuideButtonDoublePress" xml:space="preserve">
+    <value>連按兩下導航鍵</value>
+  </data>
+  <data name="GamepadControlSetting_GuideButtonLongPress" xml:space="preserve">
+    <value>長按導航鍵</value>
+  </data>
+  <data name="GamepadControlSetting_DoublePressDesc" xml:space="preserve">
+    <value>設定後，按一下導航鍵會晚約 0.3 秒觸發</value>
+  </data>
+  <data name="GamepadControlSetting_LongPressDesc" xml:space="preserve">
+    <value>按住約 0.6 秒觸發</value>
+  </data>
+  <data name="GamepadControlSetting_LongPressReservedDesc" xml:space="preserve">
+    <value>開啟模擬輸入時，長按導航鍵固定用於開啟 Moonward 主窗口</value>
+  </data>
+  <data name="GamepadControlSetting_ButtonMappingNoShareDesc" xml:space="preserve">
+    <value>• 沒有分享鍵的手把（如 Xbox 360 手把），可以使用導航鍵的單按、連按兩下和長按。</value>
+  </data>
+  <data name="GamepadControlSetting_ButtonMappingRecordingDesc" xml:space="preserve">
+    <value>• 遊戲錄影：操作一次開始，再操作一次停止。即時重播需要先在「{0}」頁面啟用。</value>
+  </data>
+  <data name="ScreenRecordSetting_ControllerTips" xml:space="preserve">
+    <value>• 需要使用手把操作時，請在「{0}」頁面設定按鍵映射。</value>
+  </data>
+  <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
+    <value>在手把上重複剛才的操作即可停止</value>
+  </data>
+  <data name="InstantReplay_TurnedOff" xml:space="preserve">
+    <value>尚未啟用，可在設定中開啟</value>
   </data>
   <data name="ScreenRecordSetting_RecordCursor" xml:space="preserve">
     <value>錄製滑鼠指標</value>

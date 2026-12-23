@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Dispatching;
+using Starward.Features.GamepadControl;
 using Starward.Features.Overlay;
 using Starward.Features.Screenshot;
 using Starward.Features.Setting;
@@ -73,8 +74,12 @@ internal sealed class InstantReplayService
     }
 
 
-    /// <summary>功能是否开启。开关与快捷键的启用状态是同一项：没有快捷键就无法保存，录了也没用。</summary>
+    /// <summary>功能是否开启，与快捷键的启用状态是同一项。</summary>
     private static bool IsEnabled => HotkeyManager.IsEnabled(HotkeyManager.InstantReplay.Id);
+
+
+    /// <summary>有没有办法保存。快捷键被用户删掉、手柄上也没有设置时，录了也没用。</summary>
+    private static bool CanSave => HotkeyManager.InstantReplay.Key != 0 || GamepadController.IsActionMapped(GamepadButtonAction.InstantReplay);
 
 
     /// <summary>录制用到的设置，改动后要重新开始才生效。关掉麦克风尤其要立即生效。</summary>
@@ -180,8 +185,7 @@ internal sealed class InstantReplayService
 
             RunningGame? game = RunningGameService.GetLatestActiveGame();
             nint hwnd = game?.WindowHandle ?? 0;
-            // 快捷键被用户删掉时没法保存，不用录
-            SIZE size = HotkeyManager.InstantReplay.Key == 0 ? default : GetClientSize(hwnd);
+            SIZE size = CanSave ? GetClientSize(hwnd) : default;
             if (_session?.Recorder is WindowRecorder recorder)
             {
                 if (recorder.Error is Exception error)
@@ -285,7 +289,7 @@ internal sealed class InstantReplayService
 
 
     /// <summary>
-    /// 快捷键入口：把缓冲的内容保存为文件。须在 UI 线程调用；上一次还没保存完时忽略。
+    /// 快捷键与手柄按键入口：把缓冲的内容保存为文件。须在 UI 线程调用；上一次还没保存完时忽略。
     /// </summary>
     public static async void Save()
     {
@@ -296,9 +300,16 @@ internal sealed class InstantReplayService
         nint gameWindow = _session?.GameWindow ?? RunningGameService.GetLatestActiveGame()?.WindowHandle ?? 0;
         try
         {
+            if (!IsEnabled)
+            {
+                // 关闭时快捷键已注销，只有手柄按键会走到这里
+                _logger.LogInformation("Instant replay is requested but it is turned off.");
+                ScreenRecordService.ShowState(gameWindow, HotkeyInfoState.Error, Lang.InstantReplay_InstantReplay, Lang.InstantReplay_TurnedOff);
+                return;
+            }
             if (_session is not Session session)
             {
-                _logger.LogInformation("Instant replay hotkey pressed but nothing is buffered.");
+                _logger.LogInformation("Instant replay is requested but nothing is buffered.");
                 ScreenRecordService.ShowState(gameWindow, HotkeyInfoState.Error, Lang.ScreenRecord_RecordingFailed, Lang.InstantReplay_NothingToSave);
                 return;
             }

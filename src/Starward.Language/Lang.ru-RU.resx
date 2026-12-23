@@ -5328,6 +5328,36 @@ ChatGPT может допускать ошибки. Проверьте важн�
   <data name="InstantReplay_Saving" xml:space="preserve">
     <value>Сохранение записи…</value>
   </data>
+  <data name="GamepadControlSetting_GuideButtonDoublePress" xml:space="preserve">
+    <value>Двойное нажатие кнопки Guide</value>
+  </data>
+  <data name="GamepadControlSetting_GuideButtonLongPress" xml:space="preserve">
+    <value>Удержание кнопки Guide</value>
+  </data>
+  <data name="GamepadControlSetting_DoublePressDesc" xml:space="preserve">
+    <value>Если задано, одиночное нажатие срабатывает примерно на 0,3 с позже</value>
+  </data>
+  <data name="GamepadControlSetting_LongPressDesc" xml:space="preserve">
+    <value>Удерживайте около 0,6 с</value>
+  </data>
+  <data name="GamepadControlSetting_LongPressReservedDesc" xml:space="preserve">
+    <value>Пока включена эмуляция ввода, всегда открывает главное окно Moonward</value>
+  </data>
+  <data name="GamepadControlSetting_ButtonMappingNoShareDesc" xml:space="preserve">
+    <value>• Если на контроллере нет кнопки «Поделиться» (например, Xbox 360), используйте одиночное, двойное или долгое нажатие кнопки Guide.</value>
+  </data>
+  <data name="GamepadControlSetting_ButtonMappingRecordingDesc" xml:space="preserve">
+    <value>• Запись игры: выполните действие один раз для начала и ещё раз для остановки. Мгновенный повтор нужно сначала включить на странице «{0}».</value>
+  </data>
+  <data name="ScreenRecordSetting_ControllerTips" xml:space="preserve">
+    <value>• Чтобы управлять с контроллера, настройте назначение кнопок на странице «{0}».</value>
+  </data>
+  <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
+    <value>Чтобы остановить, повторите то же действие на контроллере</value>
+  </data>
+  <data name="InstantReplay_TurnedOff" xml:space="preserve">
+    <value>Ещё не включён. Его можно включить в настройках.</value>
+  </data>
   <data name="ScreenRecordSetting_RecordCursor" xml:space="preserve">
     <value>Записывать указатель мыши</value>
   </data>

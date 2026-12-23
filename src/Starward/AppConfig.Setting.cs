@@ -704,9 +704,42 @@ public static partial class AppConfig
         set => SetValue(value);
     }
 
+    /// <summary>
+    /// 按下手柄导航键的动作，数值见 <see cref="Features.GamepadControl.GamepadButtonAction"/>，其他手柄按键相同
+    /// </summary>
     public static int GamepadGuideButtonMode
     {
         get => GetValue<int>();
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 双击手柄导航键的动作
+    /// </summary>
+    public static int GamepadGuideDoublePressMode
+    {
+        get => GetValue<int>();
+        set => SetValue(value);
+    }
+
+    public static string? GamepadGuideDoublePressMapKeys
+    {
+        get => GetValue<string>();
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 长按手柄导航键的动作
+    /// </summary>
+    public static int GamepadGuideLongPressMode
+    {
+        get => GetValue<int>();
+        set => SetValue(value);
+    }
+
+    public static string? GamepadGuideLongPressMapKeys
+    {
+        get => GetValue<string>();
         set => SetValue(value);
     }
 

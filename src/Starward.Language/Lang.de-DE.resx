@@ -5306,6 +5306,36 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="InstantReplay_Saving" xml:space="preserve">
     <value>Aufnahme wird gespeichert …</value>
   </data>
+  <data name="GamepadControlSetting_GuideButtonDoublePress" xml:space="preserve">
+    <value>Guide-Taste zweimal drücken</value>
+  </data>
+  <data name="GamepadControlSetting_GuideButtonLongPress" xml:space="preserve">
+    <value>Guide-Taste gedrückt halten</value>
+  </data>
+  <data name="GamepadControlSetting_DoublePressDesc" xml:space="preserve">
+    <value>Wenn dies festgelegt ist, reagiert ein einfacher Druck etwa 0,3 Sekunden später</value>
+  </data>
+  <data name="GamepadControlSetting_LongPressDesc" xml:space="preserve">
+    <value>Etwa 0,6 Sekunden gedrückt halten</value>
+  </data>
+  <data name="GamepadControlSetting_LongPressReservedDesc" xml:space="preserve">
+    <value>Solange „Eingabe simulieren“ aktiv ist, öffnet dies immer das Moonward-Hauptfenster</value>
+  </data>
+  <data name="GamepadControlSetting_ButtonMappingNoShareDesc" xml:space="preserve">
+    <value>• Hat der Controller keine Teilen-Taste (z. B. Xbox-360-Controller), kann die Guide-Taste einmal, zweimal oder lange gedrückt werden.</value>
+  </data>
+  <data name="GamepadControlSetting_ButtonMappingRecordingDesc" xml:space="preserve">
+    <value>• Spielaufnahme: einmal ausführen zum Starten, erneut zum Beenden. Die sofortige Wiederholung muss zuerst auf der Seite „{0}“ aktiviert werden.</value>
+  </data>
+  <data name="ScreenRecordSetting_ControllerTips" xml:space="preserve">
+    <value>• Für die Bedienung mit einem Controller die Tastenzuordnung auf der Seite „{0}“ einrichten.</value>
+  </data>
+  <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
+    <value>Zum Beenden dieselbe Aktion am Controller wiederholen</value>
+  </data>
+  <data name="InstantReplay_TurnedOff" xml:space="preserve">
+    <value>Noch nicht aktiviert. In den Einstellungen einschaltbar.</value>
+  </data>
   <data name="ScreenRecordSetting_RecordCursor" xml:space="preserve">
     <value>Mauszeiger aufnehmen</value>
   </data>

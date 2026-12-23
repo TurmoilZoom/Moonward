@@ -5396,6 +5396,36 @@
   <data name="InstantReplay_Saving" xml:space="preserve">
     <value>正在保存录像…</value>
   </data>
+  <data name="GamepadControlSetting_GuideButtonDoublePress" xml:space="preserve">
+    <value>双击导航键</value>
+  </data>
+  <data name="GamepadControlSetting_GuideButtonLongPress" xml:space="preserve">
+    <value>长按导航键</value>
+  </data>
+  <data name="GamepadControlSetting_DoublePressDesc" xml:space="preserve">
+    <value>设置后，单击导航键会晚约 0.3 秒触发</value>
+  </data>
+  <data name="GamepadControlSetting_LongPressDesc" xml:space="preserve">
+    <value>按住约 0.6 秒触发</value>
+  </data>
+  <data name="GamepadControlSetting_LongPressReservedDesc" xml:space="preserve">
+    <value>开启模拟输入时，长按导航键固定用于打开 Moonward 主窗口</value>
+  </data>
+  <data name="GamepadControlSetting_ButtonMappingNoShareDesc" xml:space="preserve">
+    <value>• 没有分享键的手柄（如 Xbox 360 手柄），可以使用导航键的单击、双击和长按。</value>
+  </data>
+  <data name="GamepadControlSetting_ButtonMappingRecordingDesc" xml:space="preserve">
+    <value>• 游戏录屏：操作一次开始，再操作一次停止。即时回放需要先在「{0}」页面启用。</value>
+  </data>
+  <data name="ScreenRecordSetting_ControllerTips" xml:space="preserve">
+    <value>• 需要使用手柄操作时，请在「{0}」页面设置按键映射。</value>
+  </data>
+  <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
+    <value>在手柄上重复刚才的操作即可停止</value>
+  </data>
+  <data name="InstantReplay_TurnedOff" xml:space="preserve">
+    <value>尚未启用，可在设置中打开</value>
+  </data>
   <data name="ScreenRecordSetting_RecordCursor" xml:space="preserve">
     <value>录制鼠标指针</value>
   </data>

@@ -15593,6 +15593,96 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Double-Press Guide Button 的本地化字符串。
+        /// </summary>
+        public static string GamepadControlSetting_GuideButtonDoublePress {
+            get {
+                return ResourceManager.GetString("GamepadControlSetting_GuideButtonDoublePress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Press and Hold Guide Button 的本地化字符串。
+        /// </summary>
+        public static string GamepadControlSetting_GuideButtonLongPress {
+            get {
+                return ResourceManager.GetString("GamepadControlSetting_GuideButtonLongPress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 When this is set, a single press responds about 0.3 seconds later 的本地化字符串。
+        /// </summary>
+        public static string GamepadControlSetting_DoublePressDesc {
+            get {
+                return ResourceManager.GetString("GamepadControlSetting_DoublePressDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Hold it for about 0.6 seconds 的本地化字符串。
+        /// </summary>
+        public static string GamepadControlSetting_LongPressDesc {
+            get {
+                return ResourceManager.GetString("GamepadControlSetting_LongPressDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 While Simulate Input is on, this always opens the Moonward main window 的本地化字符串。
+        /// </summary>
+        public static string GamepadControlSetting_LongPressReservedDesc {
+            get {
+                return ResourceManager.GetString("GamepadControlSetting_LongPressReservedDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 • If your controller has no Share button (such as an Xbox 360 controller), use a press, double press, or long press of the Guide button. 的本地化字符串。
+        /// </summary>
+        public static string GamepadControlSetting_ButtonMappingNoShareDesc {
+            get {
+                return ResourceManager.GetString("GamepadControlSetting_ButtonMappingNoShareDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 • Game Recording: do it once to start, and again to stop. Instant Replay must first be enabled on the "{0}" page. 的本地化字符串。
+        /// </summary>
+        public static string GamepadControlSetting_ButtonMappingRecordingDesc {
+            get {
+                return ResourceManager.GetString("GamepadControlSetting_ButtonMappingRecordingDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 • To use a controller, set up Button Mapping on the "{0}" page. 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_ControllerTips {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_ControllerTips", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Do the same on the controller again to stop 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecord_RepeatOnControllerToStop {
+            get {
+                return ResourceManager.GetString("ScreenRecord_RepeatOnControllerToStop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Not enabled yet. You can turn it on in Settings. 的本地化字符串。
+        /// </summary>
+        public static string InstantReplay_TurnedOff {
+            get {
+                return ResourceManager.GetString("InstantReplay_TurnedOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Record Mouse Pointer 的本地化字符串。
         /// </summary>
         public static string ScreenRecordSetting_RecordCursor {

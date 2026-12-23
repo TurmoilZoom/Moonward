@@ -109,9 +109,10 @@ internal sealed class ScreenRecordService
 
 
     /// <summary>
-    /// 快捷键入口：没在录制就开始，正在录制就停止。须在 UI 线程调用；开始或停止尚未完成时忽略。
+    /// 快捷键与手柄按键入口：没在录制就开始，正在录制就停止。须在 UI 线程调用；开始或停止尚未完成时忽略。
     /// </summary>
-    public static async void Toggle()
+    /// <param name="byGamepad">是否由手柄按键触发，决定开始时提示怎么停止。</param>
+    public static async void Toggle(bool byGamepad = false)
     {
         if (_isBusy)
         {
@@ -122,11 +123,11 @@ internal sealed class ScreenRecordService
         {
             if (_recording is null)
             {
-                await StartAsync();
+                await StartAsync(byGamepad);
             }
             else
             {
-                await StopAsync("hotkey");
+                await StopAsync(byGamepad ? "gamepad" : "hotkey");
             }
         }
         catch (Exception ex)
@@ -175,13 +176,13 @@ internal sealed class ScreenRecordService
     }
 
 
-    private static async Task StartAsync()
+    private static async Task StartAsync(bool byGamepad)
     {
         RunningGame? game = RunningGameService.GetLatestActiveGame();
         nint hwnd = game?.WindowHandle ?? 0;
         if (game is null || hwnd == 0)
         {
-            _logger.LogInformation("Screen record hotkey pressed but no running game window is found.");
+            _logger.LogInformation("Screen recording is requested but no running game window is found.");
             ShowState(0, HotkeyInfoState.Error, Lang.ScreenRecord_RecordingFailed, Lang.GachaLogHotkey_NoRunningGame);
             return;
         }
@@ -233,16 +234,18 @@ internal sealed class ScreenRecordService
             _logger.LogWarning(microphoneError, "Cannot capture the microphone.");
         }
         StartWatching();
-        ShowState(hwnd, HotkeyInfoState.Recording, Lang.ScreenRecord_RecordingStarted, GetStartedMessage(recorder));
+        ShowState(hwnd, HotkeyInfoState.Recording, Lang.ScreenRecord_RecordingStarted, GetStartedMessage(recorder, byGamepad));
     }
 
 
     /// <summary>
     /// 开始录制的说明：怎么停止，以及声音与设置不符时的提醒。录到系统全部声音时必须说明，里面可能有语音聊天。
     /// </summary>
-    private static string GetStartedMessage(WindowRecorder recorder)
+    /// <param name="recorder">录制器。</param>
+    /// <param name="byGamepad">是否由手柄按键触发。</param>
+    private static string GetStartedMessage(WindowRecorder recorder, bool byGamepad)
     {
-        string message = string.Format(Lang.ScreenRecord_Press0ToStop, HotkeyManager.GetHotkeyText(HotkeyManager.ScreenRecord.Id));
+        string message = byGamepad ? Lang.ScreenRecord_RepeatOnControllerToStop : string.Format(Lang.ScreenRecord_Press0ToStop, HotkeyManager.GetHotkeyText(HotkeyManager.ScreenRecord.Id));
         if (AppConfig.ScreenRecordAudio && !recorder.HasGameAudio)
         {
             message += $"\n{Lang.ScreenRecord_SoundIsNotRecorded}";
