@@ -50,38 +50,30 @@
                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData}" />
         </StackPanel>
 
-        <StackPanel Margin="0,24,0,0"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
-                    Spacing="12">
-            <Button Height="36"
-                    BorderThickness="0"
-                    CornerRadius="0,18,18,0"
-                    IsEnabled="{x:Bind GetFullDataDetailsCommand.IsRunning, Converter={StaticResource BoolReversedConverter}}"
-                    Style="{ThemeResource AccentButtonStyle}">
-                <StackPanel Margin="4,0,4,0"
-                            Orientation="Horizontal"
-                            Spacing="8">
-                    <Grid>
-                        <ProgressRing Width="16"
-                                      Height="16"
-                                      IsActive="{x:Bind GetFullDataDetailsCommand.IsRunning}" />
-                        <FontIcon FontSize="16"
-                                  Glyph="&#xEA37;"
-                                  Visibility="{x:Bind GetFullDataDetailsCommand.IsRunning, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
-                    </Grid>
-                    <TextBlock Text="{x:Bind lang:Lang.TravelersDiaryPage_GetDetails}" />
-                </StackPanel>
-                <Button.Flyout>
-                    <MenuFlyout x:Name="MenuFlyout_GetDetails" Placement="RightEdgeAlignedTop" />
-                </Button.Flyout>
-            </Button>
-        </StackPanel>
-
+        <!--  获取明细  -->
+        <Button AutomationProperties.Name="{x:Bind lang:Lang.TravelersDiaryPage_GetDetails}"
+                IsEnabled="{x:Bind GetFullDataDetailsCommand.IsRunning, Converter={StaticResource BoolReversedConverter}}"
+                Style="{StaticResource GameRecordSideButtonStyle}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Grid>
+                    <ProgressRing Width="16"
+                                  Height="16"
+                                  IsActive="{x:Bind GetFullDataDetailsCommand.IsRunning}" />
+                    <FontIcon FontSize="16"
+                              Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                              Glyph="&#xEA37;"
+                              Visibility="{x:Bind GetFullDataDetailsCommand.IsRunning, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
+                </Grid>
+                <TextBlock Text="{x:Bind lang:Lang.TravelersDiaryPage_GetDetails}" />
+            </StackPanel>
+            <Button.Flyout>
+                <MenuFlyout x:Name="MenuFlyout_GetDetails" Placement="RightEdgeAlignedTop" />
+            </Button.Flyout>
+        </Button>
 
         <ListView Name="ListView_MonthDataList"
                   Grid.Row="1"
-                  Margin="0,12,0,0"
+                  Margin="0,8,0,0"
                   Padding="12,0,12,0"
                   ItemContainerStyle="{StaticResource GameRecordListViewItemStyle}"
                   ItemsSource="{x:Bind MonthDataList}"

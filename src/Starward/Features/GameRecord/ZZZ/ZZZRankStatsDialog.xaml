@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog x:Class="Starward.Features.GameRecord.ZZZ.ZZZRankStatsDialog"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:cwc="using:CommunityToolkit.WinUI.Controls"
+               xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+               xmlns:lang="using:Starward.Language"
+               xmlns:local="using:Starward.Features.GameRecord.ZZZ"
+               xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+               xmlns:sc="using:Starward.Controls"
+               xmlns:scgz="using:Starward.Core.GameRecord.ZZZ"
+               x:DefaultBindMode="OneWay"
+               Background="{ThemeResource CustomAcrylicBrush}"
+               BorderThickness="0"
+               CornerRadius="8"
+               Style="{ThemeResource DefaultContentDialogStyle}"
+               mc:Ignorable="d">
+
+    <ContentDialog.Resources>
+        <x:Double x:Key="ContentDialogMaxWidth">1200</x:Double>
+        <Thickness x:Key="ContentDialogPadding">0</Thickness>
+        <StaticResource x:Key="ContentDialogSmokeFill" ResourceKey="ControlFillColorTransparentBrush" />
+        <StaticResource x:Key="ContentDialogTopOverlay" ResourceKey="ControlFillColorTransparentBrush" />
+
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="IsTextScaleFactorEnabled" Value="False" />
+        </Style>
+
+        <!--  代理人头像：与页面里的代理人卡片同一张底图  -->
+        <DataTemplate x:Key="AvatarTemplate" x:DataType="scgz:ZZZAvatar">
+            <Grid Width="48"
+                  Height="48"
+                  CornerRadius="6">
+                <Image Source="ms-appx:///Assets/Image/ZZZ_AvatarCard_Background.png" Stretch="UniformToFill" />
+                <sc:CachedImage Source="{x:Bind RoleSquareUrl}" Stretch="UniformToFill" />
+            </Grid>
+        </DataTemplate>
+    </ContentDialog.Resources>
+
+
+    <Grid Width="1008" Height="564">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  标题  -->
+        <StackPanel Margin="24,12,0,0"
+                    HorizontalAlignment="Left"
+                    Orientation="Horizontal"
+                    Spacing="8">
+            <TextBlock FontSize="20"
+                       FontWeight="Bold"
+                       IsTextScaleFactorEnabled="False">
+                <Run Text="{x:Bind BoardName}" />
+                <Run Text="-" />
+                <Run Text="{x:Bind lang:Lang.ZZZRankStats_Title}" />
+            </TextBlock>
+            <Button Padding="4"
+                    VerticalAlignment="Center"
+                    Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
+                <FontIcon FontSize="12"
+                          Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                          Glyph="&#xE946;" />
+                <Button.Flyout>
+                    <Flyout Placement="Bottom">
+                        <TextBlock MaxWidth="400"
+                                   FontSize="12"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   IsTextScaleFactorEnabled="False"
+                                   Text="{x:Bind lang:Lang.ZZZRankStats_Tip}"
+                                   TextWrapping="Wrap" />
+                    </Flyout>
+                </Button.Flyout>
+            </Button>
+        </StackPanel>
+
+        <Button Width="32"
+                Height="32"
+                Margin="0,12,16,0"
+                Padding="0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                BorderThickness="0"
+                Command="{x:Bind CloseCommand}"
+                CornerRadius="8"
+                Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
+            <FontIcon FontSize="16"
+                      Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                      Glyph="&#xE711;"
+                      IsTextScaleFactorEnabled="False" />
+        </Button>
+
+        <!--  没有可统计的期数  -->
+        <StackPanel x:Name="StackPanel_Empty"
+                    Grid.Row="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="16"
+                    Visibility="Collapsed">
+            <Image Width="160"
+                   Height="160"
+                   Source="{StaticResource EmojiBangboo}" />
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="16"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData}" />
+        </StackPanel>
+
+        <Grid x:Name="Grid_Content"
+              Grid.Row="1"
+              Margin="24,12,24,24"
+              ColumnSpacing="24"
+              RowSpacing="16"
+              Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="320" />
+            </Grid.ColumnDefinitions>
+
+            <!--  概要卡片  -->
+            <ItemsControl Grid.ColumnSpan="2" ItemsSource="{x:Bind StatCards}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="8" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:ZZZRankStatCard">
+                        <StackPanel Width="{x:Bind Width}"
+                                    Padding="12,8,12,8"
+                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="4"
+                                    Spacing="2">
+                            <TextBlock FontSize="12"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       IsTextScaleFactorEnabled="False"
+                                       Text="{x:Bind Title}"
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock FontSize="18"
+                                       FontWeight="Bold"
+                                       IsTextScaleFactorEnabled="False"
+                                       Text="{x:Bind Value}" />
+                            <TextBlock FontSize="11"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       IsTextScaleFactorEnabled="False"
+                                       Text="{x:Bind SubText}"
+                                       TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!--  曲线切换与图例  -->
+            <Grid Grid.Row="1" MinHeight="32">
+                <cwc:Segmented x:Name="Segmented_Metric"
+                               HorizontalAlignment="Left"
+                               Background="Transparent"
+                               BorderThickness="0"
+                               SelectionChanged="Segmented_Metric_SelectionChanged">
+                    <cwc:SegmentedItem MinWidth="60"
+                                       Content="{x:Bind lang:Lang.DeadlyAssaultPage_GlobalTopPercent}"
+                                       Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                       IsSelected="True"
+                                       IsTextScaleFactorEnabled="False" />
+                    <cwc:SegmentedItem MinWidth="60"
+                                       Content="{x:Bind lang:Lang.DeadlyAssaultPage_TotalScore}"
+                                       Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                       IsTextScaleFactorEnabled="False" />
+                </cwc:Segmented>
+                <!--  图例：只有绝境与常规两条线时才需要  -->
+                <StackPanel x:Name="StackPanel_Legend"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="6"
+                            Visibility="Collapsed">
+                    <Ellipse Width="8"
+                             Height="8"
+                             Fill="{ThemeResource AccentFillColorDefaultBrush}" />
+                    <TextBlock Margin="0,0,10,0"
+                               VerticalAlignment="Center"
+                               FontSize="12"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               IsTextScaleFactorEnabled="False"
+                               Text="{x:Bind lang:Lang.DeadlyAssaultPage_NormalMode}" />
+                    <Ellipse Width="8"
+                             Height="8"
+                             Stroke="{x:Bind HardModeBrush}"
+                             StrokeThickness="2" />
+                    <TextBlock VerticalAlignment="Center"
+                               FontSize="12"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               IsTextScaleFactorEnabled="False"
+                               Text="{x:Bind lang:Lang.DeadlyAssaultPage_HardMode}" />
+                </StackPanel>
+            </Grid>
+
+            <local:LineChart x:Name="LineChart_Main" Grid.Row="2" />
+
+            <!--  常用代理人  -->
+            <StackPanel Grid.Row="3"
+                        Spacing="8"
+                        Visibility="{x:Bind HasLineup, Converter={StaticResource BoolToVisibilityConverter}}">
+                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{x:Bind lang:Lang.ZZZRankStats_FrequentAgents}" />
+                <ItemsControl ItemsSource="{x:Bind Agents}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="12" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="local:ZZZAgentUsageView">
+                            <StackPanel Background="Transparent"
+                                        Spacing="4"
+                                        sc:InstantTooltip.Placement="Top"
+                                        sc:InstantTooltip.Text="{x:Bind TooltipText}">
+                                <ContentControl Content="{x:Bind Avatar}"
+                                                ContentTemplate="{StaticResource AvatarTemplate}"
+                                                IsTabStop="False" />
+                                <TextBlock HorizontalAlignment="Center"
+                                           FontSize="12"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                           IsTextScaleFactorEnabled="False"
+                                           Text="{x:Bind UsageText}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <!--  常用队伍  -->
+            <Grid Grid.Row="1"
+                  Grid.RowSpan="3"
+                  Grid.Column="1"
+                  RowSpacing="8"
+                  Visibility="{x:Bind HasLineup, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Height="32"
+                           Padding="0,6,0,0"
+                           Style="{StaticResource SectionTitleStyle}"
+                           Text="{x:Bind lang:Lang.ZZZRankStats_FrequentTeams}" />
+                <!--  右侧让出滚动条，滚动条落在对话框的留白里  -->
+                <ScrollViewer Grid.Row="1"
+                              Margin="0,0,-16,0"
+                              Padding="0,0,16,0">
+                    <ItemsControl ItemsSource="{x:Bind Teams}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="8" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="local:ZZZTeamUsageView">
+                                <Grid Padding="8"
+                                      Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                      BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                      BorderThickness="1"
+                                      ColumnSpacing="4"
+                                      CornerRadius="4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <ItemsControl ItemTemplate="{StaticResource AvatarTemplate}" ItemsSource="{x:Bind Avatars}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal" Spacing="4" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                    </ItemsControl>
+                                    <!--  邦布  -->
+                                    <Grid Grid.Column="1"
+                                          Width="36"
+                                          Height="48"
+                                          CornerRadius="6"
+                                          Visibility="{x:Bind BuddyIcon, Converter={StaticResource ObjectToVisibilityConverter}}">
+                                        <Image Source="ms-appx:///Assets/Image/ZZZ_AvatarCard_Background.png" Stretch="UniformToFill" />
+                                        <sc:CachedImage Source="{x:Bind BuddyIcon}" Stretch="UniformToFill" />
+                                    </Grid>
+                                    <StackPanel Grid.Column="2"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center">
+                                        <TextBlock HorizontalAlignment="Right"
+                                                   FontWeight="SemiBold"
+                                                   IsTextScaleFactorEnabled="False"
+                                                   Text="{x:Bind CountText}" />
+                                        <TextBlock HorizontalAlignment="Right"
+                                                   FontSize="12"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                   IsTextScaleFactorEnabled="False"
+                                                   Text="{x:Bind BestScoreText}"
+                                                   Visibility="{x:Bind BestScoreText, Converter={StaticResource WhiteSpaceStringToVisibilityConverter}}" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentDialog>

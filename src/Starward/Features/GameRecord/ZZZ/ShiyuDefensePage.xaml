@@ -47,41 +47,22 @@
                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData}" />
         </StackPanel>
 
-        <StackPanel Margin="0,24,0,0"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
-                    Spacing="12">
-            <Button Height="36"
-                    BorderThickness="0"
-                    Command="{x:Bind RefreshDataCommand}"
-                    CornerRadius="0,18,18,0"
-                    Style="{ThemeResource AccentButtonStyle}">
-                <StackPanel Margin="4,0,4,0"
-                            Orientation="Horizontal"
-                            Spacing="8">
-                    <FontIcon FontSize="16" Glyph="&#xE72C;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh}" />
-                </StackPanel>
-            </Button>
-            <Button Height="36"
-                    BorderThickness="0"
-                    CornerRadius="0,18,18,0"
-                    Shadow="{ThemeResource ThemeShadow}"
-                    Style="{ThemeResource AccentButtonStyle}"
-                    Translation="0,0,16"
-                    Visibility="Collapsed">
-                <StackPanel Margin="4,0,4,0"
-                            Orientation="Horizontal"
-                            Spacing="8">
-                    <FontIcon FontSize="16" Glyph="&#xE9D9;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Summary}" />
-                </StackPanel>
-            </Button>
-        </StackPanel>
+        <!--  排名统计  -->
+        <Button AutomationProperties.Name="{x:Bind lang:Lang.ZZZRankStats_Title}"
+                Command="{x:Bind OpenRankStatsCommand}"
+                Style="{StaticResource GameRecordSideButtonStyle}"
+                Visibility="{x:Bind ShiyuDefenseList, Converter={StaticResource ObjectToVisibilityConverter}}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <FontIcon FontSize="16"
+                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                          Glyph="&#xE9D9;" />
+                <TextBlock Text="{x:Bind lang:Lang.ZZZRankStats_Title}" />
+            </StackPanel>
+        </Button>
 
         <ListView Name="ListView_ShiyuDefense"
                   Grid.Row="1"
-                  Margin="0,12,0,0"
+                  Margin="0,8,0,0"
                   Padding="12,0,12,0"
                   ItemContainerStyle="{StaticResource GameRecordListViewItemStyle}"
                   ItemsSource="{x:Bind ShiyuDefenseList}"
@@ -131,28 +112,41 @@
             </ListView.ItemTemplate>
         </ListView>
 
-        <!--  v1  -->
         <Grid Grid.RowSpan="2"
               Grid.Column="1"
-              Margin="0,24,0,0"
-              Visibility="{x:Bind CurrentShiyuDefense, Converter={StaticResource ObjectToVisibilityConverter}}">
+              Margin="0,24,0,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
-            <Grid MinHeight="34" Margin="24,0,24,12">
+            <!--  标题行：新旧两版共用，没有数据时也要能刷新  -->
+            <Grid Width="{x:Bind HeaderWidth}"
+                  MinHeight="34"
+                  Margin="24,0,24,12">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <!--  统计周期  -->
-                <TextBlock VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                <TextBlock VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Visibility="{x:Bind CurrentShiyuDefense, Converter={StaticResource ObjectToVisibilityConverter}}">
                     <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period}" />
                     <Run Text="" />
                     <Run Text="{x:Bind CurrentShiyuDefense.BeginTime.LocalDateTime.ToString('yyyy/MM/dd', x:Null)}" />
                     <Run Text=" - " />
                     <Run Text="{x:Bind CurrentShiyuDefense.EndTime.LocalDateTime.ToString('yyyy/MM/dd', x:Null)}" />
+                </TextBlock>
+                <TextBlock VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Visibility="{x:Bind CurrentShiyuDefenseV2, Converter={StaticResource ObjectToVisibilityConverter}}">
+                    <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period}" />
+                    <Run Text="" />
+                    <Run Text="{x:Bind CurrentShiyuDefenseV2.BeginTime.LocalDateTime.ToString('yyyy/MM/dd', x:Null)}" />
+                    <Run Text=" - " />
+                    <Run Text="{x:Bind CurrentShiyuDefenseV2.EndTime.LocalDateTime.ToString('yyyy/MM/dd', x:Null)}" />
                 </TextBlock>
                 <sfgra:RecordRefreshConfigButton x:Name="RecordRefreshConfigButton_Auto"
                                                  Grid.Column="1"
@@ -174,8 +168,14 @@
                                   Glyph="&#xE72D;" />
                     </Grid>
                 </Button>
+                <sfgr:GameRecordRefreshButton Grid.Column="3"
+                                              Margin="4,0,0,0"
+                                              VerticalAlignment="Center"
+                                              Command="{x:Bind RefreshDataCommand}" />
             </Grid>
-            <ScrollViewer Grid.Row="1">
+
+            <!--  v1  -->
+            <ScrollViewer Grid.Row="1" Visibility="{x:Bind CurrentShiyuDefense, Converter={StaticResource ObjectToVisibilityConverter}}">
             <StackPanel Margin="24,0,24,24" Spacing="8">
 
                 <!--  出战统计  -->
@@ -903,56 +903,9 @@
 
             </StackPanel>
             </ScrollViewer>
-        </Grid>
 
-        <!--  v2  -->
-        <Grid Grid.RowSpan="2"
-              Grid.Column="1"
-              Margin="0,24,0,0"
-              Visibility="{x:Bind CurrentShiyuDefenseV2, Converter={StaticResource ObjectToVisibilityConverter}}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-            <Grid Width="680"
-                  MinHeight="34"
-                  Margin="0,0,0,12"
-                  HorizontalAlignment="Center">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <!--  统计周期  -->
-                <TextBlock VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                    <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period}" />
-                    <Run Text="" />
-                    <Run Text="{x:Bind CurrentShiyuDefenseV2.BeginTime.LocalDateTime.ToString('yyyy/MM/dd', x:Null)}" />
-                    <Run Text=" - " />
-                    <Run Text="{x:Bind CurrentShiyuDefenseV2.EndTime.LocalDateTime.ToString('yyyy/MM/dd', x:Null)}" />
-                </TextBlock>
-                <sfgra:RecordRefreshConfigButton x:Name="RecordRefreshConfigButton_Auto2"
-                                                 Grid.Column="1"
-                                                 Margin="0,0,4,0"
-                                                 VerticalAlignment="Center"
-                                                 Item="ShiyuDefense" />
-                <Button Grid.Column="2"
-                        MinWidth="0"
-                        MinHeight="0"
-                        Padding="8,4,8,4"
-                        VerticalAlignment="Center"
-                        Command="{x:Bind ShareRecordImageCommand}"
-                        sc:InstantTooltip.Placement="Top"
-                        sc:InstantTooltip.Text="{x:Bind lang:Lang.GachaLogPage_ShareImage}">
-                    <Grid Width="16" Height="16">
-                        <FontIcon FontSize="14"
-                                  HorizontalAlignment="Center"
-                                  VerticalAlignment="Center"
-                                  Glyph="&#xE72D;" />
-                    </Grid>
-                </Button>
-            </Grid>
-            <ScrollViewer Grid.Row="1">
+            <!--  v2  -->
+            <ScrollViewer Grid.Row="1" Visibility="{x:Bind CurrentShiyuDefenseV2, Converter={StaticResource ObjectToVisibilityConverter}}">
             <StackPanel Margin="24,0,24,24" Spacing="8">
 
                 <!--  第五防线  -->

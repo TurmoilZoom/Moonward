@@ -5422,4 +5422,47 @@ You are welcome to submit exported data to:</value>
   <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
     <value>Las miniaturas se vuelven a crear cuando hacen falta; las imágenes originales no se ven afectadas</value>
   </data>
+  <data name="ZZZRankStats_Title" xml:space="preserve">
+    <value>Estadísticas</value>
+  </data>
+  <data name="ZZZRankStats_Tip" xml:space="preserve">
+    <value>Los puestos son los de la última recarga; el de un período en curso cambia hasta que termina.
+Solo se cuentan los períodos guardados en este equipo. Los equipos y agentes frecuentes solo incluyen períodos con detalles de alineación.</value>
+  </data>
+  <data name="ZZZRankStats_BestRank" xml:space="preserve">
+    <value>Mejor puesto</value>
+  </data>
+  <data name="ZZZRankStats_AverageRank" xml:space="preserve">
+    <value>Puesto medio</value>
+  </data>
+  <data name="ZZZRankStats_LatestRank" xml:space="preserve">
+    <value>Último período</value>
+  </data>
+  <data name="ZZZRankStats_BestHardRank" xml:space="preserve">
+    <value>Mejor puesto (Desesperada)</value>
+  </data>
+  <data name="ZZZRankStats_HighestScore" xml:space="preserve">
+    <value>Puntuación máxima</value>
+  </data>
+  <data name="ZZZRankStats_PeriodCount" xml:space="preserve">
+    <value>{0} períodos</value>
+  </data>
+  <data name="ZZZRankStats_PreviousRank" xml:space="preserve">
+    <value>Anterior: {0}</value>
+  </data>
+  <data name="ZZZRankStats_FrequentTeams" xml:space="preserve">
+    <value>Equipos frecuentes</value>
+  </data>
+  <data name="ZZZRankStats_FrequentAgents" xml:space="preserve">
+    <value>Agentes frecuentes</value>
+  </data>
+  <data name="ZZZRankStats_UsedTimes" xml:space="preserve">
+    <value>Usado {0}×</value>
+  </data>
+  <data name="ZZZRankStats_TeamBestScore" xml:space="preserve">
+    <value>Máx. {0}</value>
+  </data>
+  <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
+    <value>Usado en {0} de {1} períodos</value>
+  </data>
 </root>

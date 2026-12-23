@@ -5511,4 +5511,47 @@ Repository:</value>
   <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
     <value>Thumbnails are created again when needed; the original images are not affected</value>
   </data>
+  <data name="ZZZRankStats_Title" xml:space="preserve">
+    <value>Rank Stats</value>
+  </data>
+  <data name="ZZZRankStats_Tip" xml:space="preserve">
+    <value>Ranks are the values from your last refresh; the rank of an ongoing period keeps changing until it ends.
+Only periods saved on this computer are counted. Frequent teams and agents only include periods with lineup details.</value>
+  </data>
+  <data name="ZZZRankStats_BestRank" xml:space="preserve">
+    <value>Best Rank</value>
+  </data>
+  <data name="ZZZRankStats_AverageRank" xml:space="preserve">
+    <value>Average Rank</value>
+  </data>
+  <data name="ZZZRankStats_LatestRank" xml:space="preserve">
+    <value>Latest Period</value>
+  </data>
+  <data name="ZZZRankStats_BestHardRank" xml:space="preserve">
+    <value>Best Rank (Desperate)</value>
+  </data>
+  <data name="ZZZRankStats_HighestScore" xml:space="preserve">
+    <value>Highest Score</value>
+  </data>
+  <data name="ZZZRankStats_PeriodCount" xml:space="preserve">
+    <value>{0} periods</value>
+  </data>
+  <data name="ZZZRankStats_PreviousRank" xml:space="preserve">
+    <value>Previous: {0}</value>
+  </data>
+  <data name="ZZZRankStats_FrequentTeams" xml:space="preserve">
+    <value>Frequent Teams</value>
+  </data>
+  <data name="ZZZRankStats_FrequentAgents" xml:space="preserve">
+    <value>Frequent Agents</value>
+  </data>
+  <data name="ZZZRankStats_UsedTimes" xml:space="preserve">
+    <value>Used {0}×</value>
+  </data>
+  <data name="ZZZRankStats_TeamBestScore" xml:space="preserve">
+    <value>Best {0}</value>
+  </data>
+  <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
+    <value>Used in {0} of {1} periods</value>
+  </data>
 </root>

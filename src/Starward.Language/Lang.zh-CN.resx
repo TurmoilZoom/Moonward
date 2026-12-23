@@ -5510,4 +5510,47 @@
   <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
     <value>缩略图会在需要时重新生成，不影响原图</value>
   </data>
+  <data name="ZZZRankStats_Title" xml:space="preserve">
+    <value>排名统计</value>
+  </data>
+  <data name="ZZZRankStats_Tip" xml:space="preserve">
+    <value>排名是最后一次刷新时的数值，进行中的一期在结束前还会变化。
+只统计已保存在本机的期数；常用队伍和常用代理人只计入有阵容详情的期数。</value>
+  </data>
+  <data name="ZZZRankStats_BestRank" xml:space="preserve">
+    <value>最佳排名</value>
+  </data>
+  <data name="ZZZRankStats_AverageRank" xml:space="preserve">
+    <value>平均排名</value>
+  </data>
+  <data name="ZZZRankStats_LatestRank" xml:space="preserve">
+    <value>最近一期</value>
+  </data>
+  <data name="ZZZRankStats_BestHardRank" xml:space="preserve">
+    <value>绝境最佳排名</value>
+  </data>
+  <data name="ZZZRankStats_HighestScore" xml:space="preserve">
+    <value>最高总分</value>
+  </data>
+  <data name="ZZZRankStats_PeriodCount" xml:space="preserve">
+    <value>共 {0} 期</value>
+  </data>
+  <data name="ZZZRankStats_PreviousRank" xml:space="preserve">
+    <value>上一期 {0}</value>
+  </data>
+  <data name="ZZZRankStats_FrequentTeams" xml:space="preserve">
+    <value>常用队伍</value>
+  </data>
+  <data name="ZZZRankStats_FrequentAgents" xml:space="preserve">
+    <value>常用代理人</value>
+  </data>
+  <data name="ZZZRankStats_UsedTimes" xml:space="preserve">
+    <value>出战 {0} 次</value>
+  </data>
+  <data name="ZZZRankStats_TeamBestScore" xml:space="preserve">
+    <value>最高 {0}</value>
+  </data>
+  <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
+    <value>{1} 期中出场 {0} 期</value>
+  </data>
 </root>

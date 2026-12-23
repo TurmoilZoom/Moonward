@@ -5442,4 +5442,47 @@ ChatGPT может допускать ошибки. Проверьте важн�
   <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
     <value>Миниатюры создаются заново при необходимости; исходные изображения не затрагиваются</value>
   </data>
+  <data name="ZZZRankStats_Title" xml:space="preserve">
+    <value>Статистика</value>
+  </data>
+  <data name="ZZZRankStats_Tip" xml:space="preserve">
+    <value>Место указано на момент последнего обновления; у текущего периода оно меняется до его окончания.
+Учитываются только периоды, сохранённые на этом компьютере. Частые отряды и агенты считаются только по периодам с данными о составе.</value>
+  </data>
+  <data name="ZZZRankStats_BestRank" xml:space="preserve">
+    <value>Лучшее место</value>
+  </data>
+  <data name="ZZZRankStats_AverageRank" xml:space="preserve">
+    <value>Среднее место</value>
+  </data>
+  <data name="ZZZRankStats_LatestRank" xml:space="preserve">
+    <value>Последний период</value>
+  </data>
+  <data name="ZZZRankStats_BestHardRank" xml:space="preserve">
+    <value>Лучшее место (Отчаяние)</value>
+  </data>
+  <data name="ZZZRankStats_HighestScore" xml:space="preserve">
+    <value>Лучший общий счёт</value>
+  </data>
+  <data name="ZZZRankStats_PeriodCount" xml:space="preserve">
+    <value>Периодов: {0}</value>
+  </data>
+  <data name="ZZZRankStats_PreviousRank" xml:space="preserve">
+    <value>Ранее: {0}</value>
+  </data>
+  <data name="ZZZRankStats_FrequentTeams" xml:space="preserve">
+    <value>Частые отряды</value>
+  </data>
+  <data name="ZZZRankStats_FrequentAgents" xml:space="preserve">
+    <value>Частые агенты</value>
+  </data>
+  <data name="ZZZRankStats_UsedTimes" xml:space="preserve">
+    <value>Боёв: {0}</value>
+  </data>
+  <data name="ZZZRankStats_TeamBestScore" xml:space="preserve">
+    <value>Макс. {0}</value>
+  </data>
+  <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
+    <value>Участие в периодах: {0} из {1}</value>
+  </data>
 </root>

@@ -5421,4 +5421,47 @@
   <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
     <value>サムネイルは必要なときに再作成され、元の画像には影響しません</value>
   </data>
+  <data name="ZZZRankStats_Title" xml:space="preserve">
+    <value>ランキング統計</value>
+  </data>
+  <data name="ZZZRankStats_Tip" xml:space="preserve">
+    <value>順位は最後に更新した時点の値です。開催中の期は終了まで変動します。
+この PC に保存された期のみ集計します。よく使う編成とエージェントは、編成の詳細がある期のみ対象です。</value>
+  </data>
+  <data name="ZZZRankStats_BestRank" xml:space="preserve">
+    <value>最高順位</value>
+  </data>
+  <data name="ZZZRankStats_AverageRank" xml:space="preserve">
+    <value>平均順位</value>
+  </data>
+  <data name="ZZZRankStats_LatestRank" xml:space="preserve">
+    <value>最新の期</value>
+  </data>
+  <data name="ZZZRankStats_BestHardRank" xml:space="preserve">
+    <value>絶境の最高順位</value>
+  </data>
+  <data name="ZZZRankStats_HighestScore" xml:space="preserve">
+    <value>最高合計スコア</value>
+  </data>
+  <data name="ZZZRankStats_PeriodCount" xml:space="preserve">
+    <value>全 {0} 期</value>
+  </data>
+  <data name="ZZZRankStats_PreviousRank" xml:space="preserve">
+    <value>前期 {0}</value>
+  </data>
+  <data name="ZZZRankStats_FrequentTeams" xml:space="preserve">
+    <value>よく使う編成</value>
+  </data>
+  <data name="ZZZRankStats_FrequentAgents" xml:space="preserve">
+    <value>よく使うエージェント</value>
+  </data>
+  <data name="ZZZRankStats_UsedTimes" xml:space="preserve">
+    <value>{0} 回出撃</value>
+  </data>
+  <data name="ZZZRankStats_TeamBestScore" xml:space="preserve">
+    <value>最高 {0}</value>
+  </data>
+  <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
+    <value>{1} 期中 {0} 期で使用</value>
+  </data>
 </root>

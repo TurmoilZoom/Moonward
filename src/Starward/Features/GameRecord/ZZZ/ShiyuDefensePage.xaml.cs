@@ -44,7 +44,6 @@ public sealed partial class ShiyuDefensePage : PageBase
         {
             gameRole = role;
             RecordRefreshConfigButton_Auto.GameRole = role;
-            RecordRefreshConfigButton_Auto2.GameRole = role;
         }
     }
 
@@ -89,8 +88,13 @@ public sealed partial class ShiyuDefensePage : PageBase
         {
             SetProperty(ref field, value);
             ShareRecordImageCommand.NotifyCanExecuteChanged();
+            OnPropertyChanged(nameof(HeaderWidth));
         }
     }
+
+
+    /// <summary>标题行宽度：新版的卡片固定 680 宽居中，标题行跟着对齐；旧版占满。</summary>
+    public double HeaderWidth => CurrentShiyuDefenseV2 is null ? double.NaN : 680;
 
 
     public bool IsSharingRecordImage
@@ -163,6 +167,12 @@ public sealed partial class ShiyuDefensePage : PageBase
 
 
 
+    /// <summary>打开本账号的排名统计。</summary>
+    [RelayCommand]
+    private Task OpenRankStatsAsync() => ZZZRankStatsDialog.OpenAsync(gameRole, ZZZRankBoard.ShiyuDefense, XamlRoot);
+
+
+
     private void ListView_ShiyuDefense_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         try
@@ -216,12 +226,7 @@ public sealed partial class ShiyuDefensePage : PageBase
     }
 
 
-    public static string RankPercentText(int value)
-    {
-        int d = value / 100;
-        int p = value % 100;
-        return $"{d}.{p:D2}%";
-    }
+    public static string RankPercentText(int value) => ZZZRankStatistics.FormatRank(value);
 
 
     public static Visibility ChallengeTimeVisibility(DateTime dateTime)

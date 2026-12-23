@@ -5422,4 +5422,47 @@
   <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
     <value>썸네일은 필요할 때 다시 만들어지며 원본 이미지에는 영향을 주지 않습니다</value>
   </data>
+  <data name="ZZZRankStats_Title" xml:space="preserve">
+    <value>순위 통계</value>
+  </data>
+  <data name="ZZZRankStats_Tip" xml:space="preserve">
+    <value>순위는 마지막으로 새로고침한 시점의 값이며, 진행 중인 기간은 종료될 때까지 바뀔 수 있습니다.
+이 PC에 저장된 기간만 집계합니다. 자주 쓰는 팀과 에이전트는 편성 정보가 있는 기간만 포함합니다.</value>
+  </data>
+  <data name="ZZZRankStats_BestRank" xml:space="preserve">
+    <value>최고 순위</value>
+  </data>
+  <data name="ZZZRankStats_AverageRank" xml:space="preserve">
+    <value>평균 순위</value>
+  </data>
+  <data name="ZZZRankStats_LatestRank" xml:space="preserve">
+    <value>최근 기간</value>
+  </data>
+  <data name="ZZZRankStats_BestHardRank" xml:space="preserve">
+    <value>절경 최고 순위</value>
+  </data>
+  <data name="ZZZRankStats_HighestScore" xml:space="preserve">
+    <value>최고 총점</value>
+  </data>
+  <data name="ZZZRankStats_PeriodCount" xml:space="preserve">
+    <value>총 {0}회</value>
+  </data>
+  <data name="ZZZRankStats_PreviousRank" xml:space="preserve">
+    <value>이전 {0}</value>
+  </data>
+  <data name="ZZZRankStats_FrequentTeams" xml:space="preserve">
+    <value>자주 쓰는 팀</value>
+  </data>
+  <data name="ZZZRankStats_FrequentAgents" xml:space="preserve">
+    <value>자주 쓰는 에이전트</value>
+  </data>
+  <data name="ZZZRankStats_UsedTimes" xml:space="preserve">
+    <value>{0}회 출전</value>
+  </data>
+  <data name="ZZZRankStats_TeamBestScore" xml:space="preserve">
+    <value>최고 {0}</value>
+  </data>
+  <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
+    <value>{1}회 중 {0}회 출전</value>
+  </data>
 </root>

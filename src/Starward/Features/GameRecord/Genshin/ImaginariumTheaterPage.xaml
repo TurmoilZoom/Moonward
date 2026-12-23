@@ -57,41 +57,9 @@
                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData}" />
         </StackPanel>
 
-        <StackPanel Margin="0,24,0,0"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
-                    Spacing="12">
-            <Button Height="36"
-                    BorderThickness="0"
-                    Command="{x:Bind RefreshDataCommand}"
-                    CornerRadius="0,18,18,0"
-                    Style="{ThemeResource AccentButtonStyle}">
-                <StackPanel Margin="4,0,4,0"
-                            Orientation="Horizontal"
-                            Spacing="8">
-                    <FontIcon FontSize="16" Glyph="&#xE72C;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh}" />
-                </StackPanel>
-            </Button>
-            <Button Height="36"
-                    BorderThickness="0"
-                    CornerRadius="0,18,18,0"
-                    Shadow="{ThemeResource ThemeShadow}"
-                    Style="{ThemeResource AccentButtonStyle}"
-                    Translation="0,0,16"
-                    Visibility="Collapsed">
-                <StackPanel Margin="4,0,4,0"
-                            Orientation="Horizontal"
-                            Spacing="8">
-                    <FontIcon FontSize="16" Glyph="&#xE9D9;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Summary}" />
-                </StackPanel>
-            </Button>
-        </StackPanel>
-
         <ListView Name="ListView_TheaterList"
                   Grid.Row="1"
-                  Margin="0,12,0,0"
+                  Margin="0,20,0,0"
                   Padding="12,0,12,0"
                   ItemContainerStyle="{StaticResource GameRecordListViewItemStyle}"
                   ItemsSource="{x:Bind TheaterList}"
@@ -147,8 +115,7 @@
 
         <Grid Grid.RowSpan="2"
               Grid.Column="1"
-              Margin="0,24,0,0"
-              Visibility="{x:Bind CurrentTheater, Converter={StaticResource ObjectToVisibilityConverter}}">
+              Margin="0,24,0,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
@@ -157,6 +124,7 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
@@ -171,7 +139,8 @@
                            Margin="12,0,12,0"
                            HorizontalAlignment="Right"
                            VerticalAlignment="Center"
-                           Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Visibility="{x:Bind CurrentTheater, Converter={StaticResource ObjectToVisibilityConverter}}">
                     <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period}" />
                     <Run Text="" />
                     <Run Text="{x:Bind CurrentTheater.StartTime.ToString('yyyy/MM/dd', x:Null)}" />
@@ -198,8 +167,12 @@
                                   Glyph="&#xE72D;" />
                     </Grid>
                 </Button>
+                <sfgr:GameRecordRefreshButton Grid.Column="4"
+                                              Margin="4,0,0,0"
+                                              VerticalAlignment="Center"
+                                              Command="{x:Bind RefreshDataCommand}" />
             </Grid>
-            <ScrollViewer Grid.Row="1">
+            <ScrollViewer Grid.Row="1" Visibility="{x:Bind CurrentTheater, Converter={StaticResource ObjectToVisibilityConverter}}">
             <StackPanel Margin="12,0,24,24" Spacing="8">
 
                 <!--  演出回顾  -->

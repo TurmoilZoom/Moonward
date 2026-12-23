@@ -149,6 +149,12 @@ public sealed partial class DeadlyAssaultPage : PageBase
 
 
 
+    /// <summary>打开本账号的排名统计。</summary>
+    [RelayCommand]
+    private Task OpenRankStatsAsync() => ZZZRankStatsDialog.OpenAsync(gameRole, ZZZRankBoard.DeadlyAssault, XamlRoot);
+
+
+
     private void ListView_DeadlyAssault_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         try
@@ -167,12 +173,7 @@ public sealed partial class DeadlyAssaultPage : PageBase
 
 
 
-    public static string RankPercentText(int value)
-    {
-        int d = value / 100;
-        int p = value % 100;
-        return $"{d}.{p:D2}%";
-    }
+    public static string RankPercentText(int value) => ZZZRankStatistics.FormatRank(value);
 
 
     /// <summary>

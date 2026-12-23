@@ -101,34 +101,27 @@
         </StackPanel>
 
         <!--  刷新  -->
-        <StackPanel Margin="0,24,0,0"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top">
-            <Button Height="36"
-                    BorderThickness="0"
-                    Command="{x:Bind RefreshDataCommand}"
-                    CornerRadius="0,18,18,0"
-                    Style="{ThemeResource AccentButtonStyle}">
-                <StackPanel Margin="4,0,4,0"
-                            Orientation="Horizontal"
-                            Spacing="8">
-                    <Grid>
-                        <ProgressRing Width="16"
-                                      Height="16"
-                                      IsActive="{x:Bind IsLoading}" />
-                        <FontIcon FontSize="16"
-                                  Glyph="&#xE72C;"
-                                  Visibility="{x:Bind IsLoading, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
-                    </Grid>
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh}" />
-                </StackPanel>
-            </Button>
-        </StackPanel>
+        <Button AutomationProperties.Name="{x:Bind lang:Lang.Common_Refresh}"
+                Command="{x:Bind RefreshDataCommand}"
+                Style="{StaticResource GameRecordSideButtonStyle}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Grid>
+                    <ProgressRing Width="16"
+                                  Height="16"
+                                  IsActive="{x:Bind IsLoading}" />
+                    <FontIcon FontSize="16"
+                              Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                              Glyph="&#xE72C;"
+                              Visibility="{x:Bind IsLoading, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
+                </Grid>
+                <TextBlock Text="{x:Bind lang:Lang.Common_Refresh}" />
+            </StackPanel>
+        </Button>
 
         <!--  快速定位：按名称 / 英文名 / 阵营搜索；筛选按钮弹出可勾选的选项（拥有情况、稀有度、属性、特性；组内或、组间且）  -->
         <Grid Grid.Row="1"
               Width="176"
-              Margin="12,12,12,0"
+              Margin="16,12,16,0"
               HorizontalAlignment="Left"
               ColumnSpacing="6">
             <Grid.ColumnDefinitions>

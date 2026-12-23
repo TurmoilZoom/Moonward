@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl x:Class="Starward.Features.GameRecord.GameRecordRefreshButton"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:lang="using:Starward.Language"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sc="using:Starward.Controls"
+             x:DefaultBindMode="OneWay"
+             mc:Ignorable="d">
+
+    <!--  与同一排的自动更新、分享按钮同款；执行期间命令自动禁用按钮，图标换成转圈  -->
+    <Button MinWidth="0"
+            MinHeight="0"
+            Padding="8,4,8,4"
+            VerticalAlignment="Center"
+            AutomationProperties.Name="{x:Bind lang:Lang.Common_Refresh}"
+            Command="{x:Bind Command}"
+            sc:InstantTooltip.Placement="Top"
+            sc:InstantTooltip.Text="{x:Bind lang:Lang.Common_Refresh}">
+        <Grid Width="16" Height="16">
+            <ProgressRing Width="16"
+                          Height="16"
+                          IsActive="{x:Bind Command.IsRunning, FallbackValue=False}" />
+            <FontIcon HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      FontSize="14"
+                      Glyph="&#xE72C;"
+                      Visibility="{x:Bind Command.IsRunning, Converter={StaticResource BoolToVisibilityReversedConverter}, FallbackValue=Visible}" />
+        </Grid>
+    </Button>
+</UserControl>

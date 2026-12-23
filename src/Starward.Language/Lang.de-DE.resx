@@ -5420,4 +5420,47 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
     <value>Miniaturansichten werden bei Bedarf neu erstellt; die Originalbilder bleiben unverändert</value>
   </data>
+  <data name="ZZZRankStats_Title" xml:space="preserve">
+    <value>Rangstatistik</value>
+  </data>
+  <data name="ZZZRankStats_Tip" xml:space="preserve">
+    <value>Die Ränge stammen von der letzten Aktualisierung; der Rang eines laufenden Zeitraums ändert sich bis zu dessen Ende.
+Gezählt werden nur auf diesem Computer gespeicherte Zeiträume. Häufige Teams und Agenten berücksichtigen nur Zeiträume mit Aufstellungsdetails.</value>
+  </data>
+  <data name="ZZZRankStats_BestRank" xml:space="preserve">
+    <value>Bester Rang</value>
+  </data>
+  <data name="ZZZRankStats_AverageRank" xml:space="preserve">
+    <value>Durchschnittlicher Rang</value>
+  </data>
+  <data name="ZZZRankStats_LatestRank" xml:space="preserve">
+    <value>Letzter Zeitraum</value>
+  </data>
+  <data name="ZZZRankStats_BestHardRank" xml:space="preserve">
+    <value>Bester Rang (Verzweifelt)</value>
+  </data>
+  <data name="ZZZRankStats_HighestScore" xml:space="preserve">
+    <value>Höchste Punktzahl</value>
+  </data>
+  <data name="ZZZRankStats_PeriodCount" xml:space="preserve">
+    <value>{0} Zeiträume</value>
+  </data>
+  <data name="ZZZRankStats_PreviousRank" xml:space="preserve">
+    <value>Zuvor: {0}</value>
+  </data>
+  <data name="ZZZRankStats_FrequentTeams" xml:space="preserve">
+    <value>Häufige Teams</value>
+  </data>
+  <data name="ZZZRankStats_FrequentAgents" xml:space="preserve">
+    <value>Häufige Agenten</value>
+  </data>
+  <data name="ZZZRankStats_UsedTimes" xml:space="preserve">
+    <value>{0}× eingesetzt</value>
+  </data>
+  <data name="ZZZRankStats_TeamBestScore" xml:space="preserve">
+    <value>Max. {0}</value>
+  </data>
+  <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
+    <value>In {0} von {1} Zeiträumen eingesetzt</value>
+  </data>
 </root>

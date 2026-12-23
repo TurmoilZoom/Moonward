@@ -15933,5 +15933,132 @@ namespace Starward.Language {
                 return ResourceManager.GetString("ScreenshotSetting_ClearThumbnailCacheDescription", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   查找类似 Rank Stats 的本地化字符串。
+        /// </summary>
+        public static string ZZZRankStats_Title {
+            get {
+                return ResourceManager.GetString("ZZZRankStats_Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Ranks are the values from your last refresh; the rank of an ongoing period keeps changing until it ends.
+        ///Only periods saved on this computer are counted. Frequent teams and agents only include periods with lineup details. 的本地化字符串。
+        /// </summary>
+        public static string ZZZRankStats_Tip {
+            get {
+                return ResourceManager.GetString("ZZZRankStats_Tip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Best Rank 的本地化字符串。
+        /// </summary>
+        public static string ZZZRankStats_BestRank {
+            get {
+                return ResourceManager.GetString("ZZZRankStats_BestRank", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Average Rank 的本地化字符串。
+        /// </summary>
+        public static string ZZZRankStats_AverageRank {
+            get {
+                return ResourceManager.GetString("ZZZRankStats_AverageRank", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Latest Period 的本地化字符串。
+        /// </summary>
+        public static string ZZZRankStats_LatestRank {
+            get {
+                return ResourceManager.GetString("ZZZRankStats_LatestRank", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Best Rank (Desperate) 的本地化字符串。
+        /// </summary>
+        public static string ZZZRankStats_BestHardRank {
+            get {
+                return ResourceManager.GetString("ZZZRankStats_BestHardRank", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Highest Score 的本地化字符串。
+        /// </summary>
+        public static string ZZZRankStats_HighestScore {
+            get {
+                return ResourceManager.GetString("ZZZRankStats_HighestScore", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 {0} periods 的本地化字符串。
+        /// </summary>
+        public static string ZZZRankStats_PeriodCount {
+            get {
+                return ResourceManager.GetString("ZZZRankStats_PeriodCount", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Previous: {0} 的本地化字符串。
+        /// </summary>
+        public static string ZZZRankStats_PreviousRank {
+            get {
+                return ResourceManager.GetString("ZZZRankStats_PreviousRank", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Frequent Teams 的本地化字符串。
+        /// </summary>
+        public static string ZZZRankStats_FrequentTeams {
+            get {
+                return ResourceManager.GetString("ZZZRankStats_FrequentTeams", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Frequent Agents 的本地化字符串。
+        /// </summary>
+        public static string ZZZRankStats_FrequentAgents {
+            get {
+                return ResourceManager.GetString("ZZZRankStats_FrequentAgents", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Used {0}× 的本地化字符串。
+        /// </summary>
+        public static string ZZZRankStats_UsedTimes {
+            get {
+                return ResourceManager.GetString("ZZZRankStats_UsedTimes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Best {0} 的本地化字符串。
+        /// </summary>
+        public static string ZZZRankStats_TeamBestScore {
+            get {
+                return ResourceManager.GetString("ZZZRankStats_TeamBestScore", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Used in {0} of {1} periods 的本地化字符串。
+        /// </summary>
+        public static string ZZZRankStats_AgentUsageTip {
+            get {
+                return ResourceManager.GetString("ZZZRankStats_AgentUsageTip", resourceCulture);
+            }
+        }
     }
 }

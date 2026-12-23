@@ -5422,4 +5422,47 @@ You are welcome to submit exported data to:</value>
   <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
     <value>Le miniature vengono ricreate quando servono; le immagini originali non vengono modificate</value>
   </data>
+  <data name="ZZZRankStats_Title" xml:space="preserve">
+    <value>Statistiche</value>
+  </data>
+  <data name="ZZZRankStats_Tip" xml:space="preserve">
+    <value>Le posizioni sono quelle dell'ultimo aggiornamento; quella di un periodo in corso cambia fino alla fine.
+Vengono contati solo i periodi salvati su questo computer. Squadre e agenti frequenti includono solo i periodi con i dettagli della formazione.</value>
+  </data>
+  <data name="ZZZRankStats_BestRank" xml:space="preserve">
+    <value>Posizione migliore</value>
+  </data>
+  <data name="ZZZRankStats_AverageRank" xml:space="preserve">
+    <value>Posizione media</value>
+  </data>
+  <data name="ZZZRankStats_LatestRank" xml:space="preserve">
+    <value>Ultimo periodo</value>
+  </data>
+  <data name="ZZZRankStats_BestHardRank" xml:space="preserve">
+    <value>Posizione migliore (Disperata)</value>
+  </data>
+  <data name="ZZZRankStats_HighestScore" xml:space="preserve">
+    <value>Punteggio massimo</value>
+  </data>
+  <data name="ZZZRankStats_PeriodCount" xml:space="preserve">
+    <value>{0} periodi</value>
+  </data>
+  <data name="ZZZRankStats_PreviousRank" xml:space="preserve">
+    <value>Precedente: {0}</value>
+  </data>
+  <data name="ZZZRankStats_FrequentTeams" xml:space="preserve">
+    <value>Squadre frequenti</value>
+  </data>
+  <data name="ZZZRankStats_FrequentAgents" xml:space="preserve">
+    <value>Agenti frequenti</value>
+  </data>
+  <data name="ZZZRankStats_UsedTimes" xml:space="preserve">
+    <value>Usata {0}×</value>
+  </data>
+  <data name="ZZZRankStats_TeamBestScore" xml:space="preserve">
+    <value>Max {0}</value>
+  </data>
+  <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
+    <value>Usato in {0} periodi su {1}</value>
+  </data>
 </root>

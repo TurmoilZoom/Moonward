@@ -13,6 +13,7 @@
                 <ResourceDictionary Source="/Features/GameLauncher/CompactCheckBoxStyle.xaml" />
                 <ResourceDictionary Source="/Controls/ClassicProgressRingStyle.xaml" />
                 <ResourceDictionary Source="/Features/GameRecord/GameRecordListViewItemStyle.xaml" />
+                <ResourceDictionary Source="/Features/GameRecord/GameRecordSideButtonStyle.xaml" />
 
                 <!--  Other merged dictionaries here  -->
             </ResourceDictionary.MergedDictionaries>

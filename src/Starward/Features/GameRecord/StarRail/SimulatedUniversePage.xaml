@@ -51,42 +51,9 @@
                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData}" />
         </StackPanel>
 
-        <StackPanel Margin="0,24,0,0"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
-                    Spacing="12">
-            <Button Height="36"
-                    BorderThickness="0"
-                    Command="{x:Bind GetSimulatedUniverseDetailCommand}"
-                    CornerRadius="0,18,18,0"
-                    Style="{ThemeResource AccentButtonStyle}">
-                <StackPanel Margin="4,0,4,0"
-                            Orientation="Horizontal"
-                            Spacing="8">
-                    <FontIcon FontSize="16" Glyph="&#xE72C;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh}" />
-                </StackPanel>
-            </Button>
-            <Button Height="36"
-                    BorderThickness="0"
-                    CornerRadius="0,18,18,0"
-                    Shadow="{ThemeResource ThemeShadow}"
-                    Style="{ThemeResource AccentButtonStyle}"
-                    Translation="0,0,16"
-                    Visibility="Collapsed">
-                <StackPanel Margin="4,0,4,0"
-                            Orientation="Horizontal"
-                            Spacing="8">
-                    <FontIcon FontSize="16" Glyph="&#xE9D9;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Summary}" />
-                </StackPanel>
-            </Button>
-        </StackPanel>
-
-
         <ListView Name="ListView_SimulatedUniverse"
                   Grid.Row="1"
-                  Margin="0,12,0,0"
+                  Margin="0,20,0,0"
                   Padding="12,0,12,0"
                   ItemContainerStyle="{StaticResource GameRecordListViewItemStyle}"
                   ItemsSource="{x:Bind RecordBasicList}"
@@ -123,13 +90,17 @@
                       Margin="0,24,0,0">
             <StackPanel Margin="24,0,24,24">
 
-                <!--  自动更新：本页右侧面板没有别的工具按钮，单独起一行放在同样的位置  -->
-                <Grid MinHeight="34" Margin="0,0,0,12">
+                <!--  自动更新、刷新：本页右侧面板没有别的工具按钮，单独起一行放在同样的位置  -->
+                <StackPanel MinHeight="34"
+                            Margin="0,0,0,12"
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal"
+                            Spacing="4">
                     <sfgra:RecordRefreshConfigButton x:Name="RecordRefreshConfigButton_Auto"
-                                                     HorizontalAlignment="Right"
                                                      VerticalAlignment="Center"
                                                      Item="SimulatedUniverse" />
-                </Grid>
+                    <sfgr:GameRecordRefreshButton VerticalAlignment="Center" Command="{x:Bind GetSimulatedUniverseDetailCommand}" />
+                </StackPanel>
 
 
                 <!--  数据总览  -->

@@ -5416,4 +5416,47 @@ You are welcome to submit exported data to:</value>
   <data name="ScreenshotSetting_ClearThumbnailCacheDescription" xml:space="preserve">
     <value>รูปขนาดย่อจะถูกสร้างใหม่เมื่อจำเป็น โดยไม่กระทบต่อภาพต้นฉบับ</value>
   </data>
+  <data name="ZZZRankStats_Title" xml:space="preserve">
+    <value>สถิติอันดับ</value>
+  </data>
+  <data name="ZZZRankStats_Tip" xml:space="preserve">
+    <value>อันดับเป็นค่าจากการรีเฟรชครั้งล่าสุด อันดับของรอบที่กำลังดำเนินอยู่จะเปลี่ยนไปจนกว่าจะจบรอบ
+นับเฉพาะรอบที่บันทึกไว้ในคอมพิวเตอร์เครื่องนี้ ทีมและ Agent ที่ใช้บ่อยนับเฉพาะรอบที่มีรายละเอียดทีม</value>
+  </data>
+  <data name="ZZZRankStats_BestRank" xml:space="preserve">
+    <value>อันดับดีที่สุด</value>
+  </data>
+  <data name="ZZZRankStats_AverageRank" xml:space="preserve">
+    <value>อันดับเฉลี่ย</value>
+  </data>
+  <data name="ZZZRankStats_LatestRank" xml:space="preserve">
+    <value>รอบล่าสุด</value>
+  </data>
+  <data name="ZZZRankStats_BestHardRank" xml:space="preserve">
+    <value>อันดับดีที่สุด (Desperate)</value>
+  </data>
+  <data name="ZZZRankStats_HighestScore" xml:space="preserve">
+    <value>คะแนนรวมสูงสุด</value>
+  </data>
+  <data name="ZZZRankStats_PeriodCount" xml:space="preserve">
+    <value>{0} รอบ</value>
+  </data>
+  <data name="ZZZRankStats_PreviousRank" xml:space="preserve">
+    <value>รอบก่อน {0}</value>
+  </data>
+  <data name="ZZZRankStats_FrequentTeams" xml:space="preserve">
+    <value>ทีมที่ใช้บ่อย</value>
+  </data>
+  <data name="ZZZRankStats_FrequentAgents" xml:space="preserve">
+    <value>Agent ที่ใช้บ่อย</value>
+  </data>
+  <data name="ZZZRankStats_UsedTimes" xml:space="preserve">
+    <value>ใช้ {0} ครั้ง</value>
+  </data>
+  <data name="ZZZRankStats_TeamBestScore" xml:space="preserve">
+    <value>สูงสุด {0}</value>
+  </data>
+  <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
+    <value>ใช้ใน {0} จาก {1} รอบ</value>
+  </data>
 </root>
