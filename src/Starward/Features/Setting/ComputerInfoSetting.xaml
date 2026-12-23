@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<sf:PageBase x:Class="Starward.Features.Setting.ComputerInfoSetting"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:lang="using:Starward.Language"
+             xmlns:local="using:Starward.Features.Setting"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sf="using:Starward.Frameworks"
+             x:DefaultBindMode="OneWay"
+             mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="{StaticResource SettingPageContentPadding}" Spacing="8">
+
+            <!--  我的配置  -->
+            <TextBlock Margin="0,0,0,4"
+                       FontSize="20"
+                       Text="{x:Bind lang:Lang.SettingPage_ComputerInfo}" />
+            <!--  操作系统  -->
+            <local:ComputerInfoCard Glyph="&#xF0E2;"
+                                    Header="{x:Bind lang:Lang.ComputerInfoSetting_OperatingSystem}"
+                                    Items="{x:Bind OperatingSystem}" />
+            <!--  设备型号：组装机没有，不显示  -->
+            <local:ComputerInfoCard Glyph="&#xE7F8;"
+                                    Header="{x:Bind lang:Lang.ComputerInfoSetting_DeviceModel}"
+                                    Items="{x:Bind DeviceModel}"
+                                    Visibility="{x:Bind HasDeviceModel}" />
+            <!--  处理器  -->
+            <local:ComputerInfoCard Glyph="&#xEEA1;"
+                                    Header="{x:Bind lang:Lang.ComputerInfoSetting_Processor}"
+                                    Items="{x:Bind Processor}" />
+            <!--  显卡  -->
+            <local:ComputerInfoCard Glyph="&#xF211;"
+                                    Header="{x:Bind lang:Lang.ComputerInfoSetting_GraphicsCard}"
+                                    Items="{x:Bind GraphicsCards}" />
+            <!--  内存  -->
+            <local:ComputerInfoCard Glyph="&#xEEA0;"
+                                    Header="{x:Bind lang:Lang.ComputerInfoSetting_Memory}"
+                                    Items="{x:Bind Memory}" />
+            <!--  主板  -->
+            <local:ComputerInfoCard Glyph="&#xE950;"
+                                    Header="{x:Bind lang:Lang.ComputerInfoSetting_Motherboard}"
+                                    Items="{x:Bind Motherboard}" />
+            <!--  显示器  -->
+            <local:ComputerInfoCard Glyph="&#xE7F4;"
+                                    Header="{x:Bind lang:Lang.ComputerInfoSetting_Display}"
+                                    Items="{x:Bind Displays}" />
+            <!--  硬盘  -->
+            <local:ComputerInfoCard Glyph="&#xEDA2;"
+                                    Header="{x:Bind lang:Lang.ComputerInfoSetting_Storage}"
+                                    Items="{x:Bind Disks}" />
+
+        </StackPanel>
+    </ScrollViewer>
+
+</sf:PageBase>

@@ -193,6 +193,17 @@ internal class IssueReportService
     /// <returns>例如 <c>Windows 11 25H2 (10.0.26200.9168)</c>。</returns>
     private static string ResolveWindowsLabel()
     {
+        (string name, string build) = GetWindowsVersion();
+        return $"{name} ({build})";
+    }
+
+
+    /// <summary>
+    /// 读取系统产品名（含发行版号）与完整构建号。
+    /// </summary>
+    /// <returns>例如 <c>Windows 11 25H2</c> 与 <c>10.0.26200.9168</c>。</returns>
+    internal static (string Name, string Build) GetWindowsVersion()
+    {
         Version os = Environment.OSVersion.Version;
         int build = os.Build;
         int revision = os.Revision;
@@ -228,9 +239,9 @@ internal class IssueReportService
         string nt = $"{os.Major}.{os.Minor}.{build}.{revision}";
         if (!string.IsNullOrWhiteSpace(displayVersion))
         {
-            return $"{family} {displayVersion} ({nt})";
+            return ($"{family} {displayVersion}", nt);
         }
-        return $"{family} ({nt})";
+        return (family, nt);
     }
 
 

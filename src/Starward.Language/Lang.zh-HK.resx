@@ -5343,4 +5343,49 @@
   <data name="ScreenRecordSetting_RecordCursorDescription" xml:space="preserve">
     <value>遊戲隱藏指標嗰陣，影片入面都唔會出現</value>
   </data>
+  <data name="SettingPage_ComputerInfo" xml:space="preserve">
+    <value>我的配置</value>
+  </data>
+  <data name="ComputerInfoSetting_OperatingSystem" xml:space="preserve">
+    <value>作業系統</value>
+  </data>
+  <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
+    <value>裝置型號</value>
+  </data>
+  <data name="ComputerInfoSetting_Processor" xml:space="preserve">
+    <value>處理器</value>
+  </data>
+  <data name="ComputerInfoSetting_GraphicsCard" xml:space="preserve">
+    <value>顯示卡</value>
+  </data>
+  <data name="ComputerInfoSetting_Memory" xml:space="preserve">
+    <value>記憶體</value>
+  </data>
+  <data name="ComputerInfoSetting_Motherboard" xml:space="preserve">
+    <value>主機板</value>
+  </data>
+  <data name="ComputerInfoSetting_Display" xml:space="preserve">
+    <value>顯示器</value>
+  </data>
+  <data name="ComputerInfoSetting_Storage" xml:space="preserve">
+    <value>硬碟</value>
+  </data>
+  <data name="ComputerInfoSetting_CoresAndThreads" xml:space="preserve">
+    <value>{0} 核心 {1} 執行緒</value>
+  </data>
+  <data name="ComputerInfoSetting_VideoMemory" xml:space="preserve">
+    <value>顯示記憶體 {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_DriverVersion" xml:space="preserve">
+    <value>驅動程式版本 {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_HdrOn" xml:space="preserve">
+    <value>HDR 已開啟</value>
+  </data>
+  <data name="ComputerInfoSetting_BuiltInDisplay" xml:space="preserve">
+    <value>內置顯示屏</value>
+  </data>
+  <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
+    <value>未能識別</value>
+  </data>
 </root>

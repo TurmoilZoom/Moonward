@@ -5344,4 +5344,49 @@
   <data name="ScreenRecordSetting_RecordCursorDescription" xml:space="preserve">
     <value>게임이 포인터를 숨기면 영상에도 나타나지 않습니다</value>
   </data>
+  <data name="SettingPage_ComputerInfo" xml:space="preserve">
+    <value>내 PC 사양</value>
+  </data>
+  <data name="ComputerInfoSetting_OperatingSystem" xml:space="preserve">
+    <value>운영 체제</value>
+  </data>
+  <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
+    <value>기기 모델</value>
+  </data>
+  <data name="ComputerInfoSetting_Processor" xml:space="preserve">
+    <value>프로세서</value>
+  </data>
+  <data name="ComputerInfoSetting_GraphicsCard" xml:space="preserve">
+    <value>그래픽 카드</value>
+  </data>
+  <data name="ComputerInfoSetting_Memory" xml:space="preserve">
+    <value>메모리</value>
+  </data>
+  <data name="ComputerInfoSetting_Motherboard" xml:space="preserve">
+    <value>메인보드</value>
+  </data>
+  <data name="ComputerInfoSetting_Display" xml:space="preserve">
+    <value>디스플레이</value>
+  </data>
+  <data name="ComputerInfoSetting_Storage" xml:space="preserve">
+    <value>저장 장치</value>
+  </data>
+  <data name="ComputerInfoSetting_CoresAndThreads" xml:space="preserve">
+    <value>{0}코어 {1}스레드</value>
+  </data>
+  <data name="ComputerInfoSetting_VideoMemory" xml:space="preserve">
+    <value>VRAM {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_DriverVersion" xml:space="preserve">
+    <value>드라이버 {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_HdrOn" xml:space="preserve">
+    <value>HDR 켜짐</value>
+  </data>
+  <data name="ComputerInfoSetting_BuiltInDisplay" xml:space="preserve">
+    <value>내장 디스플레이</value>
+  </data>
+  <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
+    <value>감지되지 않음</value>
+  </data>
 </root>

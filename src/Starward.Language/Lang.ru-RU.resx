@@ -5364,4 +5364,49 @@ ChatGPT может допускать ошибки. Проверьте важн�
   <data name="ScreenRecordSetting_RecordCursorDescription" xml:space="preserve">
     <value>Если игра скрывает указатель, на видео его тоже не будет</value>
   </data>
+  <data name="SettingPage_ComputerInfo" xml:space="preserve">
+    <value>Характеристики моего ПК</value>
+  </data>
+  <data name="ComputerInfoSetting_OperatingSystem" xml:space="preserve">
+    <value>Операционная система</value>
+  </data>
+  <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
+    <value>Модель устройства</value>
+  </data>
+  <data name="ComputerInfoSetting_Processor" xml:space="preserve">
+    <value>Процессор</value>
+  </data>
+  <data name="ComputerInfoSetting_GraphicsCard" xml:space="preserve">
+    <value>Видеокарта</value>
+  </data>
+  <data name="ComputerInfoSetting_Memory" xml:space="preserve">
+    <value>Оперативная память</value>
+  </data>
+  <data name="ComputerInfoSetting_Motherboard" xml:space="preserve">
+    <value>Материнская плата</value>
+  </data>
+  <data name="ComputerInfoSetting_Display" xml:space="preserve">
+    <value>Монитор</value>
+  </data>
+  <data name="ComputerInfoSetting_Storage" xml:space="preserve">
+    <value>Накопитель</value>
+  </data>
+  <data name="ComputerInfoSetting_CoresAndThreads" xml:space="preserve">
+    <value>Ядер: {0}, потоков: {1}</value>
+  </data>
+  <data name="ComputerInfoSetting_VideoMemory" xml:space="preserve">
+    <value>Видеопамять {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_DriverVersion" xml:space="preserve">
+    <value>Драйвер {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_HdrOn" xml:space="preserve">
+    <value>HDR включён</value>
+  </data>
+  <data name="ComputerInfoSetting_BuiltInDisplay" xml:space="preserve">
+    <value>Встроенный экран</value>
+  </data>
+  <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
+    <value>Не определено</value>
+  </data>
 </root>

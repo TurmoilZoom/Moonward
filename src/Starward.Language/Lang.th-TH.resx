@@ -5338,4 +5338,49 @@ You are welcome to submit exported data to:</value>
   <data name="ScreenRecordSetting_RecordCursorDescription" xml:space="preserve">
     <value>เมื่อเกมซ่อนตัวชี้ ตัวชี้จะไม่ปรากฏในวิดีโอเช่นกัน</value>
   </data>
+  <data name="SettingPage_ComputerInfo" xml:space="preserve">
+    <value>สเปกคอมพิวเตอร์ของฉัน</value>
+  </data>
+  <data name="ComputerInfoSetting_OperatingSystem" xml:space="preserve">
+    <value>ระบบปฏิบัติการ</value>
+  </data>
+  <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
+    <value>รุ่นอุปกรณ์</value>
+  </data>
+  <data name="ComputerInfoSetting_Processor" xml:space="preserve">
+    <value>โปรเซสเซอร์</value>
+  </data>
+  <data name="ComputerInfoSetting_GraphicsCard" xml:space="preserve">
+    <value>การ์ดจอ</value>
+  </data>
+  <data name="ComputerInfoSetting_Memory" xml:space="preserve">
+    <value>หน่วยความจำ</value>
+  </data>
+  <data name="ComputerInfoSetting_Motherboard" xml:space="preserve">
+    <value>เมนบอร์ด</value>
+  </data>
+  <data name="ComputerInfoSetting_Display" xml:space="preserve">
+    <value>จอภาพ</value>
+  </data>
+  <data name="ComputerInfoSetting_Storage" xml:space="preserve">
+    <value>ที่เก็บข้อมูล</value>
+  </data>
+  <data name="ComputerInfoSetting_CoresAndThreads" xml:space="preserve">
+    <value>{0} คอร์ {1} เธรด</value>
+  </data>
+  <data name="ComputerInfoSetting_VideoMemory" xml:space="preserve">
+    <value>VRAM {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_DriverVersion" xml:space="preserve">
+    <value>ไดรเวอร์ {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_HdrOn" xml:space="preserve">
+    <value>เปิด HDR</value>
+  </data>
+  <data name="ComputerInfoSetting_BuiltInDisplay" xml:space="preserve">
+    <value>จอภาพในตัว</value>
+  </data>
+  <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
+    <value>ตรวจไม่พบ</value>
+  </data>
 </root>

@@ -607,7 +607,7 @@ public class HoYoPlayService
     }
 
 
-    private static unsafe string? GetDeviceName(SetupAPI.SafeHDEVINFO devInfo, SetupAPI.SP_DEVINFO_DATA devInfoData)
+    internal static unsafe string? GetDeviceName(SetupAPI.SafeHDEVINFO devInfo, SetupAPI.SP_DEVINFO_DATA devInfoData)
     {
         string? value = null;
         SetupAPI.SetupDiGetDeviceRegistryProperty(devInfo, devInfoData, SetupAPI.SPDRP.SPDRP_DEVICEDESC, out _, nint.Zero, 0, out uint requiredSize);
@@ -624,7 +624,7 @@ public class HoYoPlayService
     }
 
 
-    private static unsafe string? GetDeviceProperty(SetupAPI.SafeHDEVINFO devInfo, SetupAPI.SP_DEVINFO_DATA devInfoData, SetupAPI.DEVPROPKEY propKey)
+    internal static unsafe string? GetDeviceProperty(SetupAPI.SafeHDEVINFO devInfo, SetupAPI.SP_DEVINFO_DATA devInfoData, SetupAPI.DEVPROPKEY propKey)
     {
         string? value = null;
         SetupAPI.SetupDiGetDeviceProperty(devInfo, devInfoData, propKey, out _, nint.Zero, 0, out uint requiredSize);

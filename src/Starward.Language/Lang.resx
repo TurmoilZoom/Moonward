@@ -5433,4 +5433,49 @@ Repository:</value>
   <data name="ScreenRecordSetting_RecordCursorDescription" xml:space="preserve">
     <value>When the game hides the pointer, it does not appear in the video either</value>
   </data>
+  <data name="SettingPage_ComputerInfo" xml:space="preserve">
+    <value>My PC Specs</value>
+  </data>
+  <data name="ComputerInfoSetting_OperatingSystem" xml:space="preserve">
+    <value>Operating System</value>
+  </data>
+  <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
+    <value>Device Model</value>
+  </data>
+  <data name="ComputerInfoSetting_Processor" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="ComputerInfoSetting_GraphicsCard" xml:space="preserve">
+    <value>Graphics Card</value>
+  </data>
+  <data name="ComputerInfoSetting_Memory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="ComputerInfoSetting_Motherboard" xml:space="preserve">
+    <value>Motherboard</value>
+  </data>
+  <data name="ComputerInfoSetting_Display" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="ComputerInfoSetting_Storage" xml:space="preserve">
+    <value>Storage</value>
+  </data>
+  <data name="ComputerInfoSetting_CoresAndThreads" xml:space="preserve">
+    <value>{0} cores, {1} threads</value>
+  </data>
+  <data name="ComputerInfoSetting_VideoMemory" xml:space="preserve">
+    <value>{0} VRAM</value>
+  </data>
+  <data name="ComputerInfoSetting_DriverVersion" xml:space="preserve">
+    <value>Driver {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_HdrOn" xml:space="preserve">
+    <value>HDR on</value>
+  </data>
+  <data name="ComputerInfoSetting_BuiltInDisplay" xml:space="preserve">
+    <value>Built-in Display</value>
+  </data>
+  <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
+    <value>Not detected</value>
+  </data>
 </root>

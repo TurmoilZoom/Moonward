@@ -15699,5 +15699,140 @@ namespace Starward.Language {
                 return ResourceManager.GetString("ScreenRecordSetting_RecordCursorDescription", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   查找类似 My PC Specs 的本地化字符串。
+        /// </summary>
+        public static string SettingPage_ComputerInfo {
+            get {
+                return ResourceManager.GetString("SettingPage_ComputerInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Operating System 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_OperatingSystem {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_OperatingSystem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Device Model 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_DeviceModel {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_DeviceModel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Processor 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_Processor {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_Processor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Graphics Card 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_GraphicsCard {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_GraphicsCard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Memory 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_Memory {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_Memory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Motherboard 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_Motherboard {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_Motherboard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Display 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_Display {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_Display", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Storage 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_Storage {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_Storage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} cores, {1} threads 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_CoresAndThreads {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_CoresAndThreads", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} VRAM 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_VideoMemory {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_VideoMemory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Driver {0} 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_DriverVersion {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_DriverVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 HDR on 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_HdrOn {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_HdrOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Built-in Display 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_BuiltInDisplay {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_BuiltInDisplay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Not detected 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_NotDetected {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_NotDetected", resourceCulture);
+            }
+        }
     }
 }

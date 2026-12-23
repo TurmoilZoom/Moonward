@@ -5344,4 +5344,49 @@ You are welcome to submit exported data to:</value>
   <data name="ScreenRecordSetting_RecordCursorDescription" xml:space="preserve">
     <value>Khi game ẩn con trỏ, con trỏ cũng không xuất hiện trong video</value>
   </data>
+  <data name="SettingPage_ComputerInfo" xml:space="preserve">
+    <value>Cấu hình máy của tôi</value>
+  </data>
+  <data name="ComputerInfoSetting_OperatingSystem" xml:space="preserve">
+    <value>Hệ điều hành</value>
+  </data>
+  <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
+    <value>Mẫu thiết bị</value>
+  </data>
+  <data name="ComputerInfoSetting_Processor" xml:space="preserve">
+    <value>Bộ xử lý</value>
+  </data>
+  <data name="ComputerInfoSetting_GraphicsCard" xml:space="preserve">
+    <value>Card đồ họa</value>
+  </data>
+  <data name="ComputerInfoSetting_Memory" xml:space="preserve">
+    <value>Bộ nhớ</value>
+  </data>
+  <data name="ComputerInfoSetting_Motherboard" xml:space="preserve">
+    <value>Bo mạch chủ</value>
+  </data>
+  <data name="ComputerInfoSetting_Display" xml:space="preserve">
+    <value>Màn hình</value>
+  </data>
+  <data name="ComputerInfoSetting_Storage" xml:space="preserve">
+    <value>Ổ đĩa</value>
+  </data>
+  <data name="ComputerInfoSetting_CoresAndThreads" xml:space="preserve">
+    <value>{0} nhân, {1} luồng</value>
+  </data>
+  <data name="ComputerInfoSetting_VideoMemory" xml:space="preserve">
+    <value>VRAM {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_DriverVersion" xml:space="preserve">
+    <value>Trình điều khiển {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_HdrOn" xml:space="preserve">
+    <value>HDR đang bật</value>
+  </data>
+  <data name="ComputerInfoSetting_BuiltInDisplay" xml:space="preserve">
+    <value>Màn hình tích hợp</value>
+  </data>
+  <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
+    <value>Không phát hiện được</value>
+  </data>
 </root>

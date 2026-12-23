@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Runtime.InteropServices;
+using System.Text;
 using Vanara.PInvoke;
 
 namespace Starward.Helpers;
@@ -41,12 +42,32 @@ internal abstract class DriveHelper
     private static unsafe bool TryGetBusType(Kernel32.SafeHFILE hDevice, out Kernel32.STORAGE_BUS_TYPE busType)
     {
         busType = default;
+        Span<byte> buffer = stackalloc byte[1024];
+        if (!TryGetDeviceDescriptor(hDevice, buffer, out STORAGE_DEVICE_DESCRIPTOR descriptor))
+        {
+            return false;
+        }
+        busType = descriptor.BusType;
+        return true;
+    }
+
+
+
+    /// <summary>
+    /// 查询存储设备的描述信息，型号等字符串在 <paramref name="buffer"/> 里，按描述信息给出的偏移读取。
+    /// </summary>
+    /// <param name="hDevice">以 0 访问权限打开的卷设备或物理磁盘句柄</param>
+    /// <param name="buffer">接收完整数据的缓冲区</param>
+    /// <param name="descriptor">描述信息</param>
+    /// <returns>查询是否成功</returns>
+    private static unsafe bool TryGetDeviceDescriptor(Kernel32.SafeHFILE hDevice, Span<byte> buffer, out STORAGE_DEVICE_DESCRIPTOR descriptor)
+    {
+        descriptor = default;
         STORAGE_PROPERTY_QUERY query = new()
         {
             PropertyId = Kernel32.STORAGE_PROPERTY_ID.StorageDeviceProperty,
             QueryType = Kernel32.STORAGE_QUERY_TYPE.PropertyStandardQuery,
         };
-        Span<byte> buffer = stackalloc byte[512];
         fixed (byte* pBuffer = buffer)
         {
             bool result = Kernel32.DeviceIoControl(hDevice,
@@ -61,9 +82,100 @@ internal abstract class DriveHelper
             {
                 return false;
             }
-            busType = ((STORAGE_DEVICE_DESCRIPTOR*)pBuffer)->BusType;
+            descriptor = *(STORAGE_DEVICE_DESCRIPTOR*)pBuffer;
             return true;
         }
+    }
+
+
+
+    /// <summary>
+    /// 获取存储设备的型号。
+    /// </summary>
+    /// <param name="hDevice">以 0 访问权限打开的物理磁盘句柄</param>
+    /// <returns>厂商与产品名，如 <c>Samsung PSSD T7</c>；设备没有提供时为空字符串</returns>
+    public static string GetDeviceModel(Kernel32.SafeHFILE hDevice)
+    {
+        Span<byte> buffer = stackalloc byte[1024];
+        if (!TryGetDeviceDescriptor(hDevice, buffer, out STORAGE_DEVICE_DESCRIPTOR descriptor))
+        {
+            return "";
+        }
+        string vendor = ReadDescriptorString(buffer, descriptor.VendorIdOffset);
+        string product = ReadDescriptorString(buffer, descriptor.ProductIdOffset);
+        // 部分控制器驱动在厂商栏填的是接口名，不是厂商
+        if (vendor.Equals("NVMe", StringComparison.OrdinalIgnoreCase) || vendor.Equals("ATA", StringComparison.OrdinalIgnoreCase))
+        {
+            vendor = "";
+        }
+        return $"{vendor} {product}".Trim();
+    }
+
+
+    /// <summary>
+    /// 读取描述信息里以 0 结尾的 ASCII 字符串。
+    /// </summary>
+    /// <param name="buffer">描述信息的完整数据</param>
+    /// <param name="offset">字符串相对数据开头的偏移，0 表示设备没有提供</param>
+    private static string ReadDescriptorString(ReadOnlySpan<byte> buffer, uint offset)
+    {
+        if (offset == 0 || offset >= buffer.Length)
+        {
+            return "";
+        }
+        ReadOnlySpan<byte> text = buffer[(int)offset..];
+        int end = text.IndexOf((byte)0);
+        return Encoding.ASCII.GetString(end >= 0 ? text[..end] : text).Trim();
+    }
+
+
+
+    /// <summary>
+    /// 获取物理磁盘的总容量。
+    /// </summary>
+    /// <param name="hDevice">以 0 访问权限打开的物理磁盘句柄</param>
+    /// <returns>字节数；没有介质（空读卡器）或查询失败时为 0</returns>
+    public static unsafe long GetDeviceSize(Kernel32.SafeHFILE hDevice)
+    {
+        // DISK_GEOMETRY_EX：24 字节的 DISK_GEOMETRY 之后是 8 字节的总容量，再往后是长度不定的分区信息
+        Span<byte> buffer = stackalloc byte[256];
+        fixed (byte* pBuffer = buffer)
+        {
+            bool result = Kernel32.DeviceIoControl(hDevice,
+                                                   Kernel32.IOControlCode.IOCTL_DISK_GET_DRIVE_GEOMETRY_EX,
+                                                   IntPtr.Zero,
+                                                   0,
+                                                   (nint)pBuffer,
+                                                   (uint)buffer.Length,
+                                                   out uint bytesReturned,
+                                                   IntPtr.Zero);
+            return result && bytesReturned >= 32 ? *(long*)(pBuffer + 24) : 0;
+        }
+    }
+
+
+
+    /// <summary>
+    /// 获取卷所在物理磁盘的编号，即 <c>\\.\PhysicalDriveN</c> 里的 N。
+    /// </summary>
+    /// <param name="hDevice">以 0 访问权限打开的卷设备句柄</param>
+    /// <param name="diskNumber">物理磁盘编号</param>
+    /// <returns>查询是否成功；跨多块磁盘的卷与光驱返回 false</returns>
+    public static unsafe bool TryGetDiskNumber(Kernel32.SafeHFILE hDevice, out uint diskNumber)
+    {
+        const uint FILE_DEVICE_DISK = 7;
+        // STORAGE_DEVICE_NUMBER：DeviceType、DeviceNumber、PartitionNumber
+        uint* number = stackalloc uint[3];
+        bool result = Kernel32.DeviceIoControl(hDevice,
+                                               Kernel32.IOControlCode.IOCTL_STORAGE_GET_DEVICE_NUMBER,
+                                               IntPtr.Zero,
+                                               0,
+                                               (nint)number,
+                                               3 * sizeof(uint),
+                                               out uint bytesReturned,
+                                               IntPtr.Zero);
+        diskNumber = number[1];
+        return result && bytesReturned >= 3 * sizeof(uint) && number[0] == FILE_DEVICE_DISK;
     }
 
 
@@ -73,7 +185,7 @@ internal abstract class DriveHelper
     /// </summary>
     /// <param name="path">文件或文件夹路径，可以尚不存在</param>
     /// <returns>识别结果；驱动器不存在、光驱或设备不支持查询时返回 <see cref="DiskMediaType.Unknown"/></returns>
-    public static unsafe DiskMediaType GetDiskMediaType(string path)
+    public static DiskMediaType GetDiskMediaType(string path)
     {
         try
         {
@@ -106,34 +218,46 @@ internal abstract class DriveHelper
             {
                 return DiskMediaType.Unknown;
             }
-            // USB 外置硬盘在系统里是「固定磁盘」，与 IsDeviceRemovableOrOnUSB 一致按可移动处理，优先于 SSD / HDD
-            if (TryGetBusType(hDevice, out Kernel32.STORAGE_BUS_TYPE busType) && busType == Kernel32.STORAGE_BUS_TYPE.BusTypeUsb)
-            {
-                return DiskMediaType.Removable;
-            }
-            STORAGE_PROPERTY_QUERY query = new()
-            {
-                PropertyId = Kernel32.STORAGE_PROPERTY_ID.StorageDeviceSeekPenaltyProperty,
-                QueryType = Kernel32.STORAGE_QUERY_TYPE.PropertyStandardQuery,
-            };
-            DEVICE_SEEK_PENALTY_DESCRIPTOR descriptor = default;
-            bool result = Kernel32.DeviceIoControl(hDevice,
-                                                   Kernel32.IOControlCode.IOCTL_STORAGE_QUERY_PROPERTY,
-                                                   (nint)(&query),
-                                                   (uint)sizeof(STORAGE_PROPERTY_QUERY),
-                                                   (nint)(&descriptor),
-                                                   (uint)sizeof(DEVICE_SEEK_PENALTY_DESCRIPTOR),
-                                                   out uint bytesReturned,
-                                                   IntPtr.Zero);
-            // 返回的数据至少要覆盖到 IncursSeekPenalty（偏移 8 的 1 字节）
-            if (!result || bytesReturned < 9)
-            {
-                return DiskMediaType.Unknown;
-            }
-            return descriptor.IncursSeekPenalty != 0 ? DiskMediaType.HDD : DiskMediaType.SSD;
+            return GetDeviceMediaType(hDevice);
         }
         catch { }
         return DiskMediaType.Unknown;
+    }
+
+
+
+    /// <summary>
+    /// 获取存储设备的类型：USB 设备算可移动存储，其余按有无寻道惩罚区分 SSD / HDD。
+    /// </summary>
+    /// <param name="hDevice">以 0 访问权限打开的卷设备或物理磁盘句柄</param>
+    /// <returns>识别结果；设备不支持查询时返回 <see cref="DiskMediaType.Unknown"/></returns>
+    public static unsafe DiskMediaType GetDeviceMediaType(Kernel32.SafeHFILE hDevice)
+    {
+        // USB 外置硬盘在系统里是「固定磁盘」，与 IsDeviceRemovableOrOnUSB 一致按可移动处理，优先于 SSD / HDD
+        if (TryGetBusType(hDevice, out Kernel32.STORAGE_BUS_TYPE busType) && busType == Kernel32.STORAGE_BUS_TYPE.BusTypeUsb)
+        {
+            return DiskMediaType.Removable;
+        }
+        STORAGE_PROPERTY_QUERY query = new()
+        {
+            PropertyId = Kernel32.STORAGE_PROPERTY_ID.StorageDeviceSeekPenaltyProperty,
+            QueryType = Kernel32.STORAGE_QUERY_TYPE.PropertyStandardQuery,
+        };
+        DEVICE_SEEK_PENALTY_DESCRIPTOR descriptor = default;
+        bool result = Kernel32.DeviceIoControl(hDevice,
+                                               Kernel32.IOControlCode.IOCTL_STORAGE_QUERY_PROPERTY,
+                                               (nint)(&query),
+                                               (uint)sizeof(STORAGE_PROPERTY_QUERY),
+                                               (nint)(&descriptor),
+                                               (uint)sizeof(DEVICE_SEEK_PENALTY_DESCRIPTOR),
+                                               out uint bytesReturned,
+                                               IntPtr.Zero);
+        // 返回的数据至少要覆盖到 IncursSeekPenalty（偏移 8 的 1 字节）
+        if (!result || bytesReturned < 9)
+        {
+            return DiskMediaType.Unknown;
+        }
+        return descriptor.IncursSeekPenalty != 0 ? DiskMediaType.HDD : DiskMediaType.SSD;
     }
 
 

@@ -86,6 +86,12 @@
                         <FontIcon FontFamily="{ThemeResource XboxFluent2}" Glyph="&#xE9CD;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <!--  我的配置  -->
+                <NavigationViewItem Content="{x:Bind lang:Lang.SettingPage_ComputerInfo}" Tag="ComputerInfoSetting">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE977;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <!--  高级  -->
                 <NavigationViewItem Content="{x:Bind lang:Lang.SettingPage_Advanced}" Tag="AdvancedSetting">
                     <NavigationViewItem.Icon>

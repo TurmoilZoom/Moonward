@@ -18,6 +18,7 @@ using Starward.Core;
 using Starward.Core.HoYoPlay;
 using Starward.Features.Background;
 using Starward.Features.CloudGame;
+using Starward.Features.ComputerInfo;
 using Starward.Features.CustomGame;
 using Starward.Features.GameInstall;
 using Starward.Features.GameSelector;
@@ -414,8 +415,8 @@ public sealed partial class GameLauncherPage : PageBase
     public string? DriverUpgradeTip => _driverUpgradeAlert is { } alert
         ? string.Format(Lang.GameLauncherPage_GraphicsDriverUpgradeTip,
                         alert.GpuName,
-                        FormatDriverVersion(alert.GpuName, alert.CurrentDriverVersion),
-                        FormatDriverVersion(alert.GpuName, alert.TargetVersion))
+                        ComputerInfoText.FormatDriverVersion(alert.GpuName, alert.CurrentDriverVersion),
+                        ComputerInfoText.FormatDriverVersion(alert.GpuName, alert.TargetVersion))
         : null;
 
 
@@ -664,32 +665,6 @@ public sealed partial class GameLauncherPage : PageBase
         {
             _logger.LogError(ex, "Open graphics driver download page");
         }
-    }
-
-
-    /// <summary>
-    /// 把 Windows 驱动版本转成显卡厂商常用的写法：NVIDIA 的 32.0.15.9186 显示为 591.86，其他厂商原样返回。
-    /// </summary>
-    /// <param name="gpuName">显卡名称，用来判断厂商</param>
-    /// <param name="driverVersion">Windows 驱动版本</param>
-    /// <returns>便于用户对照的版本号；无法识别时返回原值</returns>
-    private static string FormatDriverVersion(string? gpuName, string? driverVersion)
-    {
-        if (string.IsNullOrWhiteSpace(driverVersion))
-        {
-            return "";
-        }
-        if (gpuName?.Contains("NVIDIA", StringComparison.OrdinalIgnoreCase) is true)
-        {
-            string[] parts = driverVersion.Split('.');
-            if (parts.Length == 4 && parts[2].Length > 0 && parts[2].All(char.IsAsciiDigit) && int.TryParse(parts[3], out int build) && build is >= 0 and < 10000)
-            {
-                // NVIDIA 官网版本号 = 第三段末位 + 第四段（补足 4 位），例如 15.9186 → 59186 → 591.86
-                string digits = parts[2][^1..] + build.ToString("D4");
-                return $"{digits[..3]}.{digits[3..]}";
-            }
-        }
-        return driverVersion;
     }
 
 

@@ -118,6 +118,7 @@ public sealed partial class SettingPage : PageBase
                 nameof(FileManageSetting) => typeof(FileManageSetting),
                 nameof(ScreenshotSetting) => typeof(ScreenshotSetting),
                 nameof(ScreenRecordSetting) => typeof(ScreenRecordSetting),
+                nameof(ComputerInfoSetting) => typeof(ComputerInfoSetting),
                 nameof(AdvancedSetting) => typeof(AdvancedSetting),
                 nameof(ToolboxSetting) => typeof(ToolboxSetting),
                 nameof(HotkeySetting) => typeof(HotkeySetting),
