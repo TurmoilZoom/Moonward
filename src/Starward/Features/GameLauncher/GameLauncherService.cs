@@ -878,15 +878,7 @@ internal partial class GameLauncherService
             }
 
             string? exe = null, arg = null, verb = null;
-            if (customGame is not null)
-            {
-                // exe 以登记的完整路径为准，不靠安装目录 + 文件名拼
-                if (File.Exists(customGame.ExePath))
-                {
-                    exe = customGame.ExePath;
-                }
-            }
-            else if (Directory.Exists(installPath))
+            if (customGame is null && Directory.Exists(installPath))
             {
                 var e = Path.Join(installPath, await GetGameExeNameAsync(gameId));
                 if (File.Exists(e))
@@ -945,8 +937,14 @@ internal partial class GameLauncherService
             }
             if (string.IsNullOrWhiteSpace(exe) && customGame is not null)
             {
-                _logger.LogWarning("Custom game exe not found: {path}", customGame.ExePath);
-                throw new FileNotFoundException("Game exe not found", Path.GetFileName(customGame.ExePath));
+                // 放在自定义启动程序之后：先填上 exe 的话，用户设的启动程序就被跳过了。
+                // exe 以登记的完整路径为准，不靠安装目录 + 文件名拼
+                exe = customGame.ExePath;
+                if (!File.Exists(exe))
+                {
+                    _logger.LogWarning("Custom game exe not found: {path}", exe);
+                    throw new FileNotFoundException("Game exe not found", Path.GetFileName(exe));
+                }
             }
             if (string.IsNullOrWhiteSpace(exe))
             {
