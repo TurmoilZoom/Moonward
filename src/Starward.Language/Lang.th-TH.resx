@@ -5459,4 +5459,13 @@ You are welcome to submit exported data to:</value>
   <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
     <value>ใช้ใน {0} จาก {1} รอบ</value>
   </data>
+  <data name="GamepadControlSetting_EnableControllerEnhancement" xml:space="preserve">
+    <value>เปิดใช้การปรับปรุงคอนโทรลเลอร์</value>
+  </data>
+  <data name="GamepadControlSetting_EnableSimulateInput" xml:space="preserve">
+    <value>เปิดใช้การจำลองอินพุต</value>
+  </data>
+  <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
+    <value>หาก URL โพรโทคอลใช้งานได้ หน้าต่างทดสอบจะเปิดขึ้น</value>
+  </data>
 </root>

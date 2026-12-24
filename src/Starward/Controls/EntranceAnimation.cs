@@ -2,8 +2,10 @@ using Microsoft.UI.Composition;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Hosting;
+using Microsoft.UI.Xaml.Media;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using Windows.UI.ViewManagement;
 
@@ -31,10 +33,36 @@ public static class EntranceAnimation
     /// <summary>相邻子项之间的错峰间隔（毫秒）。</summary>
     private const int DefaultStaggerMs = 83;
 
+    /// <summary>设置页级联中首末两项起播时间的最大间隔（毫秒）；项数多时按它收紧错峰间隔，避免末尾的项等太久。</summary>
+    private const int MaxCascadeSpanMs = 700;
+
     /// <summary>淡入时长占位移时长的比例。</summary>
     private const double FadeFraction = 0.33;
 
     private static UISettings? _uiSettings;
+
+
+    /// <summary>
+    /// 附加属性：标在一组卡片的容器（<see cref="Panel"/> 或 <see cref="ItemsControl"/>）上，
+    /// 设置页入场级联时把容器展开，里面的每一项各自错峰；不标则整个容器算一项，一起滑入。
+    /// 只对 <see cref="Play(Page)"/> 一系（上滑 + 淡入）生效。
+    /// </summary>
+    public static readonly DependencyProperty CascadeItemsProperty =
+        DependencyProperty.RegisterAttached(
+            "CascadeItems",
+            typeof(bool),
+            typeof(EntranceAnimation),
+            new PropertyMetadata(false));
+
+    /// <summary>读取 <see cref="CascadeItemsProperty"/>。</summary>
+    /// <param name="element">卡片组容器。</param>
+    /// <returns>容器内各项是否各自错峰。</returns>
+    public static bool GetCascadeItems(DependencyObject element) => (bool)element.GetValue(CascadeItemsProperty);
+
+    /// <summary>设置 <see cref="CascadeItemsProperty"/>。</summary>
+    /// <param name="element">卡片组容器。</param>
+    /// <param name="value">容器内各项是否各自错峰。</param>
+    public static void SetCascadeItems(DependencyObject element, bool value) => element.SetValue(CascadeItemsProperty, value);
 
 
     /// <summary>
@@ -96,19 +124,66 @@ public static class EntranceAnimation
     /// <summary>
     /// 按给定顺序对一组元素逐个播放「上滑 + 淡入」的错峰级联动画。
     /// 用于内容分散在多个容器中的页面（如「关于」页：左侧滚动区 + 右侧致谢卡片），由调用方决定出场顺序。
+    /// 标了 <see cref="CascadeItemsProperty"/> 的容器会展开成逐项出场；隐藏的元素不占错峰位。
     /// </summary>
     /// <param name="elements">参与级联的元素，按出场顺序排列；null 项跳过且不占错峰位。</param>
     /// <param name="delayMs">首个元素的起始延迟（毫秒）。</param>
     /// <param name="fromOffsetY">由下方上滑的初始位移量（像素）。</param>
     /// <param name="durationMs">位移动画时长（毫秒）。</param>
-    /// <param name="staggerMs">相邻元素之间的错峰间隔（毫秒）。</param>
+    /// <param name="staggerMs">相邻元素之间的错峰间隔（毫秒）；项数多时会收紧，见 <see cref="MaxCascadeSpanMs"/>。</param>
     public static void Play(IEnumerable<UIElement?> elements,
                             int delayMs = DefaultDelayMs,
                             float fromOffsetY = DefaultFromOffsetY,
                             int durationMs = DefaultDurationMs,
                             int staggerMs = DefaultStaggerMs)
     {
-        PlayCascade(elements, new Vector3(0, fromOffsetY, 0), delayMs, durationMs, staggerMs);
+        List<UIElement> items = ExpandCascadeItems(elements);
+        int slots = items.Count(x => x.Visibility is Visibility.Visible);
+        if (slots > 1)
+        {
+            staggerMs = Math.Min(staggerMs, MaxCascadeSpanMs / (slots - 1));
+        }
+        PlayCascade(items, new Vector3(0, fromOffsetY, 0), delayMs, durationMs, staggerMs, collapsedTakesSlot: false);
+    }
+
+
+    /// <summary>
+    /// 把标了 <see cref="CascadeItemsProperty"/> 的容器替换成它里面的各项，其余元素原样保留，顺序不变。
+    /// </summary>
+    /// <param name="elements">按出场顺序排列的元素；null 项丢弃。</param>
+    /// <returns>展开后的元素。</returns>
+    private static List<UIElement> ExpandCascadeItems(IEnumerable<UIElement?> elements)
+    {
+        List<UIElement> result = [];
+        foreach (UIElement? element in elements)
+        {
+            if (element is null)
+            {
+                continue;
+            }
+            int count = result.Count;
+            if (element.Visibility is Visibility.Visible && GetCascadeItems(element))
+            {
+                if (element is Panel panel)
+                {
+                    result.AddRange(panel.Children);
+                }
+                else if (element is ItemsControl { ItemsPanelRoot: Panel itemsPanel })
+                {
+                    foreach (UIElement container in itemsPanel.Children)
+                    {
+                        // 动画挂在模板根元素上：ItemsControl 测量的容器本身不挂 Composition，跨 DPI 重新测量时会崩
+                        result.Add(VisualTreeHelper.GetChildrenCount(container) > 0 && VisualTreeHelper.GetChild(container, 0) is UIElement root ? root : container);
+                    }
+                }
+            }
+            // 没标记，或容器里还没有内容：整体算一项
+            if (result.Count == count)
+            {
+                result.Add(element);
+            }
+        }
+        return result;
     }
 
 
@@ -214,11 +289,16 @@ public static class EntranceAnimation
     /// <param name="delayMs">首个元素的起始延迟（毫秒）。</param>
     /// <param name="durationMs">位移动画时长（毫秒）。</param>
     /// <param name="staggerMs">相邻元素之间的错峰间隔（毫秒）。</param>
+    /// <param name="collapsedTakesSlot">
+    /// 隐藏的元素是否占一个错峰位。为 false 时它与下一个可见元素同时起播，不留空档；
+    /// 动画照样挂上，加载后很快才显示出来的元素仍会淡入。
+    /// </param>
     private static void PlayCascade(IEnumerable<UIElement?>? elements,
                                     Vector3 fromOffset,
                                     int delayMs,
                                     int durationMs,
-                                    int staggerMs)
+                                    int staggerMs,
+                                    bool collapsedTakesSlot = true)
     {
         if (elements is null)
         {
@@ -249,7 +329,10 @@ public static class EntranceAnimation
                 ease = compositor.CreateCubicBezierEasingFunction(new Vector2(0f, 0f), new Vector2(0f, 1f));
             }
             Animate(compositor, child, fromOffset, start, durationMs, fadeDurationMs, ease!);
-            start += staggerMs;
+            if (collapsedTakesSlot || child.Visibility is Visibility.Visible)
+            {
+                start += staggerMs;
+            }
         }
     }
 

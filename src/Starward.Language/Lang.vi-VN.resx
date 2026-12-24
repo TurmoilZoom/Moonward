@@ -5465,4 +5465,13 @@ Chỉ tính các chu kỳ đã lưu trên máy này. Đội hình và đặc v�
   <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
     <value>Dùng trong {0}/{1} chu kỳ</value>
   </data>
+  <data name="GamepadControlSetting_EnableControllerEnhancement" xml:space="preserve">
+    <value>Bật cải thiện tay cầm</value>
+  </data>
+  <data name="GamepadControlSetting_EnableSimulateInput" xml:space="preserve">
+    <value>Bật mô phỏng nhập liệu</value>
+  </data>
+  <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
+    <value>Nếu giao thức URL hoạt động, một cửa sổ thử nghiệm sẽ mở ra.</value>
+  </data>
 </root>

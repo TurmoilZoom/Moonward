@@ -5554,4 +5554,13 @@ Only periods saved on this computer are counted. Frequent teams and agents only 
   <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
     <value>Used in {0} of {1} periods</value>
   </data>
+  <data name="GamepadControlSetting_EnableControllerEnhancement" xml:space="preserve">
+    <value>Enable controller enhancement</value>
+  </data>
+  <data name="GamepadControlSetting_EnableSimulateInput" xml:space="preserve">
+    <value>Enable simulated input</value>
+  </data>
+  <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
+    <value>If the URL protocol works, a test window will open.</value>
+  </data>
 </root>

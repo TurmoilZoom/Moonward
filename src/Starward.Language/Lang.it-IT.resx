@@ -5465,4 +5465,13 @@ Vengono contati solo i periodi salvati su questo computer. Squadre e agenti freq
   <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
     <value>Usato in {0} periodi su {1}</value>
   </data>
+  <data name="GamepadControlSetting_EnableControllerEnhancement" xml:space="preserve">
+    <value>Attiva il miglioramento controller</value>
+  </data>
+  <data name="GamepadControlSetting_EnableSimulateInput" xml:space="preserve">
+    <value>Attiva la simulazione dell'input</value>
+  </data>
+  <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
+    <value>Se il protocollo URL funziona, si aprirà una finestra di prova.</value>
+  </data>
 </root>

@@ -31,7 +31,7 @@ public sealed partial class HotkeySetting : PageBase
             HotkeyManager.InitializeHotkeyInput(HotkeyInput_UpdateGachaLog);
             HotkeyManager.InitializeHotkeyInput(HotkeyInput_ScreenRecord);
             HotkeyManager.InitializeHotkeyInput(HotkeyInput_InstantReplay);
-            TextBlock_InstantReplayState.Text = HotkeyManager.IsEnabled(HotkeyInput_InstantReplay.HotkeyId) ? Lang.HotkeySetting_GameRunningOnly : Lang.Common_Disabled;
+            SettingCard_InstantReplay.Description = HotkeyManager.IsEnabled(HotkeyInput_InstantReplay.HotkeyId) ? Lang.HotkeySetting_GameRunningOnly : Lang.Common_Disabled;
             CheckBox_ShowMainWindowGameRunningOnly.IsChecked = HotkeyManager.IsGameRunningOnly(HotkeyInput_ShowMainWindow.HotkeyId);
         }
         catch { }

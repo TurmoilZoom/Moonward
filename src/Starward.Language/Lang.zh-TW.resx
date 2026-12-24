@@ -5465,4 +5465,13 @@
   <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
     <value>{1} 期中出場 {0} 期</value>
   </data>
+  <data name="GamepadControlSetting_EnableControllerEnhancement" xml:space="preserve">
+    <value>啟用手把增強</value>
+  </data>
+  <data name="GamepadControlSetting_EnableSimulateInput" xml:space="preserve">
+    <value>啟用模擬輸入</value>
+  </data>
+  <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
+    <value>彈出測試視窗即表示 URL 協議可用</value>
+  </data>
 </root>

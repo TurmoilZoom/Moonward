@@ -16060,5 +16060,32 @@ namespace Starward.Language {
                 return ResourceManager.GetString("ZZZRankStats_AgentUsageTip", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   查找类似 Enable controller enhancement 的本地化字符串。
+        /// </summary>
+        public static string GamepadControlSetting_EnableControllerEnhancement {
+            get {
+                return ResourceManager.GetString("GamepadControlSetting_EnableControllerEnhancement", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Enable simulated input 的本地化字符串。
+        /// </summary>
+        public static string GamepadControlSetting_EnableSimulateInput {
+            get {
+                return ResourceManager.GetString("GamepadControlSetting_EnableSimulateInput", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 If the URL protocol works, a test window will open. 的本地化字符串。
+        /// </summary>
+        public static string SettingPage_TestURLProtocolDesc {
+            get {
+                return ResourceManager.GetString("SettingPage_TestURLProtocolDesc", resourceCulture);
+            }
+        }
     }
 }

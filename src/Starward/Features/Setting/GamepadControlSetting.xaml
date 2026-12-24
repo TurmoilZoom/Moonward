@@ -6,6 +6,7 @@
              xmlns:lang="using:Starward.Language"
              xmlns:local="using:Starward.Features.Setting"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sc="using:Starward.Controls"
              xmlns:sf="using:Starward.Frameworks"
              x:DefaultBindMode="OneWay"
              mc:Ignorable="d">
@@ -19,101 +20,115 @@
         <StackPanel Padding="{StaticResource SettingPageContentPadding}">
 
             <!--  手柄增强  -->
-            <StackPanel HorizontalAlignment="Left"
-                        Orientation="Horizontal"
-                        Spacing="20">
-                <TextBlock FontSize="20" Text="{x:Bind lang:Lang.SettingPage_ControllerEnhancement}" />
-                <ToggleSwitch Margin="0,-4,0,-4"
+            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.SettingPage_ControllerEnhancement}" />
+            <!--  启用手柄增强  -->
+            <sc:SettingCard Margin="0,12,0,0"
+                            Glyph="&#xE9CD;"
+                            Header="{x:Bind lang:Lang.GamepadControlSetting_EnableControllerEnhancement}"
+                            IconFontFamily="{ThemeResource XboxFluent2}">
+                <sc:SettingCard.Description>
+                    <StackPanel Spacing="2">
+                        <!--  仅适配 Xbox 协议手柄，不能保证其他类型手柄的使用体验。  -->
+                        <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.GamepadControlSetting_OnlySupportXboxControllerProtocol}" />
+                        <!--  已安装过时的 GameInputRedist 组件。  -->
+                        <TextBlock x:Name="TextBlock_GameInputRedistOutdate"
+                                   Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                   Style="{StaticResource SettingCardDescriptionStyle}"
+                                   Visibility="Collapsed">
+                            <Run Text="{x:Bind lang:Lang.GamepadControlSetting_GameInputRedistOutdate}" />
+                            <Hyperlink NavigateUri="https://starward-static.scighost.com/resource/gameinput/GameInputRedist.msi" UnderlineStyle="None">
+                                <Run Text="{x:Bind lang:Lang.GamepadControlSetting_ClickToDownload}" />
+                            </Hyperlink>
+                        </TextBlock>
+                        <!--  Windows 10 系统需要安装 GameInputRedist 组件。  -->
+                        <TextBlock x:Name="TextBlock_NeedInstallGameInputRedistOnWin10"
+                                   Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                   Style="{StaticResource SettingCardDescriptionStyle}"
+                                   Visibility="Collapsed">
+                            <Run Text="{x:Bind lang:Lang.GamepadControlSetting_NeedInstallGameInputRedistOnWin10}" />
+                            <Hyperlink NavigateUri="https://starward-static.scighost.com/resource/gameinput/GameInputRedist.msi" UnderlineStyle="None">
+                                <Run Text="{x:Bind lang:Lang.GamepadControlSetting_ClickToDownload}" />
+                            </Hyperlink>
+                        </TextBlock>
+                        <!--  GameInput 组件初始化失败，手柄增强不可用。  -->
+                        <TextBlock x:Name="TextBlock_GameInputInitializeFailed"
+                                   Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                   Style="{StaticResource SettingCardDescriptionStyle}"
+                                   Text="{x:Bind lang:Lang.GamepadControlSetting_FailedToInitializeTheGameInputComponentControllerEnhancementIsUnavailable}"
+                                   Visibility="Collapsed" />
+                    </StackPanel>
+                </sc:SettingCard.Description>
+                <ToggleSwitch AutomationProperties.Name="{x:Bind lang:Lang.GamepadControlSetting_EnableControllerEnhancement}"
                               IsOn="{x:Bind EnableGamepadController, Mode=TwoWay}"
-                              OffContent="{x:Bind lang:Lang.Common_Disabled}"
-                              OnContent="{x:Bind lang:Lang.Common_Enabled}" />
-            </StackPanel>
+                              Style="{StaticResource SettingCardToggleSwitchStyle}" />
+            </sc:SettingCard>
 
-            <!--  仅适配 Xbox 协议手柄，不能保证其他类型手柄的使用体验。  -->
-            <TextBlock Margin="0,8,0,0"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.GamepadControlSetting_OnlySupportXboxControllerProtocol}"
-                       TextWrapping="Wrap" />
-
-            <!--  已安装过时的 GameInputRedist 组件。  -->
-            <TextBlock x:Name="TextBlock_GameInputRedistOutdate"
-                       Margin="0,8,0,0"
-                       Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                       TextWrapping="Wrap"
-                       Visibility="Collapsed">
-                <Run Text="{x:Bind lang:Lang.GamepadControlSetting_GameInputRedistOutdate}" />
-                <Hyperlink NavigateUri="https://starward-static.scighost.com/resource/gameinput/GameInputRedist.msi" UnderlineStyle="None">
-                    <Run Text="{x:Bind lang:Lang.GamepadControlSetting_ClickToDownload}" />
-                </Hyperlink>
-            </TextBlock>
-
-            <!--  Windows 10 系统需要安装 GameInputRedist 组件。  -->
-            <TextBlock x:Name="TextBlock_NeedInstallGameInputRedistOnWin10"
-                       Margin="0,8,0,0"
-                       Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                       TextWrapping="Wrap"
-                       Visibility="Collapsed">
-                <Run Text="{x:Bind lang:Lang.GamepadControlSetting_NeedInstallGameInputRedistOnWin10}" />
-                <Hyperlink NavigateUri="https://starward-static.scighost.com/resource/gameinput/GameInputRedist.msi" UnderlineStyle="None">
-                    <Run Text="{x:Bind lang:Lang.GamepadControlSetting_ClickToDownload}" />
-                </Hyperlink>
-            </TextBlock>
-
-            <!--  GameInput 组件初始化失败，手柄增强不可用。  -->
-            <TextBlock x:Name="TextBlock_GameInputInitializeFailed"
-                       Margin="0,8,0,0"
-                       Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                       Text="{x:Bind lang:Lang.GamepadControlSetting_FailedToInitializeTheGameInputComponentControllerEnhancementIsUnavailable}"
-                       TextWrapping="Wrap"
-                       Visibility="Collapsed" />
-
-            <MenuFlyoutSeparator Margin="0,12,0,12" />
 
             <!--  模拟输入  -->
-            <StackPanel HorizontalAlignment="Left"
-                        Orientation="Horizontal"
-                        Spacing="20">
-                <TextBlock FontSize="20" Text="{x:Bind lang:Lang.GamepadControlSetting_SimulateInput}" />
-                <ToggleSwitch Margin="0,-4,0,-4"
+            <TextBlock Margin="0,28,0,0"
+                       FontSize="20"
+                       Text="{x:Bind lang:Lang.GamepadControlSetting_SimulateInput}" />
+            <!--  启用模拟输入  -->
+            <sc:SettingCard Margin="0,12,0,0"
+                            Glyph="&#xE962;"
+                            Header="{x:Bind lang:Lang.GamepadControlSetting_EnableSimulateInput}">
+                <sc:SettingCard.Description>
+                    <StackPanel Spacing="2">
+                        <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.GamepadControlSetting_SimulateInputDesc}" />
+                        <!--  长按导航键  -->
+                        <Grid Margin="0,4,0,0" ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" MinWidth="44" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon HorizontalAlignment="Left"
+                                      FontFamily="{ThemeResource XboxFluent2}"
+                                      FontSize="16"
+                                      Glyph="&#xE9A1;" />
+                            <TextBlock Grid.Column="1"
+                                       VerticalAlignment="Center"
+                                       Style="{StaticResource SettingCardDescriptionStyle}"
+                                       Text="{x:Bind lang:Lang.GamepadControlSetting_LongPressGuideButtonDesc}" />
+                        </Grid>
+                        <!--  同时按下左右摇杆键  -->
+                        <Grid Margin="0,2,0,0" ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" MinWidth="44" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel HorizontalAlignment="Left"
+                                        Orientation="Horizontal"
+                                        Spacing="2">
+                                <FontIcon FontFamily="{ThemeResource XboxFluent2}"
+                                          FontSize="16"
+                                          Glyph="&#xE9A4;" />
+                                <TextBlock VerticalAlignment="Center" Text="+" />
+                                <FontIcon FontFamily="{ThemeResource XboxFluent2}"
+                                          FontSize="16"
+                                          Glyph="&#xE9C8;" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1"
+                                       VerticalAlignment="Center"
+                                       Style="{StaticResource SettingCardDescriptionStyle}"
+                                       Text="{x:Bind lang:Lang.GamepadControlSetting_BothThumbsticksDesc}" />
+                        </Grid>
+                    </StackPanel>
+                </sc:SettingCard.Description>
+                <ToggleSwitch AutomationProperties.Name="{x:Bind lang:Lang.GamepadControlSetting_EnableSimulateInput}"
                               IsEnabled="{x:Bind EnableGamepadController}"
                               IsOn="{x:Bind EnableGamepadSimulateInput, Mode=TwoWay}"
-                              OffContent="{x:Bind lang:Lang.Common_Disabled}"
-                              OnContent="{x:Bind lang:Lang.Common_Enabled}" />
-            </StackPanel>
+                              Style="{StaticResource SettingCardToggleSwitchStyle}" />
+            </sc:SettingCard>
 
-            <!--  模拟输入功能说明  -->
-            <TextBlock Margin="0,4,0,0"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.GamepadControlSetting_SimulateInputDesc}"
-                       TextWrapping="Wrap" />
-
-            <!--  长按导航键  -->
-            <StackPanel Margin="0,12,0,0" Orientation="Horizontal">
-                <FontIcon FontFamily="{ThemeResource XboxFluent2}" Glyph="&#xE9A1;" />
-                <TextBlock Margin="12,0,0,0"
-                           VerticalAlignment="Center"
-                           Text="{x:Bind lang:Lang.GamepadControlSetting_LongPressGuideButtonDesc}" />
-            </StackPanel>
-
-            <!--  同时按下左右摇杆键  -->
-            <StackPanel Margin="0,12,0,0" Orientation="Horizontal">
-                <FontIcon FontFamily="{ThemeResource XboxFluent2}" Glyph="&#xE9A4;" />
-                <TextBlock Margin="2,0,2,0"
-                           VerticalAlignment="Center"
-                           Text="+" />
-                <FontIcon FontFamily="{ThemeResource XboxFluent2}" Glyph="&#xE9C8;" />
-                <TextBlock Margin="12,0,0,0"
-                           VerticalAlignment="Center"
-                           Text="{x:Bind lang:Lang.GamepadControlSetting_BothThumbsticksDesc}" />
-            </StackPanel>
-
-            <MenuFlyoutSeparator Margin="0,12,0,12" />
 
             <!--  按键映射  -->
-            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.GamepadControlSetting_ButtonMapping}" />
+            <TextBlock Margin="0,28,0,0"
+                       FontSize="20"
+                       Text="{x:Bind lang:Lang.GamepadControlSetting_ButtonMapping}" />
 
             <!--  导航键的单击、双击、长按和分享键  -->
             <ItemsControl Margin="0,12,0,0"
+                          sc:EntranceAnimation.CascadeItems="True"
                           IsTabStop="False"
                           ItemsSource="{x:Bind ButtonMappings, Mode=OneTime}">
                 <ItemsControl.ItemsPanel>
@@ -123,13 +138,8 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="local:GamepadButtonMappingItem">
-                        <Border MinHeight="64"
-                                Padding="16,10"
-                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                BorderThickness="1"
-                                CornerRadius="8">
-                            <Grid ColumnSpacing="12">
+                        <Border Style="{StaticResource SettingCardStyle}">
+                            <Grid ColumnSpacing="16">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />

@@ -12,41 +12,16 @@
              x:DefaultBindMode="OneWay"
              mc:Ignorable="d">
 
-    <!--  与「游戏录屏」「数据管理」页相同的卡片行（前导图标 · 标题与说明 · 右侧操作），样式只在本页生效。
-          开关的 Margin：模板在开关右侧固定留了 12 的空列，往右收回来才能和其他卡片的操作对齐  -->
-    <sf:PageBase.Resources>
-        <Style x:Key="ScreenshotCardStyle" TargetType="Border">
-            <Setter Property="MinHeight" Value="64" />
-            <Setter Property="Padding" Value="16,10" />
-            <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
-            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="8" />
-        </Style>
-        <Style x:Key="ScreenshotCardDescriptionStyle" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="12" />
-            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
-            <Setter Property="TextWrapping" Value="Wrap" />
-        </Style>
-        <Style x:Key="ScreenshotCardIconButtonStyle"
-               BasedOn="{StaticResource DateTimePickerFlyoutButtonStyle}"
-               TargetType="Button">
-            <Setter Property="Width" Value="36" />
-            <Setter Property="Height" Value="36" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="CornerRadius" Value="8" />
-        </Style>
-    </sf:PageBase.Resources>
-
-
     <ScrollViewer Background="Transparent">
         <StackPanel Padding="{StaticResource SettingPageContentPadding}">
 
             <!--  游戏截图  -->
             <TextBlock FontSize="20" Text="{x:Bind lang:Lang.MainPage_GameScreenshot}" />
-            <StackPanel Margin="0,12,0,0" Spacing="8">
+            <StackPanel Margin="0,12,0,0"
+                        sc:EntranceAnimation.CascadeItems="True"
+                        Spacing="8">
                 <!--  截图快捷键  -->
-                <Border Style="{StaticResource ScreenshotCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -61,7 +36,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.ScreenshotSetting_ScreenshotShortcut}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource ScreenshotCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_ScreenshotShortcutDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_ScreenshotShortcutDescription}" />
                         </StackPanel>
                         <local:HotkeyInput x:Name="HotkeyInput_ScreenshotCapture"
                                            Grid.Column="2"
@@ -74,7 +49,7 @@
                     </Grid>
                 </Border>
                 <!--  保存位置：游戏录屏的录像也在这里  -->
-                <Border Style="{StaticResource ScreenshotCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -91,10 +66,10 @@
                             <TextBlock Text="{x:Bind lang:Lang.ScreenRecordSetting_SaveLocation}" TextWrapping="Wrap" />
                             <TextBlock IsTextSelectionEnabled="True"
                                        MaxLines="2"
-                                       Style="{StaticResource ScreenshotCardDescriptionStyle}"
+                                       Style="{StaticResource SettingCardDescriptionStyle}"
                                        Text="{x:Bind ScreenshotFolder}"
                                        TextTrimming="CharacterEllipsis" />
-                            <TextBlock Style="{StaticResource ScreenshotCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_RecordingsSavedHere}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_RecordingsSavedHere}" />
                         </StackPanel>
                         <StackPanel Grid.Column="2"
                                     VerticalAlignment="Center"
@@ -105,7 +80,7 @@
                                     Command="{x:Bind ChangeScreenshotFolderCommand}"
                                     sc:InstantTooltip.Placement="Top"
                                     sc:InstantTooltip.Text="{x:Bind lang:Lang.Common_ChangeFolder}"
-                                    Style="{StaticResource ScreenshotCardIconButtonStyle}">
+                                    Style="{StaticResource SettingCardIconButtonStyle}">
                                 <FontIcon FontSize="16"
                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                           Glyph="&#xE8DE;" />
@@ -115,7 +90,7 @@
                                     Command="{x:Bind OpenScreenshotFolderCommand}"
                                     sc:InstantTooltip.Placement="Top"
                                     sc:InstantTooltip.Text="{x:Bind lang:Lang.ScreenshotPage_OpenFolder}"
-                                    Style="{StaticResource ScreenshotCardIconButtonStyle}">
+                                    Style="{StaticResource SettingCardIconButtonStyle}">
                                 <FontIcon FontSize="16"
                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                           Glyph="&#xE838;" />
@@ -130,9 +105,11 @@
             <TextBlock Margin="0,28,0,0"
                        FontSize="20"
                        Text="{x:Bind lang:Lang.ScreenshotSetting_ScreenshotOptions}" />
-            <StackPanel Margin="0,12,0,0" Spacing="8">
+            <StackPanel Margin="0,12,0,0"
+                        sc:EntranceAnimation.CascadeItems="True"
+                        Spacing="8">
                 <!--  图片格式  -->
-                <Border Style="{StaticResource ScreenshotCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -147,7 +124,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.ScreenshotSetting_ImageFormat}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource ScreenshotCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_HighQualityAVIFAndJPEGXLImageFormatsSaveApproximately85OfStorageSpace}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_HighQualityAVIFAndJPEGXLImageFormatsSaveApproximately85OfStorageSpace}" />
                         </StackPanel>
                         <cwc:Segmented Grid.Column="2"
                                        VerticalAlignment="Center"
@@ -159,7 +136,7 @@
                     </Grid>
                 </Border>
                 <!--  图片质量：PNG 没有质量选项，不显示  -->
-                <Border Style="{StaticResource ScreenshotCardStyle}" Visibility="{x:Bind ScreenshotQualityVisibility}">
+                <Border Style="{StaticResource SettingCardStyle}" Visibility="{x:Bind ScreenshotQualityVisibility}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -174,7 +151,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.ScreenshotSetting_ImageQuality}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource ScreenshotCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_ImageQualityDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_ImageQualityDescription}" />
                         </StackPanel>
                         <cwc:Segmented Grid.Column="2"
                                        VerticalAlignment="Center"
@@ -186,7 +163,7 @@
                     </Grid>
                 </Border>
                 <!--  色彩管理  -->
-                <Border Style="{StaticResource ScreenshotCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -201,7 +178,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.ScreenshotSetting_ColorManagement}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource ScreenshotCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_ColorManagementDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_ColorManagementDescription}" />
                         </StackPanel>
                         <ToggleSwitch Grid.Column="2"
                                       MinWidth="0"
@@ -215,7 +192,7 @@
                     </Grid>
                 </Border>
                 <!--  自动转换为 SDR 图片  -->
-                <Border Style="{StaticResource ScreenshotCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -230,7 +207,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.ScreenshotSetting_AutoConvertToSDRImage}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource ScreenshotCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_WhenCapturingHDRImagesSDRVersionWillAlsoBeSaved}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_WhenCapturingHDRImagesSDRVersionWillAlsoBeSaved}" />
                         </StackPanel>
                         <ToggleSwitch Grid.Column="2"
                                       MinWidth="0"
@@ -244,7 +221,7 @@
                     </Grid>
                 </Border>
                 <!--  自动复制截图文件  -->
-                <Border Style="{StaticResource ScreenshotCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -259,7 +236,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.ScreenshotSetting_AutoCopyScreenshotFile}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource ScreenshotCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_AutoCopyScreenshotFileDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_AutoCopyScreenshotFileDescription}" />
                         </StackPanel>
                         <ToggleSwitch Grid.Column="2"
                                       MinWidth="0"
@@ -279,9 +256,11 @@
             <TextBlock Margin="0,28,0,0"
                        FontSize="20"
                        Text="{x:Bind lang:Lang.ScreenshotSetting_OtherOptions}" />
-            <StackPanel Margin="0,12,0,0" Spacing="8">
+            <StackPanel Margin="0,12,0,0"
+                        sc:EntranceAnimation.CascadeItems="True"
+                        Spacing="8">
                 <!--  测试截图  -->
-                <Border Style="{StaticResource ScreenshotCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -296,12 +275,12 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.ScreenshotSetting_TestScreenshot}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource ScreenshotCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_TestScreenshotDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_TestScreenshotDescription}" />
                             <!--  截图错误  -->
                             <TextBlock x:Name="TextBlock_CaptureError"
                                        Foreground="{ThemeResource SystemFillColorCautionBrush}"
                                        IsTextSelectionEnabled="True"
-                                       Style="{StaticResource ScreenshotCardDescriptionStyle}"
+                                       Style="{StaticResource SettingCardDescriptionStyle}"
                                        Visibility="Collapsed" />
                         </StackPanel>
                         <Button Grid.Column="2"
@@ -312,7 +291,7 @@
                     </Grid>
                 </Border>
                 <!--  清除缩略图缓存  -->
-                <Border Style="{StaticResource ScreenshotCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -327,7 +306,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.ScreenshotSetting_ClearThumbnailCache}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource ScreenshotCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_ClearThumbnailCacheDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_ClearThumbnailCacheDescription}" />
                         </StackPanel>
                         <Button Grid.Column="2"
                                 MinWidth="104"
@@ -341,15 +320,15 @@
 
             <!--  功能介绍和限制  -->
             <TextBlock Margin="0,20,0,0"
-                       Style="{StaticResource ScreenshotCardDescriptionStyle}"
+                       Style="{StaticResource SettingCardDescriptionStyle}"
                        Text="{x:Bind lang:Lang.ScreenshotSetting_ScreenshotFetureDescAndLimit}" />
             <!--  单键快捷键需要管理员权限  -->
             <TextBlock Margin="0,6,0,0"
-                       Style="{StaticResource ScreenshotCardDescriptionStyle}"
+                       Style="{StaticResource SettingCardDescriptionStyle}"
                        Text="{x:Bind lang:Lang.HotkeySetting_SingleKeyShortcutsTips}" />
             <!--  手柄截图建议  -->
             <TextBlock Margin="0,6,0,0"
-                       Style="{StaticResource ScreenshotCardDescriptionStyle}"
+                       Style="{StaticResource SettingCardDescriptionStyle}"
                        Text="{x:Bind lang:Lang.ScreenshotSetting_ScreenshotWithGamepadSuggestion}" />
 
         </StackPanel>

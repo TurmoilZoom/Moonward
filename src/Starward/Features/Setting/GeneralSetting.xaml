@@ -77,15 +77,10 @@
             <Button Margin="0,12,0,0"
                     Height="40"
                     Padding="16,0"
-                    AutomationProperties.Name="{x:Bind lang:Lang.RightToolbarCustomize_Title}"
                     BorderThickness="0"
                     Click="Button_CustomizeRightToolbar_Click"
-                    CornerRadius="8,20,20,8">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE70F;" />
-                    <TextBlock Text="{x:Bind lang:Lang.RightToolbarCustomize_Title}" />
-                </StackPanel>
-            </Button>
+                    Content="{x:Bind lang:Lang.RightToolbarCustomize_Title}"
+                    CornerRadius="8,20,20,8" />
 
 
             <!--  开机启动：标题 / 说明 / 开关为一组。

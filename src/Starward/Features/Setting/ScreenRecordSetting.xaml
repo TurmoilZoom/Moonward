@@ -12,33 +12,16 @@
              x:DefaultBindMode="OneWay"
              mc:Ignorable="d">
 
-    <!--  与「数据管理」页相同的卡片行（前导图标 · 标题与说明 · 右侧操作），样式只在本页生效。
-          开关的 Margin：模板在开关右侧固定留了 12 的空列，往右收回来才能和其他卡片的操作对齐  -->
-    <sf:PageBase.Resources>
-        <Style x:Key="RecordCardStyle" TargetType="Border">
-            <Setter Property="MinHeight" Value="64" />
-            <Setter Property="Padding" Value="16,10" />
-            <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
-            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="8" />
-        </Style>
-        <Style x:Key="RecordCardDescriptionStyle" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="12" />
-            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
-            <Setter Property="TextWrapping" Value="Wrap" />
-        </Style>
-    </sf:PageBase.Resources>
-
-
     <ScrollViewer Background="Transparent">
         <StackPanel Padding="{StaticResource SettingPageContentPadding}">
 
             <!--  游戏录屏  -->
             <TextBlock FontSize="20" Text="{x:Bind lang:Lang.ScreenRecord_GameRecording}" />
-            <StackPanel Margin="0,12,0,0" Spacing="8">
+            <StackPanel Margin="0,12,0,0"
+                        sc:EntranceAnimation.CascadeItems="True"
+                        Spacing="8">
                 <!--  录屏快捷键  -->
-                <Border Style="{StaticResource RecordCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -53,7 +36,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.ScreenRecordSetting_RecordingShortcut}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource RecordCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenRecordSetting_RecordingShortcutDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenRecordSetting_RecordingShortcutDescription}" />
                         </StackPanel>
                         <local:HotkeyInput x:Name="HotkeyInput_ScreenRecord"
                                            Grid.Column="2"
@@ -66,7 +49,7 @@
                     </Grid>
                 </Border>
                 <!--  显示录制时长  -->
-                <Border Style="{StaticResource RecordCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -81,7 +64,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.ScreenRecordSetting_ShowIndicator}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource RecordCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenRecordSetting_ShowIndicatorDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenRecordSetting_ShowIndicatorDescription}" />
                         </StackPanel>
                         <ToggleSwitch Grid.Column="2"
                                       MinWidth="0"
@@ -101,9 +84,11 @@
             <TextBlock Margin="0,28,0,0"
                        FontSize="20"
                        Text="{x:Bind lang:Lang.InstantReplay_InstantReplay}" />
-            <StackPanel Margin="0,12,0,0" Spacing="8">
+            <StackPanel Margin="0,12,0,0"
+                        sc:EntranceAnimation.CascadeItems="True"
+                        Spacing="8">
                 <!--  启用即时回放  -->
-                <Border Style="{StaticResource RecordCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -118,8 +103,8 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.InstantReplay_EnableInstantReplay}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource RecordCardDescriptionStyle}" Text="{x:Bind lang:Lang.InstantReplay_Description}" />
-                            <TextBlock Style="{StaticResource RecordCardDescriptionStyle}" Text="{x:Bind lang:Lang.InstantReplay_ResourceUsage}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.InstantReplay_Description}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.InstantReplay_ResourceUsage}" />
                         </StackPanel>
                         <ToggleSwitch Grid.Column="2"
                                       MinWidth="0"
@@ -133,7 +118,7 @@
                     </Grid>
                 </Border>
                 <!--  回放时长  -->
-                <Border Style="{StaticResource RecordCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -148,7 +133,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.InstantReplay_ReplayLength}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource RecordCardDescriptionStyle}" Text="{x:Bind ReplayLengthDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind ReplayLengthDescription}" />
                         </StackPanel>
                         <ComboBox Grid.Column="2"
                                   MinWidth="180"
@@ -159,7 +144,7 @@
                     </Grid>
                 </Border>
                 <!--  回放快捷键  -->
-                <Border Style="{StaticResource RecordCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -174,7 +159,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.InstantReplay_ReplayShortcut}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource RecordCardDescriptionStyle}" Text="{x:Bind lang:Lang.InstantReplay_ReplayShortcutDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.InstantReplay_ReplayShortcutDescription}" />
                         </StackPanel>
                         <local:HotkeyInput x:Name="HotkeyInput_InstantReplay"
                                            Grid.Column="2"
@@ -197,9 +182,11 @@
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        Text="{x:Bind lang:Lang.ScreenRecordSetting_RecordingOptionsDescription}"
                        TextWrapping="Wrap" />
-            <StackPanel Margin="0,12,0,0" Spacing="8">
+            <StackPanel Margin="0,12,0,0"
+                        sc:EntranceAnimation.CascadeItems="True"
+                        Spacing="8">
                 <!--  帧率  -->
-                <Border Style="{StaticResource RecordCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -214,7 +201,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.GameSettingPage_FPS}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource RecordCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenRecordSetting_FpsDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenRecordSetting_FpsDescription}" />
                         </StackPanel>
                         <cwc:Segmented Grid.Column="2"
                                        VerticalAlignment="Center"
@@ -225,7 +212,7 @@
                     </Grid>
                 </Border>
                 <!--  录制鼠标指针  -->
-                <Border Style="{StaticResource RecordCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -240,7 +227,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.ScreenRecordSetting_RecordCursor}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource RecordCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenRecordSetting_RecordCursorDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenRecordSetting_RecordCursorDescription}" />
                         </StackPanel>
                         <ToggleSwitch Grid.Column="2"
                                       MinWidth="0"
@@ -254,7 +241,7 @@
                     </Grid>
                 </Border>
                 <!--  录制游戏声音  -->
-                <Border Style="{StaticResource RecordCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -269,7 +256,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.ScreenRecordSetting_RecordGameSound}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource RecordCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenRecordSetting_RecordGameSoundDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenRecordSetting_RecordGameSoundDescription}" />
                         </StackPanel>
                         <ToggleSwitch Grid.Column="2"
                                       MinWidth="0"
@@ -283,7 +270,7 @@
                     </Grid>
                 </Border>
                 <!--  录制麦克风  -->
-                <Border Style="{StaticResource RecordCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -298,7 +285,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.ScreenRecordSetting_RecordMicrophone}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource RecordCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenRecordSetting_RecordMicrophoneDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenRecordSetting_RecordMicrophoneDescription}" />
                         </StackPanel>
                         <ToggleSwitch Grid.Column="2"
                                       MinWidth="0"
@@ -312,7 +299,7 @@
                     </Grid>
                 </Border>
                 <!--  保存位置：与截图同一个文件夹，在「游戏截图」页更改  -->
-                <Border Style="{StaticResource RecordCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -329,10 +316,10 @@
                             <TextBlock Text="{x:Bind lang:Lang.ScreenRecordSetting_SaveLocation}" TextWrapping="Wrap" />
                             <TextBlock IsTextSelectionEnabled="True"
                                        MaxLines="2"
-                                       Style="{StaticResource RecordCardDescriptionStyle}"
+                                       Style="{StaticResource SettingCardDescriptionStyle}"
                                        Text="{x:Bind Folder}"
                                        TextTrimming="CharacterEllipsis" />
-                            <TextBlock Style="{StaticResource RecordCardDescriptionStyle}" Text="{x:Bind FolderDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind FolderDescription}" />
                         </StackPanel>
                         <Button Grid.Column="2"
                                 Width="36"
@@ -356,7 +343,7 @@
 
             <!--  格式与限制  -->
             <TextBlock Margin="0,20,0,0"
-                       Style="{StaticResource RecordCardDescriptionStyle}"
+                       Style="{StaticResource SettingCardDescriptionStyle}"
                        Text="{x:Bind Notes}" />
 
         </StackPanel>

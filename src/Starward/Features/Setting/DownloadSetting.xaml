@@ -6,6 +6,7 @@
              xmlns:lang="using:Starward.Language"
              xmlns:local="using:Starward.Features.Setting"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sc="using:Starward.Controls"
              xmlns:sf="using:Starward.Frameworks"
              x:DefaultBindMode="OneWay"
              mc:Ignorable="d">
@@ -13,96 +14,91 @@
     <ScrollViewer>
         <StackPanel Padding="{StaticResource SettingPageContentPadding}">
 
-
-            <!--  默认游戏安装路径  -->
-            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.DownloadSettingPage_DefaultGameInstallationPath}" />
-            <TextBlock Margin="0,12,0,0"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.DownloadSettingPage_DefaultGameInstallationPathDescription}"
-                       TextWrapping="Wrap" />
-            <StackPanel Margin="0,12,0,0" Orientation="Horizontal">
-                <!--  定位  -->
-                <Button Height="40"
-                        Padding="16,0,16,0"
-                        BorderThickness="0"
-                        Command="{x:Bind ChangeDefaultInstallPathCommand}"
-                        CornerRadius="8,20,20,8"
-                        Style="{ThemeResource AccentButtonStyle}">
+            <!--  游戏下载  -->
+            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.SettingPage_Download}" />
+            <StackPanel Margin="0,12,0,0"
+                        sc:EntranceAnimation.CascadeItems="True"
+                        Spacing="8">
+                <!--  默认游戏安装路径  -->
+                <sc:SettingCard Glyph="&#xE8B7;" Header="{x:Bind lang:Lang.DownloadSettingPage_DefaultGameInstallationPath}">
+                    <sc:SettingCard.Description>
+                        <StackPanel Spacing="2">
+                            <TextBlock IsTextSelectionEnabled="True"
+                                       MaxLines="2"
+                                       Style="{StaticResource SettingCardDescriptionStyle}"
+                                       Text="{x:Bind DefaultInstallPath}"
+                                       TextTrimming="CharacterEllipsis"
+                                       Visibility="{x:Bind DefaultInstallPath, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.DownloadSettingPage_DefaultGameInstallationPathDescription}" />
+                        </StackPanel>
+                    </sc:SettingCard.Description>
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <FontIcon Glyph="&#xE8DE;" />
-                        <TextBlock Text="{x:Bind lang:Lang.LauncherPage_Locate}" />
+                        <!--  清除，恢复为每次安装时选择  -->
+                        <Button AutomationProperties.Name="{x:Bind lang:Lang.Common_Clear}"
+                                Command="{x:Bind DeleteDefaultInstallPathCommand}"
+                                sc:InstantTooltip.Placement="Top"
+                                sc:InstantTooltip.Text="{x:Bind lang:Lang.Common_Clear}"
+                                Style="{StaticResource SettingCardIconButtonStyle}"
+                                Visibility="{x:Bind DefaultInstallPath, Converter={StaticResource ObjectToVisibilityConverter}}">
+                            <FontIcon FontSize="16"
+                                      Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                      Glyph="&#xE711;" />
+                        </Button>
+                        <!--  修改文件夹  -->
+                        <Button AutomationProperties.Name="{x:Bind lang:Lang.Common_ChangeFolder}"
+                                Command="{x:Bind ChangeDefaultInstallPathCommand}"
+                                sc:InstantTooltip.Placement="Top"
+                                sc:InstantTooltip.Text="{x:Bind lang:Lang.Common_ChangeFolder}"
+                                Style="{StaticResource SettingCardIconButtonStyle}">
+                            <FontIcon FontSize="16"
+                                      Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                      Glyph="&#xE8DE;" />
+                        </Button>
+                        <!--  打开文件夹  -->
+                        <Button AutomationProperties.Name="{x:Bind lang:Lang.ScreenshotPage_OpenFolder}"
+                                Command="{x:Bind OpenDefaultInstallPathCommand}"
+                                sc:InstantTooltip.Placement="Top"
+                                sc:InstantTooltip.Text="{x:Bind lang:Lang.ScreenshotPage_OpenFolder}"
+                                Style="{StaticResource SettingCardIconButtonStyle}"
+                                Visibility="{x:Bind DefaultInstallPath, Converter={StaticResource ObjectToVisibilityConverter}}">
+                            <FontIcon FontSize="16"
+                                      Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                      Glyph="&#xE838;" />
+                        </Button>
                     </StackPanel>
-                </Button>
-                <!--  已选择文件夹  -->
-                <Grid Height="40"
-                      Margin="16,0,0,0"
-                      CornerRadius="20"
-                      Visibility="{x:Bind DefaultInstallPath, Converter={StaticResource ObjectToVisibilityConverter}}">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <Button Height="40"
-                            Padding="20,0,12,1"
-                            BorderThickness="0"
-                            Command="{x:Bind OpenDefaultInstallPathCommand}"
-                            CornerRadius="0">
-                        <TextBlock VerticalAlignment="Center"
-                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind DefaultInstallPath}"
-                                   TextTrimming="CharacterEllipsis"
-                                   TextWrapping="Wrap" />
-                    </Button>
-                    <Button Grid.Column="1"
-                            Height="40"
-                            BorderThickness="0"
-                            Command="{x:Bind DeleteDefaultInstallPathCommand}"
-                            CornerRadius="0">
-                        <FontIcon Margin="0,2,2,0"
-                                  FontSize="16"
-                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                  Glyph="&#xE711;" />
-                    </Button>
-                </Grid>
+                </sc:SettingCard>
+                <!--  速度限制  -->
+                <sc:SettingCard Description="{x:Bind lang:Lang.DownloadSettingPage_TheNumber0MeansNoSpeedLimit}"
+                                Glyph="&#xEC4A;"
+                                Header="{x:Bind lang:Lang.DownloadSettingPage_SpeedLimit}">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <NumberBox MinWidth="100"
+                                   AutomationProperties.Name="{x:Bind lang:Lang.DownloadSettingPage_SpeedLimit}"
+                                   Minimum="0"
+                                   Value="{x:Bind SpeedLimit, Mode=TwoWay}" />
+                        <TextBlock VerticalAlignment="Center" Text="KB/s" />
+                    </StackPanel>
+                </sc:SettingCard>
             </StackPanel>
 
 
             <!--  硬链接  -->
-            <TextBlock Margin="0,20,0,0"
+            <TextBlock Margin="0,28,0,0"
                        FontSize="20"
                        Text="{x:Bind lang:Lang.LauncherPage_HardLink}" />
-            <TextBlock Margin="0,12,0,0"
+            <TextBlock Margin="0,4,0,0"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        Text="{x:Bind lang:Lang.InstallGameDialog_HardLinkDescription}"
                        TextWrapping="Wrap" />
             <!--  更新时一并更新硬链接的区服：只看区服之间是否实际共用文件  -->
-            <CheckBox Margin="0,8,0,0"
-                      Content="{x:Bind lang:Lang.DownloadSettingPage_UpdateHardLinkedGamesTogether}"
-                      IsChecked="{x:Bind UpdateHardLinkedGamesTogether, Mode=TwoWay}" />
-            <TextBlock Margin="28,0,0,0"
-                       FontSize="12"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.DownloadSettingPage_UpdateHardLinkedGamesTogetherDescription}"
-                       TextWrapping="Wrap" />
-
-            <!--  speed limit  -->
-            <TextBlock Margin="0,20,0,0"
-                       FontSize="20"
-                       Text="{x:Bind lang:Lang.DownloadSettingPage_SpeedLimit}" />
-            <TextBlock Margin="0,12,0,0"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.DownloadSettingPage_TheNumber0MeansNoSpeedLimit}"
-                       TextWrapping="Wrap" />
-            <StackPanel Margin="0,12,0,0"
-                        Orientation="Horizontal"
-                        Spacing="12">
-                <NumberBox MinWidth="100"
-                           Minimum="0"
-                           Value="{x:Bind SpeedLimit, Mode=TwoWay}" />
-                <TextBlock VerticalAlignment="Center" Text="KB/s" />
-            </StackPanel>
-
-
+            <sc:SettingCard Margin="0,12,0,0"
+                            Description="{x:Bind lang:Lang.DownloadSettingPage_UpdateHardLinkedGamesTogetherDescription}"
+                            Glyph="&#xE71B;"
+                            Header="{x:Bind lang:Lang.DownloadSettingPage_UpdateHardLinkedGamesTogether}">
+                <ToggleSwitch AutomationProperties.Name="{x:Bind lang:Lang.DownloadSettingPage_UpdateHardLinkedGamesTogether}"
+                              IsOn="{x:Bind UpdateHardLinkedGamesTogether, Mode=TwoWay}"
+                              Style="{StaticResource SettingCardToggleSwitchStyle}" />
+            </sc:SettingCard>
 
         </StackPanel>
     </ScrollViewer>

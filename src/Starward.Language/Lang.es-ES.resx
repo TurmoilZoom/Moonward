@@ -5465,4 +5465,13 @@ Solo se cuentan los períodos guardados en este equipo. Los equipos y agentes fr
   <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
     <value>Usado en {0} de {1} períodos</value>
   </data>
+  <data name="GamepadControlSetting_EnableControllerEnhancement" xml:space="preserve">
+    <value>Activar la mejora del controlador</value>
+  </data>
+  <data name="GamepadControlSetting_EnableSimulateInput" xml:space="preserve">
+    <value>Activar la simulación de entrada</value>
+  </data>
+  <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
+    <value>Si el protocolo URL funciona, se abrirá una ventana de prueba.</value>
+  </data>
 </root>

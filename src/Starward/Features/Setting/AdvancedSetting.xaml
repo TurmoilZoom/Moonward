@@ -7,6 +7,7 @@
              xmlns:local="using:Starward.Features.Setting"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:s="using:Starward"
+             xmlns:sc="using:Starward.Controls"
              xmlns:sf="using:Starward.Frameworks"
              xmlns:sh="using:Starward.Helpers"
              x:DefaultBindMode="OneWay"
@@ -17,140 +18,129 @@
 
             <!--  URL Protocol  -->
             <TextBlock FontSize="20" Text="{x:Bind lang:Lang.SettingPage_URLProtocolExperimental}" />
-            <TextBlock Margin="0,8,0,0"
-                       FontSize="14"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.SettingPage_URLProtocolDesc}"
-                       TextWrapping="Wrap" />
-            <ToggleSwitch Margin="0,8,0,0"
-                          IsOn="{x:Bind EnableUrlProtocol, Mode=TwoWay}"
-                          OffContent="{x:Bind lang:Lang.SettingPage_RegisterURLProtocol}"
-                          OnContent="{x:Bind lang:Lang.SettingPage_RegisterURLProtocol}" />
             <StackPanel Margin="0,12,0,0"
-                        Orientation="Horizontal"
-                        Spacing="16">
-                <Button Height="40"
-                        Padding="16,0,16,0"
-                        BorderThickness="0"
-                        Command="{x:Bind TestUrlProtocolCommand}"
-                        CornerRadius="8,20,20,8"
-                        Style="{ThemeResource AccentButtonStyle}">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <FontIcon Glyph="&#xE76E;" />
-                        <TextBlock Text="{x:Bind lang:Lang.SettingPage_TestURLProtocol}" />
-                    </StackPanel>
-                </Button>
-                <Button Height="40"
-                        Padding="0"
-                        VerticalAlignment="Center"
-                        sh:PointerCursor.CursorShape="Hand"
-                        Command="{x:Bind OpenUrlProtocolDocCommand}"
-                        Style="{ThemeResource TextBlockButtonStyle}">
-                    <TextBlock Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                               Text="{x:Bind lang:Lang.SettingPage_URLProtocolHelpDoc}" />
-                </Button>
+                        sc:EntranceAnimation.CascadeItems="True"
+                        Spacing="8">
+                <!--  注册 URL 协议  -->
+                <sc:SettingCard Glyph="&#xE71B;" Header="{x:Bind lang:Lang.SettingPage_RegisterURLProtocol}">
+                    <sc:SettingCard.Description>
+                        <StackPanel Spacing="2">
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.SettingPage_URLProtocolDesc}" />
+                            <Button Padding="0"
+                                    sh:PointerCursor.CursorShape="Hand"
+                                    Command="{x:Bind OpenUrlProtocolDocCommand}"
+                                    Style="{ThemeResource TextBlockButtonStyle}">
+                                <TextBlock FontSize="12"
+                                           Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                           Text="{x:Bind lang:Lang.SettingPage_URLProtocolHelpDoc}" />
+                            </Button>
+                        </StackPanel>
+                    </sc:SettingCard.Description>
+                    <ToggleSwitch AutomationProperties.Name="{x:Bind lang:Lang.SettingPage_RegisterURLProtocol}"
+                                  IsOn="{x:Bind EnableUrlProtocol, Mode=TwoWay}"
+                                  Style="{StaticResource SettingCardToggleSwitchStyle}" />
+                </sc:SettingCard>
+                <!--  测试 URL 协议  -->
+                <sc:SettingCard Description="{x:Bind lang:Lang.SettingPage_TestURLProtocolDesc}"
+                                Glyph="&#xE76E;"
+                                Header="{x:Bind lang:Lang.SettingPage_TestURLProtocol}">
+                    <Button AutomationProperties.Name="{x:Bind lang:Lang.SettingPage_TestURLProtocol}"
+                            Command="{x:Bind TestUrlProtocolCommand}"
+                            Content="{x:Bind lang:Lang.ScreenshotSetting_Test}"
+                            Style="{StaticResource SettingCardActionButtonStyle}" />
+                </sc:SettingCard>
             </StackPanel>
 
+
             <!--  免 UAC 启动计划任务（由「游戏快捷方式 → 关闭启动 UAC 提示」创建）  -->
-            <TextBlock Margin="0,20,0,0"
+            <TextBlock Margin="0,28,0,0"
                        FontSize="20"
                        Text="{x:Bind lang:Lang.SettingPage_ElevatedStartGameTasks}" />
-            <TextBlock Margin="0,8,0,0"
-                       FontSize="14"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.SettingPage_ElevatedStartGameTasksDesc}"
-                       TextWrapping="Wrap" />
-            <Button Margin="0,12,0,0"
-                    Height="40"
-                    Padding="16,0"
-                    BorderThickness="0"
-                    Command="{x:Bind ManageElevatedStartGameTasksCommand}"
-                    CornerRadius="8,20,20,8">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE74D;" />
-                    <TextBlock Text="{x:Bind lang:Lang.SettingPage_ManageElevatedStartGameTasks}" />
-                </StackPanel>
-            </Button>
+            <sc:SettingCard Margin="0,12,0,0"
+                            Description="{x:Bind lang:Lang.SettingPage_ElevatedStartGameTasksDesc}"
+                            Glyph="&#xE7EF;"
+                            Header="{x:Bind lang:Lang.SettingPage_ManageElevatedStartGameTasks}">
+                <Button AutomationProperties.Name="{x:Bind lang:Lang.SettingPage_ManageElevatedStartGameTasks}"
+                        Command="{x:Bind ManageElevatedStartGameTasksCommand}"
+                        Content="{x:Bind lang:Lang.Common_Open}"
+                        Style="{StaticResource SettingCardActionButtonStyle}" />
+            </sc:SettingCard>
+
 
             <!--  RPC Server  -->
-            <TextBlock Margin="0,20,0,0"
+            <TextBlock Margin="0,28,0,0"
                        FontSize="20"
                        Text="{x:Bind lang:Lang.SettingPage_RPCService}" />
-            <TextBlock Margin="0,8,0,0"
-                       FontSize="14"
+            <TextBlock Margin="0,4,0,0"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        Text="{x:Bind lang:Lang.SettingPage_RPCService_Desc}"
                        TextWrapping="Wrap" />
-            <TextBlock Margin="0,8,0,0"
-                       FontSize="14"
-                       Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                       Text="{x:Bind lang:Lang.SettingPage_RPCServiceWarningIfAppInRemovableStorage}"
-                       TextWrapping="Wrap"
-                       Visibility="{x:Bind s:AppConfig.IsAppInRemovableStorage}" />
-            <!--  保持 RPC 服务后台运行  -->
-            <ToggleSwitch Margin="0,8,0,0"
-                          IsOn="{x:Bind KeepRpcServerRunningInBackground, Mode=TwoWay}"
-                          OffContent="{x:Bind lang:Lang.SettingPage_KeepRPCServiceRunningInTheBackground}"
-                          OnContent="{x:Bind lang:Lang.SettingPage_KeepRPCServiceRunningInTheBackground}" />
-            <!--  RPC 服务状态  -->
-            <Grid Margin="0,8,0,0">
-                <!--  未运行  -->
-                <StackPanel x:Name="StackPanel_RpcState_NotRunning"
-                            Orientation="Horizontal"
-                            Spacing="8"
-                            Visibility="Collapsed">
-                    <FontIcon FontSize="16"
-                              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                              Glyph="&#xE9D9;" />
-                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.SettingPage_RPCServiceIsNotRunning}" />
-                    <AppBarSeparator Padding="0" />
-                    <Button Padding="0"
-                            sh:PointerCursor.CursorShape="Hand"
-                            Command="{x:Bind RunRpcServerCommand}"
-                            Content="{x:Bind lang:Lang.SettingPage_RunService}"
-                            Style="{ThemeResource TextBlockButtonStyle}" />
-                </StackPanel>
-                <!--  正在运行  -->
-                <StackPanel x:Name="StackPanel_RpcState_Running"
-                            Orientation="Horizontal"
-                            Spacing="8"
-                            Visibility="Collapsed">
-                    <FontIcon FontSize="16"
-                              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                              Glyph="&#xE9D9;" />
-                    <TextBlock Foreground="{ThemeResource SystemFillColorSuccessBrush}" Text="{x:Bind lang:Lang.SettingPage_RPCServiceIsRunning}" />
-                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True">
-                        <Run Text="Moonward.exe" />
-                        <Run Text="(" /><Run Text="{x:Bind RPCServerProcessId}" /><Run Text=")" />
-                    </TextBlock>
-                    <AppBarSeparator Padding="0" />
-                    <Button Padding="0"
-                            sh:PointerCursor.CursorShape="Hand"
-                            Command="{x:Bind StopRpcServerCommand}"
-                            Content="{x:Bind lang:Lang.SettingPage_StopService}"
-                            Style="{ThemeResource TextBlockButtonStyle}" />
-                </StackPanel>
-                <!--  无法连接  -->
-                <StackPanel x:Name="StackPanel_RpcState_CannotConnect"
-                            Orientation="Horizontal"
-                            Spacing="8"
-                            Visibility="Collapsed">
-                    <FontIcon FontSize="16"
-                              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                              Glyph="&#xE9D9;" />
-                    <TextBlock Foreground="{ThemeResource SystemFillColorCautionBrush}" Text="{x:Bind lang:Lang.SettingPage_CannotConnectRPCService}" />
-                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True">
-                        <Run Text="Moonward.exe" />
-                        <Run Text="(" /><Run Text="{x:Bind RPCServerProcessId}" /><Run Text=")" />
-                    </TextBlock>
-                    <AppBarSeparator Padding="0" />
-                    <Button Padding="0"
-                            sh:PointerCursor.CursorShape="Hand"
-                            Command="{x:Bind StopRpcServerCommand}"
-                            Content="{x:Bind lang:Lang.SettingPage_StopService}"
-                            Style="{ThemeResource TextBlockButtonStyle}" />
-                </StackPanel>
-            </Grid>
+            <StackPanel Margin="0,12,0,0"
+                        sc:EntranceAnimation.CascadeItems="True"
+                        Spacing="8">
+                <!--  保持 RPC 服务后台运行  -->
+                <sc:SettingCard Glyph="&#xE9F5;" Header="{x:Bind lang:Lang.SettingPage_KeepRPCServiceRunningInTheBackground}">
+                    <sc:SettingCard.Description>
+                        <TextBlock Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                   Style="{StaticResource SettingCardDescriptionStyle}"
+                                   Text="{x:Bind lang:Lang.SettingPage_RPCServiceWarningIfAppInRemovableStorage}"
+                                   Visibility="{x:Bind s:AppConfig.IsAppInRemovableStorage}" />
+                    </sc:SettingCard.Description>
+                    <ToggleSwitch AutomationProperties.Name="{x:Bind lang:Lang.SettingPage_KeepRPCServiceRunningInTheBackground}"
+                                  IsOn="{x:Bind KeepRpcServerRunningInBackground, Mode=TwoWay}"
+                                  Style="{StaticResource SettingCardToggleSwitchStyle}" />
+                </sc:SettingCard>
+                <!--  RPC 服务状态：三张卡片只显示一张；查询服务时三张都隐藏，占位一张卡片的高度，避免页面跳动  -->
+                <Grid MinHeight="64">
+                    <!--  未运行  -->
+                    <sc:SettingCard x:Name="SettingCard_RpcState_NotRunning"
+                                    Glyph="&#xE9D9;"
+                                    Header="{x:Bind lang:Lang.SettingPage_RPCServiceIsNotRunning}"
+                                    Visibility="Collapsed">
+                        <Button Command="{x:Bind RunRpcServerCommand}"
+                                Content="{x:Bind lang:Lang.SettingPage_RunService}"
+                                Style="{StaticResource SettingCardActionButtonStyle}" />
+                    </sc:SettingCard>
+                    <!--  正在运行  -->
+                    <sc:SettingCard x:Name="SettingCard_RpcState_Running"
+                                    Glyph="&#xE9D9;"
+                                    Visibility="Collapsed">
+                        <sc:SettingCard.Header>
+                            <TextBlock Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                       Text="{x:Bind lang:Lang.SettingPage_RPCServiceIsRunning}"
+                                       TextWrapping="Wrap" />
+                        </sc:SettingCard.Header>
+                        <sc:SettingCard.Description>
+                            <TextBlock IsTextSelectionEnabled="True" Style="{StaticResource SettingCardDescriptionStyle}">
+                                <Run Text="Moonward.exe" />
+                                <Run Text="(" /><Run Text="{x:Bind RPCServerProcessId}" /><Run Text=")" />
+                            </TextBlock>
+                        </sc:SettingCard.Description>
+                        <Button Command="{x:Bind StopRpcServerCommand}"
+                                Content="{x:Bind lang:Lang.SettingPage_StopService}"
+                                Style="{StaticResource SettingCardActionButtonStyle}" />
+                    </sc:SettingCard>
+                    <!--  无法连接  -->
+                    <sc:SettingCard x:Name="SettingCard_RpcState_CannotConnect"
+                                    Glyph="&#xE9D9;"
+                                    Visibility="Collapsed">
+                        <sc:SettingCard.Header>
+                            <TextBlock Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                       Text="{x:Bind lang:Lang.SettingPage_CannotConnectRPCService}"
+                                       TextWrapping="Wrap" />
+                        </sc:SettingCard.Header>
+                        <sc:SettingCard.Description>
+                            <TextBlock IsTextSelectionEnabled="True" Style="{StaticResource SettingCardDescriptionStyle}">
+                                <Run Text="Moonward.exe" />
+                                <Run Text="(" /><Run Text="{x:Bind RPCServerProcessId}" /><Run Text=")" />
+                            </TextBlock>
+                        </sc:SettingCard.Description>
+                        <Button Command="{x:Bind StopRpcServerCommand}"
+                                Content="{x:Bind lang:Lang.SettingPage_StopService}"
+                                Style="{StaticResource SettingCardActionButtonStyle}" />
+                    </sc:SettingCard>
+                </Grid>
+            </StackPanel>
 
         </StackPanel>
     </ScrollViewer>

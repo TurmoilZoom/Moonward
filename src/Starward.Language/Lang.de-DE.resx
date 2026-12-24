@@ -5463,4 +5463,13 @@ Gezählt werden nur auf diesem Computer gespeicherte Zeiträume. Häufige Teams 
   <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
     <value>In {0} von {1} Zeiträumen eingesetzt</value>
   </data>
+  <data name="GamepadControlSetting_EnableControllerEnhancement" xml:space="preserve">
+    <value>Controller-Verbesserung aktivieren</value>
+  </data>
+  <data name="GamepadControlSetting_EnableSimulateInput" xml:space="preserve">
+    <value>Eingabesimulation aktivieren</value>
+  </data>
+  <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
+    <value>Wenn das URL-Protokoll funktioniert, öffnet sich ein Testfenster.</value>
+  </data>
 </root>

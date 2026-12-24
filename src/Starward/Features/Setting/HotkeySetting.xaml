@@ -6,6 +6,7 @@
              xmlns:lang="using:Starward.Language"
              xmlns:local="using:Starward.Features.Setting"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sc="using:Starward.Controls"
              xmlns:sf="using:Starward.Frameworks"
              x:DefaultBindMode="OneWay"
              mc:Ignorable="d">
@@ -15,104 +16,79 @@
 
             <!--  快捷键  -->
             <TextBlock FontSize="20" Text="{x:Bind lang:Lang.SettingPage_KeyboardShortcuts}" />
+            <StackPanel Margin="0,12,0,0"
+                        sc:EntranceAnimation.CascadeItems="True"
+                        Spacing="8">
+                <!--  打开主窗口  -->
+                <sc:SettingCard Glyph="&#xE8A7;" Header="{x:Bind lang:Lang.HotkeySetting_OpenMainWindow}">
+                    <StackPanel Orientation="Horizontal" Spacing="16">
+                        <CheckBox x:Name="CheckBox_ShowMainWindowGameRunningOnly"
+                                  VerticalAlignment="Center"
+                                  Click="CheckBox_GameRunningOnly_Click"
+                                  Content="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}" />
+                        <local:HotkeyInput x:Name="HotkeyInput_ShowMainWindow"
+                                           MinWidth="180"
+                                           VerticalAlignment="Center"
+                                           HotkeyDeleted="HotkeyInput_HotkeyDeleted"
+                                           HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
+                                           HotkeyEditing="HotkeyInput_HotkeyEditing"
+                                           HotkeyId="44444" />
+                    </StackPanel>
+                </sc:SettingCard>
+                <!--  游戏截图  -->
+                <sc:SettingCard Description="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}"
+                                Glyph="&#xE91B;"
+                                Header="{x:Bind lang:Lang.MainPage_GameScreenshot}">
+                    <local:HotkeyInput x:Name="HotkeyInput_ScreenshotCapture"
+                                       MinWidth="180"
+                                       VerticalAlignment="Center"
+                                       HotkeyDeleted="HotkeyInput_HotkeyDeleted"
+                                       HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
+                                       HotkeyEditing="HotkeyInput_HotkeyEditing"
+                                       HotkeyId="44445" />
+                </sc:SettingCard>
+                <!--  更新抽卡记录  -->
+                <sc:SettingCard Description="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}"
+                                Glyph="&#xF4A5;"
+                                Header="{x:Bind lang:Lang.HotkeySetting_UpdateGachaLog}">
+                    <local:HotkeyInput x:Name="HotkeyInput_UpdateGachaLog"
+                                       MinWidth="180"
+                                       VerticalAlignment="Center"
+                                       HotkeyDeleted="HotkeyInput_HotkeyDeleted"
+                                       HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
+                                       HotkeyEditing="HotkeyInput_HotkeyEditing"
+                                       HotkeyId="44446" />
+                </sc:SettingCard>
+                <!--  游戏录屏  -->
+                <sc:SettingCard Description="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}"
+                                Glyph="&#xE714;"
+                                Header="{x:Bind lang:Lang.ScreenRecord_GameRecording}">
+                    <local:HotkeyInput x:Name="HotkeyInput_ScreenRecord"
+                                       MinWidth="180"
+                                       VerticalAlignment="Center"
+                                       HotkeyDeleted="HotkeyInput_HotkeyDeleted"
+                                       HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
+                                       HotkeyEditing="HotkeyInput_HotkeyEditing"
+                                       HotkeyId="44447" />
+                </sc:SettingCard>
+                <!--  即时回放：默认关闭，关闭时按键不起作用，要在说明里写出来  -->
+                <sc:SettingCard x:Name="SettingCard_InstantReplay"
+                                Glyph="&#xE81C;"
+                                Header="{x:Bind lang:Lang.InstantReplay_InstantReplay}">
+                    <local:HotkeyInput x:Name="HotkeyInput_InstantReplay"
+                                       MinWidth="180"
+                                       VerticalAlignment="Center"
+                                       HotkeyDeleted="HotkeyInput_HotkeyDeleted"
+                                       HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
+                                       HotkeyEditing="HotkeyInput_HotkeyEditing"
+                                       HotkeyId="44448" />
+                </sc:SettingCard>
+            </StackPanel>
 
             <!--  如果注册单键快捷键 (F1-F12)，需要以管理员权限运行 Starward，否则在游戏中快捷键无法生效。  -->
-            <TextBlock Margin="0,12,0,0"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.HotkeySetting_SingleKeyShortcutsTips}"
-                       TextWrapping="Wrap" />
-
-            <!--  显示主窗口  -->
-            <StackPanel Margin="0,20,0,0"
-                        Orientation="Horizontal"
-                        Spacing="12">
-                <TextBlock MinWidth="200"
-                           VerticalAlignment="Center"
-                           Text="{x:Bind lang:Lang.HotkeySetting_OpenMainWindow}" />
-                <local:HotkeyInput x:Name="HotkeyInput_ShowMainWindow"
-                                   MinWidth="200"
-                                   HotkeyDeleted="HotkeyInput_HotkeyDeleted"
-                                   HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
-                                   HotkeyEditing="HotkeyInput_HotkeyEditing"
-                                   HotkeyId="44444" />
-                <CheckBox x:Name="CheckBox_ShowMainWindowGameRunningOnly"
-                          VerticalAlignment="Center"
-                          Click="CheckBox_GameRunningOnly_Click"
-                          Content="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}" />
-            </StackPanel>
-
-            <!--  游戏截图  -->
-            <StackPanel Margin="0,8,0,0"
-                        Orientation="Horizontal"
-                        Spacing="12">
-                <TextBlock MinWidth="200"
-                           VerticalAlignment="Center"
-                           Text="{x:Bind lang:Lang.MainPage_GameScreenshot}" />
-                <local:HotkeyInput x:Name="HotkeyInput_ScreenshotCapture"
-                                   MinWidth="200"
-                                   HotkeyDeleted="HotkeyInput_HotkeyDeleted"
-                                   HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
-                                   HotkeyEditing="HotkeyInput_HotkeyEditing"
-                                   HotkeyId="44445" />
-                <TextBlock VerticalAlignment="Center"
-                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           Text="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}" />
-            </StackPanel>
-
-            <!--  更新抽卡记录  -->
-            <StackPanel Margin="0,8,0,0"
-                        Orientation="Horizontal"
-                        Spacing="12">
-                <TextBlock MinWidth="200"
-                           VerticalAlignment="Center"
-                           Text="{x:Bind lang:Lang.HotkeySetting_UpdateGachaLog}" />
-                <local:HotkeyInput x:Name="HotkeyInput_UpdateGachaLog"
-                                   MinWidth="200"
-                                   HotkeyDeleted="HotkeyInput_HotkeyDeleted"
-                                   HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
-                                   HotkeyEditing="HotkeyInput_HotkeyEditing"
-                                   HotkeyId="44446" />
-                <TextBlock VerticalAlignment="Center"
-                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           Text="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}" />
-            </StackPanel>
-
-            <!--  游戏录屏  -->
-            <StackPanel Margin="0,8,0,0"
-                        Orientation="Horizontal"
-                        Spacing="12">
-                <TextBlock MinWidth="200"
-                           VerticalAlignment="Center"
-                           Text="{x:Bind lang:Lang.ScreenRecord_GameRecording}" />
-                <local:HotkeyInput x:Name="HotkeyInput_ScreenRecord"
-                                   MinWidth="200"
-                                   HotkeyDeleted="HotkeyInput_HotkeyDeleted"
-                                   HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
-                                   HotkeyEditing="HotkeyInput_HotkeyEditing"
-                                   HotkeyId="44447" />
-                <TextBlock VerticalAlignment="Center"
-                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           Text="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}" />
-            </StackPanel>
-
-            <!--  即时回放  -->
-            <StackPanel Margin="0,8,0,0"
-                        Orientation="Horizontal"
-                        Spacing="12">
-                <TextBlock MinWidth="200"
-                           VerticalAlignment="Center"
-                           Text="{x:Bind lang:Lang.InstantReplay_InstantReplay}" />
-                <local:HotkeyInput x:Name="HotkeyInput_InstantReplay"
-                                   MinWidth="200"
-                                   HotkeyDeleted="HotkeyInput_HotkeyDeleted"
-                                   HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
-                                   HotkeyEditing="HotkeyInput_HotkeyEditing"
-                                   HotkeyId="44448" />
-                <!--  默认关闭，关闭时按键不起作用，要写出来  -->
-                <TextBlock x:Name="TextBlock_InstantReplayState"
-                           VerticalAlignment="Center"
-                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-            </StackPanel>
+            <TextBlock Margin="0,20,0,0"
+                       Style="{StaticResource SettingCardDescriptionStyle}"
+                       Text="{x:Bind lang:Lang.HotkeySetting_SingleKeyShortcutsTips}" />
 
         </StackPanel>
     </ScrollViewer>

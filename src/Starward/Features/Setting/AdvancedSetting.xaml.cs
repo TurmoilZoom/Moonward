@@ -189,18 +189,18 @@ public sealed partial class AdvancedSetting : PageBase
         try
         {
             RPCServerProcessId = 0;
-            StackPanel_RpcState_NotRunning.Visibility = Visibility.Collapsed;
-            StackPanel_RpcState_Running.Visibility = Visibility.Collapsed;
-            StackPanel_RpcState_CannotConnect.Visibility = Visibility.Collapsed;
+            SettingCard_RpcState_NotRunning.Visibility = Visibility.Collapsed;
+            SettingCard_RpcState_Running.Visibility = Visibility.Collapsed;
+            SettingCard_RpcState_CannotConnect.Visibility = Visibility.Collapsed;
             if (RpcService.CheckRpcServerRunning())
             {
                 var info = await _rpcService.GetRpcServerInfoAsync(DateTime.UtcNow.AddSeconds(3));
                 RPCServerProcessId = info.ProcessId;
-                StackPanel_RpcState_Running.Visibility = Visibility.Visible;
+                SettingCard_RpcState_Running.Visibility = Visibility.Visible;
             }
             else
             {
-                StackPanel_RpcState_NotRunning.Visibility = Visibility.Visible;
+                SettingCard_RpcState_NotRunning.Visibility = Visibility.Visible;
             }
         }
         catch (RpcException ex) when (ex.Status is { StatusCode: StatusCode.DeadlineExceeded })
@@ -210,11 +210,11 @@ public sealed partial class AdvancedSetting : PageBase
             if (process != null)
             {
                 RPCServerProcessId = process.Id;
-                StackPanel_RpcState_CannotConnect.Visibility = Visibility.Visible;
+                SettingCard_RpcState_CannotConnect.Visibility = Visibility.Visible;
             }
             else
             {
-                StackPanel_RpcState_NotRunning.Visibility = Visibility.Visible;
+                SettingCard_RpcState_NotRunning.Visibility = Visibility.Visible;
             }
         }
         catch (Exception ex)

@@ -9,13 +9,8 @@
              x:DefaultBindMode="OneWay"
              mc:Ignorable="d">
 
-    <!--  与「数据管理」页相同的卡片外观：前导图标 · 类别 · 该类别下的各项硬件  -->
-    <Border MinHeight="64"
-            Padding="16,10"
-            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-            BorderThickness="1"
-            CornerRadius="8">
+    <!--  与其他设置页相同的卡片外观：前导图标 · 类别 · 该类别下的各项硬件  -->
+    <Border Style="{StaticResource SettingCardStyle}">
         <Grid ColumnSpacing="16">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />

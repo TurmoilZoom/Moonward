@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sc="using:Starward.Controls">
+
+    <!--
+        设置页卡片行的外观：前导图标 · 标题与说明 · 右侧操作。各设置子页共用，改这里会影响所有卡片。
+        新卡片用 sc:SettingCard；数据管理、游戏截图、游戏录屏等页直接用 SettingCardStyle 排版，外观相同。
+    -->
+
+    <!--  卡片底  -->
+    <Style x:Key="SettingCardStyle" TargetType="Border">
+        <Setter Property="MinHeight" Value="64" />
+        <Setter Property="Padding" Value="16,10" />
+        <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+
+    <!--  标题下的说明，也用于卡片组下方的补充说明  -->
+    <Style x:Key="SettingCardDescriptionStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!--  右侧的图标按钮  -->
+    <Style x:Key="SettingCardIconButtonStyle"
+           BasedOn="{StaticResource DateTimePickerFlyoutButtonStyle}"
+           TargetType="Button">
+        <Setter Property="Width" Value="36" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+
+    <!--  右侧的文字按钮  -->
+    <Style x:Key="SettingCardActionButtonStyle"
+           BasedOn="{StaticResource DefaultButtonStyle}"
+           TargetType="Button">
+        <Setter Property="MinWidth" Value="104" />
+    </Style>
+
+    <!--  右侧的开关：模板在开关右侧固定留了 12 的空列，往右收回来才能和其他卡片的操作对齐  -->
+    <Style x:Key="SettingCardToggleSwitchStyle"
+           BasedOn="{StaticResource DefaultToggleSwitchStyle}"
+           TargetType="ToggleSwitch">
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Margin" Value="0,0,-12,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FocusVisualMargin" Value="-7,-3,5,-3" />
+        <Setter Property="OffContent" Value="" />
+        <Setter Property="OnContent" Value="" />
+    </Style>
+
+    <Style TargetType="sc:SettingCard">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="IconFontFamily" Value="ms-appx:///Assets/Font/Segoe Fluent Icons.ttf#Segoe Fluent Icons" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="sc:SettingCard">
+                    <Border Style="{StaticResource SettingCardStyle}">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon Width="24"
+                                      VerticalAlignment="Center"
+                                      FontFamily="{TemplateBinding IconFontFamily}"
+                                      FontSize="20"
+                                      Glyph="{TemplateBinding Glyph}" />
+                            <StackPanel Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        Spacing="2">
+                                <ContentPresenter Content="{TemplateBinding Header}" TextWrapping="Wrap" />
+                                <ContentPresenter x:Name="DescriptionPresenter"
+                                                  Content="{TemplateBinding Description}"
+                                                  FontSize="12"
+                                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                  TextWrapping="Wrap" />
+                            </StackPanel>
+                            <ContentPresenter Grid.Column="2"
+                                              VerticalAlignment="Center"
+                                              Content="{TemplateBinding Content}" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

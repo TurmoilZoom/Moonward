@@ -5485,4 +5485,13 @@ ChatGPT может допускать ошибки. Проверьте важн�
   <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
     <value>Участие в периодах: {0} из {1}</value>
   </data>
+  <data name="GamepadControlSetting_EnableControllerEnhancement" xml:space="preserve">
+    <value>Включить улучшение контроллера</value>
+  </data>
+  <data name="GamepadControlSetting_EnableSimulateInput" xml:space="preserve">
+    <value>Включить эмуляцию ввода</value>
+  </data>
+  <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
+    <value>Если протокол URL работает, откроется тестовое окно.</value>
+  </data>
 </root>

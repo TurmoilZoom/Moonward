@@ -48,6 +48,7 @@ public sealed partial class GamepadControlSetting : PageBase
                     GamepadController.Disable();
                 }
                 UpdateButtonMappings();
+                DetectedGameInputRedist();
             }
         }
     } = AppConfig.EnableGamepadController;
@@ -73,22 +74,20 @@ public sealed partial class GamepadControlSetting : PageBase
 
 
 
+    /// <summary>
+    /// 按 GameInput 组件的状态显示对应的提示，三种提示最多出现一种。
+    /// 没启用手柄增强时不会去初始化组件，此时「未初始化」不算失败。
+    /// </summary>
     private void DetectedGameInputRedist()
     {
         try
         {
-            if (GamepadController.GameInputRedistOutdate)
-            {
-                TextBlock_GameInputRedistOutdate.Visibility = Visibility.Visible;
-            }
-            else if (GamepadController.NeedInstallGameInputRedist)
-            {
-                TextBlock_NeedInstallGameInputRedistOnWin10.Visibility = Visibility.Visible;
-            }
-            else if (!GamepadController.Initialized)
-            {
-                TextBlock_GameInputInitializeFailed.Visibility = Visibility.Collapsed;
-            }
+            bool outdate = GamepadController.GameInputRedistOutdate;
+            bool needInstall = !outdate && GamepadController.NeedInstallGameInputRedist;
+            bool failed = !outdate && !needInstall && EnableGamepadController && !GamepadController.Initialized;
+            TextBlock_GameInputRedistOutdate.Visibility = outdate ? Visibility.Visible : Visibility.Collapsed;
+            TextBlock_NeedInstallGameInputRedistOnWin10.Visibility = needInstall ? Visibility.Visible : Visibility.Collapsed;
+            TextBlock_GameInputInitializeFailed.Visibility = failed ? Visibility.Visible : Visibility.Collapsed;
         }
         catch { }
     }

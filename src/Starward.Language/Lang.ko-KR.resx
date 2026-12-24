@@ -5465,4 +5465,13 @@
   <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
     <value>{1}회 중 {0}회 출전</value>
   </data>
+  <data name="GamepadControlSetting_EnableControllerEnhancement" xml:space="preserve">
+    <value>컨트롤러 확장기능 사용</value>
+  </data>
+  <data name="GamepadControlSetting_EnableSimulateInput" xml:space="preserve">
+    <value>시뮬레이션 입력 사용</value>
+  </data>
+  <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
+    <value>URL 프로토콜이 정상이면 테스트 창이 열립니다.</value>
+  </data>
 </root>

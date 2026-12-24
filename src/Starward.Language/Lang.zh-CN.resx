@@ -5553,4 +5553,13 @@
   <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
     <value>{1} 期中出场 {0} 期</value>
   </data>
+  <data name="GamepadControlSetting_EnableControllerEnhancement" xml:space="preserve">
+    <value>启用手柄增强</value>
+  </data>
+  <data name="GamepadControlSetting_EnableSimulateInput" xml:space="preserve">
+    <value>启用模拟输入</value>
+  </data>
+  <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
+    <value>弹出测试窗口就说明 URL 协议可用</value>
+  </data>
 </root>

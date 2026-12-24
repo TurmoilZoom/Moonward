@@ -5464,4 +5464,13 @@
   <data name="ZZZRankStats_AgentUsageTip" xml:space="preserve">
     <value>{1} 期中 {0} 期で使用</value>
   </data>
+  <data name="GamepadControlSetting_EnableControllerEnhancement" xml:space="preserve">
+    <value>コントローラーの拡張を有効にする</value>
+  </data>
+  <data name="GamepadControlSetting_EnableSimulateInput" xml:space="preserve">
+    <value>入力のシミュレーションを有効にする</value>
+  </data>
+  <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
+    <value>URLプロトコルが使用できる場合、テストウィンドウが開きます。</value>
+  </data>
 </root>

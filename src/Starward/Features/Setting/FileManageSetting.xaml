@@ -13,44 +13,16 @@
              x:DefaultBindMode="OneWay"
              mc:Ignorable="d">
 
-    <!--  本页四组内容共用同一种卡片行（前导图标 · 标题与说明 · 右侧操作），各组密度一致；样式只在本页生效  -->
-    <sf:PageBase.Resources>
-        <Style x:Key="DataCardStyle" TargetType="Border">
-            <Setter Property="MinHeight" Value="64" />
-            <Setter Property="Padding" Value="16,10" />
-            <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
-            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="8" />
-        </Style>
-        <Style x:Key="DataCardDescriptionStyle" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="12" />
-            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
-            <Setter Property="TextWrapping" Value="Wrap" />
-        </Style>
-        <Style x:Key="DataCardIconButtonStyle"
-               BasedOn="{StaticResource DateTimePickerFlyoutButtonStyle}"
-               TargetType="Button">
-            <Setter Property="Width" Value="36" />
-            <Setter Property="Height" Value="36" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="CornerRadius" Value="8" />
-        </Style>
-        <Style x:Key="DataCardActionButtonStyle"
-               BasedOn="{StaticResource DefaultButtonStyle}"
-               TargetType="Button">
-            <Setter Property="MinWidth" Value="104" />
-        </Style>
-    </sf:PageBase.Resources>
-
     <ScrollViewer>
         <StackPanel Padding="{StaticResource SettingPageContentPadding}">
 
             <!--  文件路径  -->
             <TextBlock FontSize="20" Text="{x:Bind lang:Lang.FileSettingPage_FilePath}" />
-            <StackPanel Margin="0,12,0,0" Spacing="8">
+            <StackPanel Margin="0,12,0,0"
+                        sc:EntranceAnimation.CascadeItems="True"
+                        Spacing="8">
                 <!--  数据文件夹  -->
-                <Border Style="{StaticResource DataCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -67,7 +39,7 @@
                             <TextBlock Text="{x:Bind lang:Lang.FileSettingPage_DataFolder}" TextWrapping="Wrap" />
                             <TextBlock IsTextSelectionEnabled="True"
                                        MaxLines="2"
-                                       Style="{StaticResource DataCardDescriptionStyle}"
+                                       Style="{StaticResource SettingCardDescriptionStyle}"
                                        Text="{x:Bind s:AppConfig.UserDataFolder}"
                                        TextTrimming="CharacterEllipsis" />
                         </StackPanel>
@@ -79,7 +51,7 @@
                             <Button Command="{x:Bind ChangeUserDataFolderCommand}"
                                     sc:InstantTooltip.Placement="Top"
                                     sc:InstantTooltip.Text="{x:Bind lang:Lang.SettingPage_ReselectDataFolder}"
-                                    Style="{StaticResource DataCardIconButtonStyle}">
+                                    Style="{StaticResource SettingCardIconButtonStyle}">
                                 <FontIcon FontSize="16"
                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                           Glyph="&#xE8DE;" />
@@ -88,7 +60,7 @@
                             <Button Command="{x:Bind OpenUserDataFolderCommand}"
                                     sc:InstantTooltip.Placement="Top"
                                     sc:InstantTooltip.Text="{x:Bind lang:Lang.ScreenshotPage_OpenFolder}"
-                                    Style="{StaticResource DataCardIconButtonStyle}">
+                                    Style="{StaticResource SettingCardIconButtonStyle}">
                                 <FontIcon FontSize="16"
                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                           Glyph="&#xE838;" />
@@ -97,7 +69,7 @@
                     </Grid>
                 </Border>
                 <!--  日志文件夹（数据文件夹下的 log 子目录）  -->
-                <Border Style="{StaticResource DataCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -114,7 +86,7 @@
                             <TextBlock Text="{x:Bind lang:Lang.FileSettingPage_LogFolder}" TextWrapping="Wrap" />
                             <TextBlock IsTextSelectionEnabled="True"
                                        MaxLines="2"
-                                       Style="{StaticResource DataCardDescriptionStyle}"
+                                       Style="{StaticResource SettingCardDescriptionStyle}"
                                        Text="{x:Bind LogFolder}"
                                        TextTrimming="CharacterEllipsis" />
                         </StackPanel>
@@ -124,7 +96,7 @@
                                 Command="{x:Bind OpenLogFolderCommand}"
                                 sc:InstantTooltip.Placement="Top"
                                 sc:InstantTooltip.Text="{x:Bind lang:Lang.SettingPage_OpenLogFolder}"
-                                Style="{StaticResource DataCardIconButtonStyle}">
+                                Style="{StaticResource SettingCardIconButtonStyle}">
                             <FontIcon FontSize="16"
                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                       Glyph="&#xE838;" />
@@ -138,9 +110,11 @@
             <TextBlock Margin="0,28,0,0"
                        FontSize="20"
                        Text="{x:Bind lang:Lang.FileSettingPage_BackupAndReset}" />
-            <StackPanel Margin="0,12,0,0" Spacing="8">
+            <StackPanel Margin="0,12,0,0"
+                        sc:EntranceAnimation.CascadeItems="True"
+                        Spacing="8">
                 <!--  备份位置：默认在数据文件夹下，可改到别处（如网盘目录）  -->
-                <Border Style="{StaticResource DataCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -157,7 +131,7 @@
                             <TextBlock Text="{x:Bind lang:Lang.FileSettingPage_BackupFolder}" TextWrapping="Wrap" />
                             <TextBlock IsTextSelectionEnabled="True"
                                        MaxLines="2"
-                                       Style="{StaticResource DataCardDescriptionStyle}"
+                                       Style="{StaticResource SettingCardDescriptionStyle}"
                                        Text="{x:Bind BackupFolder}"
                                        TextTrimming="CharacterEllipsis" />
                         </StackPanel>
@@ -169,7 +143,7 @@
                             <Button Command="{x:Bind ChangeBackupFolderCommand}"
                                     sc:InstantTooltip.Placement="Top"
                                     sc:InstantTooltip.Text="{x:Bind lang:Lang.FileSettingPage_ChangeBackupFolder}"
-                                    Style="{StaticResource DataCardIconButtonStyle}">
+                                    Style="{StaticResource SettingCardIconButtonStyle}">
                                 <FontIcon FontSize="16"
                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                           Glyph="&#xE8DE;" />
@@ -178,7 +152,7 @@
                             <Button Command="{x:Bind OpenBackupFolderCommand}"
                                     sc:InstantTooltip.Placement="Top"
                                     sc:InstantTooltip.Text="{x:Bind lang:Lang.ScreenshotPage_OpenFolder}"
-                                    Style="{StaticResource DataCardIconButtonStyle}">
+                                    Style="{StaticResource SettingCardIconButtonStyle}">
                                 <FontIcon FontSize="16"
                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                           Glyph="&#xE838;" />
@@ -187,7 +161,7 @@
                     </Grid>
                 </Border>
                 <!--  备份数据库：说明位显示上次备份时间与当前数据是否有变化，第二行说明不含哪些内容；右侧还原、立即备份  -->
-                <Border Style="{StaticResource DataCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -202,8 +176,8 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.SettingPage_BackupDatabase}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource DataCardDescriptionStyle}" Text="{x:Bind BackupDescription}" />
-                            <TextBlock Style="{StaticResource DataCardDescriptionStyle}" Text="{x:Bind lang:Lang.FileSettingPage_BackupExcludes}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind BackupDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.FileSettingPage_BackupExcludes}" />
                         </StackPanel>
                         <StackPanel Grid.Column="2"
                                     VerticalAlignment="Center"
@@ -216,7 +190,7 @@
                             <Button Command="{x:Bind OpenLastBackupDatabaseCommand}"
                                     sc:InstantTooltip.Placement="Top"
                                     sc:InstantTooltip.Text="{x:Bind lang:Lang.ScreenshotPage_OpenFolder}"
-                                    Style="{StaticResource DataCardIconButtonStyle}"
+                                    Style="{StaticResource SettingCardIconButtonStyle}"
                                     Visibility="{x:Bind HasLastBackup}">
                                 <FontIcon FontSize="16"
                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -224,15 +198,15 @@
                             </Button>
                             <Button Command="{x:Bind RestoreBackupCommand}"
                                     Content="{x:Bind lang:Lang.FileSettingPage_Restore}"
-                                    Style="{StaticResource DataCardActionButtonStyle}" />
+                                    Style="{StaticResource SettingCardActionButtonStyle}" />
                             <Button Command="{x:Bind BackupDatabaseCommand}"
                                     Content="{x:Bind lang:Lang.FileSettingPage_BackupNow}"
-                                    Style="{StaticResource DataCardActionButtonStyle}" />
+                                    Style="{StaticResource SettingCardActionButtonStyle}" />
                         </StackPanel>
                     </Grid>
                 </Border>
                 <!--  删除个人设置：只清 Setting 表，确认后自动重启  -->
-                <Border Style="{StaticResource DataCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -247,13 +221,13 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.SettingPage_DeleteAllSettings}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource DataCardDescriptionStyle}" Text="{x:Bind lang:Lang.FileSettingPage_DeleteAllSettingsDesc}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.FileSettingPage_DeleteAllSettingsDesc}" />
                         </StackPanel>
                         <Button Grid.Column="2"
                                 VerticalAlignment="Center"
                                 Command="{x:Bind DeleteAllSettingCommand}"
                                 Content="{x:Bind lang:Lang.Common_Delete}"
-                                Style="{StaticResource DataCardActionButtonStyle}" />
+                                Style="{StaticResource SettingCardActionButtonStyle}" />
                     </Grid>
                 </Border>
             </StackPanel>
@@ -263,9 +237,11 @@
             <TextBlock Margin="0,28,0,0"
                        FontSize="20"
                        Text="{x:Bind lang:Lang.LanSync_Title}" />
-            <StackPanel Margin="0,12,0,0" Spacing="8">
+            <StackPanel Margin="0,12,0,0"
+                        sc:EntranceAnimation.CascadeItems="True"
+                        Spacing="8">
                 <!--  从其他设备同步：只把对方有、本机没有的记录加到本机  -->
-                <Border Style="{StaticResource DataCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -280,17 +256,17 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.LanSync_SyncFromOtherDevice}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource DataCardDescriptionStyle}" Text="{x:Bind lang:Lang.LanSync_SyncFromOtherDeviceDesc}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.LanSync_SyncFromOtherDeviceDesc}" />
                         </StackPanel>
                         <Button Grid.Column="2"
                                 VerticalAlignment="Center"
                                 Command="{x:Bind SyncFromLanDeviceCommand}"
                                 Content="{x:Bind lang:Lang.LanSync_Sync}"
-                                Style="{StaticResource DataCardActionButtonStyle}" />
+                                Style="{StaticResource SettingCardActionButtonStyle}" />
                     </Grid>
                 </Border>
                 <!--  共享本机数据：对话框打开期间允许其他设备凭验证码同步  -->
-                <Border Style="{StaticResource DataCardStyle}">
+                <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -305,13 +281,13 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.LanSync_ShareThisDevice}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource DataCardDescriptionStyle}" Text="{x:Bind lang:Lang.LanSync_ShareThisDeviceDesc}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.LanSync_ShareThisDeviceDesc}" />
                         </StackPanel>
                         <Button Grid.Column="2"
                                 VerticalAlignment="Center"
                                 Command="{x:Bind ShareToLanDevicesCommand}"
                                 Content="{x:Bind lang:Lang.LanSync_StartSharing}"
-                                Style="{StaticResource DataCardActionButtonStyle}" />
+                                Style="{StaticResource SettingCardActionButtonStyle}" />
                     </Grid>
                 </Border>
             </StackPanel>
@@ -321,7 +297,7 @@
             <TextBlock Margin="0,28,0,0"
                        FontSize="20"
                        Text="{x:Bind lang:Lang.FileSettingPage_Cache}" />
-            <Border Margin="0,12,0,0" Style="{StaticResource DataCardStyle}">
+            <Border Margin="0,12,0,0" Style="{StaticResource SettingCardStyle}">
                 <Grid ColumnSpacing="16">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
@@ -338,19 +314,19 @@
                                    HorizontalSpacing="32"
                                    VerticalSpacing="8">
                         <StackPanel Spacing="2">
-                            <TextBlock Style="{StaticResource DataCardDescriptionStyle}" Text="{x:Bind lang:Lang.FileSettingPage_Log}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.FileSettingPage_Log}" />
                             <TextBlock Text="{x:Bind LogCacheSize}" />
                         </StackPanel>
                         <StackPanel Spacing="2">
-                            <TextBlock Style="{StaticResource DataCardDescriptionStyle}" Text="{x:Bind lang:Lang.FileSettingPage_Image}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.FileSettingPage_Image}" />
                             <TextBlock Text="{x:Bind ImageCacheSize}" />
                         </StackPanel>
                         <StackPanel Spacing="2">
-                            <TextBlock Style="{StaticResource DataCardDescriptionStyle}" Text="{x:Bind lang:Lang.FileSettingPage_Browser}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.FileSettingPage_Browser}" />
                             <TextBlock Text="{x:Bind WebCacheSize}" />
                         </StackPanel>
                         <StackPanel Spacing="2">
-                            <TextBlock Style="{StaticResource DataCardDescriptionStyle}" Text="{x:Bind lang:Lang.FileSettingPage_GameResource}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.FileSettingPage_GameResource}" />
                             <TextBlock Text="{x:Bind GameCacheSize}" />
                         </StackPanel>
                     </cwc:WrapPanel>
@@ -364,7 +340,7 @@
                                       Visibility="{x:Bind ClearCacheCommand.IsRunning}" />
                         <Button Command="{x:Bind ClearCacheCommand}"
                                 Content="{x:Bind lang:Lang.FileSettingPage_ClearCache}"
-                                Style="{StaticResource DataCardActionButtonStyle}" />
+                                Style="{StaticResource SettingCardActionButtonStyle}" />
                     </StackPanel>
                 </Grid>
             </Border>
