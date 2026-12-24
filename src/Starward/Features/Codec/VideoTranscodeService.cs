@@ -171,6 +171,7 @@ internal partial class VideoTranscodeService
     /// 等转码完成并返回本次播放应使用的文件：已有可用产物就直接返回；否则当场排队转码并等待完成，
     /// 成功后返回 H.264 产物，失败或被跳过则退回源文件（由播放端继续 libvpx 软解）。返回产物时会在后台校验后删掉原片。
     /// 最多等 <see cref="MaxPlaybackWait"/>（含排队时间），超时同样退回源文件，转码留在后台继续，下次播放直接用产物。
+    /// 不在 bg 目录里的文件（自定义游戏的背景文件夹）不转码：产物要写在源文件旁边，不能往用户的文件夹里放东西。
     /// <para/>
     /// 必须在播放端已经用 <see cref="VP9Helper.RegisterVP9Decoder"/> 注册 libvpx 之后调用：转码借用这份注册，自己从不注册。
     /// 进程内注册的解码器优先级高于官方 VP9 扩展，若由转码服务在后台注册，会截走随后打开的 Profile 0 播放器
@@ -181,7 +182,7 @@ internal partial class VideoTranscodeService
     /// <returns>应交给播放器的文件路径（转码产物或源文件）。</returns>
     public async Task<string> EnsureTranscodedAsync(string file, CancellationToken cancellationToken = default)
     {
-        if (!IsWebmFile(file))
+        if (!IsWebmFile(file) || !IsInBackgroundFolder(file))
         {
             return file;
         }

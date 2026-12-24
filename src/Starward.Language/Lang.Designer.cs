@@ -15123,7 +15123,106 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Images and videos are supported. The file is copied into Moonward's data folder. 的本地化字符串。
+        ///   查找类似 There are no usable images or videos in this folder. Subfolders are not included. 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundFolderEmpty {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundFolderEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Each time you switch to this game, a random image or video from this folder is shown. Subfolders are not included. The files are not copied, so keep the original folder. 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundFolderTip {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundFolderTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Line {0}: the download failed. Check the link and your network. 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundLinkFailed {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundLinkFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Line {0} is not a valid link. It must start with http:// or https://. 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundLinkInvalid {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundLinkInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Line {0}: the link does not return a supported image or video. 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundLinkNotMedia {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundLinkNotMedia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Background links 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundLinks {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundLinks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Links to images or videos, one per line 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundLinksPlaceholder {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundLinksPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Fetch again every time I switch to this game 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundLinksRefresh {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundLinksRefresh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 For random wallpaper APIs that return a different image each time. 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundLinksRefreshTip {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundLinksRefreshTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Choose image or video 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundPickFile {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundPickFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Choose folder 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundPickFolder {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundPickFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Choose one image or video, or a folder to show a random one from it each time you switch to this game. 的本地化字符串。
         /// </summary>
         public static string CustomGame_BackgroundTip {
             get {

@@ -1753,7 +1753,14 @@ public sealed partial class GameLauncherPage : PageBase
         try
         {
             CanStopVideo = false;
-            BackgroundImages = await _backgroundService.GetGameBackgroundsAsync(CurrentGameId);
+            List<GameBackground> backgrounds = await _backgroundService.GetGameBackgroundsAsync(CurrentGameId);
+            if (currentBackgroundImageIndex >= backgrounds.Count)
+            {
+                // 张数变少时，页码指示器会把越界的页码拉回最后一页，绑定回来就成了用户手动切换到那一张；先归零
+                currentBackgroundImageIndex = 0;
+                OnPropertyChanged(nameof(CurrentBackgroundImageIndex));
+            }
+            BackgroundImages = backgrounds;
             // 工具栏始终可用（承载「显示游戏公告」开关等），仅页码指示器与分隔符随是否多图显隐。
             CanSwitchBackgroundImage = BackgroundImages.Count > 1;
             Border_SwitchBackgroundImage.Visibility = Visibility.Visible;

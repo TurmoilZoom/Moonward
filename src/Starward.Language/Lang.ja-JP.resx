@@ -5149,8 +5149,41 @@
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>このファイルを背景に使えません。別の画像か動画を選んでください。</value>
   </data>
+  <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
+    <value>このフォルダーには使える画像や動画がありません。サブフォルダーは対象外です。</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
+    <value>このゲームに切り替えるたびに、このフォルダーの画像か動画を 1 つランダムに表示します。サブフォルダーは対象外です。ファイルはコピーされないため、元のフォルダーを残しておいてください。</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkFailed" xml:space="preserve">
+    <value>{0} 行目のリンクをダウンロードできませんでした。リンクとネットワークを確認してください。</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkInvalid" xml:space="preserve">
+    <value>{0} 行目は有効なリンクではありません。http:// または https:// で始まる必要があります。</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkNotMedia" xml:space="preserve">
+    <value>{0} 行目のリンクから、対応している画像または動画を取得できませんでした。</value>
+  </data>
+  <data name="CustomGame_BackgroundLinks" xml:space="preserve">
+    <value>背景のリンク</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksPlaceholder" xml:space="preserve">
+    <value>画像または動画のリンク（1 行に 1 つ）</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefresh" xml:space="preserve">
+    <value>このゲームに切り替えるたびに取得し直す</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefreshTip" xml:space="preserve">
+    <value>毎回異なる画像を返すランダム壁紙 API 向けです。</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFile" xml:space="preserve">
+    <value>画像または動画を選択</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFolder" xml:space="preserve">
+    <value>フォルダーを選択</value>
+  </data>
   <data name="CustomGame_BackgroundTip" xml:space="preserve">
-    <value>画像と動画に対応しています。ファイルは Moonward のデータフォルダーにコピーされます。</value>
+    <value>画像か動画を 1 つ選ぶか、フォルダーを選びます。フォルダーの場合は、このゲームに切り替えるたびに中の 1 つをランダムに表示します。</value>
   </data>
   <data name="CustomGame_ExeNotFound" xml:space="preserve">
     <value>ゲームの実行ファイルが見つかりません。選び直してください。</value>

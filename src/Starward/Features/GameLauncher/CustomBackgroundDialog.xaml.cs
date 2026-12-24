@@ -8,10 +8,13 @@ using Starward.Core;
 using Starward.Core.HoYoPlay;
 using Starward.Features.Background;
 using Starward.Features.Codec;
+using Starward.Features.CustomGame;
+using Starward.Helpers;
 using System;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Threading;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage;
@@ -53,6 +56,7 @@ public sealed partial class CustomBackgroundDialog : ContentDialog
     private void CustomBackgroundDialog_Loaded(object sender, RoutedEventArgs e)
     {
         CurrentGameBiz = CurrentGameId?.GameBiz ?? GameBiz.None;
+        IsCustomGame = CurrentGameBiz.IsCustom;
         WeakReferenceMessenger.Default.Register<AccentColorChangedMessage>(this, OnAccentColorChanged);
         InitializeCustomBg();
     }
@@ -61,6 +65,8 @@ public sealed partial class CustomBackgroundDialog : ContentDialog
     private void CustomBackgroundDialog_Unloaded(object sender, RoutedEventArgs e)
     {
         WeakReferenceMessenger.Default.UnregisterAll(this);
+        // 对话框关掉后不再检查和更换文件夹
+        ChangeCustomBgFolderCommand.Cancel();
     }
 
 
@@ -112,6 +118,11 @@ public sealed partial class CustomBackgroundDialog : ContentDialog
             {
                 AppConfig.SetBg(CurrentGameBiz, customBg);
             }
+            else if (CustomBgFolder is not null && !BackgroundFolder.TryParseRecord(AppConfig.GetBg(CurrentGameBiz), out _))
+            {
+                // 上次显示的是网络背景才需要改；本来就是文件夹时保留记录，重新打开后还是原来那张
+                AppConfig.SetBg(CurrentGameBiz, BackgroundFolder.ToRecord(null));
+            }
         }
         // 音量随自定义背景开关联动：关闭时静音，开启时恢复该游戏的音量。
         WeakReferenceMessenger.Default.Send(new VideoBgVolumeChangedMessage(value ? _videoBgVolume : 0));
@@ -124,7 +135,52 @@ public sealed partial class CustomBackgroundDialog : ContentDialog
     /// <summary>
     /// 自定义背景，文件名，存储在 UserDataFolder/bg
     /// </summary>
-    public string? CustomBg { get; set => SetProperty(ref field, value); }
+    public string? CustomBg
+    {
+        get;
+        set
+        {
+            if (SetProperty(ref field, value))
+            {
+                OnPropertyChanged(nameof(CustomBgText));
+            }
+        }
+    }
+
+
+    /// <summary>
+    /// 是否为自定义游戏，只有自定义游戏能选文件夹。
+    /// </summary>
+    public bool IsCustomGame { get; set => SetProperty(ref field, value); }
+
+
+    /// <summary>
+    /// 自定义游戏的背景文件夹，与 <see cref="CustomBg"/> 最多只有一个不为空。
+    /// </summary>
+    public string? CustomBgFolder
+    {
+        get;
+        set
+        {
+            if (SetProperty(ref field, value))
+            {
+                OnPropertyChanged(nameof(CustomBgText));
+                OnPropertyChanged(nameof(CustomBgFolderTip));
+            }
+        }
+    }
+
+
+    /// <summary>
+    /// 「选择」按钮旁边显示的内容：文件夹路径或文件名，都没有时为 null。
+    /// </summary>
+    public string? CustomBgText => CustomBgFolder ?? CustomBg;
+
+
+    /// <summary>
+    /// 选了文件夹时的悬停说明：完整路径和随机显示的规则。
+    /// </summary>
+    public string? CustomBgFolderTip => CustomBgFolder is null ? null : $"{CustomBgFolder}\n{Lang.CustomGame_BackgroundFolderTip}";
 
 
     /// <summary>
@@ -137,6 +193,7 @@ public sealed partial class CustomBackgroundDialog : ContentDialog
     {
         _EnableCustomBg = AppConfig.GetEnableCustomBg(CurrentGameBiz);
         CustomBg = AppConfig.GetCustomBg(CurrentGameBiz);
+        CustomBgFolder = IsCustomGame && AppConfig.GetBackgroundFolder(CurrentGameBiz) is { Length: > 0 } folder ? folder : null;
         _videoBgVolume = AppConfig.GetVideoBgVolume(CurrentGameBiz);
         OnPropertyChanged(nameof(EnableCustomBg));
         OnPropertyChanged(nameof(VideoBgVolume));
@@ -160,7 +217,10 @@ public sealed partial class CustomBackgroundDialog : ContentDialog
             {
                 return;
             }
+            // 可能还在检查刚选的文件夹（网络盘会很慢），以后选的为准
+            ChangeCustomBgFolderCommand.Cancel();
             CustomBg = name;
+            CustomBgFolder = null;
             AppConfig.SetCustomBg(CurrentGameBiz, name);
             AppConfig.SetBg(CurrentGameBiz, name);
             WeakReferenceMessenger.Default.Send(new BackgroundChangedMessage());
@@ -180,7 +240,63 @@ public sealed partial class CustomBackgroundDialog : ContentDialog
 
 
     /// <summary>
-    /// 打开自定义背景文件
+    /// 自定义游戏选择背景文件夹，里面至少要有一个能用的图片或视频。选好立即生效，取代原来的单个文件。
+    /// </summary>
+    /// <param name="cancellationToken">对话框关闭，或检查期间又选了单个文件时取消。</param>
+    [RelayCommand]
+    private async Task ChangeCustomBgFolderAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            ChangeBgError = null;
+            if (await FileDialogHelper.PickFolderAsync(this.XamlRoot) is not { Length: > 0 } folder)
+            {
+                return;
+            }
+            if (await _backgroundService.GetFolderBackgroundFileAsync(folder, null, true, cancellationToken) is null)
+            {
+                ChangeBgError = Lang.CustomGame_BackgroundFolderEmpty;
+                return;
+            }
+            cancellationToken.ThrowIfCancellationRequested();
+            ApplyCustomBgFolder(folder);
+        }
+        catch (OperationCanceledException)
+        {
+            // 对话框已关闭，或改选了单个文件
+        }
+        catch (Exception ex)
+        {
+            ChangeBgError = Lang.GameLauncherSettingDialog_AnUnknownErrorOccurredPleaseCheckTheLogs;
+            _logger.LogError(ex, "Change custom background folder failed");
+        }
+    }
+
+
+    /// <summary>
+    /// 保存并显示选好的背景文件夹。
+    /// </summary>
+    /// <param name="folder">文件夹的完整路径。</param>
+    private void ApplyCustomBgFolder(string folder)
+    {
+        CustomGameService.SetBackgroundFolder(CurrentGameBiz, folder);
+        CustomBg = null;
+        CustomBgFolder = folder;
+        if (EnableCustomBg)
+        {
+            WeakReferenceMessenger.Default.Send(new BackgroundChangedMessage());
+        }
+        else
+        {
+            // 检查文件夹期间把开关关掉了：同拖放文件，重新打开，由它通知刷新
+            EnableCustomBg = true;
+        }
+    }
+
+
+
+    /// <summary>
+    /// 打开自定义背景文件，或背景文件夹
     /// </summary>
     /// <returns></returns>
     [RelayCommand]
@@ -188,6 +304,11 @@ public sealed partial class CustomBackgroundDialog : ContentDialog
     {
         try
         {
+            if (CustomBgFolder is not null)
+            {
+                await Launcher.LaunchFolderPathAsync(CustomBgFolder);
+                return;
+            }
             string path = BackgroundService.ResolveBackgroundFile(Path.Join(AppConfig.CacheFolder, "bg", CustomBg)) ?? string.Empty;
             // 解不动的 webm 转码后原片会被删掉，打开实际在播的转码产物
             if (VideoTranscodeService.TryGetTranscodedFile(path, out string? transcoded))
@@ -205,13 +326,18 @@ public sealed partial class CustomBackgroundDialog : ContentDialog
 
 
     /// <summary>
-    /// 删除自定义背景
+    /// 删除自定义背景。选的是文件夹时只清掉设置，不动文件夹里的文件
     /// </summary>
     [RelayCommand]
     private void DeleteCustomBg()
     {
         CustomBg = null;
         AppConfig.SetCustomBg(CurrentGameBiz, null);
+        if (CustomBgFolder is not null)
+        {
+            CustomBgFolder = null;
+            AppConfig.SetBackgroundFolder(CurrentGameBiz, null);
+        }
         WeakReferenceMessenger.Default.Send(new BackgroundChangedMessage());
     }
 
@@ -305,7 +431,9 @@ public sealed partial class CustomBackgroundDialog : ContentDialog
                 {
                     return;
                 }
+                ChangeCustomBgFolderCommand.Cancel();
                 CustomBg = name;
+                CustomBgFolder = null;
                 AppConfig.SetCustomBg(CurrentGameBiz, name);
                 AppConfig.SetBg(CurrentGameBiz, name);
                 if (EnableCustomBg)

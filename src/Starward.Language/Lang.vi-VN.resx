@@ -5150,8 +5150,41 @@ You are welcome to submit exported data to:</value>
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>Không dùng được tệp này làm nền. Hãy chọn ảnh hoặc video khác.</value>
   </data>
+  <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
+    <value>Thư mục này không có ảnh hoặc video dùng được. Không tính thư mục con.</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
+    <value>Mỗi khi chuyển sang trò chơi này, một ảnh hoặc video trong thư mục này sẽ được hiển thị ngẫu nhiên. Không tính thư mục con. Tệp không được sao chép, vì vậy hãy giữ lại thư mục gốc.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkFailed" xml:space="preserve">
+    <value>Dòng {0}: tải xuống thất bại. Hãy kiểm tra liên kết và mạng.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkInvalid" xml:space="preserve">
+    <value>Dòng {0} không phải là liên kết hợp lệ. Liên kết phải bắt đầu bằng http:// hoặc https://.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkNotMedia" xml:space="preserve">
+    <value>Dòng {0}: liên kết không trả về ảnh hoặc video được hỗ trợ.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinks" xml:space="preserve">
+    <value>Liên kết nền</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksPlaceholder" xml:space="preserve">
+    <value>Liên kết đến ảnh hoặc video, mỗi dòng một liên kết</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefresh" xml:space="preserve">
+    <value>Tải lại mỗi khi chuyển sang trò chơi này</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefreshTip" xml:space="preserve">
+    <value>Dành cho API hình nền ngẫu nhiên trả về ảnh khác nhau mỗi lần.</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFile" xml:space="preserve">
+    <value>Chọn ảnh hoặc video</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFolder" xml:space="preserve">
+    <value>Chọn thư mục</value>
+  </data>
   <data name="CustomGame_BackgroundTip" xml:space="preserve">
-    <value>Hỗ trợ ảnh và video. Tệp sẽ được sao chép vào thư mục dữ liệu của Moonward.</value>
+    <value>Chọn một ảnh hoặc video, hoặc chọn thư mục để hiển thị ngẫu nhiên một mục mỗi khi chuyển sang trò chơi này.</value>
   </data>
   <data name="CustomGame_ExeNotFound" xml:space="preserve">
     <value>Không tìm thấy tệp thực thi của game. Vui lòng chọn lại.</value>

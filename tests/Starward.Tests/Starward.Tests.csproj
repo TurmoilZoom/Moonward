@@ -47,6 +47,9 @@
 		<Compile Include="..\..\src\Starward\Features\Database\DatabaseBackupNaming.cs" Link="Linked\Database\DatabaseBackupNaming.cs" />
 		<Compile Include="..\..\src\Starward\Features\CustomGame\CustomGameInfo.cs" Link="Linked\CustomGame\CustomGameInfo.cs" />
 		<Compile Include="..\..\src\Starward\Features\CustomGame\CustomGameJsonContext.cs" Link="Linked\CustomGame\CustomGameJsonContext.cs" />
+		<Compile Include="..\..\src\Starward\Features\CustomGame\BackgroundLinks.cs" Link="Linked\CustomGame\BackgroundLinks.cs" />
+		<Compile Include="..\..\src\Starward\Features\CustomGame\BackgroundLinkFile.cs" Link="Linked\CustomGame\BackgroundLinkFile.cs" />
+		<Compile Include="..\..\src\Starward\Features\CustomGame\BackgroundFolder.cs" Link="Linked\CustomGame\BackgroundFolder.cs" />
 		<Compile Include="..\..\src\Starward\Features\CustomGame\CustomGameMerge.cs" Link="Linked\CustomGame\CustomGameMerge.cs" />
 		<Compile Include="..\..\src\Starward\Features\GameRecord\DailyNote\Notify\DailyNoteNotifyEvaluator.cs" Link="Linked\GameRecord\DailyNoteNotifyEvaluator.cs" />
 		<Compile Include="..\..\src\Starward\Features\GameRecord\DailyNote\Notify\DailyNoteNotifyItem.cs" Link="Linked\GameRecord\DailyNoteNotifyItem.cs" />

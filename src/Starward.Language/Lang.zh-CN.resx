@@ -5238,8 +5238,41 @@
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>无法把这个文件用作背景，换一张图片或视频试试。</value>
   </data>
+  <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
+    <value>这个文件夹里没有能用的图片或视频，子文件夹里的不算。</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
+    <value>每次切换到这个游戏时，随机显示这个文件夹里的一张图片或一个视频，不含子文件夹。文件不会复制，请保留原文件夹。</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkFailed" xml:space="preserve">
+    <value>第 {0} 行的链接下载失败，请检查链接和网络。</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkInvalid" xml:space="preserve">
+    <value>第 {0} 行不是有效的链接，要以 http:// 或 https:// 开头。</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkNotMedia" xml:space="preserve">
+    <value>第 {0} 行的链接返回的不是支持的图片或视频。</value>
+  </data>
+  <data name="CustomGame_BackgroundLinks" xml:space="preserve">
+    <value>网络背景</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksPlaceholder" xml:space="preserve">
+    <value>图片或视频的链接，每行一个</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefresh" xml:space="preserve">
+    <value>每次切换到这个游戏时重新获取</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefreshTip" xml:space="preserve">
+    <value>用于每次返回不同图片的随机壁纸接口。</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFile" xml:space="preserve">
+    <value>选择图片或视频</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFolder" xml:space="preserve">
+    <value>选择文件夹</value>
+  </data>
   <data name="CustomGame_BackgroundTip" xml:space="preserve">
-    <value>支持图片与视频，文件会复制到 Moonward 的数据目录。</value>
+    <value>选一个图片或视频，或选一个文件夹，每次切换到这个游戏时随机显示一张。</value>
   </data>
   <data name="CustomGame_ExeNotFound" xml:space="preserve">
     <value>找不到游戏可执行文件，请重新选择。</value>

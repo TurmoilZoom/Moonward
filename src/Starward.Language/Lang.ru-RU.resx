@@ -5150,8 +5150,41 @@ You are welcome to submit exported data to:</value>
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>Этот файл нельзя использовать как фон. Выберите другое изображение или видео.</value>
   </data>
+  <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
+    <value>В этой папке нет подходящих изображений или видео. Вложенные папки не учитываются.</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
+    <value>При каждом переключении на эту игру показывается случайное изображение или видео из этой папки. Вложенные папки не учитываются. Файлы не копируются, поэтому сохраните исходную папку.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkFailed" xml:space="preserve">
+    <value>Строка {0}: не удалось скачать. Проверьте ссылку и сеть.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkInvalid" xml:space="preserve">
+    <value>Строка {0} — недопустимая ссылка. Она должна начинаться с http:// или https://.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkNotMedia" xml:space="preserve">
+    <value>Строка {0}: по ссылке нет поддерживаемого изображения или видео.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinks" xml:space="preserve">
+    <value>Ссылки на фон</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksPlaceholder" xml:space="preserve">
+    <value>Ссылки на изображения или видео, по одной в строке</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefresh" xml:space="preserve">
+    <value>Загружать заново при каждом переключении на эту игру</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefreshTip" xml:space="preserve">
+    <value>Для API случайных обоев, которые каждый раз возвращают новое изображение.</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFile" xml:space="preserve">
+    <value>Выбрать изображение или видео</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFolder" xml:space="preserve">
+    <value>Выбрать папку</value>
+  </data>
   <data name="CustomGame_BackgroundTip" xml:space="preserve">
-    <value>Поддерживаются изображения и видео. Файл копируется в папку данных Moonward.</value>
+    <value>Выберите изображение или видео либо папку: при каждом переключении на эту игру из неё будет показан случайный файл.</value>
   </data>
   <data name="CustomGame_ExeNotFound" xml:space="preserve">
     <value>Исполняемый файл игры не найден. Выберите его снова.</value>

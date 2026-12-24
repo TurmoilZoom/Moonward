@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Starward.Core.HoYoPlay;
 using Starward.Features.Codec;
+using Starward.Features.CustomGame;
 using Starward.Features.HoYoPlay;
 using Starward.Helpers;
 using System;
@@ -17,6 +18,7 @@ using System.Threading.Tasks;
 using Windows.Graphics.Imaging;
 using Windows.Media.Core;
 using Windows.Storage;
+using Windows.Storage.Streams;
 
 namespace Starward.Features.Background;
 
@@ -176,11 +178,34 @@ public partial class BackgroundService
     /// <returns></returns>
     public static bool FileIsSupportedVideo(string? name)
     {
-        return Path.GetExtension(name) switch
+        return Path.GetExtension(name)?.ToLowerInvariant() switch
         {
             ".mp4" or ".mkv" or ".webm" => true,
             _ => false,
         };
+    }
+
+
+    /// <summary>
+    /// 按扩展名返回 Media Foundation 识别的视频 MIME。无法识别时返回 null。
+    /// </summary>
+    /// <param name="file">视频文件路径、文件名或扩展名。</param>
+    public static string? GetVideoContentType(string file)
+    {
+        string ext = Path.GetExtension(file);
+        if (ext.Equals(".mp4", StringComparison.OrdinalIgnoreCase))
+        {
+            return "video/mp4";
+        }
+        if (ext.Equals(".webm", StringComparison.OrdinalIgnoreCase))
+        {
+            return "video/webm";
+        }
+        if (ext.Equals(".mkv", StringComparison.OrdinalIgnoreCase))
+        {
+            return "video/x-matroska";
+        }
+        return null;
     }
 
 
@@ -194,6 +219,10 @@ public partial class BackgroundService
         if (gameId is null)
         {
             return null;
+        }
+        if (gameId.GameBiz.IsCustom)
+        {
+            return GetCachedCustomGameBackgroundFile(gameId);
         }
 
         string? lastBg = AppConfig.GetBg(gameId.GameBiz);
@@ -223,10 +252,13 @@ public partial class BackgroundService
     /// <returns></returns>
     public async Task<List<GameBackground>> GetGameBackgroundsAsync(GameId gameId, CancellationToken cancellationToken = default)
     {
-        // 自定义游戏没有接口背景，图廊里只放用户设的那一张（添加时选的、或之后在设置里换的）
-        if (gameId is null || gameId.GameBiz.IsCustom)
+        if (gameId is null)
         {
-            return TryGetCustomBgFilePath(gameId!, out string? customPath) ? [GameBackground.FromCustomFile(customPath)] : [];
+            return [];
+        }
+        if (gameId.GameBiz.IsCustom)
+        {
+            return GetCustomGameBackgrounds(gameId);
         }
         GameBackgroundInfo backgroundInfo = await _hoYoPlayService.GetGameBackgroundAsync(gameId, cancellationToken);
         List<GameBackground> backgrounds = backgroundInfo?.Backgrounds?.ToList() ?? [];
@@ -246,10 +278,13 @@ public partial class BackgroundService
 
     public async Task<GameBackground?> GetSuggestedGameBackgroundAsync(GameId gameId, CancellationToken cancellationToken = default)
     {
-        // 自定义游戏只有自定义背景可用，不需要联网也不需要「上次是哪张」的判断
-        if (gameId is null || gameId.GameBiz.IsCustom)
+        if (gameId is null)
         {
-            return TryGetCustomBgFilePath(gameId!, out string? customPath) ? GameBackground.FromCustomFile(customPath) : null;
+            return null;
+        }
+        if (gameId.GameBiz.IsCustom)
+        {
+            return GetSuggestedCustomGameBackground(gameId);
         }
         string? lastBg = AppConfig.GetBg(gameId.GameBiz);
         string? customBg = AppConfig.GetCustomBg(gameId.GameBiz);
@@ -291,6 +326,365 @@ public partial class BackgroundService
         }
         return bg;
     }
+
+
+
+    #region 自定义游戏
+
+
+    /// <summary>
+    /// 自定义游戏的全部背景：没有接口背景，只有用户填的网络链接和选的本地文件或文件夹。不读文件夹里的内容。
+    /// </summary>
+    /// <param name="gameId">自定义游戏。</param>
+    /// <returns>链接在前、本地文件或文件夹在后，文件夹只算一张；自定义背景的开关同时管它们，关闭时为空列表。</returns>
+    private static List<GameBackground> GetCustomGameBackgrounds(GameId gameId)
+    {
+        if (!AppConfig.GetEnableCustomBg(gameId.GameBiz))
+        {
+            return [];
+        }
+        List<GameBackground> backgrounds = CustomGameService.GetBackgroundLinks(gameId.GameBiz).Urls
+            .Select(x => GameBackground.FromLink(BackgroundLinkFile.GetKey(x), x))
+            .ToList();
+        if (TryGetCustomBgFilePath(gameId, out string? path))
+        {
+            backgrounds.Add(GameBackground.FromCustomFile(path));
+        }
+        else if (CustomGameService.GetBackgroundFolder(gameId.GameBiz) is string folder)
+        {
+            backgrounds.Add(GameBackground.FromFolder(folder));
+        }
+        return backgrounds;
+    }
+
+
+    /// <summary>
+    /// 自定义游戏当前该显示的背景：上次用的那一张，它已不在列表里时取第一张。不联网。
+    /// </summary>
+    /// <param name="gameId">自定义游戏。</param>
+    /// <returns>背景；没有可用的背景时返回 null。</returns>
+    private static GameBackground? GetSuggestedCustomGameBackground(GameId gameId)
+    {
+        List<GameBackground> backgrounds = GetCustomGameBackgrounds(gameId);
+        string? lastBg = AppConfig.GetBg(gameId.GameBiz);
+        return backgrounds.FirstOrDefault(x => x.Type switch
+               {
+                   // 链接重新获取后文件名会变，所以只比对文件名里的链接标识
+                   GameBackground.BACKGROUND_TYPE_LINK => BackgroundLinkFile.IsFileOf(lastBg, BackgroundLinkFile.GetKey(x.Background.Url)),
+                   // 文件夹里的文件可能已被删掉或换掉，只看上次显示的是不是文件夹
+                   GameBackground.BACKGROUND_TYPE_FOLDER => BackgroundFolder.TryParseRecord(lastBg, out _),
+                   _ => Path.GetFileName(x.Background.Url) == lastBg,
+               })
+               ?? backgrounds.FirstOrDefault();
+    }
+
+
+    /// <summary>
+    /// 自定义游戏当前该显示的背景是不是文件夹。只看设置，不访问文件夹。
+    /// </summary>
+    /// <param name="gameId">游戏。</param>
+    /// <returns>是自定义游戏且当前背景为文件夹时返回 true。</returns>
+    public static bool IsFolderBackground([NotNullWhen(true)] GameId? gameId)
+    {
+        return gameId is { GameBiz.IsCustom: true }
+            && GetSuggestedCustomGameBackground(gameId)?.Type is GameBackground.BACKGROUND_TYPE_FOLDER;
+    }
+
+
+    /// <summary>
+    /// 文件夹里上次显示的那个文件。
+    /// </summary>
+    /// <param name="gameId">自定义游戏。</param>
+    /// <param name="folder">背景文件夹。</param>
+    /// <returns>文件路径；没有记录或文件已不在时返回 null。</returns>
+    private static string? GetLastFolderFile(GameId gameId, string folder)
+    {
+        if (BackgroundFolder.TryParseRecord(AppConfig.GetBg(gameId.GameBiz), out string? name) && name is not null)
+        {
+            string path = Path.Join(folder, name);
+            return File.Exists(path) ? path : null;
+        }
+        return null;
+    }
+
+
+    /// <summary>
+    /// 从背景文件夹里取一个能显示的文件。只读取，不复制也不改动用户的文件。整个过程在后台线程，
+    /// 但硬盘休眠或网络盘断开时可能卡住、取消不掉，调用方要限时的话自己用 <c>WaitAsync</c>。
+    /// </summary>
+    /// <param name="folder">文件夹路径。</param>
+    /// <param name="lastFileName">上次显示的文件名；没有时为 null。</param>
+    /// <param name="shuffle">true 时随机换一张；false 时上次那张还在就继续用它。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>文件路径；文件夹不存在、读不了，或里面没有能用的文件时返回 null。</returns>
+    public async Task<string?> GetFolderBackgroundFileAsync(string folder, string? lastFileName, bool shuffle, CancellationToken cancellationToken = default)
+    {
+        return await Task.Run(async () =>
+        {
+            if (!shuffle && lastFileName is not null && Path.Join(folder, lastFileName) is string last && File.Exists(last))
+            {
+                return last;
+            }
+            string? missingDecoder = null;
+            foreach (string file in BackgroundFolder.Shuffle(BackgroundFolder.GetFiles(folder), lastFileName))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                try
+                {
+                    if (HevcHelper.IsHevcDecoderRequiredButMissing(file))
+                    {
+                        // 播出来只有声音没有画面，先找别的；全都这样时才用它，显示时会提示安装扩展
+                        missingDecoder ??= file;
+                        continue;
+                    }
+                    await CheckFileDecodableAsync(file, Path.GetExtension(file), cancellationToken).ConfigureAwait(false);
+                    return file;
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    _logger.LogInformation("Skip '{File}' in background folder: {Message}", file, ex.InnerException?.Message ?? ex.Message);
+                }
+            }
+            if (missingDecoder is null)
+            {
+                _logger.LogInformation("No usable background in folder '{Folder}'", folder);
+            }
+            return missingDecoder;
+        }, cancellationToken).ConfigureAwait(false);
+    }
+
+
+    /// <summary>
+    /// 自定义游戏当前背景的本地文件。
+    /// </summary>
+    /// <param name="gameId">自定义游戏。</param>
+    /// <returns>文件路径；没有背景，链接还没下载过，或文件夹里上次那张已不在时返回 null。</returns>
+    private static string? GetCachedCustomGameBackgroundFile(GameId gameId)
+    {
+        return GetSuggestedCustomGameBackground(gameId) switch
+        {
+            null => null,
+            { Type: GameBackground.BACKGROUND_TYPE_LINK } link => GetCachedLinkFile(link.Background.Url),
+            { Type: GameBackground.BACKGROUND_TYPE_FOLDER } folder => GetLastFolderFile(gameId, folder.Background.Url),
+            GameBackground custom => ResolveBackgroundFile(custom.Background.Url),
+        };
+    }
+
+
+    /// <summary>
+    /// 网络背景多久收不到数据算超时。
+    /// </summary>
+    private static readonly TimeSpan LinkStallTimeout = TimeSpan.FromSeconds(30);
+
+
+    /// <summary>
+    /// 网络背景单个文件的大小上限，防止填错链接时把磁盘写满。
+    /// </summary>
+    private const long LinkMaxBytes = 300L * 1024 * 1024;
+
+
+    /// <summary>
+    /// 找某个链接已经下载到本地的文件。
+    /// </summary>
+    /// <param name="url">图片或视频的链接。</param>
+    /// <returns>最近下载的一份；webm 转码后只剩产物时返回的仍是原片路径，同 <see cref="ResolveBackgroundFile"/>。没有时返回 null。</returns>
+    public static string? GetCachedLinkFile(string url)
+    {
+        string key = BackgroundLinkFile.GetKey(url);
+        return EnumerateLinkFiles(key)
+            .OrderByDescending(x => x.LastWriteTimeUtc)
+            .Select(x => TrimTranscodedSuffix(x.FullName))
+            .FirstOrDefault(x => BackgroundLinkFile.IsFileOf(Path.GetFileName(x), key) && IsBackgroundFileAvailable(x));
+    }
+
+
+    /// <summary>
+    /// 列出由某个链接下载的文件，含 webm 的转码产物，不含没下完的临时文件。
+    /// </summary>
+    /// <param name="key">链接标识。</param>
+    /// <returns>文件列表；目录不存在或读不了时为空。</returns>
+    private static List<FileInfo> EnumerateLinkFiles(string key)
+    {
+        try
+        {
+            return new DirectoryInfo(GetBgFilePath("")).EnumerateFiles($"link_{key}_*").ToList();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return [];
+        }
+    }
+
+
+    /// <summary>转码产物「原名.webm.mp4」还原成原片路径，其余原样返回。</summary>
+    private static string TrimTranscodedSuffix(string path)
+    {
+        return path.EndsWith(".webm.mp4", StringComparison.OrdinalIgnoreCase) ? path[..^".mp4".Length] : path;
+    }
+
+
+    /// <summary>
+    /// 获取自定义游戏网络背景的本地文件，需要时下载到 CacheFolder\bg。只保留确认能解码的图片与视频。
+    /// </summary>
+    /// <param name="url">直接返回图片或视频的链接。</param>
+    /// <param name="refresh">已经下载过也重新获取，用于每次返回不同图片的接口。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>文件路径，文件名随内容变化。重新获取后旧文件还在，由 <see cref="DeleteOutdatedLinkFiles"/> 清理。</returns>
+    /// <exception cref="HttpRequestException">连接失败，或服务器返回错误状态码。</exception>
+    /// <exception cref="TimeoutException">长时间收不到数据。</exception>
+    /// <exception cref="IOException">下载中断，或写入失败。</exception>
+    /// <exception cref="InvalidDataException">内容不是支持的图片或视频，或者文件过大。</exception>
+    public async Task<string> GetLinkBackgroundFileAsync(string url, bool refresh = false, CancellationToken cancellationToken = default)
+    {
+        if (!refresh && GetCachedLinkFile(url) is string existing)
+        {
+            return existing;
+        }
+        string key = BackgroundLinkFile.GetKey(url);
+        Directory.CreateDirectory(GetBgFilePath(""));
+        // 名字里没有「link_标识_」，不会被当成下载好的文件
+        string temp = GetBgFilePath($"link_{key}.{Guid.NewGuid():N}.tmp");
+        try
+        {
+            (string extension, string contentHash) = await DownloadLinkAsync(url, temp, cancellationToken).ConfigureAwait(false);
+            string path = GetBgFilePath(BackgroundLinkFile.GetFileName(key, contentHash, extension));
+            if (IsBackgroundFileAvailable(path))
+            {
+                // 内容没变
+                return path;
+            }
+            await CheckFileDecodableAsync(temp, extension, cancellationToken).ConfigureAwait(false);
+            try
+            {
+                File.Move(temp, path);
+            }
+            catch (IOException) when (File.Exists(path))
+            {
+                // 另一处同时下载了同一个链接，内容相同，用哪份都行
+            }
+            return path;
+        }
+        finally
+        {
+            try
+            {
+                File.Delete(temp);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // 删不掉只是留下一个临时文件
+            }
+        }
+    }
+
+
+    /// <summary>
+    /// 把链接的内容下载到指定文件。先按文件头确认是支持的类型再继续，填成安装包之类的链接不会整个下载下来。
+    /// </summary>
+    /// <param name="url">链接。</param>
+    /// <param name="path">要写入的文件，不能已存在。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>扩展名与内容标识。</returns>
+    private async Task<(string Extension, string ContentHash)> DownloadLinkAsync(string url, string path, CancellationToken cancellationToken)
+    {
+        using CancellationTokenSource stallCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        stallCts.CancelAfter(LinkStallTimeout);
+        try
+        {
+            using HttpResponseMessage response = await _httpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, stallCts.Token).ConfigureAwait(false);
+            response.EnsureSuccessStatusCode();
+            await using Stream input = await response.Content.ReadAsStreamAsync(stallCts.Token).ConfigureAwait(false);
+
+            byte[] buffer = new byte[1 << 16];
+            int read = await input.ReadAtLeastAsync(buffer, BackgroundLinkFile.HeaderLength, throwOnEndOfStream: false, stallCts.Token).ConfigureAwait(false);
+            string extension = BackgroundLinkFile.DetectExtension(buffer.AsSpan(0, Math.Min(read, BackgroundLinkFile.HeaderLength)))
+                ?? throw new InvalidDataException($"Unsupported content ({response.Content.Headers.ContentType}) from '{url}'");
+
+            using IncrementalHash hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+            await using FileStream output = new(path, FileMode.CreateNew, FileAccess.Write, FileShare.None, 1 << 16, FileOptions.Asynchronous);
+            long total = 0;
+            while (read > 0)
+            {
+                total += read;
+                if (total > LinkMaxBytes)
+                {
+                    throw new InvalidDataException($"Content is larger than {LinkMaxBytes} bytes from '{url}'");
+                }
+                hash.AppendData(buffer, 0, read);
+                await output.WriteAsync(buffer.AsMemory(0, read), stallCts.Token).ConfigureAwait(false);
+                stallCts.CancelAfter(LinkStallTimeout);
+                read = await input.ReadAsync(buffer, stallCts.Token).ConfigureAwait(false);
+            }
+            return (extension, BackgroundLinkFile.ToShortHash(hash.GetHashAndReset()));
+        }
+        catch (OperationCanceledException ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            throw new TimeoutException($"No data received in {LinkStallTimeout.TotalSeconds}s from '{url}'", ex);
+        }
+    }
+
+
+    /// <summary>
+    /// 确认下载的文件或背景文件夹里的文件能解码，规则同 <see cref="CheckBackgroundFileAvailableAsync"/>。
+    /// 从流读取：下载的文件此时还是 .tmp，按路径打开的话系统认不出视频类型；文件夹在网络路径上时，按 URI 打开视频可能找不到文件。
+    /// </summary>
+    /// <param name="file">文件完整路径。</param>
+    /// <param name="extension">扩展名，含点；下载的文件用按内容识别出的扩展名。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <exception cref="InvalidDataException">解不了。</exception>
+    private static async Task CheckFileDecodableAsync(string file, string extension, CancellationToken cancellationToken)
+    {
+        await using FileStream fs = File.OpenRead(file);
+        using IRandomAccessStream stream = fs.AsRandomAccessStream();
+        try
+        {
+            if (GetVideoContentType(extension) is string contentType)
+            {
+                using MediaSource source = MediaSource.CreateFromStream(stream, contentType);
+                await source.OpenAsync().AsTask(cancellationToken).ConfigureAwait(false);
+            }
+            else
+            {
+                await BitmapDecoder.CreateAsync(stream).AsTask(cancellationToken).ConfigureAwait(false);
+            }
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            throw new InvalidDataException($"Cannot decode background ({extension})", ex);
+        }
+    }
+
+
+    /// <summary>
+    /// 链接重新获取并显示之后，删掉它以前下载的文件，不然随机接口会让 bg 目录越来越大。
+    /// 被设成自定义背景的文件不删；正被占用的留到下次。
+    /// </summary>
+    /// <param name="url">链接。</param>
+    /// <param name="currentFile">现在用的文件，保留它和它的转码产物。</param>
+    public void DeleteOutdatedLinkFiles(string url, string currentFile)
+    {
+        string current = Path.GetFileName(currentFile);
+        foreach (FileInfo file in EnumerateLinkFiles(BackgroundLinkFile.GetKey(url)))
+        {
+            string name = TrimTranscodedSuffix(file.Name);
+            if (name == current || AppConfig.IsCustomBgInUse(name) || AppConfig.IsCustomBgInUse(file.Name))
+            {
+                continue;
+            }
+            try
+            {
+                file.Delete();
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                _logger.LogInformation("Outdated link background '{File}' is in use, delete it next time", file.Name);
+            }
+        }
+    }
+
+
+    #endregion
+
 
 
 
@@ -371,14 +765,22 @@ public partial class BackgroundService
     /// <returns></returns>
     public static string? GetFallbackBackgroundImage(GameId gameId)
     {
-        string? bg = ResolveBackgroundFile(GetBgFilePath(AppConfig.GetBg(gameId.GameBiz)));
-        if (bg is null)
-        {
-            string baseFolder = AppContext.BaseDirectory;
-            string path = Path.Combine(baseFolder, @"Assets\Image\UI_CutScene_1130320101A.png");
-            bg = File.Exists(path) ? path : null;
-        }
-        return bg;
+        // 自定义游戏没有官方背景可回落：关闭自定义背景后不能再用上次记录的文件，否则开关看起来不起作用
+        string? bg = gameId.GameBiz.IsCustom
+            ? GetCachedCustomGameBackgroundFile(gameId)
+            : ResolveBackgroundFile(GetBgFilePath(AppConfig.GetBg(gameId.GameBiz)));
+        return bg ?? GetDefaultBackgroundImage();
+    }
+
+
+    /// <summary>
+    /// 软件自带的默认背景图。
+    /// </summary>
+    /// <returns>文件路径；文件缺失时返回 null。</returns>
+    public static string? GetDefaultBackgroundImage()
+    {
+        string path = Path.Combine(AppContext.BaseDirectory, @"Assets\Image\UI_CutScene_1130320101A.png");
+        return File.Exists(path) ? path : null;
     }
 
 

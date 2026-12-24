@@ -72,17 +72,47 @@
                         Command="{x:Bind ChangeCustomBgCommand}"
                         CornerRadius="8"
                         IsEnabled="{x:Bind EnableCustomBg}"
-                        Style="{ThemeResource AccentButtonStyle}">
+                        Style="{ThemeResource AccentButtonStyle}"
+                        Visibility="{x:Bind IsCustomGame, Converter={StaticResource BoolToVisibilityReversedConverter}}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xE91B;" />
                         <TextBlock Text="{x:Bind lang:Lang.Common_Select}" />
+                    </StackPanel>
+                </Button>
+                <!--  自定义游戏还可以选文件夹。强调色样式套在 DropDownButton 上会丢掉箭头，所以用普通按钮自己画  -->
+                <Button x:Name="Button_SelectForCustomGame"
+                        Height="36"
+                        AutomationProperties.Name="{x:Bind lang:Lang.Common_Select}"
+                        BorderThickness="0"
+                        CornerRadius="8"
+                        IsEnabled="{x:Bind EnableCustomBg}"
+                        Style="{ThemeResource AccentButtonStyle}"
+                        Visibility="{x:Bind IsCustomGame}">
+                    <Button.Flyout>
+                        <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                            <MenuFlyoutItem Command="{x:Bind ChangeCustomBgCommand}" Text="{x:Bind lang:Lang.CustomGame_BackgroundPickFile}">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE8B9;" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem Command="{x:Bind ChangeCustomBgFolderCommand}" Text="{x:Bind lang:Lang.CustomGame_BackgroundPickFolder}">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE8B7;" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                        </MenuFlyout>
+                    </Button.Flyout>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE91B;" />
+                        <TextBlock Text="{x:Bind lang:Lang.Common_Select}" />
+                        <FontIcon FontSize="12" Glyph="&#xE70D;" />
                     </StackPanel>
                 </Button>
                 <Grid Grid.Column="1"
                       Height="36"
                       HorizontalAlignment="Left"
                       CornerRadius="8"
-                      Visibility="{x:Bind CustomBg, Converter={StaticResource ObjectToVisibilityConverter}}">
+                      Visibility="{x:Bind CustomBgText, Converter={StaticResource ObjectToVisibilityConverter}}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition Width="Auto" />
@@ -90,14 +120,29 @@
                     <Button Height="36"
                             BorderThickness="0"
                             Command="{x:Bind OpenCustomBgCommand}"
-                            CornerRadius="0">
-                        <TextBlock VerticalAlignment="Center"
-                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   IsTextTrimmedChanged="TextBlock_IsTextTrimmedChanged"
-                                   MaxLines="2"
-                                   Text="{x:Bind CustomBg}"
-                                   TextTrimming="CharacterEllipsis"
-                                   TextWrapping="Wrap" />
+                            CornerRadius="0"
+                            sc:InstantTooltip.Placement="Top"
+                            sc:InstantTooltip.Text="{x:Bind CustomBgFolderTip}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon Margin="0,0,8,0"
+                                      VerticalAlignment="Center"
+                                      FontSize="16"
+                                      Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                      Glyph="&#xE8B7;"
+                                      Visibility="{x:Bind CustomBgFolder, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                            <TextBlock Grid.Column="1"
+                                       VerticalAlignment="Center"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       IsTextTrimmedChanged="TextBlock_IsTextTrimmedChanged"
+                                       MaxLines="2"
+                                       Text="{x:Bind CustomBgText}"
+                                       TextTrimming="CharacterEllipsis"
+                                       TextWrapping="Wrap" />
+                        </Grid>
                     </Button>
                     <Button Grid.Column="1"
                             Height="36"

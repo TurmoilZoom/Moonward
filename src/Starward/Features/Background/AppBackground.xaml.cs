@@ -10,6 +10,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Starward.Core.HoYoPlay;
 using Starward.Features.Codec;
+using Starward.Features.CustomGame;
 using Starward.Codec.ICC;
 using Starward.Features.ViewHost;
 using Starward.Helpers;
@@ -62,6 +63,7 @@ public sealed partial class AppBackground : UserControl
         WeakReferenceMessenger.Default.Register<BackgroundChangedMessage>(this, OnBackgroundChanged);
         WeakReferenceMessenger.Default.Register<MainWindowStateChangedMessage>(this, OnMainWindowStateChanged);
         WeakReferenceMessenger.Default.Register<VideoBgVolumeChangedMessage>(this, OnVideoBgVolumeChanged);
+        WeakReferenceMessenger.Default.Register<RemovableStorageDeviceChangedMessage>(this, OnRemovableStorageDeviceChanged);
         this.Loaded += AppBackground_Loaded;
         this.Unloaded += AppBackground_Unloaded;
     }
@@ -112,6 +114,7 @@ public sealed partial class AppBackground : UserControl
             if (value is not null && field?.GameBiz != value.GameBiz)
             {
                 _favorWallpaperService.TryShuffleWallpaper(value.GameBiz);
+                _refreshBackground = true;
             }
             if (field is null)
             {
@@ -147,6 +150,17 @@ public sealed partial class AppBackground : UserControl
 
     private double _lastScale = 1;
 
+    /// <summary>
+    /// 刚切换到当前游戏（含软件启动），背景还没换过新的。只对自定义游戏有用：重新获取开了「每次切换时重新获取」的网络背景，
+    /// 或从背景文件夹里换一张。每次切换只换一次。
+    /// </summary>
+    private bool _refreshBackground;
+
+    /// <summary>
+    /// 主窗口不在眼前时插拔过存储设备，等窗口激活再检查背景文件夹。
+    /// </summary>
+    private bool _checkFolderBackgroundOnActivate;
+
     /// <summary>标记是否因为缺少 VP9 扩展而触发过失败提示。</summary>
     private bool _needToInstallVp9VideoExtension;
 
@@ -171,10 +185,12 @@ public sealed partial class AppBackground : UserControl
     {
         try
         {
-            var file = BackgroundService.GetCachedBackgroundFile(CurrentGameId);
-            if (file != null)
+            // 背景文件夹可能在休眠的硬盘或断开的网络盘上，不能在这里同步读；要随机换的那张也还没选出来。同视频一样先留空
+            bool isFolder = BackgroundService.IsFolderBackground(CurrentGameId);
+            var file = isFolder ? null : BackgroundService.GetCachedBackgroundFile(CurrentGameId);
+            if (isFolder || file != null)
             {
-                if (!BackgroundService.FileIsSupportedVideo(file))
+                if (file != null && !BackgroundService.FileIsSupportedVideo(file))
                 {
                     BackgroundImageSource = new BitmapImage(new Uri(file));
                 }
@@ -234,9 +250,14 @@ public sealed partial class AppBackground : UserControl
                 return;
             }
 
+            // 网络背景本次是否已经下载过，下载过就不再重新获取，否则随机接口会连着换两张
+            bool linkDownloaded = false;
+            // 本次从背景文件夹里选出的文件，两轮用同一张
+            string? folderFile = null;
             // 两轮策略：第一轮对网络请求设置短超时（快速回退），第二轮允许完整等待
             for (int i = 0; i < 2; i++)
             {
+                bool linkRefreshed = false;
                 bool apiCancelled = false;
                 string? filePath = null;
                 // 记入设置的背景文件名，取自本区服的链接或自定义背景设置。filePath 可能是其他区服下载的同内容文件（见 BackgroundService.ResolveBackgroundFile），
@@ -257,6 +278,47 @@ public sealed partial class AppBackground : UserControl
                     {
                         bgName = Path.GetFileName(gameBackground.Background.Url);
                         filePath = BackgroundService.ResolveBackgroundFile(gameBackground.Background.Url) ?? gameBackground.Background.Url;
+                    }
+                    else if (gameBackground.Type is GameBackground.BACKGROUND_TYPE_LINK)
+                    {
+                        string url = gameBackground.Background.Url;
+                        // 第一轮先显示上次下载的，第二轮再重新获取，切换时不用对着上一个游戏的背景等下载
+                        bool refresh = i > 0 && !linkDownloaded && _refreshBackground && CustomGameService.GetBackgroundLinks(CurrentGameId.GameBiz).RefreshOnSwitch;
+                        bool cached = BackgroundService.GetCachedLinkFile(url) is not null;
+                        // 跟随本轮取消：切走之后不必把过期的下载跑完
+                        using CancellationTokenSource linkCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, downloadCancellationToken);
+                        filePath = await _backgroundService.GetLinkBackgroundFileAsync(url, refresh, linkCts.Token);
+                        bgName = Path.GetFileName(filePath);
+                        linkDownloaded = refresh || !cached;
+                        linkRefreshed = refresh;
+                    }
+                    else if (gameBackground.Type is GameBackground.BACKGROUND_TYPE_FOLDER)
+                    {
+                        BackgroundFolder.TryParseRecord(AppConfig.GetBg(CurrentGameId.GameBiz), out string? lastName);
+                        if (folderFile is null)
+                        {
+                            using CancellationTokenSource folderCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, downloadCancellationToken);
+                            try
+                            {
+                                // 硬盘休眠或网络盘断开时读目录会卡住且打断不了，WaitAsync 只是不再等它：第一轮先显示默认图，第二轮再慢慢等
+                                folderFile = await _backgroundService.GetFolderBackgroundFileAsync(gameBackground.Background.Url, lastName, _refreshBackground, folderCts.Token)
+                                                                     .WaitAsync(folderCts.Token);
+                            }
+                            catch (OperationCanceledException) { }
+                            if (cancellationToken.IsCancellationRequested)
+                            {
+                                return;
+                            }
+                            if (folderFile is not null)
+                            {
+                                // 选出来就记下，不等显示完：中途被新一轮更新取代（如窗口换了显示器）时，接着用这一张，不会连换两次
+                                AppConfig.SetBg(CurrentGameId.GameBiz, BackgroundFolder.ToRecord(Path.GetFileName(folderFile)));
+                                _refreshBackground = false;
+                            }
+                        }
+                        // 文件夹用不了时保留原来的记录，恢复后还显示那一张
+                        bgName = BackgroundFolder.ToRecord(folderFile is null ? lastName : Path.GetFileName(folderFile));
+                        filePath = folderFile ?? BackgroundService.GetDefaultBackgroundImage();
                     }
                     else if (gameBackground.Type is GameBackground.BACKGROUND_TYPE_VIDEO && !gameBackground.StopVideo)
                     {
@@ -351,13 +413,22 @@ public sealed partial class AppBackground : UserControl
                         {
                             AppConfig.SetStopOfficialVideo(CurrentGameId.GameBiz, gameBackground.StopVideo);
                         }
-                        if (gameBackground.Type is not GameBackground.BACKGROUND_TYPE_CUSTOM)
+                        if (gameBackground.Type is not (GameBackground.BACKGROUND_TYPE_CUSTOM or GameBackground.BACKGROUND_TYPE_LINK or GameBackground.BACKGROUND_TYPE_FOLDER))
                         {
                             var list = await _backgroundService.GetGameBackgroundsAsync(CurrentGameId);
                             AppConfig.SetGameBackgroundIds(CurrentGameId.GameBiz, string.Join(',', list.Select(x => x.Id)));
                         }
+                        if (linkRefreshed)
+                        {
+                            // 旧文件在上面切换背景时已经放开
+                            _backgroundService.DeleteOutdatedLinkFiles(gameBackground.Background.Url, filePath);
+                        }
                     }
                 }
+            }
+            if (!cancellationToken.IsCancellationRequested)
+            {
+                _refreshBackground = false;
             }
             // 通知启动器页面当前实际显示的背景，使播放/暂停按钮状态与之保持一致。
             WeakReferenceMessenger.Default.Send(new BackgroundDisplayedMessage(CurrentGameBackground));
@@ -789,7 +860,7 @@ public sealed partial class AppBackground : UserControl
     /// <returns>媒体源，以及内存播放时需要一直拿着的流（文件 URI 时为 null）。</returns>
     private async Task<(MediaSource Source, InMemoryRandomAccessStream? Stream)> CreateVideoMediaSourceAsync(string file, CancellationToken cancellationToken)
     {
-        string? contentType = GetVideoContentType(file);
+        string? contentType = BackgroundService.GetVideoContentType(file);
         long length = 0;
         try
         {
@@ -830,29 +901,6 @@ public sealed partial class AppBackground : UserControl
         }
 
         return (MediaSource.CreateFromUri(new Uri(file)), null);
-    }
-
-
-    /// <summary>
-    /// 按扩展名返回 Media Foundation 识别的视频 MIME。无法识别时返回 null。
-    /// </summary>
-    /// <param name="file">视频文件路径或文件名。</param>
-    private static string? GetVideoContentType(string file)
-    {
-        string ext = Path.GetExtension(file);
-        if (ext.Equals(".mp4", StringComparison.OrdinalIgnoreCase))
-        {
-            return "video/mp4";
-        }
-        if (ext.Equals(".webm", StringComparison.OrdinalIgnoreCase))
-        {
-            return "video/webm";
-        }
-        if (ext.Equals(".mkv", StringComparison.OrdinalIgnoreCase))
-        {
-            return "video/x-matroska";
-        }
-        return null;
     }
 
 
@@ -1786,6 +1834,15 @@ public sealed partial class AppBackground : UserControl
                 {
                     return;
                 }
+                if (_checkFolderBackgroundOnActivate)
+                {
+                    _checkFolderBackgroundOnActivate = false;
+                    if (BackgroundService.IsFolderBackground(CurrentGameId))
+                    {
+                        _ = UpdateBackgroundAsync();
+                        return;
+                    }
+                }
                 if (_undecodableVideoFile is not null && _undecodableVideoFile == _lastBackgroundFile)
                 {
                     // 解不了的视频背景不走下面的兜底重启，否则每次激活都会重试、重弹提示。
@@ -1829,6 +1886,34 @@ public sealed partial class AppBackground : UserControl
             }
         }
         catch { }
+    }
+
+
+    /// <summary>
+    /// 插拔存储设备后重新检查背景文件夹：拔掉时换成默认背景图，插回来时恢复原来那张；与文件夹无关的插拔不会有变化。
+    /// </summary>
+    private void OnRemovableStorageDeviceChanged(object _, RemovableStorageDeviceChangedMessage message)
+    {
+        try
+        {
+            if (!BackgroundService.IsFolderBackground(CurrentGameId))
+            {
+                return;
+            }
+            if (IsMainWindowShowing())
+            {
+                _ = UpdateBackgroundAsync();
+            }
+            else
+            {
+                // 窗口隐藏时不能更新，否则视频背景会在后台播起来
+                _checkFolderBackgroundOnActivate = true;
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Check background folder after storage device changed");
+        }
     }
 
 

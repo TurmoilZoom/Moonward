@@ -5148,8 +5148,41 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>Diese Datei kann nicht als Hintergrund verwendet werden. Bitte ein anderes Bild oder Video wählen.</value>
   </data>
+  <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
+    <value>In diesem Ordner gibt es keine verwendbaren Bilder oder Videos. Unterordner werden nicht berücksichtigt.</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
+    <value>Bei jedem Wechsel zu diesem Spiel wird ein zufälliges Bild oder Video aus diesem Ordner angezeigt. Unterordner werden nicht berücksichtigt. Die Dateien werden nicht kopiert, der Ordner muss also erhalten bleiben.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkFailed" xml:space="preserve">
+    <value>Zeile {0}: Download fehlgeschlagen. Bitte Link und Netzwerk prüfen.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkInvalid" xml:space="preserve">
+    <value>Zeile {0} ist kein gültiger Link. Er muss mit http:// oder https:// beginnen.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkNotMedia" xml:space="preserve">
+    <value>Zeile {0}: Der Link liefert kein unterstütztes Bild oder Video.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinks" xml:space="preserve">
+    <value>Hintergrund-Links</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksPlaceholder" xml:space="preserve">
+    <value>Links zu Bildern oder Videos, einer pro Zeile</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefresh" xml:space="preserve">
+    <value>Bei jedem Wechsel zu diesem Spiel neu abrufen</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefreshTip" xml:space="preserve">
+    <value>Für Zufallsbild-APIs, die jedes Mal ein anderes Bild liefern.</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFile" xml:space="preserve">
+    <value>Bild oder Video auswählen</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFolder" xml:space="preserve">
+    <value>Ordner auswählen</value>
+  </data>
   <data name="CustomGame_BackgroundTip" xml:space="preserve">
-    <value>Bilder und Videos werden unterstützt. Die Datei wird in den Datenordner von Moonward kopiert.</value>
+    <value>Ein Bild oder Video wählen oder einen Ordner, aus dem bei jedem Wechsel zu diesem Spiel ein zufälliges angezeigt wird.</value>
   </data>
   <data name="CustomGame_ExeNotFound" xml:space="preserve">
     <value>Die ausführbare Datei des Spiels wurde nicht gefunden. Bitte erneut auswählen.</value>

@@ -978,9 +978,19 @@ public static partial class AppConfig
         return GetValue<string>(default, $"custom_bg_{biz}");
     }
 
+    /// <summary>
+    /// 设置自定义背景文件。自定义游戏的单个文件与文件夹二选一、后选的生效，选文件的入口有好几处
+    /// （对话框、拖进首页），所以在这里统一清掉文件夹。
+    /// </summary>
+    /// <param name="biz">区服。</param>
+    /// <param name="value">数据目录 <c>bg</c> 中的文件名；null 表示清除，此时不动文件夹。</param>
     public static void SetCustomBg(GameBiz biz, string? value)
     {
         SetValue(value, $"custom_bg_{biz}");
+        if (biz.IsCustom && !string.IsNullOrWhiteSpace(value))
+        {
+            SetBackgroundFolder(biz, null);
+        }
     }
 
 
@@ -992,6 +1002,61 @@ public static partial class AppConfig
     public static void SetEnableCustomBg(GameBiz biz, bool value)
     {
         SetValue(value, $"enable_custom_bg_{biz}");
+    }
+
+
+    /// <summary>
+    /// 是否有游戏把这个文件设成了自定义背景。
+    /// </summary>
+    /// <param name="fileName">数据目录 <c>bg</c> 中的文件名。</param>
+    /// <returns>任一区服的自定义背景是它时返回 true，不管开关是否打开。</returns>
+    public static bool IsCustomBgInUse(string fileName)
+    {
+        return GetKeys(key => key.StartsWith("custom_bg_", StringComparison.Ordinal))
+            .Any(key => string.Equals(GetValue<string>(null, key), fileName, StringComparison.OrdinalIgnoreCase));
+    }
+
+
+    /// <summary>
+    /// 自定义游戏的网络背景链接（<see cref="Starward.Features.CustomGame.BackgroundLinks"/> 的 JSON）。
+    /// 键不能以 <c>bg_</c> 开头：那是本机缓存的前缀，不进备份。
+    /// </summary>
+    /// <param name="biz">自定义游戏的区服。</param>
+    /// <returns>JSON；没有设置时为 null。</returns>
+    public static string? GetBackgroundLinks(GameBiz biz)
+    {
+        return GetValue<string>(default, $"background_links_{biz}");
+    }
+
+    /// <summary>
+    /// 保存自定义游戏的网络背景链接。
+    /// </summary>
+    /// <param name="biz">自定义游戏的区服。</param>
+    /// <param name="value">JSON；null 表示清除。</param>
+    public static void SetBackgroundLinks(GameBiz biz, string? value)
+    {
+        SetValue(value, $"background_links_{biz}");
+    }
+
+
+    /// <summary>
+    /// 自定义游戏的背景文件夹。键不能以 <c>bg_</c> 开头，原因同 <see cref="GetBackgroundLinks"/>。
+    /// </summary>
+    /// <param name="biz">自定义游戏的区服。</param>
+    /// <returns>文件夹的完整路径；没有设置时为 null。</returns>
+    public static string? GetBackgroundFolder(GameBiz biz)
+    {
+        return GetValue<string>(default, $"background_folder_{biz}");
+    }
+
+    /// <summary>
+    /// 保存自定义游戏的背景文件夹。
+    /// </summary>
+    /// <param name="biz">自定义游戏的区服。</param>
+    /// <param name="value">文件夹的完整路径；null 表示清除。</param>
+    public static void SetBackgroundFolder(GameBiz biz, string? value)
+    {
+        SetValue(value, $"background_folder_{biz}");
     }
 
 

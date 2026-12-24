@@ -5144,8 +5144,41 @@ You are welcome to submit exported data to:</value>
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>ใช้ไฟล์นี้เป็นภาพพื้นหลังไม่ได้ ลองรูปภาพหรือวิดีโออื่น</value>
   </data>
+  <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
+    <value>ไม่มีรูปภาพหรือวิดีโอที่ใช้ได้ในโฟลเดอร์นี้ ไม่รวมโฟลเดอร์ย่อย</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
+    <value>ทุกครั้งที่สลับมาเกมนี้ จะสุ่มแสดงรูปภาพหรือวิดีโอหนึ่งรายการจากโฟลเดอร์นี้ ไม่รวมโฟลเดอร์ย่อย ไฟล์จะไม่ถูกคัดลอก โปรดเก็บโฟลเดอร์เดิมไว้</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkFailed" xml:space="preserve">
+    <value>บรรทัดที่ {0}: ดาวน์โหลดไม่สำเร็จ โปรดตรวจสอบลิงก์และเครือข่าย</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkInvalid" xml:space="preserve">
+    <value>บรรทัดที่ {0} ไม่ใช่ลิงก์ที่ถูกต้อง ต้องขึ้นต้นด้วย http:// หรือ https://</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkNotMedia" xml:space="preserve">
+    <value>บรรทัดที่ {0}: ลิงก์ไม่ได้ส่งคืนรูปภาพหรือวิดีโอที่รองรับ</value>
+  </data>
+  <data name="CustomGame_BackgroundLinks" xml:space="preserve">
+    <value>ลิงก์ภาพพื้นหลัง</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksPlaceholder" xml:space="preserve">
+    <value>ลิงก์รูปภาพหรือวิดีโอ บรรทัดละหนึ่งลิงก์</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefresh" xml:space="preserve">
+    <value>ดึงใหม่ทุกครั้งที่สลับมาเกมนี้</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefreshTip" xml:space="preserve">
+    <value>สำหรับ API วอลเปเปอร์แบบสุ่มที่ส่งคืนรูปภาพต่างกันทุกครั้ง</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFile" xml:space="preserve">
+    <value>เลือกรูปภาพหรือวิดีโอ</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFolder" xml:space="preserve">
+    <value>เลือกโฟลเดอร์</value>
+  </data>
   <data name="CustomGame_BackgroundTip" xml:space="preserve">
-    <value>รองรับรูปภาพและวิดีโอ ไฟล์จะถูกคัดลอกไปยังโฟลเดอร์ข้อมูลของ Moonward</value>
+    <value>เลือกรูปภาพหรือวิดีโอหนึ่งรายการ หรือเลือกโฟลเดอร์เพื่อสุ่มแสดงหนึ่งรายการทุกครั้งที่สลับมาเกมนี้</value>
   </data>
   <data name="CustomGame_ExeNotFound" xml:space="preserve">
     <value>ไม่พบไฟล์เรียกทำงานของเกม โปรดเลือกอีกครั้ง</value>

@@ -5150,8 +5150,41 @@ You are welcome to submit exported data to:</value>
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>Questo file non può essere usato come sfondo. Prova un'altra immagine o un video.</value>
   </data>
+  <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
+    <value>In questa cartella non ci sono immagini o video utilizzabili. Le sottocartelle non sono incluse.</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
+    <value>Ogni volta che passi a questo gioco viene mostrata a caso un'immagine o un video di questa cartella. Le sottocartelle non sono incluse. I file non vengono copiati, quindi conserva la cartella originale.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkFailed" xml:space="preserve">
+    <value>Riga {0}: download non riuscito. Controlla il link e la rete.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkInvalid" xml:space="preserve">
+    <value>La riga {0} non è un link valido. Deve iniziare con http:// o https://.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkNotMedia" xml:space="preserve">
+    <value>Riga {0}: il link non restituisce un'immagine o un video supportato.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinks" xml:space="preserve">
+    <value>Link per lo sfondo</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksPlaceholder" xml:space="preserve">
+    <value>Link a immagini o video, uno per riga</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefresh" xml:space="preserve">
+    <value>Scarica di nuovo ogni volta che passo a questo gioco</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefreshTip" xml:space="preserve">
+    <value>Per le API di sfondi casuali che restituiscono ogni volta un'immagine diversa.</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFile" xml:space="preserve">
+    <value>Scegli immagine o video</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFolder" xml:space="preserve">
+    <value>Scegli cartella</value>
+  </data>
   <data name="CustomGame_BackgroundTip" xml:space="preserve">
-    <value>Sono supportati immagini e video. Il file viene copiato nella cartella dati di Moonward.</value>
+    <value>Scegli un'immagine o un video, oppure una cartella da cui mostrarne uno a caso ogni volta che passi a questo gioco.</value>
   </data>
   <data name="CustomGame_ExeNotFound" xml:space="preserve">
     <value>Impossibile trovare l'eseguibile del gioco. Selezionalo di nuovo.</value>

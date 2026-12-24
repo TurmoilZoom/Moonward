@@ -5150,8 +5150,41 @@
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>이 파일은 배경으로 사용할 수 없습니다. 다른 이미지나 동영상을 선택하세요.</value>
   </data>
+  <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
+    <value>이 폴더에 사용할 수 있는 이미지나 동영상이 없습니다. 하위 폴더는 포함되지 않습니다.</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
+    <value>이 게임으로 전환할 때마다 이 폴더의 이미지나 동영상 하나를 무작위로 표시합니다. 하위 폴더는 포함되지 않습니다. 파일은 복사되지 않으므로 원래 폴더를 그대로 두세요.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkFailed" xml:space="preserve">
+    <value>{0}번째 줄: 다운로드하지 못했습니다. 링크와 네트워크를 확인하세요.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkInvalid" xml:space="preserve">
+    <value>{0}번째 줄은 올바른 링크가 아닙니다. http:// 또는 https://로 시작해야 합니다.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkNotMedia" xml:space="preserve">
+    <value>{0}번째 줄: 링크가 지원되는 이미지나 동영상을 반환하지 않습니다.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinks" xml:space="preserve">
+    <value>배경 링크</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksPlaceholder" xml:space="preserve">
+    <value>이미지 또는 동영상 링크, 한 줄에 하나씩</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefresh" xml:space="preserve">
+    <value>이 게임으로 전환할 때마다 다시 가져오기</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefreshTip" xml:space="preserve">
+    <value>매번 다른 이미지를 반환하는 랜덤 배경화면 API에 사용합니다.</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFile" xml:space="preserve">
+    <value>이미지 또는 동영상 선택</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFolder" xml:space="preserve">
+    <value>폴더 선택</value>
+  </data>
   <data name="CustomGame_BackgroundTip" xml:space="preserve">
-    <value>이미지와 동영상을 지원합니다. 파일은 Moonward 데이터 폴더로 복사됩니다.</value>
+    <value>이미지나 동영상 하나를 선택하거나, 폴더를 선택해 이 게임으로 전환할 때마다 그중 하나를 무작위로 표시할 수 있습니다.</value>
   </data>
   <data name="CustomGame_ExeNotFound" xml:space="preserve">
     <value>게임 실행 파일을 찾을 수 없습니다. 다시 선택하세요.</value>

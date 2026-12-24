@@ -41,7 +41,7 @@
 
     <!--
       外框宽 600（同游戏设置、启动参数配置对话框），Padding 24 后内容区 552。
-      自上而下：标题行（标题 + 关闭）→ 图标与名称 → 可执行文件 → 背景 → 底栏（错误提示 + 添加 / 保存）。
+      自上而下：标题行（标题 + 关闭）→ 图标与名称 → 可执行文件 → 背景 → 网络背景 → 底栏（错误提示 + 添加 / 保存）。
       字段一律标签在上、控件占满整行，左缘对齐；「选择」按钮同宽、右缘对齐。
       启动参数不在这里：自定义游戏与官方游戏一样用「启动参数配置」。
     -->
@@ -178,7 +178,8 @@
                                    Visibility="{x:Bind ExePath, Converter={StaticResource ObjectToVisibilityReversedConverter}}" />
                     </Grid>
                 </Border>
-                <Button Grid.Column="1"
+                <Button x:Name="Button_PickExe"
+                        Grid.Column="1"
                         MinWidth="72"
                         Height="36"
                         VerticalAlignment="Top"
@@ -200,7 +201,7 @@
         </StackPanel>
 
 
-        <!--  背景：未设置时条内显示说明，设置后显示文件名与清除（同启动参数配置的「自定义启动程序」）  -->
+        <!--  背景：未设置时条内显示说明，设置后显示文件名或文件夹路径与清除；下拉里选文件或文件夹（同启动参数配置的「自定义启动程序」）  -->
         <StackPanel Spacing="8">
             <TextBlock Text="{x:Bind lang:Lang.CustomGame_Background}" />
             <Grid ColumnSpacing="8">
@@ -208,7 +209,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <Border Style="{StaticResource CustomGamePathBarStyle}" Visibility="{x:Bind BackgroundFile, Converter={StaticResource ObjectToVisibilityReversedConverter}}">
+                <Border Style="{StaticResource CustomGamePathBarStyle}" Visibility="{x:Bind BackgroundText, Converter={StaticResource ObjectToVisibilityReversedConverter}}">
                     <TextBlock VerticalAlignment="Center"
                                MaxLines="2"
                                Style="{StaticResource CustomGameTipStyle}"
@@ -217,19 +218,31 @@
                 </Border>
                 <Border Padding="12,0,0,0"
                         Style="{StaticResource CustomGamePathBarStyle}"
-                        Visibility="{x:Bind BackgroundFile, Converter={StaticResource ObjectToVisibilityConverter}}">
-                    <Grid ColumnSpacing="8">
+                        Visibility="{x:Bind BackgroundText, Converter={StaticResource ObjectToVisibilityConverter}}"
+                        sc:InstantTooltip.Placement="Top"
+                        sc:InstantTooltip.Text="{x:Bind BackgroundFolderTip}">
+                    <!--  间距写在元素上：列间距在图标隐藏时仍然占位，文件名会往右偏  -->
+                    <Grid>
                         <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock VerticalAlignment="Center"
+                        <FontIcon Margin="0,0,8,0"
+                                  VerticalAlignment="Center"
+                                  FontSize="16"
+                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                  Glyph="&#xE8B7;"
+                                  Visibility="{x:Bind BackgroundFolder, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                        <TextBlock Grid.Column="1"
+                                   VerticalAlignment="Center"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind BackgroundFile}"
+                                   Text="{x:Bind BackgroundText}"
                                    TextTrimming="CharacterEllipsis" />
                         <!--  清除背景（保存后生效）  -->
-                        <Button Grid.Column="1"
+                        <Button Grid.Column="2"
                                 Width="36"
+                                Margin="8,0,0,0"
                                 Padding="0"
                                 VerticalAlignment="Stretch"
                                 AutomationProperties.Name="{x:Bind lang:Lang.Common_Clear}"
@@ -245,14 +258,51 @@
                         </Button>
                     </Grid>
                 </Border>
-                <Button Grid.Column="1"
-                        MinWidth="72"
-                        Height="36"
-                        VerticalAlignment="Top"
-                        Command="{x:Bind PickBackgroundCommand}"
-                        Content="{x:Bind lang:Lang.Common_Select}"
-                        CornerRadius="8" />
+                <DropDownButton Grid.Column="1"
+                                MinWidth="72"
+                                Height="36"
+                                VerticalAlignment="Top"
+                                Content="{x:Bind lang:Lang.Common_Select}"
+                                CornerRadius="8"
+                                Loaded="DropDownButton_PickBackground_Loaded">
+                    <DropDownButton.Flyout>
+                        <MenuFlyout Placement="BottomEdgeAlignedRight">
+                            <MenuFlyoutItem Command="{x:Bind PickBackgroundCommand}" Text="{x:Bind lang:Lang.CustomGame_BackgroundPickFile}">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE8B9;" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem Command="{x:Bind PickBackgroundFolderCommand}" Text="{x:Bind lang:Lang.CustomGame_BackgroundPickFolder}">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE8B7;" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                        </MenuFlyout>
+                    </DropDownButton.Flyout>
+                </DropDownButton>
             </Grid>
+        </StackPanel>
+
+
+        <!--  网络背景：每行一个链接，不自动换行，行号才和错误提示里的对得上；最多露出 3 行，再多在框内滚动  -->
+        <StackPanel Spacing="8">
+            <TextBlock Text="{x:Bind lang:Lang.CustomGame_BackgroundLinks}" />
+            <TextBox MinHeight="36"
+                     MaxHeight="76"
+                     AcceptsReturn="True"
+                     AutomationProperties.Name="{x:Bind lang:Lang.CustomGame_BackgroundLinks}"
+                     IsSpellCheckEnabled="False"
+                     PlaceholderText="{x:Bind lang:Lang.CustomGame_BackgroundLinksPlaceholder}"
+                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     Text="{x:Bind BackgroundLinksText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     TextWrapping="NoWrap" />
+            <CheckBox AutomationProperties.Name="{x:Bind lang:Lang.CustomGame_BackgroundLinksRefresh}" IsChecked="{x:Bind RefreshLinksOnSwitch, Mode=TwoWay}">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="{x:Bind lang:Lang.CustomGame_BackgroundLinksRefresh}" TextWrapping="Wrap" />
+                    <TextBlock Style="{StaticResource CustomGameTipStyle}" Text="{x:Bind lang:Lang.CustomGame_BackgroundLinksRefreshTip}" />
+                </StackPanel>
+            </CheckBox>
         </StackPanel>
 
 
@@ -279,7 +329,18 @@
                     IsEnabled="{x:Bind CanSave}"
                     Style="{ThemeResource AccentButtonStyle}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon FontSize="16" Glyph="{x:Bind PrimaryButtonGlyph}" />
+                    <!--  检查新增的链接要下载，期间图标换成转圈  -->
+                    <Grid>
+                        <FontIcon FontSize="16"
+                                  Glyph="{x:Bind PrimaryButtonGlyph}"
+                                  Visibility="{x:Bind SaveCommand.IsRunning, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
+                        <ProgressRing Width="16"
+                                      Height="16"
+                                      MinWidth="16"
+                                      MinHeight="16"
+                                      IsActive="{x:Bind SaveCommand.IsRunning}"
+                                      Visibility="{x:Bind SaveCommand.IsRunning}" />
+                    </Grid>
                     <TextBlock Text="{x:Bind PrimaryButtonLabel}" />
                 </StackPanel>
             </Button>

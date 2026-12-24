@@ -5239,8 +5239,41 @@ Repository:</value>
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>This file cannot be used as the background. Try another image or video.</value>
   </data>
+  <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
+    <value>There are no usable images or videos in this folder. Subfolders are not included.</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
+    <value>Each time you switch to this game, a random image or video from this folder is shown. Subfolders are not included. The files are not copied, so keep the original folder.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkFailed" xml:space="preserve">
+    <value>Line {0}: the download failed. Check the link and your network.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkInvalid" xml:space="preserve">
+    <value>Line {0} is not a valid link. It must start with http:// or https://.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinkNotMedia" xml:space="preserve">
+    <value>Line {0}: the link does not return a supported image or video.</value>
+  </data>
+  <data name="CustomGame_BackgroundLinks" xml:space="preserve">
+    <value>Background links</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksPlaceholder" xml:space="preserve">
+    <value>Links to images or videos, one per line</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefresh" xml:space="preserve">
+    <value>Fetch again every time I switch to this game</value>
+  </data>
+  <data name="CustomGame_BackgroundLinksRefreshTip" xml:space="preserve">
+    <value>For random wallpaper APIs that return a different image each time.</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFile" xml:space="preserve">
+    <value>Choose image or video</value>
+  </data>
+  <data name="CustomGame_BackgroundPickFolder" xml:space="preserve">
+    <value>Choose folder</value>
+  </data>
   <data name="CustomGame_BackgroundTip" xml:space="preserve">
-    <value>Images and videos are supported. The file is copied into Moonward's data folder.</value>
+    <value>Choose one image or video, or a folder to show a random one from it each time you switch to this game.</value>
   </data>
   <data name="CustomGame_ExeNotFound" xml:space="preserve">
     <value>The game executable was not found. Please select it again.</value>
