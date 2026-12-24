@@ -2716,7 +2716,7 @@ You are welcome to submit exported data to:</value>
     <value>Polícromos reclamados</value>
   </data>
   <data name="DailyNoteButton_0DaySRemaining" xml:space="preserve">
-    <value>{0, plural, one {{0} día restante} other {{0} días restantes}}</value>
+    <value>{0} día(s) restante(s)</value>
   </data>
   <data name="InstallGameDialog_MappedNetworkDrivesAreNotSupportedPleaseUseANetworkSharePathStartingWithDoubleBackslashes" xml:space="preserve">
     <value>No se admiten unidades de red asignadas. Utilice una ruta de recurso compartido de red que comience con doble barra invertida (\\).</value>
@@ -3240,7 +3240,7 @@ You are welcome to submit exported data to:</value>
     <value>Eliminar archivos duplicados</value>
   </data>
   <data name="BackgroundViewPage_0DuplicateFileSHasBeenDeleted" xml:space="preserve">
-    <value>{0, plural, one {Se ha eliminado {0} archivo duplicado.} other {Se han eliminado {0} archivos duplicados.}}</value>
+    <value>Se han eliminado {0} archivo(s) duplicado(s).</value>
   </data>
   <data name="Common_All" xml:space="preserve">
     <value>Todo</value>

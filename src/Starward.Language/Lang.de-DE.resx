@@ -2627,7 +2627,7 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
     <value>Punktzahl:</value>
   </data>
   <data name="GachaLogPage_ImportAndExport" xml:space="preserve">
-    <value>Importieren &amp;amp; Exportieren</value>
+    <value>Importieren &amp; Exportieren</value>
   </data>
   <data name="GachaLogPage_HideGachaBanners" xml:space="preserve">
     <value>Gacha-Banner ausblenden</value>
@@ -3343,7 +3343,7 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
     <value>Mit DX12 starten</value>
   </data>
   <data name="GameLauncherPage_DetailsGt" xml:space="preserve">
-    <value>Details &amp;gt;</value>
+    <value>Details &gt;</value>
   </data>
   <data name="GameLauncherPage_UpdateGraphicsDriver" xml:space="preserve">
     <value>Treiber aktualisieren</value>

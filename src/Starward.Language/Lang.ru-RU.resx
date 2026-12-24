@@ -1738,8 +1738,7 @@
     <value>Макс. поверженных противников</value>
   </data>
   <data name="ImaginariumTheaterPage_TeamThatCompletedThePerformanceFastest" xml:space="preserve">
-    <value>
-Отряд, закончивший представление быстрее всех</value>
+    <value>Отряд, закончивший представление быстрее всех</value>
   </data>
   <data name="ImaginariumTheaterPage_WondrousBoon" xml:space="preserve">
     <value>Удивительные усиления</value>
@@ -2687,24 +2686,7 @@ You are welcome to submit exported data to:</value>
     <value>Высокий динамический диапазон</value>
   </data>
   <data name="WelcomeView_IfStarwardTakesALongTimeToStartItIsRecommendedToDisableSmartAppControlInWindowsSecurity" xml:space="preserve">
-    <value>Если Moonward запускается слишком долго, рекомендуется отключить функцию Smart App Control в разделе "Безопасность Windows".
-
-
-
-
-
-
-
-
-
-
-
-Инструменты
-
-
-
-ChatGPT может допускать ошибки. Проверьте важную информацию. См. настройки cookie-файлов.
-</value>
+    <value>Если Moonward запускается слишком долго, рекомендуется отключить функцию Smart App Control в разделе "Безопасность Windows".</value>
   </data>
   <data name="WelcomeView_OpenWindowsSecurity" xml:space="preserve">
     <value>Открыть безопасность Windows</value>
@@ -2713,8 +2695,7 @@ ChatGPT может допускать ошибки. Проверьте важн�
     <value>Подробнее</value>
   </data>
   <data name="WelcomeView_NetworkErrorYouCanContinueUsingStarwardButYouWonTReceiveFutureUpdates" xml:space="preserve">
-    <value>Сетевая ошибка. Вы можете продолжить использовать Moonward, но не будете получать будущие обновления.
-</value>
+    <value>Сетевая ошибка. Вы можете продолжить использовать Moonward, но не будете получать будущие обновления.</value>
   </data>
   <data name="MainView_CheckSystemProxy_SystemProxyIsEnabled" xml:space="preserve">
     <value>Системный прокси-сервер включён.</value>
@@ -3082,8 +3063,7 @@ ChatGPT может допускать ошибки. Проверьте важн�
     <value>Время боя</value>
   </data>
   <data name="StygianOnslaughtPage_HighestTotalDamageDealt" xml:space="preserve">
-    <value>
-Макс. общий нанесённый урон</value>
+    <value>Макс. общий нанесённый урон</value>
   </data>
   <data name="ScreenshotSetting_OtherOptions" xml:space="preserve">
     <value>Другие опции</value>
