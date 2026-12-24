@@ -1,6 +1,7 @@
 using Microsoft.Win32;
 using SharpGameInput.V0;
 using Starward.Features.Overlay;
+using Starward.Features.PerformanceOverlay;
 using Starward.Features.ScreenRecord;
 using Starward.Features.Screenshot;
 using Starward.Features.ViewHost;
@@ -584,6 +585,9 @@ internal static class GamepadController
                     break;
                 case GamepadButtonAction.InstantReplay:
                     _dispatcherQueue.TryEnqueue(InstantReplayService.Save);
+                    break;
+                case GamepadButtonAction.PerformanceOverlay:
+                    _dispatcherQueue.TryEnqueue(PerformanceOverlayService.Toggle);
                     break;
                 case GamepadButtonAction.KeyboardKeys:
                     if (GetKeyMaps(mapping.KeysText, out _, out List<VirtualKeyCode> modifiers, out List<VirtualKeyCode> keys) && modifiers.Count + keys.Count > 0)

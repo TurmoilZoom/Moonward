@@ -1,10 +1,9 @@
 using Microsoft.Extensions.Logging;
-using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Starward.Features.Overlay;
 using Starward.Frameworks;
 using Starward.Helpers;
 using System;
-using System.Runtime.InteropServices;
 using Vanara.PInvoke;
 using Windows.Graphics;
 
@@ -26,6 +25,9 @@ public sealed partial class RecordingIndicatorWindow : WindowEx
 
     private const int TopMargin = 6;
 
+    /// <summary>从游戏画面顶边到标识底边的高度（逻辑像素），同在顶部中间的其他内容要让开这么多。</summary>
+    internal const int OccupiedHeight = TopMargin + WindowHeight;
+
     private readonly ILogger<RecordingIndicatorWindow> _logger = AppConfig.GetLogger<RecordingIndicatorWindow>();
 
     private RectInt32 _rect;
@@ -37,28 +39,7 @@ public sealed partial class RecordingIndicatorWindow : WindowEx
     {
         InitializeComponent();
         SystemBackdrop = new TransparentBackdrop();
-        InitializeWindow();
-    }
-
-
-    private void InitializeWindow()
-    {
-        AppWindow.TitleBar.ExtendsContentIntoTitleBar = true;
-        AppWindow.IsShownInSwitchers = false;
-        if (AppWindow.Presenter is OverlappedPresenter presenter)
-        {
-            presenter.IsMaximizable = false;
-            presenter.IsResizable = false;
-            presenter.SetBorderAndTitleBar(false, false);
-            presenter.IsAlwaysOnTop = true;
-        }
-        User32.WindowStyles style = (User32.WindowStyles)User32.GetWindowLong(WindowHandle, User32.WindowLongFlags.GWL_STYLE);
-        style &= ~User32.WindowStyles.WS_DLGFRAME;
-        User32.SetWindowLong(WindowHandle, User32.WindowLongFlags.GWL_STYLE, (nint)style);
-        // LAYERED + TRANSPARENT 才能让鼠标穿到别的进程的窗口上，只有 TRANSPARENT 不行
-        User32.WindowStylesEx styleEx = (User32.WindowStylesEx)User32.GetWindowLong(WindowHandle, User32.WindowLongFlags.GWL_EXSTYLE);
-        styleEx |= User32.WindowStylesEx.WS_EX_TOPMOST | User32.WindowStylesEx.WS_EX_LAYERED | User32.WindowStylesEx.WS_EX_TRANSPARENT | User32.WindowStylesEx.WS_EX_NOACTIVATE;
-        User32.SetWindowLong(WindowHandle, User32.WindowLongFlags.GWL_EXSTYLE, (nint)styleEx);
+        GameOverlayWindowHelper.Initialize(this);
     }
 
 
@@ -82,9 +63,7 @@ public sealed partial class RecordingIndicatorWindow : WindowEx
             if (rect != _rect)
             {
                 _rect = rect;
-                AppWindow.MoveAndResize(rect);
-                // 挪到缩放不同的屏幕时，系统按新 DPI 把窗口等比放大，再设一次才是要的大小
-                AppWindow.MoveAndResize(rect);
+                GameOverlayWindowHelper.MoveAndResize(AppWindow, rect);
             }
             if (!_isShown)
             {
@@ -111,25 +90,16 @@ public sealed partial class RecordingIndicatorWindow : WindowEx
     }
 
 
-    [LibraryImport("Shcore.dll")]
-    private static partial int GetDpiForMonitor(nint hmonitor, int dpiType, out uint dpiX, out uint dpiY);
-
-
     /// <summary>计算标识在屏幕上的位置（物理像素）。</summary>
     /// <returns>取不到游戏画面的位置时为 null。</returns>
     private static RectInt32? GetTargetRect(nint gameWindow)
     {
-        POINT topLeft = default;
-        if (!User32.GetClientRect(gameWindow, out RECT client) || !User32.ClientToScreen(gameWindow, ref topLeft))
+        if (!GameOverlayWindowHelper.TryGetClientArea(gameWindow, out RectInt32 client, out double scale))
         {
             return null;
         }
-        // 按屏幕 DPI 而不是游戏窗口 DPI 算尺寸：不感知 DPI 的游戏窗口报 96，按它算会比内容小一圈
-        HMONITOR monitor = User32.MonitorFromWindow(gameWindow, User32.MonitorFlags.MONITOR_DEFAULTTOPRIMARY);
-        uint dpi = GetDpiForMonitor(monitor.DangerousGetHandle(), 0, out uint dpiX, out _) == 0 && dpiX > 0 ? dpiX : 96;
-        double scale = dpi / 96.0;
         int width = (int)(WindowWidth * scale);
-        return new RectInt32(topLeft.x + (client.Width - width) / 2, topLeft.y + (int)(TopMargin * scale), width, (int)(WindowHeight * scale));
+        return new RectInt32(client.X + (client.Width - width) / 2, client.Y + (int)(TopMargin * scale), width, (int)(WindowHeight * scale));
     }
 
 

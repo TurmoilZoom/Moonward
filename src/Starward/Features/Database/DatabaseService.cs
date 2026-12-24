@@ -308,6 +308,7 @@ internal static class DatabaseService
         Sql_v20,
         Sql_v21,
         Sql_v22,
+        Sql_v23,
     ];
 
 
@@ -1127,6 +1128,25 @@ internal static class DatabaseService
         CREATE UNIQUE INDEX IF NOT EXISTS IX_PlayTimeStats_GameBiz_StartTime_Pid ON PlayTimeStats (GameBiz, StartTime, Pid);
 
         PRAGMA USER_VERSION = 22;
+        COMMIT TRANSACTION;
+        """;
+
+    /// <summary>
+    /// 每次游戏期间显卡与处理器的温度、占用和功耗。StartTime 是游戏进程的启动时间，与该次启动第一段 PlayTimeStats 的相同。
+    /// </summary>
+    private const string Sql_v23 = """
+        BEGIN TRANSACTION;
+
+        CREATE TABLE IF NOT EXISTS PlayTimeHardware
+        (
+            GameBiz   TEXT    NOT NULL,
+            StartTime INTEGER NOT NULL,
+            Pid       INTEGER NOT NULL,
+            Value     TEXT    NOT NULL,
+            PRIMARY KEY (GameBiz, StartTime, Pid)
+        );
+
+        PRAGMA USER_VERSION = 23;
         COMMIT TRANSACTION;
         """;
 

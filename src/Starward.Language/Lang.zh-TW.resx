@@ -4022,6 +4022,30 @@
   <data name="PlayTimeStatsDialog_CustomPeriod" xml:space="preserve">
     <value>自訂</value>
   </data>
+  <data name="PlayTimeStatsDialog_Sessions" xml:space="preserve">
+    <value>每次遊戲</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Duration" xml:space="preserve">
+    <value>時長</value>
+  </data>
+  <data name="PlayTimeStatsDialog_AverageMax" xml:space="preserve">
+    <value>平均 / 最高</value>
+  </data>
+  <data name="PlayTimeStatsDialog_ThermalThrottling" xml:space="preserve">
+    <value>溫度降頻</value>
+  </data>
+  <data name="PlayTimeStatsDialog_ShareOfTime" xml:space="preserve">
+    <value>佔時長</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Energy" xml:space="preserve">
+    <value>耗電量</value>
+  </data>
+  <data name="PlayTimeStatsDialog_HardwareNote" xml:space="preserve">
+    <value>硬體資料屬於整台電腦，包含同時執行的其他程式。耗電量只依顯示卡和處理器的功耗粗略估算，不含記憶體、主機板、螢幕和電源供應器的損耗。</value>
+  </data>
+  <data name="PlayTimeStatsDialog_HardwareOffNote" xml:space="preserve">
+    <value>在設定的「{0}」頁面開啟「{1}」後，這裡會列出每次遊戲的顯示卡和處理器資料。</value>
+  </data>
   <data name="PlayTimeStatsDialog_SwitchGame" xml:space="preserve">
     <value>切換遊戲</value>
   </data>
@@ -5433,6 +5457,387 @@
   </data>
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>無法識別</value>
+  </data>
+  <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
+    <value>效能監控</value>
+  </data>
+  <data name="PerformanceOverlay_Enable" xml:space="preserve">
+    <value>啟用效能監控</value>
+  </data>
+  <data name="PerformanceOverlay_EnableDescription" xml:space="preserve">
+    <value>在遊戲畫面上即時顯示顯示卡、處理器和記憶體的狀態，不會出現在截圖和影片中</value>
+  </data>
+  <data name="PerformanceOverlay_Shortcut" xml:space="preserve">
+    <value>顯示／隱藏快捷鍵</value>
+  </data>
+  <data name="PerformanceOverlay_ShortcutDescription" xml:space="preserve">
+    <value>在遊戲中暫時隱藏面板，或重新顯示</value>
+  </data>
+  <data name="PerformanceOverlay_Style" xml:space="preserve">
+    <value>樣式</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDescription" xml:space="preserve">
+    <value>可以直接選用、調整後另存，或者匯入 Moonward、CapFrameX、PresentMon、MangoHud 的樣式檔案</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHorizontal" xml:space="preserve">
+    <value>橫條</value>
+  </data>
+  <data name="PerformanceOverlay_StyleVertical" xml:space="preserve">
+    <value>直排</value>
+  </data>
+  <data name="PerformanceOverlay_StyleGrouped" xml:space="preserve">
+    <value>分組</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBars" xml:space="preserve">
+    <value>進度條</value>
+  </data>
+  <data name="PerformanceOverlay_StyleTiles" xml:space="preserve">
+    <value>方塊</value>
+  </data>
+  <data name="PerformanceOverlay_StyleGraph" xml:space="preserve">
+    <value>曲線</value>
+  </data>
+  <data name="PerformanceOverlay_StyleOutline" xml:space="preserve">
+    <value>描邊文字</value>
+  </data>
+  <data name="PerformanceOverlay_StyleLight" xml:space="preserve">
+    <value>淺色</value>
+  </data>
+  <data name="PerformanceOverlay_StyleTerminal" xml:space="preserve">
+    <value>終端機</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSakura" xml:space="preserve">
+    <value>櫻花</value>
+  </data>
+  <data name="PerformanceOverlay_StyleAurora" xml:space="preserve">
+    <value>極光</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCrimson" xml:space="preserve">
+    <value>赤紅</value>
+  </data>
+  <data name="PerformanceOverlay_StyleIce" xml:space="preserve">
+    <value>冰藍</value>
+  </data>
+  <data name="PerformanceOverlay_StyleGold" xml:space="preserve">
+    <value>金色</value>
+  </data>
+  <data name="PerformanceOverlay_StyleIndigo" xml:space="preserve">
+    <value>靛藍</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDownload" xml:space="preserve">
+    <value>更多樣式，下載後匯入即可使用：</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCustomize" xml:space="preserve">
+    <value>自訂</value>
+  </data>
+  <data name="PerformanceOverlay_StyleMore" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="PerformanceOverlay_StyleExport" xml:space="preserve">
+    <value>匯出樣式</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDelete" xml:space="preserve">
+    <value>刪除樣式</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDeleteConfirm" xml:space="preserve">
+    <value>「{0}」刪除後無法復原。</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHelp" xml:space="preserve">
+    <value>樣式檔案說明</value>
+  </data>
+  <data name="PerformanceOverlay_StyleFile" xml:space="preserve">
+    <value>效能監控樣式</value>
+  </data>
+  <data name="PerformanceOverlay_StyleEditTitle" xml:space="preserve">
+    <value>自訂樣式</value>
+  </data>
+  <data name="PerformanceOverlay_StyleNewName" xml:space="preserve">
+    <value>我的樣式</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSaveAsNew" xml:space="preserve">
+    <value>另存為新樣式</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSaveFailed" xml:space="preserve">
+    <value>無法儲存樣式</value>
+  </data>
+  <data name="PerformanceOverlay_StyleImportFailed" xml:space="preserve">
+    <value>無法匯入樣式</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorLine" xml:space="preserve">
+    <value>第 {0} 行的「{1}」不正確</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorSyntax" xml:space="preserve">
+    <value>第 {0} 行的格式不正確</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorProperty" xml:space="preserve">
+    <value>「{0}」的值不正確</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorFile" xml:space="preserve">
+    <value>不是樣式檔案，或者裡面沒有外觀設定</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorVersion" xml:space="preserve">
+    <value>這個樣式需要更新版本的 Moonward</value>
+  </data>
+  <data name="PerformanceOverlay_StyleArrangement" xml:space="preserve">
+    <value>排列</value>
+  </data>
+  <data name="PerformanceOverlay_StyleText" xml:space="preserve">
+    <value>文字</value>
+  </data>
+  <data name="PerformanceOverlay_StyleColors" xml:space="preserve">
+    <value>顏色</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBorder" xml:space="preserve">
+    <value>描邊和邊框</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSpacing" xml:space="preserve">
+    <value>間距</value>
+  </data>
+  <data name="PerformanceOverlay_LayoutLine" xml:space="preserve">
+    <value>全部排在一行</value>
+  </data>
+  <data name="PerformanceOverlay_LayoutList" xml:space="preserve">
+    <value>每項一行</value>
+  </data>
+  <data name="PerformanceOverlay_LayoutRows" xml:space="preserve">
+    <value>每個硬體一行</value>
+  </data>
+  <data name="PerformanceOverlay_LayoutTiles" xml:space="preserve">
+    <value>方塊</value>
+  </data>
+  <data name="PerformanceOverlay_Indicator" xml:space="preserve">
+    <value>圖示</value>
+  </data>
+  <data name="PerformanceOverlay_IndicatorBar" xml:space="preserve">
+    <value>進度條</value>
+  </data>
+  <data name="PerformanceOverlay_IndicatorGraph" xml:space="preserve">
+    <value>曲線</value>
+  </data>
+  <data name="PerformanceOverlay_Columns" xml:space="preserve">
+    <value>欄數</value>
+  </data>
+  <data name="PerformanceOverlay_ColumnsSingleRow" xml:space="preserve">
+    <value>不換行</value>
+  </data>
+  <data name="PerformanceOverlay_Font" xml:space="preserve">
+    <value>字型</value>
+  </data>
+  <data name="PerformanceOverlay_FontDefault" xml:space="preserve">
+    <value>系統預設</value>
+  </data>
+  <data name="PerformanceOverlay_LabelWeight" xml:space="preserve">
+    <value>名稱粗細</value>
+  </data>
+  <data name="PerformanceOverlay_ValueWeight" xml:space="preserve">
+    <value>數值粗細</value>
+  </data>
+  <data name="PerformanceOverlay_LabelScale" xml:space="preserve">
+    <value>名稱大小</value>
+  </data>
+  <data name="PerformanceOverlay_ValueScale" xml:space="preserve">
+    <value>數值大小</value>
+  </data>
+  <data name="PerformanceOverlay_WeightLight" xml:space="preserve">
+    <value>細</value>
+  </data>
+  <data name="PerformanceOverlay_WeightRegular" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="PerformanceOverlay_WeightSemiBold" xml:space="preserve">
+    <value>半粗</value>
+  </data>
+  <data name="PerformanceOverlay_WeightBold" xml:space="preserve">
+    <value>粗體</value>
+  </data>
+  <data name="PerformanceOverlay_ColorNone" xml:space="preserve">
+    <value>無</value>
+  </data>
+  <data name="PerformanceOverlay_ColorFollowHardware" xml:space="preserve">
+    <value>跟隨硬體顏色</value>
+  </data>
+  <data name="PerformanceOverlay_ColorSameAsGpu" xml:space="preserve">
+    <value>與 GPU 相同</value>
+  </data>
+  <data name="PerformanceOverlay_ColorBackground" xml:space="preserve">
+    <value>背景</value>
+  </data>
+  <data name="PerformanceOverlay_ColorLabel" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="PerformanceOverlay_ColorValue" xml:space="preserve">
+    <value>數值</value>
+  </data>
+  <data name="PerformanceOverlay_ColorWarning" xml:space="preserve">
+    <value>數值偏高</value>
+  </data>
+  <data name="PerformanceOverlay_ColorCritical" xml:space="preserve">
+    <value>數值接近上限</value>
+  </data>
+  <data name="PerformanceOverlay_ColorTrack" xml:space="preserve">
+    <value>圖示底色</value>
+  </data>
+  <data name="PerformanceOverlay_ColorTile" xml:space="preserve">
+    <value>方塊底色</value>
+  </data>
+  <data name="PerformanceOverlay_ColorDivider" xml:space="preserve">
+    <value>分隔線</value>
+  </data>
+  <data name="PerformanceOverlay_ColorOutline" xml:space="preserve">
+    <value>文字描邊</value>
+  </data>
+  <data name="PerformanceOverlay_OutlineWidth" xml:space="preserve">
+    <value>描邊粗細</value>
+  </data>
+  <data name="PerformanceOverlay_ColorBorder" xml:space="preserve">
+    <value>面板邊框</value>
+  </data>
+  <data name="PerformanceOverlay_BorderWidth" xml:space="preserve">
+    <value>邊框粗細</value>
+  </data>
+  <data name="PerformanceOverlay_CornerRadius" xml:space="preserve">
+    <value>圓角</value>
+  </data>
+  <data name="PerformanceOverlay_PaddingX" xml:space="preserve">
+    <value>左右留白</value>
+  </data>
+  <data name="PerformanceOverlay_PaddingY" xml:space="preserve">
+    <value>上下留白</value>
+  </data>
+  <data name="PerformanceOverlay_ItemSpacing" xml:space="preserve">
+    <value>項目間距</value>
+  </data>
+  <data name="PerformanceOverlay_LineSpacing" xml:space="preserve">
+    <value>行距</value>
+  </data>
+  <data name="PerformanceOverlay_Position" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="PerformanceOverlay_PositionDescription" xml:space="preserve">
+    <value>面板貼在遊戲畫面的哪個位置</value>
+  </data>
+  <data name="PerformanceOverlay_TopLeft" xml:space="preserve">
+    <value>左上</value>
+  </data>
+  <data name="PerformanceOverlay_TopCenter" xml:space="preserve">
+    <value>頂端置中</value>
+  </data>
+  <data name="PerformanceOverlay_TopRight" xml:space="preserve">
+    <value>右上</value>
+  </data>
+  <data name="PerformanceOverlay_BottomLeft" xml:space="preserve">
+    <value>左下</value>
+  </data>
+  <data name="PerformanceOverlay_BottomCenter" xml:space="preserve">
+    <value>底端置中</value>
+  </data>
+  <data name="PerformanceOverlay_BottomRight" xml:space="preserve">
+    <value>右下</value>
+  </data>
+  <data name="PerformanceOverlay_TextSize" xml:space="preserve">
+    <value>文字大小</value>
+  </data>
+  <data name="PerformanceOverlay_Items" xml:space="preserve">
+    <value>顯示項目</value>
+  </data>
+  <data name="PerformanceOverlay_ItemsDescription" xml:space="preserve">
+    <value>本機讀取不到的項目不會顯示</value>
+  </data>
+  <data name="PerformanceOverlay_GpuUsage" xml:space="preserve">
+    <value>GPU 使用率</value>
+  </data>
+  <data name="PerformanceOverlay_GpuTemperature" xml:space="preserve">
+    <value>GPU 溫度</value>
+  </data>
+  <data name="PerformanceOverlay_GpuFan" xml:space="preserve">
+    <value>GPU 風扇</value>
+  </data>
+  <data name="PerformanceOverlay_GpuClock" xml:space="preserve">
+    <value>GPU 時脈</value>
+  </data>
+  <data name="PerformanceOverlay_PowerLimited" xml:space="preserve">
+    <value>功耗限制</value>
+  </data>
+  <data name="PerformanceOverlay_TemperatureLimited" xml:space="preserve">
+    <value>溫度限制</value>
+  </data>
+  <data name="PerformanceOverlay_GpuPower" xml:space="preserve">
+    <value>GPU 功耗</value>
+  </data>
+  <data name="PerformanceOverlay_VideoMemory" xml:space="preserve">
+    <value>顯示記憶體</value>
+  </data>
+  <data name="PerformanceOverlay_CpuUsage" xml:space="preserve">
+    <value>CPU 使用率</value>
+  </data>
+  <data name="PerformanceOverlay_CpuClock" xml:space="preserve">
+    <value>CPU 時脈</value>
+  </data>
+  <data name="PerformanceOverlay_CpuPower" xml:space="preserve">
+    <value>CPU 功耗</value>
+  </data>
+  <data name="PerformanceOverlay_Memory" xml:space="preserve">
+    <value>記憶體</value>
+  </data>
+  <data name="PerformanceOverlay_Power" xml:space="preserve">
+    <value>功耗</value>
+  </data>
+  <data name="PerformanceOverlay_Notes" xml:space="preserve">
+    <value>• 獨佔全螢幕時看不到面板，請在遊戲中使用視窗或無邊框全螢幕。
+• GPU 功耗顯示瓦數，讀不到瓦數時顯示佔顯示卡功耗上限的百分比。
+• 不支援顯示 CPU 溫度，讀取它需要安裝系統驅動程式。
+• 面板疊加在遊戲畫面上，可能會略微增加畫面延遲。
+• GPU 溫度接近顯示卡上限時，會依序變成黃色和紅色。
+• GPU 時脈後面出現「溫度限制」，表示顯示卡過熱、正在降頻，請檢查散熱；「功耗限制」在滿載時很常見，不代表有問題。
+• 最忙核心一直接近 100% 時，多半是處理器限制了遊戲幀率。</value>
+  </data>
+  <data name="PerformanceOverlay_Preview" xml:space="preserve">
+    <value>預覽</value>
+  </data>
+  <data name="PerformanceOverlay_PreviewDescription" xml:space="preserve">
+    <value>將面板顯示在 Moonward 視窗上，離開本頁後關閉</value>
+  </data>
+  <data name="PerformanceOverlay_Margin" xml:space="preserve">
+    <value>邊距</value>
+  </data>
+  <data name="PerformanceOverlay_MarginDescription" xml:space="preserve">
+    <value>與畫面邊緣的距離，擋住小地圖等介面時可以調大</value>
+  </data>
+  <data name="PerformanceOverlay_MarginHorizontal" xml:space="preserve">
+    <value>水平</value>
+  </data>
+  <data name="PerformanceOverlay_MarginVertical" xml:space="preserve">
+    <value>垂直</value>
+  </data>
+  <data name="PerformanceOverlay_Opacity" xml:space="preserve">
+    <value>背景不透明度</value>
+  </data>
+  <data name="PerformanceOverlay_OpacityDescription" xml:space="preserve">
+    <value>調低後，明亮畫面上的文字可能看不清楚</value>
+  </data>
+  <data name="PerformanceOverlay_PresetCompact" xml:space="preserve">
+    <value>精簡</value>
+  </data>
+  <data name="PerformanceOverlay_PresetStandard" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="PerformanceOverlay_PresetFull" xml:space="preserve">
+    <value>完整</value>
+  </data>
+  <data name="PerformanceOverlay_CpuCoreUsage" xml:space="preserve">
+    <value>CPU 最忙核心</value>
+  </data>
+  <data name="PerformanceOverlay_RecordHardware" xml:space="preserve">
+    <value>記錄每次遊戲的硬體資料</value>
+  </data>
+  <data name="PerformanceOverlay_RecordHardwareDescription" xml:space="preserve">
+    <value>記錄顯示卡的溫度、溫度降頻的時間、使用率和功耗，以及處理器的使用率和功耗，在「{0}」的「{1}」裡查看；從下次啟動遊戲開始生效，不需要啟用效能監控</value>
+  </data>
+  <data name="PerformanceOverlay_MaxCore" xml:space="preserve">
+    <value>單核</value>
+  </data>
+  <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
+    <value>• {0}：顯示或隱藏面板，需要先在「{0}」頁面啟用。</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
     <value>遊戲執行時按下，擷取目前的遊戲畫面</value>

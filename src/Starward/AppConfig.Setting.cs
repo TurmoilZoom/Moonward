@@ -3,6 +3,7 @@ using Starward.Core;
 using Starward.Features.Database;
 using Starward.Features.GameLauncher;
 using Starward.Features.GameRecord.SignIn;
+using Starward.Features.PerformanceOverlay;
 using Starward.Features.RedeemCode;
 using Starward.Features.ScreenRecord;
 using Starward.Features.ViewHost;
@@ -593,6 +594,15 @@ public static partial class AppConfig
     }
 
     /// <summary>
+    /// 是否开启「性能监控」，也决定它的快捷键是否启用。
+    /// </summary>
+    public static bool EnablePerformanceOverlay
+    {
+        get => GetValue(false);
+        set => SetValue(value);
+    }
+
+    /// <summary>
     /// 显示主窗口快捷键
     /// </summary>
     public static string? ShowMainWindowHotkey
@@ -639,6 +649,99 @@ public static partial class AppConfig
     {
         // Alt + B
         get => GetValue("1+66");
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 性能监控的快捷键
+    /// </summary>
+    public static string? PerformanceOverlayHotkey
+    {
+        // Alt + P
+        get => GetValue("1+80");
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 「性能监控」开启后，面板当前是显示还是被快捷键临时隐藏
+    /// </summary>
+    public static bool ShowPerformanceOverlay
+    {
+        get => GetValue(true);
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 是否记录每次游戏的硬件数据，由时长记录进程在启动时读取，游戏中途改动要到下次启动游戏才生效
+    /// </summary>
+    public static bool EnablePlayTimeHardware
+    {
+        get => GetValue(false);
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 性能监控面板的样式，见 <see cref="PerformanceOverlayStyleStore"/>
+    /// </summary>
+    public static string PerformanceOverlayStyle
+    {
+        get => GetValue(PerformanceOverlayBuiltInStyles.DefaultId)!;
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 性能监控面板的位置
+    /// </summary>
+    public static PerformanceOverlayPosition PerformanceOverlayPosition
+    {
+        get => GetValue(PerformanceOverlayPosition.TopCenter);
+        set => SetValue(value);
+    }
+
+    public const int DefaultPerformanceOverlayFontSize = 13;
+
+    /// <summary>
+    /// 性能监控面板的文字大小（逻辑像素）
+    /// </summary>
+    public static int PerformanceOverlayFontSize
+    {
+        get => GetValue(DefaultPerformanceOverlayFontSize);
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 性能监控面板显示的项目
+    /// </summary>
+    public static PerformanceOverlayItems PerformanceOverlayItems
+    {
+        get => GetValue(PerformanceOverlayPresets.Standard);
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 性能监控面板背景的不透明度（%）
+    /// </summary>
+    public static int PerformanceOverlayOpacity
+    {
+        get => GetValue(80);
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 性能监控面板与游戏画面左右边缘的距离（逻辑像素），水平居中时不起作用
+    /// </summary>
+    public static int PerformanceOverlayMarginX
+    {
+        get => GetValue(8);
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 性能监控面板与游戏画面上下边缘的距离（逻辑像素）
+    /// </summary>
+    public static int PerformanceOverlayMarginY
+    {
+        get => GetValue(8);
         set => SetValue(value);
     }
 

@@ -704,10 +704,12 @@ internal static class DatabaseBackupService
         CustomGameMergePlan plan = CustomGameMerge.Plan(Get("main", GamesKey), Get("main", RemovedKey), Get(BackupSchema, GamesKey), Get(BackupSchema, RemovedKey));
         foreach ((string from, string to) in plan.GameBizMap)
         {
-            // PlayTimeStats 有 (GameBiz, StartTime, Pid) 唯一索引：改不过去的是两个 id 下都有的同一段时长，删掉多出来的那份
+            // PlayTimeStats 与 PlayTimeHardware 的 (GameBiz, StartTime, Pid) 不能重复：改不过去的是两个 id 下都有的同一次游戏，删掉多出来的那份
             con.Execute("""
                 UPDATE OR IGNORE main.PlayTimeStats SET GameBiz = @to WHERE GameBiz = @from;
                 DELETE FROM main.PlayTimeStats WHERE GameBiz = @from;
+                UPDATE OR IGNORE main.PlayTimeHardware SET GameBiz = @to WHERE GameBiz = @from;
+                DELETE FROM main.PlayTimeHardware WHERE GameBiz = @from;
                 UPDATE main.PlayTimeItem SET GameBiz = @to WHERE GameBiz = @from;
                 """, new { from, to }, transaction);
         }

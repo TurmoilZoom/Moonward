@@ -78,6 +78,7 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
         GameBizIcons.Clear();
         PlayTimeBarChart.Items = null;
         PlayTimeHeatmap.Days = null;
+        ListView_Sessions.ItemsSource = null;
         _playTimeLoaded = false;
     }
 
@@ -230,9 +231,18 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
 
 
     /// <summary>
-    /// 总时长文本
+    /// 柱状图当前区间的总时长文本
     /// </summary>
-    public string BarTotalText { get; set => SetProperty(ref field, value); }
+    public string BarTotalText
+    {
+        get; set
+        {
+            if (SetProperty(ref field, value))
+            {
+                UpdateHeaderTotal();
+            }
+        }
+    }
 
 
     /// <summary>
@@ -318,6 +328,7 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
             }
 
             _playTimePerDay = timePerDay;
+            _launches = launches;
             UpdateYearOptions();
 
             TotalTimeText = TimeSpanToString(TimeSpan.FromMilliseconds(totalMs));
@@ -442,6 +453,7 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
             _logger.LogError(ex, "Build heatmap: GameBiz {biz}", SelectedGameBiz);
         }
 
+        UpdateSessions();
 
         if (Lang.PlayTimeStatsDialog_AverageDailyPlaytime.Length > 22)
         {
@@ -559,6 +571,95 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
             BarTotalText = TimeSpanToString(TimeSpan.FromMilliseconds(total));
         }
     }
+
+
+    #region 每次游戏
+
+
+    /// <summary>当前游戏的每次启动，按开始时间升序。</summary>
+    private List<(long Start, long End, long Span)> _launches = [];
+
+
+    /// <summary>列表里全部记录的耗电合计，没有时为空。</summary>
+    private string _sessionTotalText = "";
+
+
+    /// <summary>右侧的总计：看图表时是时长，看每次游戏时是耗电。</summary>
+    public string HeaderTotalText { get; set => SetProperty(ref field, value); } = "";
+
+
+    /// <summary>是否有总计可以显示。</summary>
+    public bool HasHeaderTotal { get; set => SetProperty(ref field, value); }
+
+
+    /// <summary>列表下方的说明。</summary>
+    public string SessionNoteText { get; set => SetProperty(ref field, value); } = "";
+
+
+    private void ToggleButton_Sessions_Click(object sender, RoutedEventArgs e)
+    {
+        UpdateSessions();
+    }
+
+
+    /// <summary>
+    /// 按标题栏的切换按钮显示图表或每次游戏的列表；显示后者时重新列出当前游戏的全部记录，最近的在最前面。
+    /// </summary>
+    private void UpdateSessions()
+    {
+        try
+        {
+            bool showSessions = ToggleButton_Sessions.IsChecked is true;
+            Visibility sessions = showSessions ? Visibility.Visible : Visibility.Collapsed;
+            Visibility charts = showSessions ? Visibility.Collapsed : Visibility.Visible;
+            TextBlock_SessionsTitle.Visibility = sessions;
+            Grid_Sessions.Visibility = sessions;
+            StackPanel_BarRange.Visibility = charts;
+            StackPanel_Charts.Visibility = charts;
+            if (showSessions)
+            {
+                LoadSessions();
+            }
+            UpdateHeaderTotal();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Load play time sessions: GameBiz {biz}", SelectedGameBiz);
+        }
+    }
+
+
+    private void LoadSessions()
+    {
+        Dictionary<long, PlayTimeHardware> records = _playTimeStatsService.GetHardware(SelectedGameBiz);
+        var items = new List<PlayTimeSessionItem>(_launches.Count);
+        double energy = 0;
+        foreach ((long start, _, long span) in Enumerable.Reverse(_launches))
+        {
+            PlayTimeHardware? hardware = records.GetValueOrDefault(start);
+            energy += hardware?.GetEnergy() ?? 0;
+            items.Add(new PlayTimeSessionItem(
+                DateTimeOffset.FromUnixTimeMilliseconds(start).LocalDateTime.ToString("yyyy-MM-dd HH:mm"),
+                TimeSpanToString(TimeSpan.FromMilliseconds(Math.Max(span, 60_000))),
+                hardware));
+        }
+        ListView_Sessions.ItemsSource = items;
+        TextBlock_NoSessions.Visibility = items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        _sessionTotalText = energy > 0 ? PlayTimeSessionItem.GetEnergyText(energy) : "";
+        SessionNoteText = records.Count > 0 || AppConfig.EnablePlayTimeHardware
+            ? Lang.PlayTimeStatsDialog_HardwareNote
+            : string.Format(Lang.PlayTimeStatsDialog_HardwareOffNote, Lang.PerformanceOverlay_PerformanceMonitor, Lang.PerformanceOverlay_RecordHardware);
+    }
+
+
+    private void UpdateHeaderTotal()
+    {
+        HeaderTotalText = ToggleButton_Sessions.IsChecked is true ? _sessionTotalText : BarTotalText;
+        HasHeaderTotal = !string.IsNullOrEmpty(HeaderTotalText);
+    }
+
+
+    #endregion
 
 
     /// <summary>柱状图「自定义」模式在 <see cref="Segmented_BarRange"/> 中的下标。</summary>

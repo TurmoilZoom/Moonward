@@ -4022,6 +4022,30 @@ You are welcome to submit exported data to:</value>
   <data name="PlayTimeStatsDialog_CustomPeriod" xml:space="preserve">
     <value>Произвольно</value>
   </data>
+  <data name="PlayTimeStatsDialog_Sessions" xml:space="preserve">
+    <value>Сессии</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Duration" xml:space="preserve">
+    <value>Время игры</value>
+  </data>
+  <data name="PlayTimeStatsDialog_AverageMax" xml:space="preserve">
+    <value>Средн. / макс.</value>
+  </data>
+  <data name="PlayTimeStatsDialog_ThermalThrottling" xml:space="preserve">
+    <value>Тепловой троттлинг</value>
+  </data>
+  <data name="PlayTimeStatsDialog_ShareOfTime" xml:space="preserve">
+    <value>% времени</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Energy" xml:space="preserve">
+    <value>Энергия</value>
+  </data>
+  <data name="PlayTimeStatsDialog_HardwareNote" xml:space="preserve">
+    <value>Данные относятся ко всему компьютеру, включая другие запущенные программы. Энергия — грубая оценка только по мощности видеокарты и процессора; память, материнская плата, монитор и потери блока питания не учитываются.</value>
+  </data>
+  <data name="PlayTimeStatsDialog_HardwareOffNote" xml:space="preserve">
+    <value>Чтобы записывать данные видеокарты и процессора для каждой сессии, включите «{1}» на странице «{0}» в настройках.</value>
+  </data>
   <data name="PlayTimeStatsDialog_SwitchGame" xml:space="preserve">
     <value>Сменить игру</value>
   </data>
@@ -5433,6 +5457,387 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>Не определено</value>
+  </data>
+  <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
+    <value>Монитор производительности</value>
+  </data>
+  <data name="PerformanceOverlay_Enable" xml:space="preserve">
+    <value>Включить монитор производительности</value>
+  </data>
+  <data name="PerformanceOverlay_EnableDescription" xml:space="preserve">
+    <value>Показывает поверх игры текущее состояние видеокарты, процессора и памяти; не попадает на скриншоты и в записи</value>
+  </data>
+  <data name="PerformanceOverlay_Shortcut" xml:space="preserve">
+    <value>Сочетание клавиш для показа и скрытия</value>
+  </data>
+  <data name="PerformanceOverlay_ShortcutDescription" xml:space="preserve">
+    <value>Временно скрывает панель в игре или снова показывает её</value>
+  </data>
+  <data name="PerformanceOverlay_Style" xml:space="preserve">
+    <value>Стиль</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDescription" xml:space="preserve">
+    <value>Выберите стиль, измените его или импортируйте из Moonward, CapFrameX, PresentMon или MangoHud</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHorizontal" xml:space="preserve">
+    <value>В одну строку</value>
+  </data>
+  <data name="PerformanceOverlay_StyleVertical" xml:space="preserve">
+    <value>Список</value>
+  </data>
+  <data name="PerformanceOverlay_StyleGrouped" xml:space="preserve">
+    <value>По группам</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBars" xml:space="preserve">
+    <value>Полосы</value>
+  </data>
+  <data name="PerformanceOverlay_StyleTiles" xml:space="preserve">
+    <value>Плитки</value>
+  </data>
+  <data name="PerformanceOverlay_StyleGraph" xml:space="preserve">
+    <value>Графики</value>
+  </data>
+  <data name="PerformanceOverlay_StyleOutline" xml:space="preserve">
+    <value>Текст с контуром</value>
+  </data>
+  <data name="PerformanceOverlay_StyleLight" xml:space="preserve">
+    <value>Светлый</value>
+  </data>
+  <data name="PerformanceOverlay_StyleTerminal" xml:space="preserve">
+    <value>Терминал</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSakura" xml:space="preserve">
+    <value>Сакура</value>
+  </data>
+  <data name="PerformanceOverlay_StyleAurora" xml:space="preserve">
+    <value>Полярное сияние</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCrimson" xml:space="preserve">
+    <value>Багровый</value>
+  </data>
+  <data name="PerformanceOverlay_StyleIce" xml:space="preserve">
+    <value>Ледяной</value>
+  </data>
+  <data name="PerformanceOverlay_StyleGold" xml:space="preserve">
+    <value>Золотой</value>
+  </data>
+  <data name="PerformanceOverlay_StyleIndigo" xml:space="preserve">
+    <value>Индиго</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDownload" xml:space="preserve">
+    <value>Другие стили для загрузки и импорта:</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCustomize" xml:space="preserve">
+    <value>Настроить</value>
+  </data>
+  <data name="PerformanceOverlay_StyleMore" xml:space="preserve">
+    <value>Ещё</value>
+  </data>
+  <data name="PerformanceOverlay_StyleExport" xml:space="preserve">
+    <value>Экспортировать стиль</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDelete" xml:space="preserve">
+    <value>Удалить стиль</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDeleteConfirm" xml:space="preserve">
+    <value>«{0}» нельзя будет восстановить после удаления.</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHelp" xml:space="preserve">
+    <value>О файлах стилей</value>
+  </data>
+  <data name="PerformanceOverlay_StyleFile" xml:space="preserve">
+    <value>Стиль монитора производительности</value>
+  </data>
+  <data name="PerformanceOverlay_StyleEditTitle" xml:space="preserve">
+    <value>Настройка стиля</value>
+  </data>
+  <data name="PerformanceOverlay_StyleNewName" xml:space="preserve">
+    <value>Мой стиль</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSaveAsNew" xml:space="preserve">
+    <value>Сохранить как новый</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить стиль</value>
+  </data>
+  <data name="PerformanceOverlay_StyleImportFailed" xml:space="preserve">
+    <value>Не удалось импортировать стиль</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorLine" xml:space="preserve">
+    <value>Неверное значение «{1}» в строке {0}</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorSyntax" xml:space="preserve">
+    <value>Неверный формат строки {0}</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorProperty" xml:space="preserve">
+    <value>Неверное значение «{0}»</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorFile" xml:space="preserve">
+    <value>Это не файл стиля, или в нём нет настроек внешнего вида</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorVersion" xml:space="preserve">
+    <value>Для этого стиля нужна более новая версия Moonward</value>
+  </data>
+  <data name="PerformanceOverlay_StyleArrangement" xml:space="preserve">
+    <value>Расположение</value>
+  </data>
+  <data name="PerformanceOverlay_StyleText" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="PerformanceOverlay_StyleColors" xml:space="preserve">
+    <value>Цвета</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBorder" xml:space="preserve">
+    <value>Контур и рамка</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSpacing" xml:space="preserve">
+    <value>Интервалы</value>
+  </data>
+  <data name="PerformanceOverlay_LayoutLine" xml:space="preserve">
+    <value>Всё в одну строку</value>
+  </data>
+  <data name="PerformanceOverlay_LayoutList" xml:space="preserve">
+    <value>По одному в строке</value>
+  </data>
+  <data name="PerformanceOverlay_LayoutRows" xml:space="preserve">
+    <value>По устройству в строке</value>
+  </data>
+  <data name="PerformanceOverlay_LayoutTiles" xml:space="preserve">
+    <value>Плитки</value>
+  </data>
+  <data name="PerformanceOverlay_Indicator" xml:space="preserve">
+    <value>Индикатор</value>
+  </data>
+  <data name="PerformanceOverlay_IndicatorBar" xml:space="preserve">
+    <value>Полоса</value>
+  </data>
+  <data name="PerformanceOverlay_IndicatorGraph" xml:space="preserve">
+    <value>График</value>
+  </data>
+  <data name="PerformanceOverlay_Columns" xml:space="preserve">
+    <value>Столбцы</value>
+  </data>
+  <data name="PerformanceOverlay_ColumnsSingleRow" xml:space="preserve">
+    <value>Один ряд</value>
+  </data>
+  <data name="PerformanceOverlay_Font" xml:space="preserve">
+    <value>Шрифт</value>
+  </data>
+  <data name="PerformanceOverlay_FontDefault" xml:space="preserve">
+    <value>Системный</value>
+  </data>
+  <data name="PerformanceOverlay_LabelWeight" xml:space="preserve">
+    <value>Толщина названий</value>
+  </data>
+  <data name="PerformanceOverlay_ValueWeight" xml:space="preserve">
+    <value>Толщина значений</value>
+  </data>
+  <data name="PerformanceOverlay_LabelScale" xml:space="preserve">
+    <value>Размер названий</value>
+  </data>
+  <data name="PerformanceOverlay_ValueScale" xml:space="preserve">
+    <value>Размер значений</value>
+  </data>
+  <data name="PerformanceOverlay_WeightLight" xml:space="preserve">
+    <value>Тонкий</value>
+  </data>
+  <data name="PerformanceOverlay_WeightRegular" xml:space="preserve">
+    <value>Обычный</value>
+  </data>
+  <data name="PerformanceOverlay_WeightSemiBold" xml:space="preserve">
+    <value>Полужирный</value>
+  </data>
+  <data name="PerformanceOverlay_WeightBold" xml:space="preserve">
+    <value>Жирный</value>
+  </data>
+  <data name="PerformanceOverlay_ColorNone" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="PerformanceOverlay_ColorFollowHardware" xml:space="preserve">
+    <value>Цвет устройства</value>
+  </data>
+  <data name="PerformanceOverlay_ColorSameAsGpu" xml:space="preserve">
+    <value>Как у GPU</value>
+  </data>
+  <data name="PerformanceOverlay_ColorBackground" xml:space="preserve">
+    <value>Фон</value>
+  </data>
+  <data name="PerformanceOverlay_ColorLabel" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="PerformanceOverlay_ColorValue" xml:space="preserve">
+    <value>Значение</value>
+  </data>
+  <data name="PerformanceOverlay_ColorWarning" xml:space="preserve">
+    <value>Высокое значение</value>
+  </data>
+  <data name="PerformanceOverlay_ColorCritical" xml:space="preserve">
+    <value>Значение у предела</value>
+  </data>
+  <data name="PerformanceOverlay_ColorTrack" xml:space="preserve">
+    <value>Фон индикатора</value>
+  </data>
+  <data name="PerformanceOverlay_ColorTile" xml:space="preserve">
+    <value>Фон плиток</value>
+  </data>
+  <data name="PerformanceOverlay_ColorDivider" xml:space="preserve">
+    <value>Разделитель</value>
+  </data>
+  <data name="PerformanceOverlay_ColorOutline" xml:space="preserve">
+    <value>Контур текста</value>
+  </data>
+  <data name="PerformanceOverlay_OutlineWidth" xml:space="preserve">
+    <value>Толщина контура</value>
+  </data>
+  <data name="PerformanceOverlay_ColorBorder" xml:space="preserve">
+    <value>Рамка панели</value>
+  </data>
+  <data name="PerformanceOverlay_BorderWidth" xml:space="preserve">
+    <value>Толщина рамки</value>
+  </data>
+  <data name="PerformanceOverlay_CornerRadius" xml:space="preserve">
+    <value>Скругление углов</value>
+  </data>
+  <data name="PerformanceOverlay_PaddingX" xml:space="preserve">
+    <value>Поля слева и справа</value>
+  </data>
+  <data name="PerformanceOverlay_PaddingY" xml:space="preserve">
+    <value>Поля сверху и снизу</value>
+  </data>
+  <data name="PerformanceOverlay_ItemSpacing" xml:space="preserve">
+    <value>Интервал между данными</value>
+  </data>
+  <data name="PerformanceOverlay_LineSpacing" xml:space="preserve">
+    <value>Межстрочный интервал</value>
+  </data>
+  <data name="PerformanceOverlay_Position" xml:space="preserve">
+    <value>Положение</value>
+  </data>
+  <data name="PerformanceOverlay_PositionDescription" xml:space="preserve">
+    <value>У какого края экрана игры находится панель</value>
+  </data>
+  <data name="PerformanceOverlay_TopLeft" xml:space="preserve">
+    <value>Сверху слева</value>
+  </data>
+  <data name="PerformanceOverlay_TopCenter" xml:space="preserve">
+    <value>Сверху по центру</value>
+  </data>
+  <data name="PerformanceOverlay_TopRight" xml:space="preserve">
+    <value>Сверху справа</value>
+  </data>
+  <data name="PerformanceOverlay_BottomLeft" xml:space="preserve">
+    <value>Снизу слева</value>
+  </data>
+  <data name="PerformanceOverlay_BottomCenter" xml:space="preserve">
+    <value>Снизу по центру</value>
+  </data>
+  <data name="PerformanceOverlay_BottomRight" xml:space="preserve">
+    <value>Снизу справа</value>
+  </data>
+  <data name="PerformanceOverlay_TextSize" xml:space="preserve">
+    <value>Размер текста</value>
+  </data>
+  <data name="PerformanceOverlay_Items" xml:space="preserve">
+    <value>Показатели</value>
+  </data>
+  <data name="PerformanceOverlay_ItemsDescription" xml:space="preserve">
+    <value>Показатели, которые этот компьютер не сообщает, не отображаются</value>
+  </data>
+  <data name="PerformanceOverlay_GpuUsage" xml:space="preserve">
+    <value>Загрузка ГП</value>
+  </data>
+  <data name="PerformanceOverlay_GpuTemperature" xml:space="preserve">
+    <value>Температура ГП</value>
+  </data>
+  <data name="PerformanceOverlay_GpuFan" xml:space="preserve">
+    <value>Вентилятор ГП</value>
+  </data>
+  <data name="PerformanceOverlay_GpuClock" xml:space="preserve">
+    <value>Частота ГП</value>
+  </data>
+  <data name="PerformanceOverlay_PowerLimited" xml:space="preserve">
+    <value>лимит мощности</value>
+  </data>
+  <data name="PerformanceOverlay_TemperatureLimited" xml:space="preserve">
+    <value>лимит температуры</value>
+  </data>
+  <data name="PerformanceOverlay_GpuPower" xml:space="preserve">
+    <value>Мощность ГП</value>
+  </data>
+  <data name="PerformanceOverlay_VideoMemory" xml:space="preserve">
+    <value>Видеопамять</value>
+  </data>
+  <data name="PerformanceOverlay_CpuUsage" xml:space="preserve">
+    <value>Загрузка ЦП</value>
+  </data>
+  <data name="PerformanceOverlay_CpuClock" xml:space="preserve">
+    <value>Частота ЦП</value>
+  </data>
+  <data name="PerformanceOverlay_CpuPower" xml:space="preserve">
+    <value>Мощность ЦП</value>
+  </data>
+  <data name="PerformanceOverlay_Memory" xml:space="preserve">
+    <value>ОЗУ</value>
+  </data>
+  <data name="PerformanceOverlay_Power" xml:space="preserve">
+    <value>Мощность</value>
+  </data>
+  <data name="PerformanceOverlay_Notes" xml:space="preserve">
+    <value>• В эксклюзивном полноэкранном режиме панель не видна. Используйте в игре оконный режим или режим без рамки.
+• Мощность ГП показана в ваттах, а если они недоступны — в процентах от предела мощности видеокарты.
+• Температура ЦП недоступна: для её чтения нужно установить системный драйвер.
+• Вывод панели поверх игры может немного увеличить задержку изображения.
+• При приближении к пределу видеокарты температура ГП становится жёлтой, а затем красной.
+• Надпись «лимит температуры» после частоты ГП означает, что видеокарта перегрелась и снижает частоту: проверьте охлаждение. «лимит мощности» при полной нагрузке — обычное явление и не говорит о неисправности.
+• Если самое загруженное ядро постоянно занято почти на 100 %, игру, скорее всего, ограничивает процессор.</value>
+  </data>
+  <data name="PerformanceOverlay_Preview" xml:space="preserve">
+    <value>Предпросмотр</value>
+  </data>
+  <data name="PerformanceOverlay_PreviewDescription" xml:space="preserve">
+    <value>Показывает панель в окне Moonward, пока вы не покинете эту страницу</value>
+  </data>
+  <data name="PerformanceOverlay_Margin" xml:space="preserve">
+    <value>Отступы</value>
+  </data>
+  <data name="PerformanceOverlay_MarginDescription" xml:space="preserve">
+    <value>Расстояние от края экрана; увеличьте, если панель закрывает мини-карту или другие элементы</value>
+  </data>
+  <data name="PerformanceOverlay_MarginHorizontal" xml:space="preserve">
+    <value>По горизонтали</value>
+  </data>
+  <data name="PerformanceOverlay_MarginVertical" xml:space="preserve">
+    <value>По вертикали</value>
+  </data>
+  <data name="PerformanceOverlay_Opacity" xml:space="preserve">
+    <value>Непрозрачность фона</value>
+  </data>
+  <data name="PerformanceOverlay_OpacityDescription" xml:space="preserve">
+    <value>При низких значениях текст может плохо читаться на светлых сценах</value>
+  </data>
+  <data name="PerformanceOverlay_PresetCompact" xml:space="preserve">
+    <value>Кратко</value>
+  </data>
+  <data name="PerformanceOverlay_PresetStandard" xml:space="preserve">
+    <value>Обычно</value>
+  </data>
+  <data name="PerformanceOverlay_PresetFull" xml:space="preserve">
+    <value>Полностью</value>
+  </data>
+  <data name="PerformanceOverlay_CpuCoreUsage" xml:space="preserve">
+    <value>Самое загруженное ядро</value>
+  </data>
+  <data name="PerformanceOverlay_RecordHardware" xml:space="preserve">
+    <value>Записывать данные оборудования для каждой сессии</value>
+  </data>
+  <data name="PerformanceOverlay_RecordHardwareDescription" xml:space="preserve">
+    <value>Записывает температуру, время теплового троттлинга, загрузку и мощность видеокарты, а также загрузку и мощность процессора; данные находятся в окне «{0}», раздел «{1}». Действует со следующего запуска игры, включать монитор производительности не нужно</value>
+  </data>
+  <data name="PerformanceOverlay_MaxCore" xml:space="preserve">
+    <value>Ядро</value>
+  </data>
+  <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
+    <value>• {0}: показывает или скрывает панель. Сначала включите его на странице «{0}».</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
     <value>Нажмите во время игры, чтобы сделать снимок игрового экрана</value>

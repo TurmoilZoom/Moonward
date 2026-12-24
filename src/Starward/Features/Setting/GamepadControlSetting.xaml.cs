@@ -105,6 +105,9 @@ public sealed partial class GamepadControlSetting : PageBase
 
 
     /// <summary>按键映射的补充说明。</summary>
+    public string PerformanceOverlayDescription => string.Format(Lang.PerformanceOverlay_GamepadDescription, Lang.PerformanceOverlay_PerformanceMonitor);
+
+
     public string RecordingDescription => string.Format(Lang.GamepadControlSetting_ButtonMappingRecordingDesc, Lang.ScreenRecord_GameRecording);
 
 

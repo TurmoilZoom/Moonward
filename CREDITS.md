@@ -10,6 +10,8 @@ Moonward 基于 [Scighost/Starward](https://github.com/Scighost/Starward) 开发
 
 - **[Collapse](https://github.com/CollapseLauncher/Collapse)** — 首页横幅轮播 `BannerCarousel` 借鉴其 `PanelSlideshow`（首尾连续、圆点指示器、翻页按钮）；自绘标题栏按钮、原神 HDR 亮度设置对话框、翻页按钮样式亦参考其实现。
 - **[Character-Map-UWP](https://github.com/character-map-uwp/Character-Map-UWP)** — 设置页内容的入场级联动画（`PlayEntrance`）与浮层展开 / 收缩动画（`UseExpandContractAnimation`）1:1 移植自该项目。
+- **[CapFrameX](https://github.com/CXWorld/CapFrameX)** — 性能监控面板的内置样式「樱花」「极光」「赤红」「冰蓝」「金色」改编自其样式模板（[MIT](https://github.com/CXWorld/CapFrameX/blob/HEAD/LICENSE)），其中「金色」的原作是 HeyOkay 的 [Slick Overlay for RTSS](https://github.com/HeyOkay/Slick-Overlay-for-RTSS)（MIT）。
+- **[PresentMon](https://github.com/GameTechDev/PresentMon)** — 性能监控面板的内置样式「靛蓝」改编自其预设（[MIT](https://github.com/GameTechDev/PresentMon/blob/HEAD/LICENSE.txt)）。
 
 ## 功能与接口
 

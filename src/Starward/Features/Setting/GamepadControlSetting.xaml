@@ -193,7 +193,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <!--  没有分享键的手柄怎么用、录屏与即时回放的说明  -->
+            <!--  没有分享键的手柄怎么用、录屏、即时回放与性能监控的说明  -->
             <TextBlock Margin="0,12,0,0"
                        FontSize="12"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -203,6 +203,11 @@
                        FontSize="12"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        Text="{x:Bind RecordingDescription}"
+                       TextWrapping="Wrap" />
+            <TextBlock Margin="0,2,0,0"
+                       FontSize="12"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Text="{x:Bind PerformanceOverlayDescription}"
                        TextWrapping="Wrap" />
 
             <!--  导航键快捷操作说明  -->

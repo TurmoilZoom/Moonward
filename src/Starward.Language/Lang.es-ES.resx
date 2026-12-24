@@ -4022,6 +4022,30 @@ You are welcome to submit exported data to:</value>
   <data name="PlayTimeStatsDialog_CustomPeriod" xml:space="preserve">
     <value>Personalizado</value>
   </data>
+  <data name="PlayTimeStatsDialog_Sessions" xml:space="preserve">
+    <value>Sesiones</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Duration" xml:space="preserve">
+    <value>Duración</value>
+  </data>
+  <data name="PlayTimeStatsDialog_AverageMax" xml:space="preserve">
+    <value>Media / Máx.</value>
+  </data>
+  <data name="PlayTimeStatsDialog_ThermalThrottling" xml:space="preserve">
+    <value>Limitación térmica</value>
+  </data>
+  <data name="PlayTimeStatsDialog_ShareOfTime" xml:space="preserve">
+    <value>% del tiempo</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Energy" xml:space="preserve">
+    <value>Energía</value>
+  </data>
+  <data name="PlayTimeStatsDialog_HardwareNote" xml:space="preserve">
+    <value>Los datos de hardware son de todo el equipo, incluidos otros programas en ejecución. La energía es una estimación aproximada basada solo en el consumo de la tarjeta gráfica y el procesador; no incluye memoria, placa base, monitor ni pérdidas de la fuente.</value>
+  </data>
+  <data name="PlayTimeStatsDialog_HardwareOffNote" xml:space="preserve">
+    <value>Para registrar los datos de la tarjeta gráfica y el procesador de cada sesión, activa «{1}» en la página «{0}» de Ajustes.</value>
+  </data>
   <data name="PlayTimeStatsDialog_SwitchGame" xml:space="preserve">
     <value>Cambiar juego</value>
   </data>
@@ -5433,6 +5457,387 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>No detectado</value>
+  </data>
+  <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
+    <value>Monitor de rendimiento</value>
+  </data>
+  <data name="PerformanceOverlay_Enable" xml:space="preserve">
+    <value>Activar el monitor de rendimiento</value>
+  </data>
+  <data name="PerformanceOverlay_EnableDescription" xml:space="preserve">
+    <value>Muestra sobre el juego el estado en tiempo real de la tarjeta gráfica, el procesador y la memoria; no aparece en las capturas ni en las grabaciones</value>
+  </data>
+  <data name="PerformanceOverlay_Shortcut" xml:space="preserve">
+    <value>Método abreviado para mostrar u ocultar</value>
+  </data>
+  <data name="PerformanceOverlay_ShortcutDescription" xml:space="preserve">
+    <value>Oculta temporalmente el panel en el juego o vuelve a mostrarlo</value>
+  </data>
+  <data name="PerformanceOverlay_Style" xml:space="preserve">
+    <value>Estilo</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDescription" xml:space="preserve">
+    <value>Elige un estilo, ajústalo o importa uno de Moonward, CapFrameX, PresentMon o MangoHud</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHorizontal" xml:space="preserve">
+    <value>Una línea</value>
+  </data>
+  <data name="PerformanceOverlay_StyleVertical" xml:space="preserve">
+    <value>Lista</value>
+  </data>
+  <data name="PerformanceOverlay_StyleGrouped" xml:space="preserve">
+    <value>Agrupado</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBars" xml:space="preserve">
+    <value>Barras</value>
+  </data>
+  <data name="PerformanceOverlay_StyleTiles" xml:space="preserve">
+    <value>Mosaico</value>
+  </data>
+  <data name="PerformanceOverlay_StyleGraph" xml:space="preserve">
+    <value>Gráficos</value>
+  </data>
+  <data name="PerformanceOverlay_StyleOutline" xml:space="preserve">
+    <value>Texto con contorno</value>
+  </data>
+  <data name="PerformanceOverlay_StyleLight" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="PerformanceOverlay_StyleTerminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSakura" xml:space="preserve">
+    <value>Sakura</value>
+  </data>
+  <data name="PerformanceOverlay_StyleAurora" xml:space="preserve">
+    <value>Aurora</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCrimson" xml:space="preserve">
+    <value>Carmesí</value>
+  </data>
+  <data name="PerformanceOverlay_StyleIce" xml:space="preserve">
+    <value>Azul hielo</value>
+  </data>
+  <data name="PerformanceOverlay_StyleGold" xml:space="preserve">
+    <value>Dorado</value>
+  </data>
+  <data name="PerformanceOverlay_StyleIndigo" xml:space="preserve">
+    <value>Índigo</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDownload" xml:space="preserve">
+    <value>Más estilos para descargar e importar:</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCustomize" xml:space="preserve">
+    <value>Personalizar</value>
+  </data>
+  <data name="PerformanceOverlay_StyleMore" xml:space="preserve">
+    <value>Más</value>
+  </data>
+  <data name="PerformanceOverlay_StyleExport" xml:space="preserve">
+    <value>Exportar estilo</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDelete" xml:space="preserve">
+    <value>Eliminar estilo</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDeleteConfirm" xml:space="preserve">
+    <value>«{0}» no se podrá recuperar después de eliminarlo.</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHelp" xml:space="preserve">
+    <value>Acerca de los archivos de estilo</value>
+  </data>
+  <data name="PerformanceOverlay_StyleFile" xml:space="preserve">
+    <value>Estilo del monitor de rendimiento</value>
+  </data>
+  <data name="PerformanceOverlay_StyleEditTitle" xml:space="preserve">
+    <value>Personalizar estilo</value>
+  </data>
+  <data name="PerformanceOverlay_StyleNewName" xml:space="preserve">
+    <value>Mi estilo</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSaveAsNew" xml:space="preserve">
+    <value>Guardar como nuevo</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSaveFailed" xml:space="preserve">
+    <value>No se pudo guardar el estilo</value>
+  </data>
+  <data name="PerformanceOverlay_StyleImportFailed" xml:space="preserve">
+    <value>No se pudo importar el estilo</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorLine" xml:space="preserve">
+    <value>«{1}» en la línea {0} no es válido</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorSyntax" xml:space="preserve">
+    <value>El formato de la línea {0} no es válido</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorProperty" xml:space="preserve">
+    <value>El valor de «{0}» no es válido</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorFile" xml:space="preserve">
+    <value>El archivo no es un estilo o no contiene ajustes de apariencia</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorVersion" xml:space="preserve">
+    <value>Este estilo necesita una versión más reciente de Moonward</value>
+  </data>
+  <data name="PerformanceOverlay_StyleArrangement" xml:space="preserve">
+    <value>Disposición</value>
+  </data>
+  <data name="PerformanceOverlay_StyleText" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+  <data name="PerformanceOverlay_StyleColors" xml:space="preserve">
+    <value>Colores</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBorder" xml:space="preserve">
+    <value>Contorno y borde</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSpacing" xml:space="preserve">
+    <value>Espaciado</value>
+  </data>
+  <data name="PerformanceOverlay_LayoutLine" xml:space="preserve">
+    <value>Todo en una línea</value>
+  </data>
+  <data name="PerformanceOverlay_LayoutList" xml:space="preserve">
+    <value>Un dato por línea</value>
+  </data>
+  <data name="PerformanceOverlay_LayoutRows" xml:space="preserve">
+    <value>Un componente por línea</value>
+  </data>
+  <data name="PerformanceOverlay_LayoutTiles" xml:space="preserve">
+    <value>Mosaico</value>
+  </data>
+  <data name="PerformanceOverlay_Indicator" xml:space="preserve">
+    <value>Indicador</value>
+  </data>
+  <data name="PerformanceOverlay_IndicatorBar" xml:space="preserve">
+    <value>Barra</value>
+  </data>
+  <data name="PerformanceOverlay_IndicatorGraph" xml:space="preserve">
+    <value>Gráfico</value>
+  </data>
+  <data name="PerformanceOverlay_Columns" xml:space="preserve">
+    <value>Columnas</value>
+  </data>
+  <data name="PerformanceOverlay_ColumnsSingleRow" xml:space="preserve">
+    <value>Una fila</value>
+  </data>
+  <data name="PerformanceOverlay_Font" xml:space="preserve">
+    <value>Fuente</value>
+  </data>
+  <data name="PerformanceOverlay_FontDefault" xml:space="preserve">
+    <value>Predeterminada</value>
+  </data>
+  <data name="PerformanceOverlay_LabelWeight" xml:space="preserve">
+    <value>Grosor del nombre</value>
+  </data>
+  <data name="PerformanceOverlay_ValueWeight" xml:space="preserve">
+    <value>Grosor del valor</value>
+  </data>
+  <data name="PerformanceOverlay_LabelScale" xml:space="preserve">
+    <value>Tamaño del nombre</value>
+  </data>
+  <data name="PerformanceOverlay_ValueScale" xml:space="preserve">
+    <value>Tamaño del valor</value>
+  </data>
+  <data name="PerformanceOverlay_WeightLight" xml:space="preserve">
+    <value>Fina</value>
+  </data>
+  <data name="PerformanceOverlay_WeightRegular" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="PerformanceOverlay_WeightSemiBold" xml:space="preserve">
+    <value>Seminegrita</value>
+  </data>
+  <data name="PerformanceOverlay_WeightBold" xml:space="preserve">
+    <value>Negrita</value>
+  </data>
+  <data name="PerformanceOverlay_ColorNone" xml:space="preserve">
+    <value>Ninguno</value>
+  </data>
+  <data name="PerformanceOverlay_ColorFollowHardware" xml:space="preserve">
+    <value>Color del componente</value>
+  </data>
+  <data name="PerformanceOverlay_ColorSameAsGpu" xml:space="preserve">
+    <value>Igual que la GPU</value>
+  </data>
+  <data name="PerformanceOverlay_ColorBackground" xml:space="preserve">
+    <value>Fondo</value>
+  </data>
+  <data name="PerformanceOverlay_ColorLabel" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="PerformanceOverlay_ColorValue" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="PerformanceOverlay_ColorWarning" xml:space="preserve">
+    <value>Valor alto</value>
+  </data>
+  <data name="PerformanceOverlay_ColorCritical" xml:space="preserve">
+    <value>Valor cerca del límite</value>
+  </data>
+  <data name="PerformanceOverlay_ColorTrack" xml:space="preserve">
+    <value>Fondo del indicador</value>
+  </data>
+  <data name="PerformanceOverlay_ColorTile" xml:space="preserve">
+    <value>Fondo de los recuadros</value>
+  </data>
+  <data name="PerformanceOverlay_ColorDivider" xml:space="preserve">
+    <value>Separador</value>
+  </data>
+  <data name="PerformanceOverlay_ColorOutline" xml:space="preserve">
+    <value>Contorno del texto</value>
+  </data>
+  <data name="PerformanceOverlay_OutlineWidth" xml:space="preserve">
+    <value>Grosor del contorno</value>
+  </data>
+  <data name="PerformanceOverlay_ColorBorder" xml:space="preserve">
+    <value>Borde del panel</value>
+  </data>
+  <data name="PerformanceOverlay_BorderWidth" xml:space="preserve">
+    <value>Grosor del borde</value>
+  </data>
+  <data name="PerformanceOverlay_CornerRadius" xml:space="preserve">
+    <value>Esquinas redondeadas</value>
+  </data>
+  <data name="PerformanceOverlay_PaddingX" xml:space="preserve">
+    <value>Margen interior lateral</value>
+  </data>
+  <data name="PerformanceOverlay_PaddingY" xml:space="preserve">
+    <value>Margen interior vertical</value>
+  </data>
+  <data name="PerformanceOverlay_ItemSpacing" xml:space="preserve">
+    <value>Espacio entre datos</value>
+  </data>
+  <data name="PerformanceOverlay_LineSpacing" xml:space="preserve">
+    <value>Interlineado</value>
+  </data>
+  <data name="PerformanceOverlay_Position" xml:space="preserve">
+    <value>Posición</value>
+  </data>
+  <data name="PerformanceOverlay_PositionDescription" xml:space="preserve">
+    <value>En qué borde de la pantalla del juego se coloca el panel</value>
+  </data>
+  <data name="PerformanceOverlay_TopLeft" xml:space="preserve">
+    <value>Arriba a la izquierda</value>
+  </data>
+  <data name="PerformanceOverlay_TopCenter" xml:space="preserve">
+    <value>Arriba en el centro</value>
+  </data>
+  <data name="PerformanceOverlay_TopRight" xml:space="preserve">
+    <value>Arriba a la derecha</value>
+  </data>
+  <data name="PerformanceOverlay_BottomLeft" xml:space="preserve">
+    <value>Abajo a la izquierda</value>
+  </data>
+  <data name="PerformanceOverlay_BottomCenter" xml:space="preserve">
+    <value>Abajo en el centro</value>
+  </data>
+  <data name="PerformanceOverlay_BottomRight" xml:space="preserve">
+    <value>Abajo a la derecha</value>
+  </data>
+  <data name="PerformanceOverlay_TextSize" xml:space="preserve">
+    <value>Tamaño del texto</value>
+  </data>
+  <data name="PerformanceOverlay_Items" xml:space="preserve">
+    <value>Elementos mostrados</value>
+  </data>
+  <data name="PerformanceOverlay_ItemsDescription" xml:space="preserve">
+    <value>Los elementos que este PC no puede leer no se muestran</value>
+  </data>
+  <data name="PerformanceOverlay_GpuUsage" xml:space="preserve">
+    <value>Uso de la GPU</value>
+  </data>
+  <data name="PerformanceOverlay_GpuTemperature" xml:space="preserve">
+    <value>Temperatura de la GPU</value>
+  </data>
+  <data name="PerformanceOverlay_GpuFan" xml:space="preserve">
+    <value>Ventilador de la GPU</value>
+  </data>
+  <data name="PerformanceOverlay_GpuClock" xml:space="preserve">
+    <value>Frecuencia de la GPU</value>
+  </data>
+  <data name="PerformanceOverlay_PowerLimited" xml:space="preserve">
+    <value>límite de consumo</value>
+  </data>
+  <data name="PerformanceOverlay_TemperatureLimited" xml:space="preserve">
+    <value>límite de temperatura</value>
+  </data>
+  <data name="PerformanceOverlay_GpuPower" xml:space="preserve">
+    <value>Consumo de la GPU</value>
+  </data>
+  <data name="PerformanceOverlay_VideoMemory" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="PerformanceOverlay_CpuUsage" xml:space="preserve">
+    <value>Uso de la CPU</value>
+  </data>
+  <data name="PerformanceOverlay_CpuClock" xml:space="preserve">
+    <value>Frecuencia de la CPU</value>
+  </data>
+  <data name="PerformanceOverlay_CpuPower" xml:space="preserve">
+    <value>Consumo de la CPU</value>
+  </data>
+  <data name="PerformanceOverlay_Memory" xml:space="preserve">
+    <value>RAM</value>
+  </data>
+  <data name="PerformanceOverlay_Power" xml:space="preserve">
+    <value>Consumo</value>
+  </data>
+  <data name="PerformanceOverlay_Notes" xml:space="preserve">
+    <value>• El panel no se ve en pantalla completa exclusiva. Usa el modo ventana o sin bordes en el juego.
+• El consumo de la GPU se muestra en vatios o, si no se pueden leer, como porcentaje del límite de potencia de la tarjeta.
+• La temperatura de la CPU no está disponible: para leerla habría que instalar un controlador del sistema.
+• Mostrar el panel sobre el juego puede aumentar ligeramente la latencia de imagen.
+• La temperatura de la GPU se vuelve amarilla y después roja al acercarse al límite de la tarjeta.
+• Si aparece «límite de temperatura» junto a la frecuencia de la GPU, la tarjeta gráfica reduce su velocidad por exceso de calor; revise la refrigeración. «límite de consumo» es habitual a plena carga y no indica ningún problema.
+• Si el núcleo más ocupado se mantiene cerca del 100 %, probablemente el procesador esté limitando el juego.</value>
+  </data>
+  <data name="PerformanceOverlay_Preview" xml:space="preserve">
+    <value>Vista previa</value>
+  </data>
+  <data name="PerformanceOverlay_PreviewDescription" xml:space="preserve">
+    <value>Muestra el panel en la ventana de Moonward hasta que salgas de esta página</value>
+  </data>
+  <data name="PerformanceOverlay_Margin" xml:space="preserve">
+    <value>Márgenes</value>
+  </data>
+  <data name="PerformanceOverlay_MarginDescription" xml:space="preserve">
+    <value>Distancia al borde de la pantalla; auméntala si el panel tapa el minimapa u otros elementos</value>
+  </data>
+  <data name="PerformanceOverlay_MarginHorizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="PerformanceOverlay_MarginVertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="PerformanceOverlay_Opacity" xml:space="preserve">
+    <value>Opacidad del fondo</value>
+  </data>
+  <data name="PerformanceOverlay_OpacityDescription" xml:space="preserve">
+    <value>Con valores bajos, el texto puede costar de leer en escenas claras</value>
+  </data>
+  <data name="PerformanceOverlay_PresetCompact" xml:space="preserve">
+    <value>Básico</value>
+  </data>
+  <data name="PerformanceOverlay_PresetStandard" xml:space="preserve">
+    <value>Estándar</value>
+  </data>
+  <data name="PerformanceOverlay_PresetFull" xml:space="preserve">
+    <value>Completo</value>
+  </data>
+  <data name="PerformanceOverlay_CpuCoreUsage" xml:space="preserve">
+    <value>Núcleo de CPU más ocupado</value>
+  </data>
+  <data name="PerformanceOverlay_RecordHardware" xml:space="preserve">
+    <value>Registrar datos de hardware de cada sesión</value>
+  </data>
+  <data name="PerformanceOverlay_RecordHardwareDescription" xml:space="preserve">
+    <value>Registra la temperatura, el tiempo de limitación térmica, el uso y el consumo de la tarjeta gráfica, y el uso y el consumo del procesador; se consultan en «{1}» dentro de «{0}». Se aplica desde el próximo inicio de un juego y no requiere activar el monitor de rendimiento</value>
+  </data>
+  <data name="PerformanceOverlay_MaxCore" xml:space="preserve">
+    <value>Núcleo</value>
+  </data>
+  <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
+    <value>• {0}: muestra u oculta el panel. Primero hay que activarlo en la página «{0}».</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
     <value>Púlsalo mientras un juego está en ejecución para capturar la pantalla del juego</value>

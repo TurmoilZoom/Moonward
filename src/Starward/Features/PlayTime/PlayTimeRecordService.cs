@@ -37,6 +37,7 @@ internal class PlayTimeRecordService
 
     public async Task LogPlayTimeAsync(GameBiz biz, int pid)
     {
+        PlayTimeHardwareRecorder? hardwareRecorder = null;
         try
         {
             biz = biz.IsBilibili() ? $"{biz.Game}_cn" : biz;
@@ -49,6 +50,10 @@ internal class PlayTimeRecordService
             _logger.LogInformation("Start to log playtime ({biz}, {pid})", biz, pid);
             var process = Process.GetProcessById(pid);
             LogStartState(biz, process);
+            if (AppConfig.EnablePlayTimeHardware)
+            {
+                hardwareRecorder = new PlayTimeHardwareRecorder(_logger, _playTimeStatsService, biz, pid, new DateTimeOffset(process.StartTime).ToUnixTimeMilliseconds());
+            }
             var sw = Stopwatch.StartNew();
             long last = 0;
             while (true)
@@ -77,6 +82,10 @@ internal class PlayTimeRecordService
         {
             Log(biz, pid, PlayTimeState.Error, 0, ex.Message);
             _logger.LogError(ex, "Log play time: GameBiz {biz}, Pid {pid}", biz, pid);
+        }
+        if (hardwareRecorder is not null)
+        {
+            await hardwareRecorder.StopAsync();
         }
     }
 

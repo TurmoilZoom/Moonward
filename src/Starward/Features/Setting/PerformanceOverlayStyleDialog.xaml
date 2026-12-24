@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog x:Class="Starward.Features.Setting.PerformanceOverlayStyleDialog"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+               xmlns:lang="using:Starward.Language"
+               xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+               xmlns:overlay="using:Starward.Features.PerformanceOverlay"
+               Title="{x:Bind lang:Lang.PerformanceOverlay_StyleEditTitle}"
+               x:DefaultBindMode="OneWay"
+               CloseButtonText="{x:Bind lang:Lang.Common_Cancel}"
+               DefaultButton="Primary"
+               PrimaryButtonClick="ContentDialog_PrimaryButtonClick"
+               PrimaryButtonText="{x:Bind lang:Lang.Common_Save}"
+               SecondaryButtonClick="ContentDialog_SecondaryButtonClick"
+               Style="{ThemeResource DefaultContentDialogStyle}"
+               mc:Ignorable="d">
+
+    <ContentDialog.Resources>
+        <x:Double x:Key="ContentDialogMaxWidth">900</x:Double>
+        <!--  全部颜色共用一个取色器，点哪个颜色就贴着哪个打开  -->
+        <Flyout x:Key="Flyout_Color"
+                Closed="Flyout_Color_Closed"
+                Placement="Left"
+                ShouldConstrainToRootBounds="False">
+            <StackPanel Spacing="8">
+                <CheckBox x:Name="CheckBox_NoColor"
+                          MinWidth="0"
+                          Click="CheckBox_NoColor_Click" />
+                <ColorPicker x:Name="ColorPicker_Color"
+                             ColorChanged="ColorPicker_Color_ColorChanged"
+                             IsColorChannelTextInputVisible="False"
+                             IsColorPreviewVisible="False"
+                             IsMoreButtonVisible="False" />
+            </StackPanel>
+        </Flyout>
+    </ContentDialog.Resources>
+
+    <!--
+      自上而下：名称 → 预览 → 可以滚动的各项设置。预览固定在上面，调整时一直看得到。
+      各项设置由代码生成，每行两项；与当前排列方式无关的不显示。
+    -->
+    <Grid Width="760" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBox x:Name="TextBox_Name"
+                 AutomationProperties.Name="{x:Bind lang:Lang.CustomGame_Name}"
+                 PlaceholderText="{x:Bind lang:Lang.CustomGame_Name}"
+                 TextChanged="TextBox_Name_TextChanged" />
+        <overlay:PerformanceOverlayPreview x:Name="Preview_Style"
+                                           Grid.Row="1"
+                                           Height="150" />
+        <InfoBar x:Name="InfoBar_Error"
+                 Title="{x:Bind lang:Lang.PerformanceOverlay_StyleSaveFailed}"
+                 Grid.Row="2"
+                 Severity="Error" />
+        <ScrollViewer Grid.Row="3"
+                      Height="264"
+                      Margin="0,0,-24,0"
+                      Padding="0,0,24,0">
+            <StackPanel x:Name="StackPanel_Options" Spacing="8" />
+        </ScrollViewer>
+    </Grid>
+
+</ContentDialog>

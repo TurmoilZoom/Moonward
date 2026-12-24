@@ -22,6 +22,7 @@ public class BackupDataPolicyTests
     [InlineData(BackupDataPolicy.InfoTable, nameof(BackupTableKind.Ignored))]
     [InlineData("GenshinGachaItem", nameof(BackupTableKind.Data))]
     [InlineData("PlayTimeItem", nameof(BackupTableKind.Data))]
+    [InlineData("PlayTimeHardware", nameof(BackupTableKind.Data))]
     [InlineData("GachaItemName", nameof(BackupTableKind.Data))]
     public void Table_IsClassified(string table, string expected)
     {

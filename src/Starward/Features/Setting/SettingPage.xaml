@@ -78,6 +78,12 @@
                         <FontIcon Glyph="&#xE714;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <!--  性能监控  -->
+                <NavigationViewItem Content="{x:Bind lang:Lang.PerformanceOverlay_PerformanceMonitor}" Tag="PerformanceOverlaySetting">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE9D9;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <!--  快捷键  -->
                 <NavigationViewItem Content="{x:Bind lang:Lang.SettingPage_KeyboardShortcuts}" Tag="HotkeySetting">
                     <NavigationViewItem.Icon>

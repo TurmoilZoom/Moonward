@@ -11,6 +11,7 @@ using Starward.Features.CloudGame;
 using Starward.Features.Gacha;
 using Starward.Features.Gacha.ZZZGachaToolbox;
 using Starward.Features.Overlay;
+using Starward.Features.PerformanceOverlay;
 using Starward.Features.RedeemCode;
 using Starward.Features.ScreenRecord;
 using Starward.Features.Screenshot;
@@ -374,6 +375,13 @@ public sealed partial class SystemTrayWindow : WindowEx
         = HotkeyManager.IsEnabled(HotkeyManager.InstantReplay.Id);
 
 
+    /// <summary>
+    /// 「性能监控」是否开启。托盘菜单里以绿/红状态灯显示。
+    /// </summary>
+    public bool PerformanceOverlayHotkeyEnabled { get; private set => SetProperty(ref field, value); }
+        = HotkeyManager.IsEnabled(HotkeyManager.PerformanceOverlay.Id);
+
+
     /// <summary>「显示主窗口」当前按键的可读文本，显示在行尾键帽里。</summary>
     public string ShowMainWindowHotkeyText { get; private set => SetProperty(ref field, value); }
         = HotkeyManager.GetHotkeyText(HotkeyManager.ShowMainWindow.Id);
@@ -397,6 +405,11 @@ public sealed partial class SystemTrayWindow : WindowEx
     /// <summary>「即时回放」当前按键的可读文本，显示在行尾键帽里。</summary>
     public string InstantReplayHotkeyText { get; private set => SetProperty(ref field, value); }
         = HotkeyManager.GetHotkeyText(HotkeyManager.InstantReplay.Id);
+
+
+    /// <summary>「性能监控」当前按键的可读文本，显示在行尾键帽里。</summary>
+    public string PerformanceOverlayHotkeyText { get; private set => SetProperty(ref field, value); }
+        = HotkeyManager.GetHotkeyText(HotkeyManager.PerformanceOverlay.Id);
 
 
     /// <summary>
@@ -439,6 +452,8 @@ public sealed partial class SystemTrayWindow : WindowEx
         ScreenRecordHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.ScreenRecord.Id);
         InstantReplayHotkeyEnabled = HotkeyManager.IsEnabled(HotkeyManager.InstantReplay.Id);
         InstantReplayHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.InstantReplay.Id);
+        PerformanceOverlayHotkeyEnabled = HotkeyManager.IsEnabled(HotkeyManager.PerformanceOverlay.Id);
+        PerformanceOverlayHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.PerformanceOverlay.Id);
     }
 
 
@@ -502,6 +517,18 @@ public sealed partial class SystemTrayWindow : WindowEx
     }
 
 
+    /// <summary>
+    /// 切换「性能监控」：注册/注销热键并持久化，游戏正在运行时面板立即出现或消失。
+    /// </summary>
+    [RelayCommand]
+    private void TogglePerformanceOverlayHotkey()
+    {
+        int id = HotkeyManager.PerformanceOverlay.Id;
+        HotkeyManager.SetEnabled(id, !HotkeyManager.IsEnabled(id));
+        RefreshHotkeyStates();
+    }
+
+
     [RelayCommand]
     private void Exit()
     {
@@ -552,6 +579,11 @@ public sealed partial class SystemTrayWindow : WindowEx
             {
                 // 保存刚才这段画面
                 InstantReplayService.Save();
+            }
+            else if (wParam == 44449)
+            {
+                // 显示或隐藏性能监控面板
+                PerformanceOverlayService.Toggle();
             }
         }
         else if (uMsg == (uint)User32.WindowMessage.WM_POWERBROADCAST)

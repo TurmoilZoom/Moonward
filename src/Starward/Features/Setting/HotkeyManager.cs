@@ -1,5 +1,6 @@
 using Microsoft.UI.Dispatching;
 using Serilog;
+using Starward.Features.PerformanceOverlay;
 using Starward.Features.ScreenRecord;
 using Starward.Features.Overlay;
 using Starward.Helpers;
@@ -40,6 +41,13 @@ internal static class HotkeyManager
 
 
     /// <summary>
+    /// 性能监控：临时显示或隐藏游戏画面上的面板。仅游戏运行时生效。
+    /// 默认关闭：它的启用状态同时是整个功能的开关，见 <see cref="PerformanceOverlayService"/>。
+    /// </summary>
+    public static HotkeyInfo PerformanceOverlay { get; private set; } = new HotkeyInfo(nameof(AppConfig.PerformanceOverlayHotkey), nameof(AppConfig.EnablePerformanceOverlay), null, 44449, User32.HotKeyModifiers.MOD_ALT, User32.VK.VK_P, defaultGameRunningOnly: true, defaultEnabled: false);
+
+
+    /// <summary>
     /// 承载全局热键的窗口句柄。由 <see cref="Initialize"/> 一次性设定为系统托盘窗口，
     /// 之后设置页改键也一律注册到它上面。
     /// <para>
@@ -61,7 +69,7 @@ internal static class HotkeyManager
 
 
     /// <summary>全部全局热键，供初始化遍历。</summary>
-    private static HotkeyInfo[] AllHotkeys => [ShowMainWindow, ScreenshotCapture, UpdateGachaLog, ScreenRecord, InstantReplay];
+    private static HotkeyInfo[] AllHotkeys => [ShowMainWindow, ScreenshotCapture, UpdateGachaLog, ScreenRecord, InstantReplay, PerformanceOverlay];
 
 
     /// <summary>
@@ -156,6 +164,7 @@ internal static class HotkeyManager
                 RegisterAndReportFailure(item);
             }
             InstantReplayService.Update();
+            PerformanceOverlayService.Update();
         }
         catch (Exception ex)
         {
@@ -190,6 +199,15 @@ internal static class HotkeyManager
             if (id == InstantReplay.Id)
             {
                 InstantReplayService.Update();
+            }
+            else if (id == PerformanceOverlay.Id)
+            {
+                if (enabled)
+                {
+                    // 关掉功能前可能用快捷键隐藏过，重新打开时要看得到
+                    AppConfig.ShowPerformanceOverlay = true;
+                }
+                PerformanceOverlayService.Update();
             }
         }
         catch (Exception ex)
@@ -255,6 +273,7 @@ internal static class HotkeyManager
                 }
             }
             InstantReplayService.Update();
+            PerformanceOverlayService.Update();
         });
     }
 
@@ -512,6 +531,7 @@ internal static class HotkeyManager
             44446 => UpdateGachaLog,
             44447 => ScreenRecord,
             44448 => InstantReplay,
+            44449 => PerformanceOverlay,
             _ => null,
         };
     }

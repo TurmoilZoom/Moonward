@@ -11,7 +11,7 @@ public sealed partial class GamepadButtonMappingItem : ObservableObject
 {
 
     /// <summary>选项的显示顺序，与保存的数值无关。</summary>
-    private static readonly GamepadButtonAction[] Actions = [GamepadButtonAction.None, GamepadButtonAction.Screenshot, GamepadButtonAction.ScreenRecord, GamepadButtonAction.InstantReplay, GamepadButtonAction.KeyboardKeys];
+    private static readonly GamepadButtonAction[] Actions = [GamepadButtonAction.None, GamepadButtonAction.Screenshot, GamepadButtonAction.ScreenRecord, GamepadButtonAction.InstantReplay, GamepadButtonAction.PerformanceOverlay, GamepadButtonAction.KeyboardKeys];
 
     private readonly GamepadButtonMapping _mapping;
 
@@ -43,7 +43,7 @@ public sealed partial class GamepadButtonMappingItem : ObservableObject
 
 
     /// <summary>与 <see cref="Actions"/> 一一对应的选项文本。</summary>
-    public string[] ActionOptions { get; } = [Lang.GamepadControlSetting_NoAction, Lang.GamepadControlSetting_GameScreenshot, Lang.ScreenRecord_GameRecording, Lang.InstantReplay_InstantReplay, Lang.GamepadControlSetting_KeyboardKeys];
+    public string[] ActionOptions { get; } = [Lang.GamepadControlSetting_NoAction, Lang.GamepadControlSetting_GameScreenshot, Lang.ScreenRecord_GameRecording, Lang.InstantReplay_InstantReplay, Lang.PerformanceOverlay_PerformanceMonitor, Lang.GamepadControlSetting_KeyboardKeys];
 
 
     public string? Description

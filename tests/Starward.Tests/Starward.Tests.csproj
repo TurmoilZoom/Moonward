@@ -33,6 +33,9 @@
 		<Compile Include="..\..\src\Starward\Features\PlayTime\PlayTimeItem.cs" Link="Linked\PlayTime\PlayTimeItem.cs" />
 		<Compile Include="..\..\src\Starward\Features\PlayTime\PlayTimeState.cs" Link="Linked\PlayTime\PlayTimeState.cs" />
 		<Compile Include="..\..\src\Starward\Features\PlayTime\PlayTimeStatsService.Sessions.cs" Link="Linked\PlayTime\PlayTimeStatsService.Sessions.cs" />
+		<Compile Include="..\..\src\Starward\Features\PlayTime\PlayTimeHardware.cs" Link="Linked\PlayTime\PlayTimeHardware.cs" />
+		<Compile Include="..\..\src\Starward\Features\PlayTime\PlayTimeHardwareJsonContext.cs" Link="Linked\PlayTime\PlayTimeHardwareJsonContext.cs" />
+		<Compile Include="..\..\src\Starward\Features\PlayTime\PlayTimeSessionItem.cs" Link="Linked\PlayTime\PlayTimeSessionItem.cs" />
 		<Compile Include="..\..\src\Starward\Features\Gacha\GachaLogItemEx.cs" Link="Linked\Gacha\GachaLogItemEx.cs" />
 		<Compile Include="..\..\src\Starward\Features\Gacha\GachaLogService.FiftyFifty.cs" Link="Linked\Gacha\GachaLogService.FiftyFifty.cs" />
 		<Compile Include="..\..\src\Starward\Features\Gacha\ZZZGachaGapFiller.cs" Link="Linked\Gacha\ZZZGachaGapFiller.cs" />
@@ -63,6 +66,18 @@
 		<Compile Include="..\..\src\Starward\Features\ComputerInfo\ComputerInfoItem.cs" Link="Linked\ComputerInfo\ComputerInfoItem.cs" />
 		<Compile Include="..\..\src\Starward\Features\ComputerInfo\GraphicsAdapter.cs" Link="Linked\ComputerInfo\GraphicsAdapter.cs" />
 		<Compile Include="..\..\src\Starward\Features\ComputerInfo\SmbiosMemoryTable.cs" Link="Linked\ComputerInfo\SmbiosMemoryTable.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayOptions.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayOptions.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayPlacement.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayPlacement.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayText.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayText.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayStyle.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayStyle.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayImport.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayImport.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayCapFrameX.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayCapFrameX.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayPresentMon.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayPresentMon.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayMangoHud.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayMangoHud.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayBuiltInStyles.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayBuiltInStyles.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceSnapshot.cs" Link="Linked\PerformanceOverlay\PerformanceSnapshot.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\GpuPowerCalculator.cs" Link="Linked\PerformanceOverlay\GpuPowerCalculator.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\GpuThrottle.cs" Link="Linked\PerformanceOverlay\GpuThrottle.cs" />
 		<Compile Include="..\..\src\Starward\Features\GamepadControl\ButtonGestureRecognizer.cs" Link="Linked\GamepadControl\ButtonGestureRecognizer.cs" />
 		<Compile Include="..\..\src\Starward\Features\ScreenRecord\FrameRateLimiter.cs" Link="Linked\ScreenRecord\FrameRateLimiter.cs" />
 		<Compile Include="..\..\src\Starward\Features\ScreenRecord\RecordingBitrate.cs" Link="Linked\ScreenRecord\RecordingBitrate.cs" />

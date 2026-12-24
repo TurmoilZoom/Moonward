@@ -6,6 +6,7 @@ using Starward.Core;
 using Starward.Features.GameSelector;
 using Starward.Features.GamepadControl;
 using Starward.Features.Overlay;
+using Starward.Features.PerformanceOverlay;
 using Starward.Features.ScreenRecord;
 using Starward.Features.Setting;
 using Starward.Features.Startup;
@@ -300,6 +301,7 @@ public partial class App : Application
         GamepadController.RestoreGamepadGuideButtonOnExit();
         ScreenRecordService.StopOnExit();
         InstantReplayService.StopOnExit();
+        PerformanceOverlayService.StopOnExit();
         if (applyPendingUpdate)
         {
             try

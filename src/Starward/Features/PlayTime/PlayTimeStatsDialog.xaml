@@ -21,6 +21,18 @@
         <Thickness x:Key="ContentDialogPadding">0</Thickness>
         <StaticResource x:Key="ContentDialogSmokeFill" ResourceKey="ControlFillColorTransparentBrush" />
         <StaticResource x:Key="ContentDialogTopOverlay" ResourceKey="ControlFillColorTransparentBrush" />
+        <Style x:Key="SessionHeaderTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+            <Setter Property="IsTextScaleFactorEnabled" Value="False" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalAlignment" Value="Bottom" />
+        </Style>
+        <Style x:Key="SessionSubheaderTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+            <Setter Property="IsTextScaleFactorEnabled" Value="False" />
+        </Style>
     </ContentDialog.Resources>
 
 
@@ -147,6 +159,23 @@
                     Orientation="Horizontal"
                     Spacing="8">
 
+            <!--  在图表与每次游戏的列表之间切换  -->
+            <ToggleButton x:Name="ToggleButton_Sessions"
+                          Height="32"
+                          Padding="10,0,10,0"
+                          BorderThickness="0"
+                          Click="ToggleButton_Sessions_Click"
+                          CornerRadius="8">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <FontIcon FontSize="14"
+                              Glyph="&#xE8FD;"
+                              IsTextScaleFactorEnabled="False" />
+                    <TextBlock FontSize="13"
+                               IsTextScaleFactorEnabled="False"
+                               Text="{x:Bind lang:Lang.PlayTimeStatsDialog_Sessions}" />
+                </StackPanel>
+            </ToggleButton>
+
             <!--  Share Button  -->
             <Button Width="32"
                     Height="32"
@@ -181,7 +210,13 @@
         </StackPanel>
 
 
-        <StackPanel Grid.Row="1" Margin="24,12,24,24">
+        <Grid Grid.Row="1" Margin="24,12,24,24">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
 
             <!--  Stat Cards  -->
             <ItemsRepeater ItemsSource="{x:Bind StatCards}">
@@ -233,8 +268,18 @@
 
 
             <!--  Play Time Bar Chart (15 days / 12 weeks / 12 months)  -->
-            <Grid x:Name="Grid_BarChartSwitcher" Margin="4,20,4,0">
-                <StackPanel Orientation="Horizontal" Spacing="8">
+            <Grid x:Name="Grid_BarChartSwitcher"
+                  Grid.Row="1"
+                  Margin="4,20,4,0">
+                <TextBlock x:Name="TextBlock_SessionsTitle"
+                           VerticalAlignment="Center"
+                           FontWeight="SemiBold"
+                           IsTextScaleFactorEnabled="False"
+                           Text="{x:Bind lang:Lang.PlayTimeStatsDialog_Sessions}"
+                           Visibility="Collapsed" />
+                <StackPanel x:Name="StackPanel_BarRange"
+                            Orientation="Horizontal"
+                            Spacing="8">
                     <cwc:Segmented x:Name="Segmented_BarRange"
                                    HorizontalAlignment="Left"
                                    Background="Transparent"
@@ -275,7 +320,8 @@
                 <StackPanel HorizontalAlignment="Right"
                             VerticalAlignment="Center"
                             Orientation="Horizontal"
-                            Spacing="4">
+                            Spacing="4"
+                            Visibility="{x:Bind HasHeaderTotal}">
                     <TextBlock FontSize="12"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                IsTextScaleFactorEnabled="False"
@@ -283,20 +329,195 @@
                     <TextBlock FontSize="12"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                IsTextScaleFactorEnabled="False"
-                               Text="{x:Bind BarTotalText}" />
+                               Text="{x:Bind HeaderTotalText}" />
                 </StackPanel>
             </Grid>
 
-            <local:BarChart x:Name="PlayTimeBarChart"
-                            Margin="0,20,0,0"
-                            PlotHeight="132" />
+            <Grid Grid.Row="2">
 
+                <StackPanel x:Name="StackPanel_Charts">
 
-            <local:CalendarHeatmap x:Name="PlayTimeHeatmap" Margin="0,24,0,0" />
+                    <local:BarChart x:Name="PlayTimeBarChart"
+                                    Margin="0,20,0,0"
+                                    PlotHeight="132" />
 
+                    <local:CalendarHeatmap x:Name="PlayTimeHeatmap" Margin="0,24,0,0" />
 
+                </StackPanel>
 
-        </StackPanel>
+                <!--  每次游戏：与图表占同一块地方，二者只显示一个。表头与每一行的列宽必须相同  -->
+                <Grid x:Name="Grid_Sessions"
+                      Margin="0,12,0,0"
+                      RowSpacing="8"
+                      Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                          BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                          BorderThickness="1"
+                          CornerRadius="4">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid Padding="16,8,16,8"
+                              BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                              BorderThickness="0,0,0,1"
+                              ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="124" />
+                                <ColumnDefinition Width="72" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="76" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="80" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock
+                                       Style="{StaticResource SessionHeaderTextStyle}"
+                                       Text="{x:Bind lang:Lang.Common_Time}" />
+                            <TextBlock Grid.Column="1"
+                                       Style="{StaticResource SessionHeaderTextStyle}"
+                                       Text="{x:Bind lang:Lang.PlayTimeStatsDialog_Duration}" />
+                            <TextBlock Grid.Column="2"
+                                       Style="{StaticResource SessionHeaderTextStyle}"
+                                       Text="{x:Bind lang:Lang.PerformanceOverlay_GpuTemperature}" />
+                            <TextBlock Grid.Row="1"
+                                       Grid.Column="2"
+                                       Style="{StaticResource SessionSubheaderTextStyle}"
+                                       Text="{x:Bind lang:Lang.PlayTimeStatsDialog_AverageMax}" />
+                            <TextBlock Grid.Column="3"
+                                       Style="{StaticResource SessionHeaderTextStyle}"
+                                       Text="{x:Bind lang:Lang.PlayTimeStatsDialog_ThermalThrottling}" />
+                            <TextBlock Grid.Row="1"
+                                       Grid.Column="3"
+                                       Style="{StaticResource SessionSubheaderTextStyle}"
+                                       Text="{x:Bind lang:Lang.PlayTimeStatsDialog_ShareOfTime}" />
+                            <TextBlock Grid.Column="4"
+                                       Style="{StaticResource SessionHeaderTextStyle}"
+                                       Text="{x:Bind lang:Lang.PerformanceOverlay_GpuUsage}" />
+                            <TextBlock Grid.Row="1"
+                                       Grid.Column="4"
+                                       Style="{StaticResource SessionSubheaderTextStyle}"
+                                       Text="{x:Bind lang:Lang.PlayTimeStatsDialog_AverageMax}" />
+                            <TextBlock Grid.Column="5"
+                                       Style="{StaticResource SessionHeaderTextStyle}"
+                                       Text="{x:Bind lang:Lang.PerformanceOverlay_GpuPower}" />
+                            <TextBlock Grid.Row="1"
+                                       Grid.Column="5"
+                                       Style="{StaticResource SessionSubheaderTextStyle}"
+                                       Text="{x:Bind lang:Lang.PlayTimeStatsDialog_AverageMax}" />
+                            <TextBlock Grid.Column="6"
+                                       Style="{StaticResource SessionHeaderTextStyle}"
+                                       Text="{x:Bind lang:Lang.PerformanceOverlay_CpuUsage}" />
+                            <TextBlock Grid.Row="1"
+                                       Grid.Column="6"
+                                       Style="{StaticResource SessionSubheaderTextStyle}"
+                                       Text="{x:Bind lang:Lang.PlayTimeStatsDialog_AverageMax}" />
+                            <TextBlock Grid.Column="7"
+                                       Style="{StaticResource SessionHeaderTextStyle}"
+                                       Text="{x:Bind lang:Lang.PerformanceOverlay_CpuPower}" />
+                            <TextBlock Grid.Row="1"
+                                       Grid.Column="7"
+                                       Style="{StaticResource SessionSubheaderTextStyle}"
+                                       Text="{x:Bind lang:Lang.PlayTimeStatsDialog_AverageMax}" />
+                            <TextBlock Grid.Column="8"
+                                       Style="{StaticResource SessionHeaderTextStyle}"
+                                       Text="{x:Bind lang:Lang.PlayTimeStatsDialog_Energy}" />
+                        </Grid>
+                        <ListView x:Name="ListView_Sessions"
+                                  Grid.Row="1"
+                                  Padding="0,4,0,4"
+                                  SelectionMode="None">
+                            <ListView.ItemContainerStyle>
+                                <Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+                                    <Setter Property="MinHeight" Value="32" />
+                                    <Setter Property="Padding" Value="16,0,16,0" />
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="local:PlayTimeSessionItem">
+                                    <Grid ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="124" />
+                                            <ColumnDefinition Width="72" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="76" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="80" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock
+                                                   FontSize="13"
+                                                   IsTextScaleFactorEnabled="False"
+                                                   Text="{x:Bind StartTime}" />
+                                        <TextBlock Grid.Column="1"
+                                                   FontSize="13"
+                                                   IsTextScaleFactorEnabled="False"
+                                                   Text="{x:Bind Duration}" />
+                                        <TextBlock Grid.Column="2"
+                                                   FontSize="13"
+                                                   IsTextScaleFactorEnabled="False"
+                                                   Text="{x:Bind GpuTemperature}" />
+                                        <TextBlock Grid.Column="3"
+                                                   FontSize="13"
+                                                   IsTextScaleFactorEnabled="False"
+                                                   Text="{x:Bind GpuThermalThrottling}" />
+                                        <TextBlock Grid.Column="4"
+                                                   FontSize="13"
+                                                   IsTextScaleFactorEnabled="False"
+                                                   Text="{x:Bind GpuUsage}" />
+                                        <TextBlock Grid.Column="5"
+                                                   FontSize="13"
+                                                   IsTextScaleFactorEnabled="False"
+                                                   Text="{x:Bind GpuPower}" />
+                                        <TextBlock Grid.Column="6"
+                                                   FontSize="13"
+                                                   IsTextScaleFactorEnabled="False"
+                                                   Text="{x:Bind CpuUsage}" />
+                                        <TextBlock Grid.Column="7"
+                                                   FontSize="13"
+                                                   IsTextScaleFactorEnabled="False"
+                                                   Text="{x:Bind CpuPower}" />
+                                        <TextBlock Grid.Column="8"
+                                                   FontSize="13"
+                                                   IsTextScaleFactorEnabled="False"
+                                                   Text="{x:Bind Energy}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        <TextBlock x:Name="TextBlock_NoSessions"
+                                   Grid.Row="1"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                   Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData}"
+                                   Visibility="Collapsed" />
+                    </Grid>
+                    <TextBlock Grid.Row="1"
+                               Margin="4,0,4,0"
+                               FontSize="12"
+                               Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                               IsTextScaleFactorEnabled="False"
+                               Text="{x:Bind SessionNoteText}"
+                               TextWrapping="Wrap" />
+                </Grid>
+
+            </Grid>
+
+        </Grid>
 
     </Grid>
 

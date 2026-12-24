@@ -75,8 +75,9 @@ internal static class LanSyncSnapshot
     /// <param name="AutoIncrementId">Id 是本机自增列，不能跨设备复制。</param>
     /// <param name="ExcludeCondition">满足此 SQL 条件的行是本机派生数据，不导出、也不从对方快照合并。</param>
     /// <param name="BeforeMerge">合并该表前在同一事务里执行的清理。</param>
+    /// <param name="IsBackupOnly">只在合并还原备份时带上，不发给其他设备，也不计入记录数。</param>
     private sealed record SyncTable(string Name, LanSyncCategories Category, string[]? MatchColumns = null, bool AutoIncrementId = false,
-        string? ExcludeCondition = null, Action<SqliteConnection, SqliteTransaction>? BeforeMerge = null);
+        string? ExcludeCondition = null, Action<SqliteConnection, SqliteTransaction>? BeforeMerge = null, bool IsBackupOnly = false);
 
 
     private static readonly SyncTable[] Tables =
@@ -106,6 +107,8 @@ internal static class LanSyncSnapshot
 
         // 心跳表 PlayTimeItem 本身不同步（主键只有时间戳，跨设备会互相覆盖）；其中已结束的会话在导出时折算进快照的这张表
         new("PlayTimeStats", LanSyncCategories.PlayTime, AutoIncrementId: true),
+        // 硬件数据只对记录它的那台电脑有意义
+        new("PlayTimeHardware", LanSyncCategories.PlayTime, IsBackupOnly: true),
     ];
 
 
@@ -166,6 +169,10 @@ internal static class LanSyncSnapshot
         using var transaction = con.BeginTransaction(deferred: true);
         foreach (SyncTable table in Tables)
         {
+            if (table.IsBackupOnly && sourceDatabase is null)
+            {
+                continue;
+            }
             if (TableExists(con, "main", table.Name, transaction))
             {
                 string where = table.ExcludeCondition is null ? "" : $" WHERE NOT {table.ExcludeCondition}";
@@ -225,7 +232,7 @@ internal static class LanSyncSnapshot
         int gacha = 0, gameRecord = 0, playTime = 0;
         foreach (SyncTable table in Tables)
         {
-            if (!TableExists(con, "main", table.Name, null))
+            if (table.IsBackupOnly || !TableExists(con, "main", table.Name, null))
             {
                 continue;
             }
@@ -281,9 +288,14 @@ internal static class LanSyncSnapshot
             CustomGameMergePlan plan = CustomGameMerge.Plan(localCustomGames, localRemovedCustomGames,
                                                             GetMeta(con, nameof(AppConfig.CustomGames), transaction),
                                                             GetMeta(con, nameof(AppConfig.RemovedCustomGames), transaction));
+            bool hasHardware = TableExists(con, SnapshotSchema, "PlayTimeHardware", transaction);
             foreach ((string from, string to) in plan.GameBizMap)
             {
                 con.Execute($"UPDATE {SnapshotSchema}.PlayTimeStats SET GameBiz = @to WHERE GameBiz = @from;", new { from, to }, transaction);
+                if (hasHardware)
+                {
+                    con.Execute($"UPDATE {SnapshotSchema}.PlayTimeHardware SET GameBiz = @to WHERE GameBiz = @from;", new { from, to }, transaction);
+                }
             }
             removedCustomGames = plan.RemovedCustomGames;
         }
@@ -294,6 +306,10 @@ internal static class LanSyncSnapshot
                 continue;
             }
             int added = MergeTable(con, table, transaction);
+            if (table.IsBackupOnly)
+            {
+                continue;
+            }
             switch (table.Category)
             {
                 case LanSyncCategories.Gacha:

@@ -9,6 +9,7 @@ internal enum GamepadButtonAction
     KeyboardKeys = 2,
     ScreenRecord = 3,
     InstantReplay = 4,
+    PerformanceOverlay = 5,
 }
 
 

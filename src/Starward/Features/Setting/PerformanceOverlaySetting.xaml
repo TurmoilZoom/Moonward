@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<sf:PageBase x:Class="Starward.Features.Setting.PerformanceOverlaySetting"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:cwc="using:CommunityToolkit.WinUI.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:lang="using:Starward.Language"
+             xmlns:local="using:Starward.Features.Setting"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:overlay="using:Starward.Features.PerformanceOverlay"
+             xmlns:sc="using:Starward.Controls"
+             xmlns:sf="using:Starward.Frameworks"
+             xmlns:ui="using:CommunityToolkit.WinUI"
+             x:DefaultBindMode="OneWay"
+             mc:Ignorable="d">
+
+    <ScrollViewer Background="Transparent">
+        <StackPanel Padding="{StaticResource SettingPageContentPadding}">
+
+            <!--  性能监控  -->
+            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.PerformanceOverlay_PerformanceMonitor}" />
+            <StackPanel Margin="0,12,0,0"
+                        sc:EntranceAnimation.CascadeItems="True"
+                        Spacing="8">
+                <!--  启用  -->
+                <sc:SettingCard Description="{x:Bind lang:Lang.PerformanceOverlay_EnableDescription}"
+                                Glyph="&#xE9D9;"
+                                Header="{x:Bind lang:Lang.PerformanceOverlay_Enable}">
+                    <ToggleSwitch AutomationProperties.Name="{x:Bind lang:Lang.PerformanceOverlay_Enable}"
+                                  IsOn="{x:Bind IsOverlayEnabled, Mode=TwoWay}"
+                                  Style="{StaticResource SettingCardToggleSwitchStyle}" />
+                </sc:SettingCard>
+                <!--  预览  -->
+                <sc:SettingCard Description="{x:Bind lang:Lang.PerformanceOverlay_PreviewDescription}"
+                                Glyph="&#xE7B3;"
+                                Header="{x:Bind lang:Lang.PerformanceOverlay_Preview}">
+                    <ToggleSwitch AutomationProperties.Name="{x:Bind lang:Lang.PerformanceOverlay_Preview}"
+                                  IsOn="{x:Bind IsPreviewing, Mode=TwoWay}"
+                                  Style="{StaticResource SettingCardToggleSwitchStyle}" />
+                </sc:SettingCard>
+                <!--  显示 / 隐藏快捷键  -->
+                <sc:SettingCard Description="{x:Bind lang:Lang.PerformanceOverlay_ShortcutDescription}"
+                                Glyph="&#xEDA7;"
+                                Header="{x:Bind lang:Lang.PerformanceOverlay_Shortcut}">
+                    <local:HotkeyInput x:Name="HotkeyInput_PerformanceOverlay"
+                                       MinWidth="180"
+                                       VerticalAlignment="Center"
+                                       HotkeyDeleted="HotkeyInput_HotkeyDeleted"
+                                       HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
+                                       HotkeyEditing="HotkeyInput_HotkeyEditing"
+                                       HotkeyId="44449" />
+                </sc:SettingCard>
+                <!--  样式：上面是当前效果，下面列出全部样式，都由代码生成。列表的左右外边距抵消每一项自带的留白，让缩略图与上面的预览两边对齐  -->
+                <Border Style="{StaticResource SettingCardStyle}">
+                    <Grid ColumnSpacing="16" RowSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <FontIcon Width="24"
+                                  VerticalAlignment="Center"
+                                  FontSize="20"
+                                  Glyph="&#xE790;" />
+                        <StackPanel Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Spacing="2">
+                            <TextBlock Text="{x:Bind lang:Lang.PerformanceOverlay_Style}" TextWrapping="Wrap" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.PerformanceOverlay_StyleDescription}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="8">
+                            <Button Click="Button_EditStyle_Click" Content="{x:Bind EditStyleText}" />
+                            <Button Click="Button_ImportStyle_Click" Content="{x:Bind lang:Lang.GachaImportAndExportWindow_Import}" />
+                            <Button Padding="8,5"
+                                    AutomationProperties.Name="{x:Bind lang:Lang.PerformanceOverlay_StyleMore}"
+                                    ToolTipService.ToolTip="{x:Bind lang:Lang.PerformanceOverlay_StyleMore}">
+                                <FontIcon FontSize="16" Glyph="&#xE712;" />
+                                <Button.Flyout>
+                                    <MenuFlyout Placement="BottomEdgeAlignedRight">
+                                        <MenuFlyoutItem Click="MenuFlyoutItem_ExportStyle_Click"
+                                                        Icon="{ui:FontIcon Glyph=&#xEDE1;}"
+                                                        Text="{x:Bind lang:Lang.PerformanceOverlay_StyleExport}" />
+                                        <MenuFlyoutItem Click="MenuFlyoutItem_DeleteStyle_Click"
+                                                        Icon="{ui:FontIcon Glyph=&#xE74D;}"
+                                                        IsEnabled="{x:Bind IsCustomStyle}"
+                                                        Text="{x:Bind lang:Lang.PerformanceOverlay_StyleDelete}" />
+                                        <MenuFlyoutSeparator />
+                                        <MenuFlyoutItem Click="MenuFlyoutItem_OpenStyleFolder_Click"
+                                                        Icon="{ui:FontIcon Glyph=&#xE838;}"
+                                                        Text="{x:Bind lang:Lang.ScreenshotPage_OpenFolder}" />
+                                        <MenuFlyoutItem Click="MenuFlyoutItem_StyleHelp_Click"
+                                                        Icon="{ui:FontIcon Glyph=&#xE897;}"
+                                                        Text="{x:Bind lang:Lang.PerformanceOverlay_StyleHelp}" />
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
+                        </StackPanel>
+                        <overlay:PerformanceOverlayPreview x:Name="Preview_Current"
+                                                           Grid.Row="1"
+                                                           Grid.ColumnSpan="3"
+                                                           MinHeight="104"
+                                                           MaxHeight="240" />
+                        <GridView x:Name="GridView_Styles"
+                                  Grid.Row="2"
+                                  Grid.ColumnSpan="3"
+                                  Margin="-6,0,-10,-4"
+                                  AutomationProperties.Name="{x:Bind lang:Lang.PerformanceOverlay_Style}"
+                                  ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                  ScrollViewer.VerticalScrollMode="Disabled"
+                                  SelectionChanged="GridView_Styles_SelectionChanged"
+                                  SelectionMode="Single"
+                                  SizeChanged="GridView_Styles_SizeChanged">
+                            <GridView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <!--  宽度由代码按可用宽度平分；初始值接近算出的结果，打开页面时看不出跳动  -->
+                                    <ItemsWrapGrid ItemWidth="264"
+                                                   MaximumRowsOrColumns="3"
+                                                   Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </GridView.ItemsPanel>
+                        </GridView>
+                        <!--  其他软件的官方样式。地址里用 HEAD，对方的主分支改名后仍能打开  -->
+                        <TextBlock Grid.Row="3"
+                                   Grid.ColumnSpan="3"
+                                   Style="{StaticResource SettingCardDescriptionStyle}">
+                            <Run Text="{x:Bind lang:Lang.PerformanceOverlay_StyleDownload}" />
+                            <Hyperlink NavigateUri="https://github.com/CXWorld/CapFrameX/tree/HEAD/overlay-templates" UnderlineStyle="None">
+                                <Run Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="CapFrameX" />
+                            </Hyperlink>
+                            <Run Text="·" />
+                            <Hyperlink NavigateUri="https://github.com/GameTechDev/PresentMon/tree/HEAD/IntelPresentMon/AppCef/ipm-ui-vue/presets" UnderlineStyle="None">
+                                <Run Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="PresentMon" />
+                            </Hyperlink>
+                        </TextBlock>
+                    </Grid>
+                </Border>
+                <!--  位置，顺序与 PerformanceOverlayPosition 一致  -->
+                <sc:SettingCard Description="{x:Bind lang:Lang.PerformanceOverlay_PositionDescription}"
+                                Glyph="&#xE7C2;"
+                                Header="{x:Bind lang:Lang.PerformanceOverlay_Position}">
+                    <ComboBox MinWidth="180"
+                              AutomationProperties.Name="{x:Bind lang:Lang.PerformanceOverlay_Position}"
+                              SelectedIndex="{x:Bind PositionIndex, Mode=TwoWay}">
+                        <ComboBoxItem Content="{x:Bind lang:Lang.PerformanceOverlay_TopLeft}" />
+                        <ComboBoxItem Content="{x:Bind lang:Lang.PerformanceOverlay_TopCenter}" />
+                        <ComboBoxItem Content="{x:Bind lang:Lang.PerformanceOverlay_TopRight}" />
+                        <ComboBoxItem Content="{x:Bind lang:Lang.PerformanceOverlay_BottomLeft}" />
+                        <ComboBoxItem Content="{x:Bind lang:Lang.PerformanceOverlay_BottomCenter}" />
+                        <ComboBoxItem Content="{x:Bind lang:Lang.PerformanceOverlay_BottomRight}" />
+                    </ComboBox>
+                </sc:SettingCard>
+                <!--  边距  -->
+                <sc:SettingCard Description="{x:Bind lang:Lang.PerformanceOverlay_MarginDescription}"
+                                Glyph="&#xE9A6;"
+                                Header="{x:Bind lang:Lang.PerformanceOverlay_Margin}">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="160" />
+                            <ColumnDefinition Width="32" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.PerformanceOverlay_MarginHorizontal}" />
+                        <!--  水平居中时左右边距不起作用  -->
+                        <Slider Grid.Column="1"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="{x:Bind lang:Lang.PerformanceOverlay_MarginHorizontal}"
+                                IsEnabled="{x:Bind IsMarginXAvailable}"
+                                LargeChange="40"
+                                Maximum="400"
+                                SmallChange="4"
+                                StepFrequency="4"
+                                Value="{x:Bind MarginX, Mode=TwoWay}" />
+                        <TextBlock Grid.Column="2"
+                                   HorizontalAlignment="Right"
+                                   VerticalAlignment="Center"
+                                   Text="{x:Bind MarginX}" />
+                        <TextBlock Grid.Row="1"
+                                   VerticalAlignment="Center"
+                                   Text="{x:Bind lang:Lang.PerformanceOverlay_MarginVertical}" />
+                        <Slider Grid.Row="1"
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="{x:Bind lang:Lang.PerformanceOverlay_MarginVertical}"
+                                LargeChange="40"
+                                Maximum="400"
+                                SmallChange="4"
+                                StepFrequency="4"
+                                Value="{x:Bind MarginY, Mode=TwoWay}" />
+                        <TextBlock Grid.Row="1"
+                                   Grid.Column="2"
+                                   HorizontalAlignment="Right"
+                                   VerticalAlignment="Center"
+                                   Text="{x:Bind MarginY}" />
+                    </Grid>
+                </sc:SettingCard>
+                <!--  背景不透明度  -->
+                <sc:SettingCard Description="{x:Bind lang:Lang.PerformanceOverlay_OpacityDescription}"
+                                Glyph="&#xE793;"
+                                Header="{x:Bind lang:Lang.PerformanceOverlay_Opacity}">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="160" />
+                            <ColumnDefinition Width="40" />
+                        </Grid.ColumnDefinitions>
+                        <Slider VerticalAlignment="Center"
+                                AutomationProperties.Name="{x:Bind lang:Lang.PerformanceOverlay_Opacity}"
+                                LargeChange="20"
+                                Maximum="100"
+                                Minimum="0"
+                                SmallChange="5"
+                                StepFrequency="5"
+                                Value="{x:Bind BackgroundOpacity, Mode=TwoWay}" />
+                        <TextBlock Grid.Column="1"
+                                   HorizontalAlignment="Right"
+                                   VerticalAlignment="Center"
+                                   Text="{x:Bind BackgroundOpacityText}" />
+                    </Grid>
+                </sc:SettingCard>
+                <!--  文字大小  -->
+                <sc:SettingCard Glyph="&#xE8E9;" Header="{x:Bind lang:Lang.PerformanceOverlay_TextSize}">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="160" />
+                            <ColumnDefinition Width="40" />
+                        </Grid.ColumnDefinitions>
+                        <Slider VerticalAlignment="Center"
+                                AutomationProperties.Name="{x:Bind lang:Lang.PerformanceOverlay_TextSize}"
+                                LargeChange="4"
+                                Maximum="40"
+                                Minimum="8"
+                                SmallChange="1"
+                                StepFrequency="1"
+                                Value="{x:Bind TextSize, Mode=TwoWay}" />
+                        <TextBlock Grid.Column="1"
+                                   HorizontalAlignment="Right"
+                                   VerticalAlignment="Center"
+                                   Text="{x:Bind TextSize}" />
+                    </Grid>
+                </sc:SettingCard>
+                <!--  显示项目：勾选框比较多，放在标题下面  -->
+                <Border Style="{StaticResource SettingCardStyle}">
+                    <Grid ColumnSpacing="16" RowSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <FontIcon Width="24"
+                                  VerticalAlignment="Center"
+                                  FontSize="20"
+                                  Glyph="&#xE9D5;" />
+                        <StackPanel Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Spacing="2">
+                            <TextBlock Text="{x:Bind lang:Lang.PerformanceOverlay_Items}" TextWrapping="Wrap" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.PerformanceOverlay_ItemsDescription}" />
+                        </StackPanel>
+                        <!--  预设，顺序与 PerformanceOverlayPresets.All 一致；自己勾选的组合与哪个都不一样时，一个都不选中  -->
+                        <cwc:Segmented Grid.Column="2"
+                                       VerticalAlignment="Center"
+                                       AutomationProperties.Name="{x:Bind lang:Lang.PerformanceOverlay_Items}"
+                                       SelectedIndex="{x:Bind PresetIndex, Mode=TwoWay}">
+                            <cwc:SegmentedItem MinWidth="64" Content="{x:Bind lang:Lang.PerformanceOverlay_PresetCompact}" />
+                            <cwc:SegmentedItem MinWidth="64" Content="{x:Bind lang:Lang.PerformanceOverlay_PresetStandard}" />
+                            <cwc:SegmentedItem MinWidth="64" Content="{x:Bind lang:Lang.PerformanceOverlay_PresetFull}" />
+                        </cwc:Segmented>
+                        <Grid x:Name="Grid_Items"
+                              Grid.Row="1"
+                              Grid.Column="1"
+                              Grid.ColumnSpan="2"
+                              ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <!--  限制说明  -->
+            <TextBlock Margin="0,20,0,0"
+                       Style="{StaticResource SettingCardDescriptionStyle}"
+                       Text="{x:Bind Notes}" />
+
+
+            <!--  游戏时长统计里的硬件数据，与面板无关  -->
+            <TextBlock Margin="0,28,0,0"
+                       FontSize="20"
+                       Text="{x:Bind lang:Lang.PlayTimeStatsDialog_PlaytimeStatistics}" />
+            <sc:SettingCard Margin="0,12,0,0"
+                            Description="{x:Bind RecordHardwareDescription}"
+                            Glyph="&#xE9F9;"
+                            Header="{x:Bind lang:Lang.PerformanceOverlay_RecordHardware}">
+                <ToggleSwitch AutomationProperties.Name="{x:Bind lang:Lang.PerformanceOverlay_RecordHardware}"
+                              IsOn="{x:Bind IsRecordingHardware, Mode=TwoWay}"
+                              Style="{StaticResource SettingCardToggleSwitchStyle}" />
+            </sc:SettingCard>
+
+        </StackPanel>
+    </ScrollViewer>
+
+</sf:PageBase>

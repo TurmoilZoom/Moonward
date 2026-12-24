@@ -25,7 +25,7 @@ namespace Starward.Features.Database;
 /// 共同祖先是 <see cref="CommonUserVersion"/>（v1–v18 脚本一致）。此后编号分叉——
 /// Starward v19 = ExtraStarNum，v20 = ZZZ HasHard，v21 = PlayTimeStats，
 /// v22 = Setting 拆成 (Key, GameId)，v23 = CacheEntry / GameEntry / PassportUserInfo，v24 = GameRecordRole.Aid；
-/// Moonward v19 = GachaItemName，v20 = ExtraStarNum，v21 = DROP GameAccount，v22 = PlayTimeStats。
+/// Moonward v19 = GachaItemName，v20 = ExtraStarNum，v21 = DROP GameAccount，v22 = PlayTimeStats，v23 = PlayTimeHardware。
 /// 先只读探测源库：无 GachaItemName 且 USER_VERSION &gt; <see cref="KnownMaxStarwardUserVersion"/> 视为未知 Starward，拒绝导入且不落副本。
 /// 导入时在<b>副本</b>上回退 Starward 独有变更；仅当副本版本 &gt; 共同祖先时才把 USER_VERSION 盖回祖先（绝不把 v1–v17 盖成 18），
 /// 再交给 Moonward 的 <c>DatabaseSqls</c> 往下跑。两边都有的列（ExtraStarNum）保留，

@@ -83,6 +83,18 @@
                                        HotkeyEditing="HotkeyInput_HotkeyEditing"
                                        HotkeyId="44448" />
                 </sc:SettingCard>
+                <!--  性能监控：默认关闭，同上  -->
+                <sc:SettingCard x:Name="SettingCard_PerformanceOverlay"
+                                Glyph="&#xE9D9;"
+                                Header="{x:Bind lang:Lang.PerformanceOverlay_PerformanceMonitor}">
+                    <local:HotkeyInput x:Name="HotkeyInput_PerformanceOverlay"
+                                       MinWidth="180"
+                                       VerticalAlignment="Center"
+                                       HotkeyDeleted="HotkeyInput_HotkeyDeleted"
+                                       HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
+                                       HotkeyEditing="HotkeyInput_HotkeyEditing"
+                                       HotkeyId="44449" />
+                </sc:SettingCard>
             </StackPanel>
 
             <!--  如果注册单键快捷键 (F1-F12)，需要以管理员权限运行 Starward，否则在游戏中快捷键无法生效。  -->

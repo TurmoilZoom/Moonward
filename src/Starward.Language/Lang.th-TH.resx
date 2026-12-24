@@ -4016,6 +4016,30 @@ You are welcome to submit exported data to:</value>
   <data name="PlayTimeStatsDialog_CustomPeriod" xml:space="preserve">
     <value>กำหนดเอง</value>
   </data>
+  <data name="PlayTimeStatsDialog_Sessions" xml:space="preserve">
+    <value>แต่ละเซสชัน</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Duration" xml:space="preserve">
+    <value>ระยะเวลา</value>
+  </data>
+  <data name="PlayTimeStatsDialog_AverageMax" xml:space="preserve">
+    <value>เฉลี่ย / สูงสุด</value>
+  </data>
+  <data name="PlayTimeStatsDialog_ThermalThrottling" xml:space="preserve">
+    <value>ลดความเร็วจากความร้อน</value>
+  </data>
+  <data name="PlayTimeStatsDialog_ShareOfTime" xml:space="preserve">
+    <value>% ของเวลา</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Energy" xml:space="preserve">
+    <value>พลังงาน</value>
+  </data>
+  <data name="PlayTimeStatsDialog_HardwareNote" xml:space="preserve">
+    <value>ข้อมูลฮาร์ดแวร์เป็นของทั้งเครื่อง รวมถึงโปรแกรมอื่นที่ทำงานอยู่ พลังงานเป็นค่าประมาณคร่าว ๆ จากกำลังไฟของการ์ดจอและโปรเซสเซอร์เท่านั้น ไม่รวมหน่วยความจำ เมนบอร์ด จอภาพ และการสูญเสียของพาวเวอร์ซัพพลาย</value>
+  </data>
+  <data name="PlayTimeStatsDialog_HardwareOffNote" xml:space="preserve">
+    <value>หากต้องการบันทึกข้อมูลการ์ดจอและโปรเซสเซอร์ของแต่ละเซสชัน ให้เปิด “{1}” ในหน้า “{0}” ของการตั้งค่า</value>
+  </data>
   <data name="PlayTimeStatsDialog_SwitchGame" xml:space="preserve">
     <value>สลับเกม</value>
   </data>
@@ -5427,6 +5451,387 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>ตรวจไม่พบ</value>
+  </data>
+  <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
+    <value>ตัวตรวจสอบประสิทธิภาพ</value>
+  </data>
+  <data name="PerformanceOverlay_Enable" xml:space="preserve">
+    <value>เปิดใช้ตัวตรวจสอบประสิทธิภาพ</value>
+  </data>
+  <data name="PerformanceOverlay_EnableDescription" xml:space="preserve">
+    <value>แสดงสถานะการ์ดจอ โปรเซสเซอร์ และหน่วยความจำแบบเรียลไทม์บนหน้าจอเกม และจะไม่ปรากฏในภาพหน้าจอหรือวิดีโอ</value>
+  </data>
+  <data name="PerformanceOverlay_Shortcut" xml:space="preserve">
+    <value>แป้นพิมพ์ลัดแสดง/ซ่อน</value>
+  </data>
+  <data name="PerformanceOverlay_ShortcutDescription" xml:space="preserve">
+    <value>ซ่อนแผงชั่วคราวในเกม หรือแสดงอีกครั้ง</value>
+  </data>
+  <data name="PerformanceOverlay_Style" xml:space="preserve">
+    <value>สไตล์</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDescription" xml:space="preserve">
+    <value>เลือกสไตล์ ปรับแต่งเอง หรือนำเข้าจาก Moonward, CapFrameX, PresentMon หรือ MangoHud</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHorizontal" xml:space="preserve">
+    <value>บรรทัดเดียว</value>
+  </data>
+  <data name="PerformanceOverlay_StyleVertical" xml:space="preserve">
+    <value>รายการ</value>
+  </data>
+  <data name="PerformanceOverlay_StyleGrouped" xml:space="preserve">
+    <value>จัดกลุ่ม</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBars" xml:space="preserve">
+    <value>แถบ</value>
+  </data>
+  <data name="PerformanceOverlay_StyleTiles" xml:space="preserve">
+    <value>ไทล์</value>
+  </data>
+  <data name="PerformanceOverlay_StyleGraph" xml:space="preserve">
+    <value>กราฟ</value>
+  </data>
+  <data name="PerformanceOverlay_StyleOutline" xml:space="preserve">
+    <value>ตัวอักษรมีขอบ</value>
+  </data>
+  <data name="PerformanceOverlay_StyleLight" xml:space="preserve">
+    <value>สว่าง</value>
+  </data>
+  <data name="PerformanceOverlay_StyleTerminal" xml:space="preserve">
+    <value>เทอร์มินัล</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSakura" xml:space="preserve">
+    <value>ซากุระ</value>
+  </data>
+  <data name="PerformanceOverlay_StyleAurora" xml:space="preserve">
+    <value>แสงเหนือ</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCrimson" xml:space="preserve">
+    <value>แดงเข้ม</value>
+  </data>
+  <data name="PerformanceOverlay_StyleIce" xml:space="preserve">
+    <value>ฟ้าน้ำแข็ง</value>
+  </data>
+  <data name="PerformanceOverlay_StyleGold" xml:space="preserve">
+    <value>ทอง</value>
+  </data>
+  <data name="PerformanceOverlay_StyleIndigo" xml:space="preserve">
+    <value>คราม</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDownload" xml:space="preserve">
+    <value>สไตล์เพิ่มเติมสำหรับดาวน์โหลดและนำเข้า:</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCustomize" xml:space="preserve">
+    <value>ปรับแต่ง</value>
+  </data>
+  <data name="PerformanceOverlay_StyleMore" xml:space="preserve">
+    <value>เพิ่มเติม</value>
+  </data>
+  <data name="PerformanceOverlay_StyleExport" xml:space="preserve">
+    <value>ส่งออกสไตล์</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDelete" xml:space="preserve">
+    <value>ลบสไตล์</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDeleteConfirm" xml:space="preserve">
+    <value>เมื่อลบ “{0}” แล้วจะกู้คืนไม่ได้</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHelp" xml:space="preserve">
+    <value>เกี่ยวกับไฟล์สไตล์</value>
+  </data>
+  <data name="PerformanceOverlay_StyleFile" xml:space="preserve">
+    <value>สไตล์ตัวตรวจสอบประสิทธิภาพ</value>
+  </data>
+  <data name="PerformanceOverlay_StyleEditTitle" xml:space="preserve">
+    <value>ปรับแต่งสไตล์</value>
+  </data>
+  <data name="PerformanceOverlay_StyleNewName" xml:space="preserve">
+    <value>สไตล์ของฉัน</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSaveAsNew" xml:space="preserve">
+    <value>บันทึกเป็นสไตล์ใหม่</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSaveFailed" xml:space="preserve">
+    <value>บันทึกสไตล์ไม่สำเร็จ</value>
+  </data>
+  <data name="PerformanceOverlay_StyleImportFailed" xml:space="preserve">
+    <value>นำเข้าสไตล์ไม่สำเร็จ</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorLine" xml:space="preserve">
+    <value>“{1}” ในบรรทัดที่ {0} ไม่ถูกต้อง</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorSyntax" xml:space="preserve">
+    <value>รูปแบบของบรรทัดที่ {0} ไม่ถูกต้อง</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorProperty" xml:space="preserve">
+    <value>ค่าของ “{0}” ไม่ถูกต้อง</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorFile" xml:space="preserve">
+    <value>ไม่ใช่ไฟล์สไตล์ หรือไม่มีการตั้งค่ารูปลักษณ์</value>
+  </data>
+  <data name="PerformanceOverlay_StyleErrorVersion" xml:space="preserve">
+    <value>สไตล์นี้ต้องใช้ Moonward เวอร์ชันใหม่กว่า</value>
+  </data>
+  <data name="PerformanceOverlay_StyleArrangement" xml:space="preserve">
+    <value>การจัดเรียง</value>
+  </data>
+  <data name="PerformanceOverlay_StyleText" xml:space="preserve">
+    <value>ตัวอักษร</value>
+  </data>
+  <data name="PerformanceOverlay_StyleColors" xml:space="preserve">
+    <value>สี</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBorder" xml:space="preserve">
+    <value>ขอบตัวอักษรและกรอบ</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSpacing" xml:space="preserve">
+    <value>ระยะห่าง</value>
+  </data>
+  <data name="PerformanceOverlay_LayoutLine" xml:space="preserve">
+    <value>ทั้งหมดในบรรทัดเดียว</value>
+  </data>
+  <data name="PerformanceOverlay_LayoutList" xml:space="preserve">
+    <value>หนึ่งรายการต่อบรรทัด</value>
+  </data>
+  <data name="PerformanceOverlay_LayoutRows" xml:space="preserve">
+    <value>หนึ่งอุปกรณ์ต่อบรรทัด</value>
+  </data>
+  <data name="PerformanceOverlay_LayoutTiles" xml:space="preserve">
+    <value>ไทล์</value>
+  </data>
+  <data name="PerformanceOverlay_Indicator" xml:space="preserve">
+    <value>ตัวบ่งชี้</value>
+  </data>
+  <data name="PerformanceOverlay_IndicatorBar" xml:space="preserve">
+    <value>แถบ</value>
+  </data>
+  <data name="PerformanceOverlay_IndicatorGraph" xml:space="preserve">
+    <value>กราฟ</value>
+  </data>
+  <data name="PerformanceOverlay_Columns" xml:space="preserve">
+    <value>จำนวนคอลัมน์</value>
+  </data>
+  <data name="PerformanceOverlay_ColumnsSingleRow" xml:space="preserve">
+    <value>แถวเดียว</value>
+  </data>
+  <data name="PerformanceOverlay_Font" xml:space="preserve">
+    <value>แบบอักษร</value>
+  </data>
+  <data name="PerformanceOverlay_FontDefault" xml:space="preserve">
+    <value>ค่าเริ่มต้นของระบบ</value>
+  </data>
+  <data name="PerformanceOverlay_LabelWeight" xml:space="preserve">
+    <value>ความหนาของชื่อ</value>
+  </data>
+  <data name="PerformanceOverlay_ValueWeight" xml:space="preserve">
+    <value>ความหนาของค่า</value>
+  </data>
+  <data name="PerformanceOverlay_LabelScale" xml:space="preserve">
+    <value>ขนาดของชื่อ</value>
+  </data>
+  <data name="PerformanceOverlay_ValueScale" xml:space="preserve">
+    <value>ขนาดของค่า</value>
+  </data>
+  <data name="PerformanceOverlay_WeightLight" xml:space="preserve">
+    <value>บาง</value>
+  </data>
+  <data name="PerformanceOverlay_WeightRegular" xml:space="preserve">
+    <value>ปกติ</value>
+  </data>
+  <data name="PerformanceOverlay_WeightSemiBold" xml:space="preserve">
+    <value>กึ่งหนา</value>
+  </data>
+  <data name="PerformanceOverlay_WeightBold" xml:space="preserve">
+    <value>หนา</value>
+  </data>
+  <data name="PerformanceOverlay_ColorNone" xml:space="preserve">
+    <value>ไม่มี</value>
+  </data>
+  <data name="PerformanceOverlay_ColorFollowHardware" xml:space="preserve">
+    <value>ตามสีของอุปกรณ์</value>
+  </data>
+  <data name="PerformanceOverlay_ColorSameAsGpu" xml:space="preserve">
+    <value>เหมือน GPU</value>
+  </data>
+  <data name="PerformanceOverlay_ColorBackground" xml:space="preserve">
+    <value>พื้นหลัง</value>
+  </data>
+  <data name="PerformanceOverlay_ColorLabel" xml:space="preserve">
+    <value>ชื่อ</value>
+  </data>
+  <data name="PerformanceOverlay_ColorValue" xml:space="preserve">
+    <value>ค่า</value>
+  </data>
+  <data name="PerformanceOverlay_ColorWarning" xml:space="preserve">
+    <value>ค่าสูง</value>
+  </data>
+  <data name="PerformanceOverlay_ColorCritical" xml:space="preserve">
+    <value>ค่าใกล้ขีดจำกัด</value>
+  </data>
+  <data name="PerformanceOverlay_ColorTrack" xml:space="preserve">
+    <value>พื้นหลังตัวบ่งชี้</value>
+  </data>
+  <data name="PerformanceOverlay_ColorTile" xml:space="preserve">
+    <value>พื้นหลังไทล์</value>
+  </data>
+  <data name="PerformanceOverlay_ColorDivider" xml:space="preserve">
+    <value>เส้นแบ่ง</value>
+  </data>
+  <data name="PerformanceOverlay_ColorOutline" xml:space="preserve">
+    <value>ขอบตัวอักษร</value>
+  </data>
+  <data name="PerformanceOverlay_OutlineWidth" xml:space="preserve">
+    <value>ความหนาของขอบ</value>
+  </data>
+  <data name="PerformanceOverlay_ColorBorder" xml:space="preserve">
+    <value>กรอบของแผง</value>
+  </data>
+  <data name="PerformanceOverlay_BorderWidth" xml:space="preserve">
+    <value>ความหนาของกรอบ</value>
+  </data>
+  <data name="PerformanceOverlay_CornerRadius" xml:space="preserve">
+    <value>ความโค้งของมุม</value>
+  </data>
+  <data name="PerformanceOverlay_PaddingX" xml:space="preserve">
+    <value>ระยะขอบซ้ายขวา</value>
+  </data>
+  <data name="PerformanceOverlay_PaddingY" xml:space="preserve">
+    <value>ระยะขอบบนล่าง</value>
+  </data>
+  <data name="PerformanceOverlay_ItemSpacing" xml:space="preserve">
+    <value>ระยะห่างระหว่างรายการ</value>
+  </data>
+  <data name="PerformanceOverlay_LineSpacing" xml:space="preserve">
+    <value>ระยะห่างระหว่างบรรทัด</value>
+  </data>
+  <data name="PerformanceOverlay_Position" xml:space="preserve">
+    <value>ตำแหน่ง</value>
+  </data>
+  <data name="PerformanceOverlay_PositionDescription" xml:space="preserve">
+    <value>เลือกขอบหน้าจอเกมที่จะวางแผง</value>
+  </data>
+  <data name="PerformanceOverlay_TopLeft" xml:space="preserve">
+    <value>ซ้ายบน</value>
+  </data>
+  <data name="PerformanceOverlay_TopCenter" xml:space="preserve">
+    <value>กลางบน</value>
+  </data>
+  <data name="PerformanceOverlay_TopRight" xml:space="preserve">
+    <value>ขวาบน</value>
+  </data>
+  <data name="PerformanceOverlay_BottomLeft" xml:space="preserve">
+    <value>ซ้ายล่าง</value>
+  </data>
+  <data name="PerformanceOverlay_BottomCenter" xml:space="preserve">
+    <value>กลางล่าง</value>
+  </data>
+  <data name="PerformanceOverlay_BottomRight" xml:space="preserve">
+    <value>ขวาล่าง</value>
+  </data>
+  <data name="PerformanceOverlay_TextSize" xml:space="preserve">
+    <value>ขนาดตัวอักษร</value>
+  </data>
+  <data name="PerformanceOverlay_Items" xml:space="preserve">
+    <value>รายการที่แสดง</value>
+  </data>
+  <data name="PerformanceOverlay_ItemsDescription" xml:space="preserve">
+    <value>รายการที่พีซีเครื่องนี้อ่านค่าไม่ได้จะไม่แสดง</value>
+  </data>
+  <data name="PerformanceOverlay_GpuUsage" xml:space="preserve">
+    <value>การใช้งาน GPU</value>
+  </data>
+  <data name="PerformanceOverlay_GpuTemperature" xml:space="preserve">
+    <value>อุณหภูมิ GPU</value>
+  </data>
+  <data name="PerformanceOverlay_GpuFan" xml:space="preserve">
+    <value>พัดลม GPU</value>
+  </data>
+  <data name="PerformanceOverlay_GpuClock" xml:space="preserve">
+    <value>ความเร็ว GPU</value>
+  </data>
+  <data name="PerformanceOverlay_PowerLimited" xml:space="preserve">
+    <value>จำกัดกำลังไฟ</value>
+  </data>
+  <data name="PerformanceOverlay_TemperatureLimited" xml:space="preserve">
+    <value>จำกัดอุณหภูมิ</value>
+  </data>
+  <data name="PerformanceOverlay_GpuPower" xml:space="preserve">
+    <value>กำลังไฟ GPU</value>
+  </data>
+  <data name="PerformanceOverlay_VideoMemory" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="PerformanceOverlay_CpuUsage" xml:space="preserve">
+    <value>การใช้งาน CPU</value>
+  </data>
+  <data name="PerformanceOverlay_CpuClock" xml:space="preserve">
+    <value>ความเร็ว CPU</value>
+  </data>
+  <data name="PerformanceOverlay_CpuPower" xml:space="preserve">
+    <value>กำลังไฟ CPU</value>
+  </data>
+  <data name="PerformanceOverlay_Memory" xml:space="preserve">
+    <value>RAM</value>
+  </data>
+  <data name="PerformanceOverlay_Power" xml:space="preserve">
+    <value>กำลังไฟ</value>
+  </data>
+  <data name="PerformanceOverlay_Notes" xml:space="preserve">
+    <value>• มองไม่เห็นแผงเมื่อเล่นแบบเต็มหน้าจอเฉพาะ โปรดใช้โหมดหน้าต่างหรือไร้ขอบในเกม
+• กำลังไฟ GPU แสดงเป็นวัตต์ หากอ่านค่าวัตต์ไม่ได้ จะแสดงเป็นเปอร์เซ็นต์ของขีดจำกัดกำลังไฟของการ์ดจอ
+• ไม่รองรับการแสดงอุณหภูมิ CPU เพราะต้องติดตั้งไดรเวอร์ระบบจึงจะอ่านค่าได้
+• การแสดงแผงทับบนเกมอาจเพิ่มความหน่วงของภาพเล็กน้อย
+• อุณหภูมิ GPU จะเปลี่ยนเป็นสีเหลืองแล้วเป็นสีแดงเมื่อใกล้ถึงขีดจำกัดของการ์ดจอ
+• หากมี “จำกัดอุณหภูมิ” ต่อท้ายความเร็ว GPU แสดงว่าการ์ดจอร้อนเกินไปและกำลังลดความเร็วลง โปรดตรวจสอบระบบระบายความร้อน ส่วน “จำกัดกำลังไฟ” พบได้ทั่วไปเมื่อทำงานเต็มที่และไม่ได้หมายความว่ามีปัญหา
+• หากคอร์ที่ใช้มากสุดอยู่ใกล้ 100% ตลอด แสดงว่าโปรเซสเซอร์น่าจะเป็นตัวจำกัดเกม</value>
+  </data>
+  <data name="PerformanceOverlay_Preview" xml:space="preserve">
+    <value>ดูตัวอย่าง</value>
+  </data>
+  <data name="PerformanceOverlay_PreviewDescription" xml:space="preserve">
+    <value>แสดงแผงบนหน้าต่าง Moonward จนกว่าจะออกจากหน้านี้</value>
+  </data>
+  <data name="PerformanceOverlay_Margin" xml:space="preserve">
+    <value>ระยะห่างจากขอบ</value>
+  </data>
+  <data name="PerformanceOverlay_MarginDescription" xml:space="preserve">
+    <value>ระยะห่างจากขอบจอ เพิ่มค่าได้หากแผงบังแผนที่ย่อหรือส่วนอื่น</value>
+  </data>
+  <data name="PerformanceOverlay_MarginHorizontal" xml:space="preserve">
+    <value>แนวนอน</value>
+  </data>
+  <data name="PerformanceOverlay_MarginVertical" xml:space="preserve">
+    <value>แนวตั้ง</value>
+  </data>
+  <data name="PerformanceOverlay_Opacity" xml:space="preserve">
+    <value>ความทึบของพื้นหลัง</value>
+  </data>
+  <data name="PerformanceOverlay_OpacityDescription" xml:space="preserve">
+    <value>หากตั้งค่าต่ำ ตัวอักษรอาจอ่านยากในฉากที่สว่าง</value>
+  </data>
+  <data name="PerformanceOverlay_PresetCompact" xml:space="preserve">
+    <value>ย่อ</value>
+  </data>
+  <data name="PerformanceOverlay_PresetStandard" xml:space="preserve">
+    <value>มาตรฐาน</value>
+  </data>
+  <data name="PerformanceOverlay_PresetFull" xml:space="preserve">
+    <value>ทั้งหมด</value>
+  </data>
+  <data name="PerformanceOverlay_CpuCoreUsage" xml:space="preserve">
+    <value>คอร์ CPU ที่ใช้มากสุด</value>
+  </data>
+  <data name="PerformanceOverlay_RecordHardware" xml:space="preserve">
+    <value>บันทึกข้อมูลฮาร์ดแวร์ของแต่ละเซสชัน</value>
+  </data>
+  <data name="PerformanceOverlay_RecordHardwareDescription" xml:space="preserve">
+    <value>บันทึกอุณหภูมิ เวลาที่ลดความเร็วจากความร้อน การใช้งาน และกำลังไฟของการ์ดจอ รวมถึงการใช้งานและกำลังไฟของโปรเซสเซอร์ ดูได้ที่ “{1}” ใน “{0}” มีผลตั้งแต่การเปิดเกมครั้งถัดไป และไม่จำเป็นต้องเปิดตัวตรวจสอบประสิทธิภาพ</value>
+  </data>
+  <data name="PerformanceOverlay_MaxCore" xml:space="preserve">
+    <value>คอร์</value>
+  </data>
+  <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
+    <value>• {0}: แสดงหรือซ่อนแผง ต้องเปิดใช้งานในหน้า “{0}” ก่อน</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
     <value>กดขณะเกมกำลังทำงานเพื่อจับภาพหน้าจอเกม</value>

@@ -8672,6 +8672,78 @@ namespace Starward.Language {
                 return ResourceManager.GetString("PlayTimeStatsDialog_CustomPeriod", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   查找类似 Sessions 的本地化字符串。
+        /// </summary>
+        public static string PlayTimeStatsDialog_Sessions {
+            get {
+                return ResourceManager.GetString("PlayTimeStatsDialog_Sessions", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Duration 的本地化字符串。
+        /// </summary>
+        public static string PlayTimeStatsDialog_Duration {
+            get {
+                return ResourceManager.GetString("PlayTimeStatsDialog_Duration", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Avg / Max 的本地化字符串。
+        /// </summary>
+        public static string PlayTimeStatsDialog_AverageMax {
+            get {
+                return ResourceManager.GetString("PlayTimeStatsDialog_AverageMax", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Thermal Throttling 的本地化字符串。
+        /// </summary>
+        public static string PlayTimeStatsDialog_ThermalThrottling {
+            get {
+                return ResourceManager.GetString("PlayTimeStatsDialog_ThermalThrottling", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 % of time 的本地化字符串。
+        /// </summary>
+        public static string PlayTimeStatsDialog_ShareOfTime {
+            get {
+                return ResourceManager.GetString("PlayTimeStatsDialog_ShareOfTime", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Energy 的本地化字符串。
+        /// </summary>
+        public static string PlayTimeStatsDialog_Energy {
+            get {
+                return ResourceManager.GetString("PlayTimeStatsDialog_Energy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Hardware data covers the whole PC, including other running programs. Energy is a rough estimate based on graphics card and processor power only; it excludes memory, motherboard, monitor and power supply losses. 的本地化字符串。
+        /// </summary>
+        public static string PlayTimeStatsDialog_HardwareNote {
+            get {
+                return ResourceManager.GetString("PlayTimeStatsDialog_HardwareNote", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 To record graphics card and processor data for each session, turn on “{1}” on the “{0}” page in Settings. 的本地化字符串。
+        /// </summary>
+        public static string PlayTimeStatsDialog_HardwareOffNote {
+            get {
+                return ResourceManager.GetString("PlayTimeStatsDialog_HardwareOffNote", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   查找类似 Last 12 Months 的本地化字符串。
@@ -15967,6 +16039,1137 @@ namespace Starward.Language {
         public static string ComputerInfoSetting_NotDetected {
             get {
                 return ResourceManager.GetString("ComputerInfoSetting_NotDetected", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Performance Monitor 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_PerformanceMonitor {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_PerformanceMonitor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Enable Performance Monitor 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_Enable {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_Enable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Shows live graphics card, processor and memory status over the game; it does not appear in screenshots or recordings 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_EnableDescription {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_EnableDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Show/Hide Shortcut 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_Shortcut {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_Shortcut", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Temporarily hides the panel in the game, or shows it again 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ShortcutDescription {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ShortcutDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Style 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_Style {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_Style", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Pick a style, adjust it to make your own, or import one from Moonward, CapFrameX, PresentMon or MangoHud 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleDescription {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Single Line 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleHorizontal {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleHorizontal", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 List 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleVertical {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleVertical", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Grouped 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleGrouped {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleGrouped", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Progress Bars 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleBars {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleBars", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Tiles 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleTiles {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleTiles", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Graphs 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleGraph {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleGraph", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Outlined Text 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleOutline {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleOutline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Light 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleLight {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleLight", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Terminal 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleTerminal {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleTerminal", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Sakura 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleSakura {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleSakura", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Aurora 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleAurora {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleAurora", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Crimson 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleCrimson {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleCrimson", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Ice Blue 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleIce {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleIce", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Gold 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleGold {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleGold", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Indigo 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleIndigo {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleIndigo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 More styles to download and import: 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleDownload {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleDownload", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Customize 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleCustomize {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleCustomize", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 More 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleMore {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleMore", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Export Style 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleExport {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleExport", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Delete Style 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleDelete {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleDelete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 “{0}” cannot be recovered after deletion. 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleDeleteConfirm {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleDeleteConfirm", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 About Style Files 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleHelp {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleHelp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Performance monitor style 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleFile {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleFile", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Customize Style 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleEditTitle {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleEditTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 My Style 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleNewName {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleNewName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Save as New 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleSaveAsNew {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleSaveAsNew", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Failed to save the style 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleSaveFailed {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleSaveFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Failed to import the style 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleImportFailed {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleImportFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 “{1}” on line {0} is not valid 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleErrorLine {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleErrorLine", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Line {0} is not written correctly 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleErrorSyntax {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleErrorSyntax", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 The value of “{0}” is not valid 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleErrorProperty {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleErrorProperty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 The file is not a style file, or contains no appearance settings 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleErrorFile {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleErrorFile", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 This style needs a newer version of Moonward 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleErrorVersion {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleErrorVersion", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Layout 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleArrangement {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleArrangement", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Text 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleText {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Colors 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleColors {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleColors", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Outline and Border 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleBorder {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleBorder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Spacing 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleSpacing {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleSpacing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 All on one line 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_LayoutLine {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_LayoutLine", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 One item per line 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_LayoutList {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_LayoutList", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 One device per line 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_LayoutRows {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_LayoutRows", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Tiles 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_LayoutTiles {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_LayoutTiles", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Indicator 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_Indicator {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_Indicator", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Progress bar 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_IndicatorBar {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_IndicatorBar", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Graph 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_IndicatorGraph {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_IndicatorGraph", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Columns 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_Columns {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_Columns", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Single row 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ColumnsSingleRow {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ColumnsSingleRow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Font 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_Font {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_Font", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 System default 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_FontDefault {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_FontDefault", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Name weight 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_LabelWeight {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_LabelWeight", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Value weight 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ValueWeight {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ValueWeight", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Name size 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_LabelScale {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_LabelScale", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Value size 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ValueScale {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ValueScale", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Light 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_WeightLight {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_WeightLight", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Regular 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_WeightRegular {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_WeightRegular", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Semibold 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_WeightSemiBold {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_WeightSemiBold", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Bold 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_WeightBold {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_WeightBold", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 None 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ColorNone {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ColorNone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Same as device color 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ColorFollowHardware {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ColorFollowHardware", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Same as GPU 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ColorSameAsGpu {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ColorSameAsGpu", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Background 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ColorBackground {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ColorBackground", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Name 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ColorLabel {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ColorLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Value 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ColorValue {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ColorValue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 High value 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ColorWarning {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ColorWarning", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Value near the limit 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ColorCritical {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ColorCritical", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Indicator background 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ColorTrack {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ColorTrack", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Tile background 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ColorTile {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ColorTile", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Divider 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ColorDivider {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ColorDivider", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Text outline 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ColorOutline {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ColorOutline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Outline thickness 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_OutlineWidth {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_OutlineWidth", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Panel border 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ColorBorder {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ColorBorder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Border thickness 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_BorderWidth {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_BorderWidth", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Rounded corners 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_CornerRadius {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_CornerRadius", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Left and right padding 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_PaddingX {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_PaddingX", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Top and bottom padding 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_PaddingY {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_PaddingY", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Item spacing 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ItemSpacing {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ItemSpacing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Line spacing 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_LineSpacing {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_LineSpacing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Position 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_Position {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_Position", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Which edge of the game screen the panel sits on 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_PositionDescription {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_PositionDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Top left 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_TopLeft {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_TopLeft", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Top center 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_TopCenter {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_TopCenter", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Top right 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_TopRight {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_TopRight", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Bottom left 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_BottomLeft {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_BottomLeft", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Bottom center 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_BottomCenter {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_BottomCenter", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Bottom right 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_BottomRight {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_BottomRight", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Text Size 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_TextSize {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_TextSize", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Displayed Items 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_Items {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_Items", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Items this PC cannot report are not shown 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ItemsDescription {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ItemsDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 GPU Usage 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_GpuUsage {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_GpuUsage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 GPU Temperature 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_GpuTemperature {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_GpuTemperature", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 GPU Fan 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_GpuFan {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_GpuFan", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 GPU Clock 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_GpuClock {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_GpuClock", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 power limit 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_PowerLimited {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_PowerLimited", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 temperature limit 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_TemperatureLimited {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_TemperatureLimited", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 GPU Power 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_GpuPower {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_GpuPower", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 VRAM 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_VideoMemory {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_VideoMemory", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 CPU Usage 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_CpuUsage {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_CpuUsage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 CPU Clock 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_CpuClock {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_CpuClock", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 CPU Power 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_CpuPower {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_CpuPower", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 RAM 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_Memory {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_Memory", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Power 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_Power {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_Power", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 • The panel is not visible in exclusive fullscreen. Use windowed or borderless mode in the game.
+        ///• GPU power is shown in watts, or as a percentage of the card’s power limit if watts are not available.
+        ///• CPU temperature is not available: reading it requires installing a system driver.
+        ///• Drawing over the game may slightly increase display latency.
+        ///• The GPU temperature turns yellow, then red, as it approaches the card’s limit.
+        ///• “temperature limit” after the GPU clock means the card is slowing down because it is too hot; check its cooling. “power limit” is common under full load and does not indicate a problem.
+        ///• If the busiest core stays near 100%, the game is probably limited by the processor. 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_Notes {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_Notes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Preview 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_Preview {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_Preview", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Shows the panel on the Moonward window until you leave this page 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_PreviewDescription {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_PreviewDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Margins 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_Margin {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_Margin", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Distance from the screen edge; increase it if the panel covers the minimap or other parts of the interface 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_MarginDescription {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_MarginDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Horizontal 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_MarginHorizontal {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_MarginHorizontal", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Vertical 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_MarginVertical {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_MarginVertical", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Background Opacity 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_Opacity {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_Opacity", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 At low values the text may be hard to read over bright scenes 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_OpacityDescription {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_OpacityDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Compact 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_PresetCompact {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_PresetCompact", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Standard 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_PresetStandard {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_PresetStandard", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Full 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_PresetFull {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_PresetFull", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Busiest CPU Core 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_CpuCoreUsage {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_CpuCoreUsage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Record Hardware Data for Each Session 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_RecordHardware {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_RecordHardware", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Records graphics card temperature, thermal throttling time, usage and power, plus processor usage and power, shown under “{1}” in “{0}”. Takes effect the next time a game starts and does not require the performance monitor to be on 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_RecordHardwareDescription {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_RecordHardwareDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Max Core 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_MaxCore {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_MaxCore", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 • {0}: shows or hides the panel. It must first be enabled on the “{0}” page. 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_GamepadDescription {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_GamepadDescription", resourceCulture);
             }
         }
         

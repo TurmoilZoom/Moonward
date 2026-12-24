@@ -353,6 +353,65 @@
                         </StackPanel>
                     </Grid>
                 </Button>
+                <!--  性能监控  -->
+                <Button Height="36"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch"
+                        Command="{x:Bind TogglePerformanceOverlayHotkeyCommand}"
+                        Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <!--  状态灯，同上一行。  -->
+                        <Grid Grid.Column="0"
+                              Width="16"
+                              Height="16"
+                              VerticalAlignment="Center">
+                            <Ellipse Width="16"
+                                     Height="16"
+                                     Fill="{ThemeResource SystemFillColorSuccessBrush}"
+                                     Opacity="0.2"
+                                     Visibility="{x:Bind ToVisibility(PerformanceOverlayHotkeyEnabled), Mode=OneWay}" />
+                            <Ellipse Width="8"
+                                     Height="8"
+                                     Fill="{ThemeResource SystemFillColorSuccessBrush}"
+                                     Visibility="{x:Bind ToVisibility(PerformanceOverlayHotkeyEnabled), Mode=OneWay}" />
+                            <Ellipse Width="16"
+                                     Height="16"
+                                     Fill="{ThemeResource SystemFillColorCriticalBrush}"
+                                     Opacity="0.2"
+                                     Visibility="{x:Bind ToVisibilityReversed(PerformanceOverlayHotkeyEnabled), Mode=OneWay}" />
+                            <Ellipse Width="8"
+                                     Height="8"
+                                     Fill="{ThemeResource SystemFillColorCriticalBrush}"
+                                     Visibility="{x:Bind ToVisibilityReversed(PerformanceOverlayHotkeyEnabled), Mode=OneWay}" />
+                        </Grid>
+                        <TextBlock Grid.Column="1"
+                                   VerticalAlignment="Center"
+                                   Text="{x:Bind lang:Lang.PerformanceOverlay_PerformanceMonitor}" />
+                        <!--  行尾：键帽，同上一行。  -->
+                        <StackPanel Grid.Column="2"
+                                    Margin="16,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Opacity="{x:Bind ToOpacity(PerformanceOverlayHotkeyEnabled), Mode=OneWay}"
+                                    Orientation="Horizontal"
+                                    Spacing="6">
+                            <Border Padding="6,1"
+                                    VerticalAlignment="Center"
+                                    Background="{ThemeResource ControlFillColorDefaultBrush}"
+                                    BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="4">
+                                <TextBlock FontSize="11"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                           Text="{x:Bind PerformanceOverlayHotkeyText, Mode=OneWay}" />
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Button>
             </StackPanel>
             <Button Height="36"
                     HorizontalAlignment="Stretch"

@@ -464,9 +464,24 @@ internal static partial class ComputerInfoReader
     /// 各显卡的专用显存。不用注册表里的 <c>qwMemorySize</c>：Intel 核显在那里记的是共享内存上限，会被误当成显存。
     /// </summary>
     /// <returns>以厂商、设备编号为键；DXGI 不可用时为空</returns>
-    private static unsafe Dictionary<(uint Vendor, uint Device), ulong> GetDedicatedVideoMemory()
+    private static Dictionary<(uint Vendor, uint Device), ulong> GetDedicatedVideoMemory()
     {
         var result = new Dictionary<(uint, uint), ulong>();
+        foreach (DxgiAdapter adapter in GetDxgiAdapters())
+        {
+            result[(adapter.VendorId, adapter.DeviceId)] = adapter.DedicatedVideoMemory;
+        }
+        return result;
+    }
+
+
+    /// <summary>
+    /// 列出 DXGI 适配器。
+    /// </summary>
+    /// <returns>DXGI 不可用时为空</returns>
+    internal static unsafe List<DxgiAdapter> GetDxgiAdapters()
+    {
+        var result = new List<DxgiAdapter>();
         if (CreateDXGIFactory1(in IID_IDXGIFactory1, out nint factory) < 0)
         {
             return result;
@@ -488,7 +503,7 @@ internal static partial class ComputerInfoReader
                     // IDXGIAdapter::GetDesc
                     if (((delegate* unmanaged<nint, DXGI_ADAPTER_DESC*, int>)(*(void***)adapter)[8])(adapter, &desc) >= 0)
                     {
-                        result[(desc.VendorId, desc.DeviceId)] = desc.DedicatedVideoMemory;
+                        result.Add(new DxgiAdapter(desc.VendorId, desc.DeviceId, desc.DedicatedVideoMemory, desc.AdapterLuid));
                     }
                 }
                 finally
@@ -506,5 +521,21 @@ internal static partial class ComputerInfoReader
 
 
     #endregion
+
+}
+
+
+/// <summary>
+/// 一个 DXGI 适配器。
+/// </summary>
+/// <param name="VendorId">厂商编号</param>
+/// <param name="DeviceId">设备编号</param>
+/// <param name="DedicatedVideoMemory">专用显存字节数</param>
+/// <param name="Luid">本次开机期间的标识，驱动重启后会变</param>
+internal readonly record struct DxgiAdapter(uint VendorId, uint DeviceId, ulong DedicatedVideoMemory, long Luid)
+{
+
+    /// <summary>系统自带的软件渲染器（Microsoft Basic Render Driver），不是显卡。</summary>
+    public bool IsSoftware => VendorId == 0x1414 && DeviceId == 0x8C;
 
 }
