@@ -62,6 +62,8 @@
 		<Compile Include="..\..\src\Starward\Features\ComputerInfo\SmbiosMemoryTable.cs" Link="Linked\ComputerInfo\SmbiosMemoryTable.cs" />
 		<Compile Include="..\..\src\Starward\Features\GamepadControl\ButtonGestureRecognizer.cs" Link="Linked\GamepadControl\ButtonGestureRecognizer.cs" />
 		<Compile Include="..\..\src\Starward\Features\ScreenRecord\FrameRateLimiter.cs" Link="Linked\ScreenRecord\FrameRateLimiter.cs" />
+		<Compile Include="..\..\src\Starward\Features\ScreenRecord\RecordingBitrate.cs" Link="Linked\ScreenRecord\RecordingBitrate.cs" />
+		<Compile Include="..\..\src\Starward\Features\ScreenRecord\RecordingFormat.cs" Link="Linked\ScreenRecord\RecordingFormat.cs" />
 		<Compile Include="..\..\src\Starward\Features\ScreenRecord\AudioTimeline.cs" Link="Linked\ScreenRecord\AudioTimeline.cs" />
 		<Compile Include="..\..\src\Starward\Features\ScreenRecord\AudioMixer.cs" Link="Linked\ScreenRecord\AudioMixer.cs" />
 		<Compile Include="..\..\src\Starward\Features\ScreenRecord\Mp4Box.cs" Link="Linked\ScreenRecord\Mp4Box.cs" />

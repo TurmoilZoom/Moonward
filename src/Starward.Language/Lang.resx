@@ -5374,7 +5374,10 @@ Repository:</value>
     <value>These apply to both game recording and instant replay.</value>
   </data>
   <data name="ScreenRecordSetting_FpsDescription" xml:space="preserve">
-    <value>60 FPS is smoother, but the files are larger</value>
+    <value>Higher frame rates are smoother but make larger files; going above the game's own frame rate has no effect</value>
+  </data>
+  <data name="ScreenRecordSetting_FpsLimitedDescription" xml:space="preserve">
+    <value>The video encoder can record at most {1} FPS at {0}</value>
   </data>
   <data name="ScreenRecordSetting_RecordGameSoundDescription" xml:space="preserve">
     <value>If Windows cannot record the game sound separately, all system sounds are recorded</value>
@@ -5562,5 +5565,20 @@ Only periods saved on this computer are counted. Frequent teams and agents only 
   </data>
   <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
     <value>If the URL protocol works, a test window will open.</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQuality" xml:space="preserve">
+    <value>Video Quality</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQualityDescription" xml:space="preserve">
+    <value>Higher quality makes larger files; about {2} per minute at {0}, {1} FPS</value>
+  </data>
+  <data name="ScreenRecordSetting_QualitySmallerFile" xml:space="preserve">
+    <value>Smaller Files</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityHigh" xml:space="preserve">
+    <value>High</value>
   </data>
 </root>

@@ -69,7 +69,7 @@ internal sealed class InstantReplayService
         public required SIZE ClientSize { get; init; }
 
         /// <summary>开始时的录制设置。</summary>
-        public required (int, bool, bool) Settings { get; init; }
+        public required (int, RecordingQuality, bool, bool) Settings { get; init; }
 
     }
 
@@ -83,7 +83,7 @@ internal sealed class InstantReplayService
 
 
     /// <summary>录制用到的设置，改动后要重新开始才生效。关掉麦克风尤其要立即生效。</summary>
-    private static (int, bool, bool) CurrentSettings => (AppConfig.ScreenRecordFps, AppConfig.ScreenRecordAudio, AppConfig.ScreenRecordMicrophone);
+    private static (int, RecordingQuality, bool, bool) CurrentSettings => (AppConfig.ScreenRecordFps, AppConfig.ScreenRecordQuality, AppConfig.ScreenRecordAudio, AppConfig.ScreenRecordMicrophone);
 
 
     /// <summary>要保留的时长。改动后不用重新开始，已缓冲的内容继续有效。</summary>
@@ -93,12 +93,13 @@ internal sealed class InstantReplayService
     /// <summary>估算即时回放占用的内存：缓冲的录像，加上录制和编码本身固定占用的部分。</summary>
     /// <param name="size">画面大小（像素）。</param>
     /// <param name="fps">帧率。</param>
+    /// <param name="quality">画质。</param>
     /// <param name="seconds">保留多少秒。</param>
     /// <returns>字节数。</returns>
-    public static long EstimateMemory(SizeInt32 size, int fps, int seconds)
+    public static long EstimateMemory(SizeInt32 size, int fps, RecordingQuality quality, int seconds)
     {
         const long recorder = 110L << 20;
-        return WindowRecorder.EstimateBitrate(size, fps) / 8L * seconds + recorder;
+        return WindowRecorder.EstimateBitrate(size, fps, quality) / 8L * seconds + recorder;
     }
 
 
@@ -234,7 +235,7 @@ internal sealed class InstantReplayService
     private static async Task StartRecorderAsync(RunningGame game, nint hwnd, SIZE size)
     {
         var buffer = new ReplayBuffer(ReplayLength);
-        (int, bool, bool) settings = CurrentSettings;
+        (int, RecordingQuality, bool, bool) settings = CurrentSettings;
         WindowRecorder recorder;
         try
         {
@@ -255,8 +256,8 @@ internal sealed class InstantReplayService
         }
         _session?.Buffer.Dispose();
         _session = new Session { Recorder = recorder, Buffer = buffer, Game = game, GameWindow = hwnd, ClientSize = size, Settings = settings };
-        _logger.LogInformation("Instant replay started: {Name}, {Width}x{Height}, {Bitrate} bps, encoder {Encoder} (hardware: {Hardware}), game audio {Audio}, microphone {Microphone}",
-            game.Name, recorder.OutputWidth, recorder.OutputHeight, recorder.Bitrate, recorder.EncoderName, recorder.IsHardwareEncoder, recorder.HasGameAudio, recorder.HasMicrophone);
+        _logger.LogInformation("Instant replay started: {Name}, {Width}x{Height} @ {Fps}, {Bitrate} bps, encoder {Encoder} (hardware: {Hardware}), game audio {Audio}, microphone {Microphone}",
+            game.Name, recorder.OutputWidth, recorder.OutputHeight, recorder.Fps, recorder.Bitrate, recorder.EncoderName, recorder.IsHardwareEncoder, recorder.HasGameAudio, recorder.HasMicrophone);
     }
 
 

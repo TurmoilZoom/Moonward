@@ -5279,7 +5279,10 @@ You are welcome to submit exported data to:</value>
     <value>ใช้กับทั้งการบันทึกวิดีโอเกมและรีเพลย์ทันที</value>
   </data>
   <data name="ScreenRecordSetting_FpsDescription" xml:space="preserve">
-    <value>60 FPS ลื่นไหลกว่า แต่ไฟล์จะใหญ่ขึ้น</value>
+    <value>ยิ่ง FPS สูงยิ่งลื่นไหล แต่ไฟล์ก็ใหญ่ขึ้น การตั้งสูงกว่า FPS ของเกมจะไม่มีผล</value>
+  </data>
+  <data name="ScreenRecordSetting_FpsLimitedDescription" xml:space="preserve">
+    <value>ตัวเข้ารหัสวิดีโอบันทึกได้สูงสุด {1} FPS ที่ {0}</value>
   </data>
   <data name="ScreenRecordSetting_RecordGameSoundDescription" xml:space="preserve">
     <value>หาก Windows บันทึกเสียงเกมแยกไม่ได้ จะบันทึกเสียงทั้งหมดของระบบ</value>
@@ -5467,5 +5470,20 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
     <value>หาก URL โพรโทคอลใช้งานได้ หน้าต่างทดสอบจะเปิดขึ้น</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQuality" xml:space="preserve">
+    <value>คุณภาพวิดีโอ</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQualityDescription" xml:space="preserve">
+    <value>ยิ่งคุณภาพสูง ไฟล์ยิ่งใหญ่ ที่ {0}, {1} FPS ประมาณ {2} ต่อนาที</value>
+  </data>
+  <data name="ScreenRecordSetting_QualitySmallerFile" xml:space="preserve">
+    <value>ประหยัดพื้นที่</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityStandard" xml:space="preserve">
+    <value>มาตรฐาน</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityHigh" xml:space="preserve">
+    <value>สูง</value>
   </data>
 </root>

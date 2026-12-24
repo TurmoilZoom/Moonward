@@ -5285,7 +5285,10 @@ You are welcome to submit exported data to:</value>
     <value>Valgono sia per la registrazione del gioco sia per il replay istantaneo.</value>
   </data>
   <data name="ScreenRecordSetting_FpsDescription" xml:space="preserve">
-    <value>60 FPS è più fluido, ma i file sono più grandi</value>
+    <value>Più FPS danno più fluidità, ma file più grandi; superare gli FPS del gioco non ha effetto</value>
+  </data>
+  <data name="ScreenRecordSetting_FpsLimitedDescription" xml:space="preserve">
+    <value>Il codificatore video può registrare al massimo a {1} FPS a {0}</value>
   </data>
   <data name="ScreenRecordSetting_RecordGameSoundDescription" xml:space="preserve">
     <value>Se Windows non può registrare separatamente l’audio del gioco, vengono registrati tutti i suoni di sistema</value>
@@ -5473,5 +5476,20 @@ Vengono contati solo i periodi salvati su questo computer. Squadre e agenti freq
   </data>
   <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
     <value>Se il protocollo URL funziona, si aprirà una finestra di prova.</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQuality" xml:space="preserve">
+    <value>Qualità video</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQualityDescription" xml:space="preserve">
+    <value>Maggiore è la qualità, più grandi sono i file; circa {2} al minuto a {0} e {1} FPS</value>
+  </data>
+  <data name="ScreenRecordSetting_QualitySmallerFile" xml:space="preserve">
+    <value>Compatta</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityHigh" xml:space="preserve">
+    <value>Alta</value>
   </data>
 </root>

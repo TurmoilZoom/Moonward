@@ -77,6 +77,7 @@ internal sealed class ScreenRecordService
         return new WindowRecorderOptions
         {
             Fps = AppConfig.ScreenRecordFps,
+            Quality = AppConfig.ScreenRecordQuality,
             AudioProcessId = AppConfig.ScreenRecordAudio ? (uint)game.Pid : null,
             Microphone = AppConfig.ScreenRecordMicrophone,
             CaptureCursor = AppConfig.ScreenRecordCursor,
@@ -224,7 +225,7 @@ internal sealed class ScreenRecordService
         }
         _recording = new Recording(recorder, hwnd, filePath, Stopwatch.GetTimestamp(), writing);
         _logger.LogInformation("Screen recording started: {File}, {Width}x{Height} @ {Fps}, {Bitrate} bps, encoder {Encoder} (hardware: {Hardware}), game audio {Audio} (game only: {GameOnly}), microphone {Microphone}",
-            filePath, recorder.OutputWidth, recorder.OutputHeight, options.Fps, recorder.Bitrate, recorder.EncoderName, recorder.IsHardwareEncoder, recorder.HasGameAudio, recorder.IsProcessAudio, recorder.HasMicrophone);
+            filePath, recorder.OutputWidth, recorder.OutputHeight, recorder.Fps, recorder.Bitrate, recorder.EncoderName, recorder.IsHardwareEncoder, recorder.HasGameAudio, recorder.IsProcessAudio, recorder.HasMicrophone);
         if (recorder.GameAudioError is Exception audioError)
         {
             _logger.LogWarning(audioError, "Cannot capture the sound of {Name} only.", game.Name);

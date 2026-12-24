@@ -17,10 +17,13 @@ namespace Starward.Features.ScreenRecord;
 internal sealed class WindowRecorderOptions
 {
 
-    /// <summary>目标帧率。</summary>
+    /// <summary>目标帧率，画面太大时会降低，实际值见 <see cref="WindowRecorder.Fps"/>。</summary>
     public int Fps { get; init; } = 60;
 
-    /// <summary>平均码率（bit/s），0 表示按分辨率与帧率估算。</summary>
+    /// <summary>画质，决定估算出的码率。</summary>
+    public RecordingQuality Quality { get; init; } = RecordingQuality.Standard;
+
+    /// <summary>平均码率（bit/s），0 表示按分辨率、帧率与 <see cref="Quality"/> 估算。</summary>
     public uint Bitrate { get; init; }
 
     /// <summary>录制这个进程（含子进程）的声音，null 表示不录游戏声音。</summary>
@@ -74,16 +77,13 @@ internal readonly record struct WindowRecorderStatistics(int FramesArrived, int 
 internal sealed unsafe class WindowRecorder : IDisposable
 {
 
-    /// <summary>H.264 硬件编码器普遍支持的最大边长，超过时等比缩小。</summary>
-    private const int MaxOutputSize = 4096;
-
     /// <summary>
     /// 同时在途的帧数上限。编码跟不上时宁可丢帧，也不能无限占用显存。
     /// </summary>
     private const uint MaxPendingSamples = 12;
 
     /// <summary>AAC 码率（字节/秒），系统编码器支持的最高一档，即 192 kbps。</summary>
-    private const uint AudioBytesPerSecond = 24000;
+    public const uint AudioBytesPerSecond = 24000;
 
     /// <summary>声音最多允许迟到这么久，再晚就先补静音，免得写入器一直攒着画面等声音。</summary>
     private static readonly TimeSpan MaxAudioDelay = TimeSpan.FromMilliseconds(500);
@@ -93,13 +93,13 @@ internal sealed unsafe class WindowRecorder : IDisposable
     /// 它把每帧的时长各自取整，帧间隔不是整数个单位时误差会一直累加：144 Hz 屏上每小时能差出半秒以上，音画错位。
     /// 因此先把每帧的时间对到刻度上，再由相邻两帧相减得到时长，这样怎么累加都不会偏。
     /// </summary>
-    private long TimeScale => _options.Fps * 1000L;
+    private long TimeScale => Fps * 1000L;
 
     private readonly WindowRecorderOptions _options;
     private readonly string? _filePath;
     private readonly ReplayStream? _replayStream;
     private readonly GraphicsCaptureItem _item;
-    private readonly FrameRateLimiter _limiter;
+    private FrameRateLimiter? _limiter;
     private readonly Lock _lock = new();
 
     private nint _device, _context, _videoDevice, _videoContext;
@@ -150,6 +150,9 @@ internal sealed unsafe class WindowRecorder : IDisposable
 
     public int OutputHeight => _outputHeight;
 
+    /// <summary>实际录制的帧率，不超过编码器在这个画面大小下的上限，开始录制后可用。</summary>
+    public int Fps { get; private set; }
+
     public uint Bitrate { get; private set; }
 
     /// <summary>是否录到游戏声音。没有播放设备等原因取不到时不影响录制，原因见 <see cref="GameAudioError"/>。</summary>
@@ -182,7 +185,6 @@ internal sealed unsafe class WindowRecorder : IDisposable
         _filePath = filePath;
         _options = options;
         CaptureCursor = options.CaptureCursor;
-        _limiter = new FrameRateLimiter(options.Fps);
     }
 
 
@@ -195,7 +197,6 @@ internal sealed unsafe class WindowRecorder : IDisposable
         _replayStream = new ReplayStream(buffer);
         _options = options;
         CaptureCursor = options.CaptureCursor;
-        _limiter = new FrameRateLimiter(options.Fps);
     }
 
 
@@ -209,7 +210,9 @@ internal sealed unsafe class WindowRecorder : IDisposable
             CreateDevice();
             _captureSize = _item.Size;
             RectInt32 source = GetSourceRect(_captureSize);
-            (_outputWidth, _outputHeight) = GetOutputSize(source.Width, source.Height);
+            (_outputWidth, _outputHeight) = RecordingFormat.GetOutputSize(source.Width, source.Height);
+            Fps = RecordingFormat.LimitFps(_outputWidth, _outputHeight, _options.Fps);
+            _limiter = new FrameRateLimiter(Fps);
             if (!_options.CaptureOnly)
             {
                 StartAudio();
@@ -346,7 +349,7 @@ internal sealed unsafe class WindowRecorder : IDisposable
             Interop.Release(ref stream);
         }
 
-        Bitrate = _options.Bitrate > 0 ? _options.Bitrate : EstimateBitrate(_outputWidth, _outputHeight, _options.Fps);
+        Bitrate = _options.Bitrate > 0 ? _options.Bitrate : RecordingBitrate.Estimate(_outputWidth, _outputHeight, Fps, _options.Quality);
 
         IMFMediaType outputType = CreateVideoType(ref MediaFoundation.MFVideoFormat_H264);
         outputType.SetUINT32(ref MediaFoundation.MF_MT_AVG_BITRATE, Bitrate);
@@ -362,8 +365,9 @@ internal sealed unsafe class WindowRecorder : IDisposable
             Interop.ThrowIfFailed(MediaFoundation.MFCreateAttributes(out IMFAttributes encoding, 3));
             encoding.SetUINT32(ref Interop.CODECAPI_AVEncCommonRateControlMode, PeakConstrainedVBR);
             encoding.SetUINT32(ref Interop.CODECAPI_AVEncCommonMaxBitRate, Bitrate / 2 * 3);
-            // 2 秒一个关键帧：拖动进度条够快，也是分段式 MP4 的分段长度，崩溃时最多丢这么多
-            encoding.SetUINT32(ref Interop.CODECAPI_AVEncMPVGOPSize, (uint)_options.Fps * 2);
+            // 2 秒一个关键帧：拖动进度条够快，也是分段式 MP4 的分段长度，崩溃时最多丢这么多。
+            // 间隔按帧数计，而录制帧率选得再高，不少游戏也只有 60 帧，所以最多按 60 帧算，否则间隔会拉长到 4 秒
+            encoding.SetUINT32(ref Interop.CODECAPI_AVEncMPVGOPSize, (uint)Math.Min(Fps, 60) * 2);
             pEncoding = Interop.ToPointer(encoding);
 
             Interop.ThrowIfFailed(Interop.SinkWriterSetInputMediaType(_writer, _streamIndex, pInputType, pEncoding));
@@ -430,7 +434,7 @@ internal sealed unsafe class WindowRecorder : IDisposable
         type.SetGUID(ref MediaFoundation.MF_MT_SUBTYPE, ref subtype);
         type.SetUINT32(ref MediaFoundation.MF_MT_INTERLACE_MODE, MediaFoundation.MFVideoInterlace_Progressive);
         type.SetUINT64(ref MediaFoundation.MF_MT_FRAME_SIZE, MediaFoundation.Pack((uint)_outputWidth, (uint)_outputHeight));
-        type.SetUINT64(ref MediaFoundation.MF_MT_FRAME_RATE, MediaFoundation.Pack((uint)_options.Fps, 1));
+        type.SetUINT64(ref MediaFoundation.MF_MT_FRAME_RATE, MediaFoundation.Pack((uint)Fps, 1));
         type.SetUINT64(ref MediaFoundation.MF_MT_PIXEL_ASPECT_RATIO, MediaFoundation.Pack(1, 1));
         type.SetUINT32(ref Interop.MF_MT_YUV_MATRIX, MFVideoTransferMatrix_BT709);
         type.SetUINT32(ref Interop.MF_MT_VIDEO_PRIMARIES, MFVideoPrimaries_BT709);
@@ -471,11 +475,11 @@ internal sealed unsafe class WindowRecorder : IDisposable
         var desc = new Interop.D3D11_VIDEO_PROCESSOR_CONTENT_DESC
         {
             InputFrameFormat = 0,
-            InputFrameRateNumerator = (uint)_options.Fps,
+            InputFrameRateNumerator = (uint)Fps,
             InputFrameRateDenominator = 1,
             InputWidth = (uint)inputSize.Width,
             InputHeight = (uint)inputSize.Height,
-            OutputFrameRateNumerator = (uint)_options.Fps,
+            OutputFrameRateNumerator = (uint)Fps,
             OutputFrameRateDenominator = 1,
             OutputWidth = (uint)_outputWidth,
             OutputHeight = (uint)_outputHeight,
@@ -630,7 +634,7 @@ internal sealed unsafe class WindowRecorder : IDisposable
                     {
                         newSize = frame.ContentSize;
                     }
-                    else if (_limiter.ShouldAccept(frame.SystemRelativeTime))
+                    else if (_limiter!.ShouldAccept(frame.SystemRelativeTime))
                     {
                         long start = Stopwatch.GetTimestamp();
                         if (_options.CaptureOnly || EncodeFrame(frame))
@@ -847,27 +851,26 @@ internal sealed unsafe class WindowRecorder : IDisposable
     }
 
 
-    private static (int Width, int Height) GetOutputSize(int width, int height)
+    /// <summary>画面大小为 <paramref name="size"/> 时实际会录制的帧率。</summary>
+    /// <param name="size">画面大小（像素）。</param>
+    /// <param name="fps">设置的帧率。</param>
+    public static int GetActualFps(SizeInt32 size, int fps)
     {
-        double scale = Math.Min(1, (double)MaxOutputSize / Math.Max(width, height));
-        // NV12 的色度按 2×2 采样，宽高必须是偶数
-        return (Math.Max(2, (int)(width * scale) & ~1), Math.Max(2, (int)(height * scale) & ~1));
+        (int width, int height) = RecordingFormat.GetOutputSize(size.Width, size.Height);
+        return RecordingFormat.LimitFps(width, height, fps);
     }
 
 
     /// <summary>按画面大小和帧率估算默认码率，画面过大时按缩小后的输出尺寸算。</summary>
     /// <param name="size">画面大小（像素）。</param>
-    /// <param name="fps">帧率。</param>
+    /// <param name="fps">实际录制的帧率，见 <see cref="GetActualFps"/>。</param>
+    /// <param name="quality">画质。</param>
     /// <returns>每秒的 bit 数。</returns>
-    public static uint EstimateBitrate(SizeInt32 size, int fps)
+    public static uint EstimateBitrate(SizeInt32 size, int fps, RecordingQuality quality)
     {
-        (int width, int height) = GetOutputSize(size.Width, size.Height);
-        return EstimateBitrate(width, height, fps);
+        (int width, int height) = RecordingFormat.GetOutputSize(size.Width, size.Height);
+        return RecordingBitrate.Estimate(width, height, fps, quality);
     }
-
-
-    /// <summary>按每像素约 0.1 bit 估算码率：1080p60 约 12 Mbps，1440p60 约 22 Mbps。</summary>
-    private static uint EstimateBitrate(int width, int height, int fps) => (uint)Math.Clamp((long)width * height * fps / 10, 4_000_000, 80_000_000);
 
 
     #endregion

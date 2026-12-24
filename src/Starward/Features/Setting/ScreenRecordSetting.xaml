@@ -201,16 +201,29 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.GameSettingPage_FPS}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenRecordSetting_FpsDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind FpsDescription}" />
                         </StackPanel>
                         <cwc:Segmented Grid.Column="2"
                                        VerticalAlignment="Center"
                                        SelectedIndex="{x:Bind FpsIndex, Mode=TwoWay}">
-                            <cwc:SegmentedItem MinWidth="64" Content="30" />
-                            <cwc:SegmentedItem MinWidth="64" Content="60" />
+                            <!--  与 RecordingFormat.FpsOptions 一一对应  -->
+                            <cwc:SegmentedItem MinWidth="56" Content="30" />
+                            <cwc:SegmentedItem MinWidth="56" Content="60" />
+                            <cwc:SegmentedItem MinWidth="56" Content="90" />
+                            <cwc:SegmentedItem MinWidth="56" Content="120" />
                         </cwc:Segmented>
                     </Grid>
                 </Border>
+                <!--  画质  -->
+                <sc:SettingCard Description="{x:Bind QualityDescription}"
+                                Glyph="&#xE9E9;"
+                                Header="{x:Bind lang:Lang.ScreenRecordSetting_VideoQuality}">
+                    <cwc:Segmented SelectedIndex="{x:Bind QualityIndex, Mode=TwoWay}">
+                        <cwc:SegmentedItem MinWidth="72" Content="{x:Bind lang:Lang.ScreenRecordSetting_QualitySmallerFile}" />
+                        <cwc:SegmentedItem MinWidth="72" Content="{x:Bind lang:Lang.ScreenRecordSetting_QualityStandard}" />
+                        <cwc:SegmentedItem MinWidth="72" Content="{x:Bind lang:Lang.ScreenRecordSetting_QualityHigh}" />
+                    </cwc:Segmented>
+                </sc:SettingCard>
                 <!--  录制鼠标指针  -->
                 <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">

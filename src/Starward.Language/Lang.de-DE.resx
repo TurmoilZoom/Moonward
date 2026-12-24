@@ -5283,7 +5283,10 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
     <value>Gelten für die Spielaufnahme und die sofortige Wiederholung.</value>
   </data>
   <data name="ScreenRecordSetting_FpsDescription" xml:space="preserve">
-    <value>60 FPS sind flüssiger, die Dateien werden aber größer</value>
+    <value>Höhere Bildraten sind flüssiger, ergeben aber größere Dateien; mehr als die Bildrate des Spiels bringt nichts</value>
+  </data>
+  <data name="ScreenRecordSetting_FpsLimitedDescription" xml:space="preserve">
+    <value>Der Videoencoder kann bei {0} höchstens {1} FPS aufnehmen</value>
   </data>
   <data name="ScreenRecordSetting_RecordGameSoundDescription" xml:space="preserve">
     <value>Kann Windows den Spielton nicht separat aufnehmen, werden alle Systemklänge aufgenommen</value>
@@ -5471,5 +5474,20 @@ Gezählt werden nur auf diesem Computer gespeicherte Zeiträume. Häufige Teams 
   </data>
   <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
     <value>Wenn das URL-Protokoll funktioniert, öffnet sich ein Testfenster.</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQuality" xml:space="preserve">
+    <value>Videoqualität</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQualityDescription" xml:space="preserve">
+    <value>Je höher die Qualität, desto größer die Dateien; bei {0} und {1} FPS etwa {2} pro Minute</value>
+  </data>
+  <data name="ScreenRecordSetting_QualitySmallerFile" xml:space="preserve">
+    <value>Platzsparend</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityHigh" xml:space="preserve">
+    <value>Hoch</value>
   </data>
 </root>

@@ -5285,7 +5285,10 @@
     <value>게임 녹화와 인스턴트 리플레이에 모두 적용됩니다.</value>
   </data>
   <data name="ScreenRecordSetting_FpsDescription" xml:space="preserve">
-    <value>60 FPS가 더 부드럽지만 파일이 커집니다</value>
+    <value>프레임 레이트가 높을수록 부드럽지만 파일도 커집니다. 게임 자체의 프레임 레이트보다 높여도 효과가 없습니다</value>
+  </data>
+  <data name="ScreenRecordSetting_FpsLimitedDescription" xml:space="preserve">
+    <value>비디오 인코더 제한으로 {0}에서는 최대 {1} FPS로 녹화됩니다</value>
   </data>
   <data name="ScreenRecordSetting_RecordGameSoundDescription" xml:space="preserve">
     <value>Windows에서 게임 소리를 따로 녹음할 수 없으면 시스템의 모든 소리를 녹음합니다</value>
@@ -5473,5 +5476,20 @@
   </data>
   <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
     <value>URL 프로토콜이 정상이면 테스트 창이 열립니다.</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQuality" xml:space="preserve">
+    <value>화질</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQualityDescription" xml:space="preserve">
+    <value>화질이 높을수록 파일이 커집니다. {0}, {1} FPS 기준 1분당 약 {2}</value>
+  </data>
+  <data name="ScreenRecordSetting_QualitySmallerFile" xml:space="preserve">
+    <value>용량 절약</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityStandard" xml:space="preserve">
+    <value>표준</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityHigh" xml:space="preserve">
+    <value>높음</value>
   </data>
 </root>

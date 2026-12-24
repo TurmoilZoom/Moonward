@@ -5285,7 +5285,10 @@ You are welcome to submit exported data to:</value>
     <value>Áp dụng cho cả quay màn hình game và phát lại tức thì.</value>
   </data>
   <data name="ScreenRecordSetting_FpsDescription" xml:space="preserve">
-    <value>60 FPS mượt hơn nhưng tệp lớn hơn</value>
+    <value>FPS càng cao càng mượt nhưng tệp càng lớn; đặt cao hơn FPS của chính trò chơi sẽ không có tác dụng</value>
+  </data>
+  <data name="ScreenRecordSetting_FpsLimitedDescription" xml:space="preserve">
+    <value>Bộ mã hóa video chỉ có thể quay tối đa {1} FPS ở {0}</value>
   </data>
   <data name="ScreenRecordSetting_RecordGameSoundDescription" xml:space="preserve">
     <value>Nếu Windows không thể ghi riêng âm thanh game, toàn bộ âm thanh hệ thống sẽ được ghi</value>
@@ -5473,5 +5476,20 @@ Chỉ tính các chu kỳ đã lưu trên máy này. Đội hình và đặc v�
   </data>
   <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
     <value>Nếu giao thức URL hoạt động, một cửa sổ thử nghiệm sẽ mở ra.</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQuality" xml:space="preserve">
+    <value>Chất lượng video</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQualityDescription" xml:space="preserve">
+    <value>Chất lượng càng cao, tệp càng lớn; khoảng {2} mỗi phút ở {0}, {1} FPS</value>
+  </data>
+  <data name="ScreenRecordSetting_QualitySmallerFile" xml:space="preserve">
+    <value>Tiết kiệm</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityStandard" xml:space="preserve">
+    <value>Tiêu chuẩn</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityHigh" xml:space="preserve">
+    <value>Cao</value>
   </data>
 </root>

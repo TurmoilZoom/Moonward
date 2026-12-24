@@ -5284,7 +5284,10 @@
     <value>對遊戲錄影同即時重播都有效。</value>
   </data>
   <data name="ScreenRecordSetting_FpsDescription" xml:space="preserve">
-    <value>60 幀更流暢，但檔案更大</value>
+    <value>幀率越高越流暢，檔案也越大；超過遊戲本身的幀率沒有效果</value>
+  </data>
+  <data name="ScreenRecordSetting_FpsLimitedDescription" xml:space="preserve">
+    <value>受影片編碼器限制，{0} 下最高錄製 {1} 幀</value>
   </data>
   <data name="ScreenRecordSetting_RecordGameSoundDescription" xml:space="preserve">
     <value>系統無法單獨錄製遊戲聲音時，會錄製系統嘅所有聲音</value>
@@ -5472,5 +5475,20 @@
   </data>
   <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
     <value>彈出測試視窗即表示 URL 協議可用</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQuality" xml:space="preserve">
+    <value>畫質</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQualityDescription" xml:space="preserve">
+    <value>畫質越高檔案越大；以 {0}、{1} 幀估算，每分鐘約 {2}</value>
+  </data>
+  <data name="ScreenRecordSetting_QualitySmallerFile" xml:space="preserve">
+    <value>節省空間</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityStandard" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityHigh" xml:space="preserve">
+    <value>高</value>
   </data>
 </root>

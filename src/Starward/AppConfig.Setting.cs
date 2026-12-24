@@ -4,6 +4,7 @@ using Starward.Features.Database;
 using Starward.Features.GameLauncher;
 using Starward.Features.GameRecord.SignIn;
 using Starward.Features.RedeemCode;
+using Starward.Features.ScreenRecord;
 using Starward.Features.ViewHost;
 using System;
 using System.Collections.Generic;
@@ -651,11 +652,20 @@ public static partial class AppConfig
     }
 
     /// <summary>
-    /// 录屏帧率，30 或 60
+    /// 录屏帧率，可选值见 RecordingFormat.FpsOptions
     /// </summary>
     public static int ScreenRecordFps
     {
         get => GetValue(60);
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 录屏画质，只影响码率
+    /// </summary>
+    public static RecordingQuality ScreenRecordQuality
+    {
+        get => GetValue(RecordingQuality.Standard);
         set => SetValue(value);
     }
 

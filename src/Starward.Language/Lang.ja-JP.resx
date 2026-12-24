@@ -5284,7 +5284,10 @@
     <value>ゲーム録画とインスタントリプレイの両方に適用されます。</value>
   </data>
   <data name="ScreenRecordSetting_FpsDescription" xml:space="preserve">
-    <value>60 FPS はより滑らかですが、ファイルは大きくなります</value>
+    <value>フレームレートが高いほど滑らかですが、ファイルも大きくなります。ゲーム自体のフレームレートを超えても効果はありません</value>
+  </data>
+  <data name="ScreenRecordSetting_FpsLimitedDescription" xml:space="preserve">
+    <value>動画エンコーダーの制限により、{0} では最大 {1} FPS で録画されます</value>
   </data>
   <data name="ScreenRecordSetting_RecordGameSoundDescription" xml:space="preserve">
     <value>ゲームの音声だけを録音できない場合は、システムのすべての音声を録音します</value>
@@ -5472,5 +5475,20 @@
   </data>
   <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
     <value>URLプロトコルが使用できる場合、テストウィンドウが開きます。</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQuality" xml:space="preserve">
+    <value>画質</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQualityDescription" xml:space="preserve">
+    <value>画質が高いほどファイルは大きくなります。{0}、{1} FPS の場合、1 分あたり約 {2}</value>
+  </data>
+  <data name="ScreenRecordSetting_QualitySmallerFile" xml:space="preserve">
+    <value>容量優先</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityStandard" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityHigh" xml:space="preserve">
+    <value>高</value>
   </data>
 </root>

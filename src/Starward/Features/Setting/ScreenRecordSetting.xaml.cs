@@ -86,7 +86,7 @@ public sealed partial class ScreenRecordSetting : PageBase
     public string Notes => $"{Lang.ScreenRecordSetting_Description}\n• {Lang.HotkeySetting_SingleKeyShortcutsTips}\n{string.Format(Lang.ScreenRecordSetting_ControllerTips, Lang.SettingPage_ControllerEnhancement)}";
 
 
-    /// <summary>帧率选项的序号，0 为 30 帧，1 为 60 帧。</summary>
+    /// <summary>帧率选项的序号，与 <see cref="RecordingFormat.FpsOptions"/> 一一对应。</summary>
     public int FpsIndex
     {
         get; set
@@ -94,11 +94,71 @@ public sealed partial class ScreenRecordSetting : PageBase
             // 控件重建选项时会先写回 -1，不能存进设置
             if (value >= 0 && SetProperty(ref field, value))
             {
-                AppConfig.ScreenRecordFps = value == 0 ? 30 : 60;
+                AppConfig.ScreenRecordFps = RecordingFormat.FpsOptions[value];
+                OnPropertyChanged(nameof(FpsDescription));
+                OnPropertyChanged(nameof(QualityDescription));
                 OnPropertyChanged(nameof(ReplayLengthDescription));
             }
         }
-    } = AppConfig.ScreenRecordFps <= 30 ? 0 : 1;
+    } = Math.Max(0, Array.FindLastIndex(RecordingFormat.FpsOptions, x => x <= AppConfig.ScreenRecordFps));
+
+
+    /// <summary>帧率的说明；主显示器的分辨率太高、达不到所选帧率时，改为说明实际会录多少帧。</summary>
+    public string FpsDescription
+    {
+        get
+        {
+            SizeInt32 screen = GetPrimaryScreenSize();
+            int fps = WindowRecorder.GetActualFps(screen, AppConfig.ScreenRecordFps);
+            return fps < AppConfig.ScreenRecordFps
+                ? string.Format(Lang.ScreenRecordSetting_FpsLimitedDescription, $"{screen.Width}×{screen.Height}", fps)
+                : Lang.ScreenRecordSetting_FpsDescription;
+        }
+    }
+
+
+    /// <summary>画质选项的序号，与 <see cref="RecordingQuality"/> 的数值一致。</summary>
+    public int QualityIndex
+    {
+        get; set
+        {
+            // 控件重建选项时会先写回 -1，不能存进设置
+            if (value >= 0 && SetProperty(ref field, value))
+            {
+                AppConfig.ScreenRecordQuality = (RecordingQuality)value;
+                OnPropertyChanged(nameof(QualityDescription));
+                OnPropertyChanged(nameof(ReplayLengthDescription));
+            }
+        }
+    } = (int)(Enum.IsDefined(AppConfig.ScreenRecordQuality) ? AppConfig.ScreenRecordQuality : RecordingQuality.Standard);
+
+
+    /// <summary>按主显示器的分辨率、当前帧率和画质估算每分钟录像的大小。</summary>
+    public string QualityDescription
+    {
+        get
+        {
+            SizeInt32 screen = GetPrimaryScreenSize();
+            int fps = WindowRecorder.GetActualFps(screen, AppConfig.ScreenRecordFps);
+            long size = (WindowRecorder.EstimateBitrate(screen, fps, (RecordingQuality)QualityIndex) / 8L + WindowRecorder.AudioBytesPerSecond) * 60;
+            return string.Format(Lang.ScreenRecordSetting_VideoQualityDescription, $"{screen.Width}×{screen.Height}", fps, FormatEstimatedSize(size));
+        }
+    }
+
+
+    private static SizeInt32 GetPrimaryScreenSize()
+    {
+        RectInt32 screen = DisplayArea.Primary.OuterBounds;
+        return new SizeInt32(screen.Width, screen.Height);
+    }
+
+
+    /// <summary>估算出的大小只取大概：1 GB 以下精确到 10 MB，以上保留一位小数。</summary>
+    /// <param name="size">字节数。</param>
+    private static string FormatEstimatedSize(double size)
+    {
+        return size >= 1 << 30 ? $"{size / (1 << 30):F1} GB" : $"{Math.Round(size / (1 << 20) / 10) * 10:F0} MB";
+    }
 
 
     public bool RecordCursor
@@ -182,16 +242,15 @@ public sealed partial class ScreenRecordSetting : PageBase
     } = Math.Max(0, Array.FindLastIndex(InstantReplayService.SecondsOptions, x => x <= AppConfig.InstantReplaySeconds));
 
 
-    /// <summary>按主显示器的分辨率和当前帧率估算所选时长占用的内存。</summary>
+    /// <summary>按主显示器的分辨率、当前帧率和画质估算所选时长占用的内存。</summary>
     public string ReplayLengthDescription
     {
         get
         {
-            RectInt32 screen = DisplayArea.Primary.OuterBounds;
-            int fps = AppConfig.ScreenRecordFps;
-            double size = InstantReplayService.EstimateMemory(new SizeInt32(screen.Width, screen.Height), fps, InstantReplayService.SecondsOptions[ReplayLengthIndex]);
-            string text = size >= 1 << 30 ? $"{size / (1 << 30):F1} GB" : $"{Math.Round(size / (1 << 20) / 10) * 10:F0} MB";
-            return string.Format(Lang.InstantReplay_ReplayLengthDescription, $"{screen.Width}×{screen.Height}", fps, text);
+            SizeInt32 screen = GetPrimaryScreenSize();
+            int fps = WindowRecorder.GetActualFps(screen, AppConfig.ScreenRecordFps);
+            long size = InstantReplayService.EstimateMemory(screen, fps, (RecordingQuality)QualityIndex, InstantReplayService.SecondsOptions[ReplayLengthIndex]);
+            return string.Format(Lang.InstantReplay_ReplayLengthDescription, $"{screen.Width}×{screen.Height}", fps, FormatEstimatedSize(size));
         }
     }
 

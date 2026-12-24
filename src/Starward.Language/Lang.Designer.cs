@@ -15521,11 +15521,20 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 60 FPS is smoother, but the files are larger 的本地化字符串。
+        ///   查找类似 Higher frame rates are smoother but make larger files; going above the game's own frame rate has no effect 的本地化字符串。
         /// </summary>
         public static string ScreenRecordSetting_FpsDescription {
             get {
                 return ResourceManager.GetString("ScreenRecordSetting_FpsDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The video encoder can record at most {1} FPS at {0} 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_FpsLimitedDescription {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_FpsLimitedDescription", resourceCulture);
             }
         }
         
@@ -16085,6 +16094,51 @@ namespace Starward.Language {
         public static string SettingPage_TestURLProtocolDesc {
             get {
                 return ResourceManager.GetString("SettingPage_TestURLProtocolDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Video Quality 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_VideoQuality {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_VideoQuality", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Higher quality makes larger files; about {2} per minute at {0}, {1} FPS 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_VideoQualityDescription {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_VideoQualityDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Smaller Files 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_QualitySmallerFile {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_QualitySmallerFile", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Standard 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_QualityStandard {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_QualityStandard", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 High 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecordSetting_QualityHigh {
+            get {
+                return ResourceManager.GetString("ScreenRecordSetting_QualityHigh", resourceCulture);
             }
         }
     }

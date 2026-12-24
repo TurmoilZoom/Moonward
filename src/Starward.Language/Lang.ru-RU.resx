@@ -5285,7 +5285,10 @@ You are welcome to submit exported data to:</value>
     <value>Действуют и для записи игры, и для мгновенного повтора.</value>
   </data>
   <data name="ScreenRecordSetting_FpsDescription" xml:space="preserve">
-    <value>60 кадров/с — плавнее, но файлы больше</value>
+    <value>Чем выше частота кадров, тем плавнее видео, но больше файлы; значение выше частоты кадров самой игры ничего не даёт</value>
+  </data>
+  <data name="ScreenRecordSetting_FpsLimitedDescription" xml:space="preserve">
+    <value>Из-за ограничений видеокодировщика при {0} запись ведётся не более чем с {1} кадр/с</value>
   </data>
   <data name="ScreenRecordSetting_RecordGameSoundDescription" xml:space="preserve">
     <value>Если Windows не может записать звук игры отдельно, записываются все звуки системы</value>
@@ -5473,5 +5476,20 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="SettingPage_TestURLProtocolDesc" xml:space="preserve">
     <value>Если протокол URL работает, откроется тестовое окно.</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQuality" xml:space="preserve">
+    <value>Качество видео</value>
+  </data>
+  <data name="ScreenRecordSetting_VideoQualityDescription" xml:space="preserve">
+    <value>Чем выше качество, тем больше файлы; при {0} и {1} кадров/с — около {2} в минуту</value>
+  </data>
+  <data name="ScreenRecordSetting_QualitySmallerFile" xml:space="preserve">
+    <value>Экономное</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityStandard" xml:space="preserve">
+    <value>Обычное</value>
+  </data>
+  <data name="ScreenRecordSetting_QualityHigh" xml:space="preserve">
+    <value>Высокое</value>
   </data>
 </root>

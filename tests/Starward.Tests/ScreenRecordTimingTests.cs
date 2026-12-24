@@ -17,12 +17,70 @@ public class ScreenRecordTimingTests
     private const int PacketFrames = 480;
 
 
+    /// <summary>画面超出编码器上限时等比缩小，否则录制启动不了；没超出的必须原样输出，缩放会发虚。</summary>
+    [Theory]
+    [InlineData(2560, 1440, 2560, 1440)]
+    [InlineData(3840, 2160, 3840, 2160)]
+    [InlineData(3840, 2400, 3840, 2400)]
+    [InlineData(3440, 1440, 3440, 1440)]
+    [InlineData(4096, 2304, 4096, 2304)]
+    [InlineData(5120, 1440, 4096, 1152)]
+    [InlineData(5120, 2880, 4096, 2304)]
+    [InlineData(1281, 721, 1280, 720)]
+    public void OutputSize_KeepsSupportedSize(int width, int height, int expectedWidth, int expectedHeight)
+    {
+        Assert.Equal((expectedWidth, expectedHeight), RecordingFormat.GetOutputSize(width, height));
+    }
+
+
+    /// <summary>3:2、4:3 的高分屏，以及竖屏。</summary>
+    [Theory]
+    [InlineData(3840, 2560)]
+    [InlineData(4500, 3000)]
+    [InlineData(4096, 3072)]
+    [InlineData(2560, 3840)]
+    [InlineData(4096, 4096)]
+    public void OutputSize_ShrinksToEncoderLimit(int width, int height)
+    {
+        (int w, int h) = RecordingFormat.GetOutputSize(width, height);
+        int macroblocks = (w + 15) / 16 * ((h + 15) / 16);
+        // 不超过上限，也不缩得过头
+        Assert.InRange(macroblocks, 36_864 * 0.97, 36_864);
+        Assert.InRange((double)w / h, (double)width / height * 0.998, (double)width / height * 1.002);
+        Assert.True(w % 2 == 0 && h % 2 == 0);
+        Assert.True(RecordingFormat.LimitFps(w, h, 60) >= 50);
+    }
+
+
+    /// <summary>超出编码器上限时要降帧率，否则录制启动不了；边界值都在 N 卡上实测过。</summary>
+    [Theory]
+    [InlineData(1920, 1080, 120, 120)]
+    [InlineData(2560, 1440, 120, 120)]
+    [InlineData(1440, 2560, 120, 120)]
+    [InlineData(3440, 1440, 90, 90)]
+    [InlineData(3440, 1440, 120, 90)]
+    [InlineData(3840, 2160, 60, 60)]
+    [InlineData(3840, 2160, 120, 60)]
+    [InlineData(3840, 2400, 30, 30)]
+    [InlineData(3840, 2400, 60, 57)]
+    [InlineData(3840, 2400, 120, 57)]
+    public void FrameRate_StaysWithinEncoderLimit(int width, int height, int fps, int expected)
+    {
+        Assert.Equal(expected, RecordingFormat.LimitFps(width, height, fps));
+    }
+
+
     [Theory]
     [InlineData(180, 60, 60)]
     [InlineData(144, 60, 60)]
     [InlineData(120, 30, 30)]
+    [InlineData(180, 90, 90)]
+    [InlineData(180, 120, 120)]
+    [InlineData(144, 90, 90)]
+    [InlineData(144, 120, 120)]
     // 源帧率不高于目标时一帧都不能丢
     [InlineData(60, 60, 60)]
+    [InlineData(60, 120, 60)]
     [InlineData(45, 60, 45)]
     public void FrameRate_MatchesTarget(int sourceFps, int targetFps, int expectedFps)
     {
