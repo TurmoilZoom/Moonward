@@ -142,101 +142,13 @@ internal static class ImageThumbnail
             CanvasBitmap bitmap = info.CanvasBitmap;
             (uint width, uint height) = GetThumbnailSize(bitmap.SizeInPixels.Width, bitmap.SizeInPixels.Height);
 
-            List<IDisposable> effects = [];
-            try
-            {
-                var scaleEffect = new ScaleEffect
-                {
-                    Source = bitmap,
-                    Scale = new Vector2((float)width / bitmap.SizeInPixels.Width, (float)height / bitmap.SizeInPixels.Height),
-                    InterpolationMode = CanvasImageInterpolation.HighQualityCubic,
-                    BufferPrecision = CanvasBufferPrecision.Precision16Float,
-                };
-                effects.Add(scaleEffect);
-                ICanvasImage output = scaleEffect;
+            using CanvasRenderTarget renderTarget = RenderToSrgb(info, width, height);
+            cancellationToken.ThrowIfCancellationRequested();
 
-                // HDR 与浮点像素是线性 scRGB；其余为 sRGB 曲线编码，换色域前须先线性化
-                bool linear = info.HDR || bitmap.Format is DirectXPixelFormat.R16G16B16A16Float or DirectXPixelFormat.R32G32B32A32Float;
-                bool convertPrimaries = !(info.ColorPrimaries.TryGetDefinedPrimaries(out int id) && id == 1);
-                if (linear)
-                {
-                    // 与截图完成提示窗口相同：300 nits 映射为 SDR 白
-                    var toneMapEffect = new HdrToneMapEffect
-                    {
-                        Source = output,
-                        InputMaxLuminance = 1000,
-                        OutputMaxLuminance = 300,
-                        DisplayMode = HdrToneMapEffectDisplayMode.Hdr,
-                        BufferPrecision = CanvasBufferPrecision.Precision16Float,
-                    };
-                    var whiteLevelEffect = new WhiteLevelAdjustmentEffect
-                    {
-                        Source = toneMapEffect,
-                        InputWhiteLevel = 80,
-                        OutputWhiteLevel = 300,
-                        BufferPrecision = CanvasBufferPrecision.Precision16Float,
-                    };
-                    effects.Add(toneMapEffect);
-                    effects.Add(whiteLevelEffect);
-                    output = whiteLevelEffect;
-                }
-                else if (convertPrimaries)
-                {
-                    var eotfEffect = new SrgbGammaEffect
-                    {
-                        Source = output,
-                        GammaMode = SrgbGammaMode.EOTF,
-                        BufferPrecision = CanvasBufferPrecision.Precision16Float,
-                    };
-                    effects.Add(eotfEffect);
-                    output = eotfEffect;
-                }
-                if (convertPrimaries)
-                {
-                    Matrix4x4 m = ColorPrimaries.GetColorTransferMatrix(info.ColorPrimaries, ColorPrimaries.BT709);
-                    var matrixEffect = new ColorMatrixEffect
-                    {
-                        Source = output,
-                        ColorMatrix = new Matrix5x4(m.M11, m.M12, m.M13, m.M14,
-                                                    m.M21, m.M22, m.M23, m.M24,
-                                                    m.M31, m.M32, m.M33, m.M34,
-                                                    m.M41, m.M42, m.M43, m.M44,
-                                                    0, 0, 0, 0),
-                        ClampOutput = false,
-                        BufferPrecision = CanvasBufferPrecision.Precision16Float,
-                    };
-                    effects.Add(matrixEffect);
-                    output = matrixEffect;
-                }
-                if (linear || convertPrimaries)
-                {
-                    var oetfEffect = new SrgbGammaEffect
-                    {
-                        Source = output,
-                        GammaMode = SrgbGammaMode.OETF,
-                        BufferPrecision = CanvasBufferPrecision.Precision16Float,
-                    };
-                    effects.Add(oetfEffect);
-                    output = oetfEffect;
-                }
-
-                using var renderTarget = new CanvasRenderTarget(CanvasDevice.GetSharedDevice(), width, height, 96);
-                using (var ds = renderTarget.CreateDrawingSession())
-                {
-                    ds.Clear(Colors.Transparent);
-                    ds.DrawImage(output);
-                }
-                cancellationToken.ThrowIfCancellationRequested();
-
-                using var ms = new MemoryStream();
-                await renderTarget.SaveAsync(ms.AsRandomAccessStream(), CanvasBitmapFileFormat.Jpeg, 0.6f).AsTask(cancellationToken).ConfigureAwait(false);
-                ms.Position = 0;
-                await SaveStreamToFileAsync(cachePath, ms, cancellationToken).ConfigureAwait(false);
-            }
-            finally
-            {
-                effects.ForEach(x => x.Dispose());
-            }
+            using var ms = new MemoryStream();
+            await renderTarget.SaveAsync(ms.AsRandomAccessStream(), CanvasBitmapFileFormat.Jpeg, 0.6f).AsTask(cancellationToken).ConfigureAwait(false);
+            ms.Position = 0;
+            await SaveStreamToFileAsync(cachePath, ms, cancellationToken).ConfigureAwait(false);
 
             try
             {
@@ -245,6 +157,117 @@ internal static class ImageThumbnail
             catch { }
         }, cancellationToken);
         return new BitmapImage(new Uri(cachePath));
+    }
+
+
+
+
+    /// <summary>
+    /// 把图片缩放并转换成 sRGB 的 8 位位图：转换到 sRGB 色域，HDR 色调映射到 SDR。
+    /// </summary>
+    /// <param name="info">解码后的图片，由调用方释放</param>
+    /// <param name="width">输出宽度，像素</param>
+    /// <param name="height">输出高度，像素</param>
+    /// <returns>转换后的位图，由调用方释放</returns>
+    public static CanvasRenderTarget RenderToSrgb(ImageInfo info, uint width, uint height)
+    {
+        CanvasBitmap bitmap = info.CanvasBitmap;
+        List<IDisposable> effects = [];
+        try
+        {
+            var scaleEffect = new ScaleEffect
+            {
+                Source = bitmap,
+                Scale = new Vector2((float)width / bitmap.SizeInPixels.Width, (float)height / bitmap.SizeInPixels.Height),
+                InterpolationMode = CanvasImageInterpolation.HighQualityCubic,
+                BufferPrecision = CanvasBufferPrecision.Precision16Float,
+            };
+            effects.Add(scaleEffect);
+            ICanvasImage output = scaleEffect;
+
+            // HDR 与浮点像素是线性 scRGB；其余为 sRGB 曲线编码，换色域前须先线性化
+            bool linear = info.HDR || bitmap.Format is DirectXPixelFormat.R16G16B16A16Float or DirectXPixelFormat.R32G32B32A32Float;
+            bool convertPrimaries = !(info.ColorPrimaries.TryGetDefinedPrimaries(out int id) && id == 1);
+            if (linear)
+            {
+                // 与截图完成提示窗口相同：300 nits 映射为 SDR 白
+                var toneMapEffect = new HdrToneMapEffect
+                {
+                    Source = output,
+                    InputMaxLuminance = 1000,
+                    OutputMaxLuminance = 300,
+                    DisplayMode = HdrToneMapEffectDisplayMode.Hdr,
+                    BufferPrecision = CanvasBufferPrecision.Precision16Float,
+                };
+                var whiteLevelEffect = new WhiteLevelAdjustmentEffect
+                {
+                    Source = toneMapEffect,
+                    InputWhiteLevel = 80,
+                    OutputWhiteLevel = 300,
+                    BufferPrecision = CanvasBufferPrecision.Precision16Float,
+                };
+                effects.Add(toneMapEffect);
+                effects.Add(whiteLevelEffect);
+                output = whiteLevelEffect;
+            }
+            else if (convertPrimaries)
+            {
+                var eotfEffect = new SrgbGammaEffect
+                {
+                    Source = output,
+                    GammaMode = SrgbGammaMode.EOTF,
+                    BufferPrecision = CanvasBufferPrecision.Precision16Float,
+                };
+                effects.Add(eotfEffect);
+                output = eotfEffect;
+            }
+            if (convertPrimaries)
+            {
+                Matrix4x4 m = ColorPrimaries.GetColorTransferMatrix(info.ColorPrimaries, ColorPrimaries.BT709);
+                var matrixEffect = new ColorMatrixEffect
+                {
+                    Source = output,
+                    ColorMatrix = new Matrix5x4(m.M11, m.M12, m.M13, m.M14,
+                                                m.M21, m.M22, m.M23, m.M24,
+                                                m.M31, m.M32, m.M33, m.M34,
+                                                m.M41, m.M42, m.M43, m.M44,
+                                                0, 0, 0, 0),
+                    ClampOutput = false,
+                    BufferPrecision = CanvasBufferPrecision.Precision16Float,
+                };
+                effects.Add(matrixEffect);
+                output = matrixEffect;
+            }
+            if (linear || convertPrimaries)
+            {
+                var oetfEffect = new SrgbGammaEffect
+                {
+                    Source = output,
+                    GammaMode = SrgbGammaMode.OETF,
+                    BufferPrecision = CanvasBufferPrecision.Precision16Float,
+                };
+                effects.Add(oetfEffect);
+                output = oetfEffect;
+            }
+
+            var renderTarget = new CanvasRenderTarget(CanvasDevice.GetSharedDevice(), width, height, 96);
+            try
+            {
+                using var ds = renderTarget.CreateDrawingSession();
+                ds.Clear(Colors.Transparent);
+                ds.DrawImage(output);
+            }
+            catch
+            {
+                renderTarget.Dispose();
+                throw;
+            }
+            return renderTarget;
+        }
+        finally
+        {
+            effects.ForEach(x => x.Dispose());
+        }
     }
 
 

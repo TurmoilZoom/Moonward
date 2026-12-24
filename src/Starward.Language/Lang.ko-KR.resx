@@ -3266,6 +3266,15 @@
   <data name="BackgroundViewPage_VP9VideoExtensionsTip" xml:space="preserve">
     <value>VP9 코덱은 일부 파일포맷을 지원하지 않습니다. 일부 영상에서 재생에 실패하거나 썸네일추출에 실패할 수 있습니다.</value>
   </data>
+  <data name="BackgroundViewPage_SetAsDesktopWallpaper" xml:space="preserve">
+    <value>바탕 화면 배경으로 설정</value>
+  </data>
+  <data name="BackgroundViewPage_DesktopWallpaperHasBeenSet" xml:space="preserve">
+    <value>바탕 화면 배경으로 설정했습니다</value>
+  </data>
+  <data name="BackgroundViewPage_FailedToSetDesktopWallpaper" xml:space="preserve">
+    <value>바탕 화면 배경으로 설정하지 못했습니다</value>
+  </data>
   <data name="AppBackground_ImageDecodingFailed" xml:space="preserve">
     <value>이미지 인식 오류</value>
   </data>

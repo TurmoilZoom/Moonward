@@ -3266,6 +3266,15 @@ You are welcome to submit exported data to:</value>
   <data name="BackgroundViewPage_VP9VideoExtensionsTip" xml:space="preserve">
     <value>Las extensiones de video VP9 no admiten ciertos formatos, lo que puede impedir la generación de miniaturas o la reproducción adecuada.</value>
   </data>
+  <data name="BackgroundViewPage_SetAsDesktopWallpaper" xml:space="preserve">
+    <value>Establecer como fondo de escritorio</value>
+  </data>
+  <data name="BackgroundViewPage_DesktopWallpaperHasBeenSet" xml:space="preserve">
+    <value>Se ha establecido el fondo de escritorio</value>
+  </data>
+  <data name="BackgroundViewPage_FailedToSetDesktopWallpaper" xml:space="preserve">
+    <value>No se pudo establecer el fondo de escritorio</value>
+  </data>
   <data name="AppBackground_ImageDecodingFailed" xml:space="preserve">
     <value>Error al decodificar la imagen</value>
   </data>

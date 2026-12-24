@@ -3266,6 +3266,15 @@ You are welcome to submit exported data to:</value>
   <data name="BackgroundViewPage_VP9VideoExtensionsTip" xml:space="preserve">
     <value>Tiện ích mở rộng video VP9 không hỗ trợ một số định dạng nhất định, điều này có thể gây cản trở việc tạo thumbnail hoặc phát lại video đúng cách.</value>
   </data>
+  <data name="BackgroundViewPage_SetAsDesktopWallpaper" xml:space="preserve">
+    <value>Đặt làm hình nền máy tính</value>
+  </data>
+  <data name="BackgroundViewPage_DesktopWallpaperHasBeenSet" xml:space="preserve">
+    <value>Đã đặt làm hình nền máy tính</value>
+  </data>
+  <data name="BackgroundViewPage_FailedToSetDesktopWallpaper" xml:space="preserve">
+    <value>Không thể đặt làm hình nền máy tính</value>
+  </data>
   <data name="AppBackground_ImageDecodingFailed" xml:space="preserve">
     <value>Giải mã hình ảnh thất bại</value>
   </data>

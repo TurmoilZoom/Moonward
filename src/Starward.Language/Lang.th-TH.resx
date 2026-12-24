@@ -3260,6 +3260,15 @@ You are welcome to submit exported data to:</value>
   <data name="BackgroundViewPage_VP9VideoExtensionsTip" xml:space="preserve">
     <value>ส่วนขยายวิดีโอ VP9 ไม่รองรับบางรูปแบบ ซึ่งอาจทำให้ไม่สามารถสร้างรูปขนาดย่อหรือเล่นได้อย่างถูกต้อง</value>
   </data>
+  <data name="BackgroundViewPage_SetAsDesktopWallpaper" xml:space="preserve">
+    <value>ตั้งเป็นวอลเปเปอร์เดสก์ท็อป</value>
+  </data>
+  <data name="BackgroundViewPage_DesktopWallpaperHasBeenSet" xml:space="preserve">
+    <value>ตั้งเป็นวอลเปเปอร์เดสก์ท็อปแล้ว</value>
+  </data>
+  <data name="BackgroundViewPage_FailedToSetDesktopWallpaper" xml:space="preserve">
+    <value>ไม่สามารถตั้งเป็นวอลเปเปอร์เดสก์ท็อปได้</value>
+  </data>
   <data name="AppBackground_ImageDecodingFailed" xml:space="preserve">
     <value>การถอดรหัสรูปภาพล้มเหลว</value>
   </data>

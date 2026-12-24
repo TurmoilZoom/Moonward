@@ -3266,6 +3266,15 @@ You are welcome to submit exported data to:</value>
   <data name="BackgroundViewPage_VP9VideoExtensionsTip" xml:space="preserve">
     <value>VP9 Video Extensions не поддерживает некоторые форматы, из-за чего могут не создаваться миниатюры или не воспроизводиться видео.</value>
   </data>
+  <data name="BackgroundViewPage_SetAsDesktopWallpaper" xml:space="preserve">
+    <value>Сделать фоном рабочего стола</value>
+  </data>
+  <data name="BackgroundViewPage_DesktopWallpaperHasBeenSet" xml:space="preserve">
+    <value>Фон рабочего стола установлен</value>
+  </data>
+  <data name="BackgroundViewPage_FailedToSetDesktopWallpaper" xml:space="preserve">
+    <value>Не удалось установить фон рабочего стола</value>
+  </data>
   <data name="AppBackground_ImageDecodingFailed" xml:space="preserve">
     <value>Ошибка декодирования изображения</value>
   </data>

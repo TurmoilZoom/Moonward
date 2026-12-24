@@ -961,6 +961,33 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Set as Desktop Wallpaper 的本地化字符串。
+        /// </summary>
+        public static string BackgroundViewPage_SetAsDesktopWallpaper {
+            get {
+                return ResourceManager.GetString("BackgroundViewPage_SetAsDesktopWallpaper", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Desktop wallpaper has been set 的本地化字符串。
+        /// </summary>
+        public static string BackgroundViewPage_DesktopWallpaperHasBeenSet {
+            get {
+                return ResourceManager.GetString("BackgroundViewPage_DesktopWallpaperHasBeenSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Failed to set desktop wallpaper 的本地化字符串。
+        /// </summary>
+        public static string BackgroundViewPage_FailedToSetDesktopWallpaper {
+            get {
+                return ResourceManager.GetString("BackgroundViewPage_FailedToSetDesktopWallpaper", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Image copied to clipboard 的本地化字符串。
         /// </summary>
         public static string BBSWebBridge_ImageCopiedToClipboard {

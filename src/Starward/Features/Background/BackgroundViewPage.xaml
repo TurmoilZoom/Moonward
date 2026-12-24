@@ -41,10 +41,10 @@
                        VerticalAlignment="Center"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        Text="{x:Bind SelectCountText}" />
-            <TextBlock x:Name="TextBlock_DeleteInfo"
+            <TextBlock x:Name="TextBlock_Info"
                        VerticalAlignment="Center"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind DeleteInfoText}" />
+                       Text="{x:Bind InfoText}" />
         </StackPanel>
         <!--  功能提醒  -->
         <StackPanel Margin="24,2,32,0"
@@ -230,6 +230,16 @@
                                                 Text="{x:Bind lang:Lang.ImageViewWindow2_CopyFile}">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xE8C8;" IsTextScaleFactorEnabled="False" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <!--  设为桌面壁纸，视频不支持  -->
+                                <MenuFlyoutItem x:Name="MenuFlyoutItem_SetAsDesktopWallpaper"
+                                                Click="MenuFlyoutItem_SetAsDesktopWallpaper_Click"
+                                                IsTextScaleFactorEnabled="False"
+                                                Text="{x:Bind lang:Lang.BackgroundViewPage_SetAsDesktopWallpaper}"
+                                                Visibility="{x:Bind IsVideo, Converter={StaticResource BoolToVisibilityReversedConverter}}">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE7F4;" IsTextScaleFactorEnabled="False" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutSeparator />

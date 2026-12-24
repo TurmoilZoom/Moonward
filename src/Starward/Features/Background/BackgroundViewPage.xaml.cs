@@ -45,7 +45,8 @@ public sealed partial class BackgroundViewPage : PageBase
     public string SelectCountText { get; set => SetProperty(ref field, value); }
 
 
-    public string DeleteInfoText { get; set => SetProperty(ref field, value); }
+    /// <summary>删除重复文件、设为桌面壁纸等操作的结果，显示在按钮栏。</summary>
+    public string InfoText { get; set => SetProperty(ref field, value); }
 
 
     public bool MutliSelect
@@ -197,7 +198,7 @@ public sealed partial class BackgroundViewPage : PageBase
         finally
         {
             // 出错前可能已经删了一部分，照样刷新列表，并让首页重新解析背景文件
-            DeleteInfoText = string.Format(Lang.BackgroundViewPage_0DuplicateFileSHasBeenDeleted, count);
+            InfoText = string.Format(Lang.BackgroundViewPage_0DuplicateFileSHasBeenDeleted, count);
             LoadBackgroundItems();
             WeakReferenceMessenger.Default.Send(new BackgroundChangedMessage());
         }
@@ -347,6 +348,25 @@ public sealed partial class BackgroundViewPage : PageBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to copy file to clipboard");
+        }
+    }
+
+
+    private async void MenuFlyoutItem_SetAsDesktopWallpaper_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { DataContext: BackgroundFileItem item })
+        {
+            return;
+        }
+        try
+        {
+            await DesktopWallpaperService.SetAsync(item.FilePath);
+            InfoText = Lang.BackgroundViewPage_DesktopWallpaperHasBeenSet;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Set desktop wallpaper '{file}'", item.FilePath);
+            InfoText = Lang.BackgroundViewPage_FailedToSetDesktopWallpaper;
         }
     }
 

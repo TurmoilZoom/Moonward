@@ -3324,6 +3324,15 @@
   <data name="BackgroundViewPage_VP9VideoExtensionsTip" xml:space="preserve">
     <value>VP9 视频扩展不支持部分格式，可能无法获取视频封面或正常播放。</value>
   </data>
+  <data name="BackgroundViewPage_SetAsDesktopWallpaper" xml:space="preserve">
+    <value>设为桌面壁纸</value>
+  </data>
+  <data name="BackgroundViewPage_DesktopWallpaperHasBeenSet" xml:space="preserve">
+    <value>已设为桌面壁纸</value>
+  </data>
+  <data name="BackgroundViewPage_FailedToSetDesktopWallpaper" xml:space="preserve">
+    <value>设置桌面壁纸失败</value>
+  </data>
   <data name="AppBackground_ImageDecodingFailed" xml:space="preserve">
     <value>图像解码失败</value>
   </data>

@@ -3264,6 +3264,15 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="BackgroundViewPage_VP9VideoExtensionsTip" xml:space="preserve">
     <value>Die VP9-Videoerweiterung unterstützt bestimmte Formate nicht, was die Generierung von Miniaturansichten oder die ordnungsgemäße Wiedergabe verhindern kann.</value>
   </data>
+  <data name="BackgroundViewPage_SetAsDesktopWallpaper" xml:space="preserve">
+    <value>Als Desktophintergrund festlegen</value>
+  </data>
+  <data name="BackgroundViewPage_DesktopWallpaperHasBeenSet" xml:space="preserve">
+    <value>Desktophintergrund wurde festgelegt</value>
+  </data>
+  <data name="BackgroundViewPage_FailedToSetDesktopWallpaper" xml:space="preserve">
+    <value>Desktophintergrund konnte nicht festgelegt werden</value>
+  </data>
   <data name="AppBackground_ImageDecodingFailed" xml:space="preserve">
     <value>Bilddecodierung fehlgeschlagen</value>
   </data>
