@@ -115,6 +115,7 @@ internal partial class GameFeatureConfig
             GameBiz.nap_bilibili => nap_bilibili,
             GameBiz.hyg_cn => hyg_cn,
             GameBiz.hyg_global => hyg_global,
+            _ when gameBiz.IsCustom => Custom,
             _ => Default,
         };
         return config;
@@ -130,6 +131,13 @@ internal partial class GameFeatureConfig
     private static readonly GameFeatureConfig Default = new()
     {
         SupportedPages = [nameof(GameLauncherPage)]
+    };
+
+
+    /// <summary>用户添加的自定义游戏</summary>
+    private static readonly GameFeatureConfig Custom = new()
+    {
+        SupportedPages = [nameof(GameLauncherPage), nameof(ScreenshotPage)]
     };
 
 

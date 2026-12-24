@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Navigation;
 using Starward.Core;
+using Starward.Features.CustomGame;
 using Starward.Features.GameLauncher;
 using Starward.Features.HoYoPlay;
 using Starward.Features.ScreenRecord;
@@ -54,6 +55,14 @@ public sealed partial class ScreenshotPage : PageBase
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
+        if (CurrentGameBiz.IsCustom)
+        {
+            // 自定义游戏没有表情图，用它自己的图标，缩小到图标合适的大小
+            Image_Emoji.Width = Image_Emoji.Height = 80;
+            string? icon = CustomGameService.GetIconFilePath(CustomGameService.Get(CurrentGameBiz));
+            Image_Emoji.Source = new BitmapImage(icon is null ? new Uri("ms-appx:///static/custom_game.png") : new Uri(icon));
+            return;
+        }
         Image_Emoji.Source = CurrentGameBiz.ToGame().Value switch
         {
             GameBiz.hk4e => new BitmapImage(AppConfig.EmojiPaimon),
@@ -413,10 +422,29 @@ public sealed partial class ScreenshotPage : PageBase
     }
 
 
+    /// <summary>
+    /// 当前游戏的截图文件夹。
+    /// </summary>
+    /// <returns>
+    /// BackupFolder：本软件保存截图与录像的文件夹，不存在时会创建；ScreenshotFolder：游戏自己的截图文件夹。取不到的为 <see langword="null"/>。
+    /// </returns>
     public async Task<(string? BackupFolder, string? ScreenshotFolder)> GetGameScreenshotPathAsync()
     {
         try
         {
+            if (CurrentGameBiz.IsCustom)
+            {
+                // 不知道自定义游戏把截图存在哪：安装目录只是 exe 所在的文件夹，扫它会列出游戏自带的图片。
+                // 游戏自己的截图文件夹由用户在「管理文件夹」里添加
+                string? processName = Path.GetFileNameWithoutExtension(CustomGameService.GetExeName(CurrentGameBiz));
+                if (string.IsNullOrWhiteSpace(processName))
+                {
+                    return (null, null);
+                }
+                string customFolder = Path.Join(ScreenshotHelper.GetScreenshotFolder(), processName);
+                Directory.CreateDirectory(customFolder);
+                return (customFolder, null);
+            }
             string? backupFolder = null, screenshotFolder = null;
             string? name = GameLauncherService.GetGameExeName(CurrentGameBiz)?.Replace(".exe", "");
             string? relativePath = CurrentGameBiz.Game switch
