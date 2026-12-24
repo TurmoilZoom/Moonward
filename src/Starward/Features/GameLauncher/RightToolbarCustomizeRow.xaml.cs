@@ -115,6 +115,18 @@ public sealed partial class RightToolbarCustomizeRow : UserControl
     }
 
 
+    /// <summary>
+    /// 说明文字放不下时字号减小 1：整行要接拖拽，文字不参与命中，没法用悬停提示补全文。
+    /// </summary>
+    private void TextBlock_Subtitle_IsTextTrimmedChanged(TextBlock sender, IsTextTrimmedChangedEventArgs args)
+    {
+        if (sender.FontSize > 11)
+        {
+            sender.FontSize -= 1;
+        }
+    }
+
+
     private void ToggleSwitch_Shown_Toggled(object sender, RoutedEventArgs e)
     {
         if (_initialized)

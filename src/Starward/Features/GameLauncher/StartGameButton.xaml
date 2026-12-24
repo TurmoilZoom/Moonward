@@ -265,7 +265,7 @@
                PlacementTarget="{x:Bind Button_Menu}"
                ShouldConstrainToRootBounds="True"
                VerticalOffset="-8">
-            <!--  Width=240 与 StartGameMenu 一致；相对 Button_Menu 右对齐，底边间距与快速菜单相同  -->
+            <!--  Width=240 与 StartGameMenu 的最小宽度一致；相对 Button_Menu 右对齐，底边间距与快速菜单相同  -->
             <Grid Width="240"
                   Padding="20,12,20,12"
                   Background="{ThemeResource ControlOnImageFillColorDefaultBrush}"

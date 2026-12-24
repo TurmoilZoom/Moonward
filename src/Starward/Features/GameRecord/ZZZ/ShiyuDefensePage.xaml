@@ -120,7 +120,7 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
             <!--  标题行：新旧两版共用，没有数据时也要能刷新  -->
-            <Grid Width="{x:Bind HeaderWidth}"
+            <Grid MaxWidth="{x:Bind HeaderMaxWidth}"
                   MinHeight="34"
                   Margin="24,0,24,12">
                 <Grid.ColumnDefinitions>
@@ -909,9 +909,8 @@
             <StackPanel Margin="24,0,24,24" Spacing="8">
 
                 <!--  第五防线  -->
-                <Grid Width="680"
+                <Grid MaxWidth="680"
                       Padding="16,12,16,12"
-                      HorizontalAlignment="Center"
                       Background="{ThemeResource CustomOverlayAcrylicBrush}"
                       CornerRadius="8"
                       RowSpacing="8"
@@ -1192,10 +1191,9 @@
 
                 <!--  第四防线：无详情时从视觉树卸掉，避免切月后仍显示上期 buff/阵容  -->
                 <Grid x:Name="FourthLayerDetailHost"
-                      Width="680"
+                      MaxWidth="680"
                       Margin="0,8,0,0"
                       Padding="16,12,16,12"
-                      HorizontalAlignment="Center"
                       Background="{ThemeResource CustomOverlayAcrylicBrush}"
                       CornerRadius="8"
                       RowSpacing="4"

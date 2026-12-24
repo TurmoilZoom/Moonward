@@ -215,6 +215,7 @@
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <TextBlock FontSize="13"
+                                               sc:TrimmedTextTooltip.IsEnabled="True"
                                                Text="{x:Bind CoinTimeLabel}"
                                                TextTrimming="CharacterEllipsis" />
                                     <TextBlock Grid.Column="1"
@@ -261,8 +262,10 @@
                             <TextBlock VerticalAlignment="Center"
                                        FontSize="12"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       MaxLines="2"
                                        Text="{x:Bind lang:Lang.CloudGameButton_AutoClaimFreeTime}"
-                                       TextTrimming="CharacterEllipsis" />
+                                       TextTrimming="CharacterEllipsis"
+                                       TextWrapping="Wrap" />
                             <!--  负边距抑掉 ToggleSwitch 模板自带的空白：轨道（40×20）右侧固定有一列
                                   Width="12" MaxWidth="12"（留给 On/OffContent，此处为空仍占位），上下各有一行
                                   ToggleSwitchPre/PostContentMargin（都是 10）。不抵消的话轨道会比上方数值右缘少 12px，

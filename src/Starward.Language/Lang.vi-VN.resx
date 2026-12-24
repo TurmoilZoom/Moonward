@@ -2199,13 +2199,13 @@ Bạn có chấp nhận rủi ro và tiếp tục?</value>
     <value>Thời gian miễn phí</value>
   </data>
   <data name="CloudGameButton_YuanPointsTime" xml:space="preserve">
-    <value>Thời gian điểm Yuan</value>
+    <value>Điểm Yuan</value>
   </data>
   <data name="CloudGameButton_AutoClaimFreeTime" xml:space="preserve">
     <value>Tự động nhận thời gian miễn phí</value>
   </data>
   <data name="CloudGameButton_BangbooPointsTime" xml:space="preserve">
-    <value>Thời gian từ Điểm Bangboo</value>
+    <value>Điểm Bangboo</value>
   </data>
   <data name="CloudGameButton_PlayCard" xml:space="preserve">
     <value>Thẻ chơi game</value>
@@ -4941,7 +4941,7 @@ You are welcome to submit exported data to:</value>
     <value>Kỹ năng ưu tiên lên Cấp 12</value>
   </data>
   <data name="ZZZCultivatePage_SearchPlaceholder" xml:space="preserve">
-    <value>Tìm đặc vụ hoặc phe</value>
+    <value>Tìm đặc vụ, phe</value>
   </data>
   <data name="ZZZCultivatePage_FilterOwnership" xml:space="preserve">
     <value>Sở hữu</value>
@@ -5040,10 +5040,10 @@ You are welcome to submit exported data to:</value>
     <value>Dung lượng thực {0}</value>
   </data>
   <data name="GameSelector_HardLinkSaved" xml:space="preserve">
-    <value>Tiết kiệm nhờ Liên Kết Cứng {0}</value>
+    <value>Tiết kiệm {0}</value>
   </data>
   <data name="GameSelector_SharedSize" xml:space="preserve">
-    <value>Dùng chung {0}</value>
+    <value>Chung {0}</value>
   </data>
   <data name="GameSelector_ColumnInstallTime" xml:space="preserve">
     <value>Ngày cài đặt</value>

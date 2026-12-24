@@ -267,7 +267,7 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
     <value>Descarga pausada</value>
   </data>
   <data name="GachaLogHotkey_UpdateFailed" xml:space="preserve">
-    <value>No se pudieron actualizar los registros de gacha</value>
+    <value>Error al actualizar el gacha</value>
   </data>
   <data name="GachaLogHotkey_NoRunningGame" xml:space="preserve">
     <value>No se detectó ningún juego en ejecución</value>
@@ -1855,7 +1855,7 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
     <value>Acceso directo del juego</value>
   </data>
   <data name="StartGameMenu_FollowAppSetting" xml:space="preserve">
-    <value>Seguir configuración de la app</value>
+    <value>Según la aplicación</value>
   </data>
   <data name="StartGameMenu_LaunchMethodNone" xml:space="preserve">
     <value>Ninguno</value>
@@ -2199,13 +2199,13 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
     <value>Tiempo gratuito</value>
   </data>
   <data name="CloudGameButton_YuanPointsTime" xml:space="preserve">
-    <value>Tiempo de puntos Yuan</value>
+    <value>Puntos Yuan</value>
   </data>
   <data name="CloudGameButton_AutoClaimFreeTime" xml:space="preserve">
     <value>Reclamar tiempo gratis automáticamente</value>
   </data>
   <data name="CloudGameButton_BangbooPointsTime" xml:space="preserve">
-    <value>Tiempo de puntos Bangboo</value>
+    <value>Puntos Bangboo</value>
   </data>
   <data name="CloudGameButton_PlayCard" xml:space="preserve">
     <value>Tarjeta de juego</value>
@@ -2893,7 +2893,7 @@ You are welcome to submit exported data to:</value>
     <value>Si registra métodos abreviados de una sola tecla (F1–F12), debe ejecutar Moonward con privilegios de administrador; de lo contrario, los métodos abreviados podrían no funcionar en el juego.</value>
   </data>
   <data name="SettingPage_KeyboardShortcuts" xml:space="preserve">
-    <value>Métodos abreviados de teclado</value>
+    <value>Atajos de teclado</value>
   </data>
   <data name="SettingPage_ControllerEnhancement" xml:space="preserve">
     <value>Mejora del controlador</value>
@@ -4050,7 +4050,7 @@ You are welcome to submit exported data to:</value>
     <value>Frecuencia</value>
   </data>
   <data name="AutoRecordRefresh_ModeEveryDays" xml:space="preserve">
-    <value>Cada varios días</value>
+    <value>Cada N días</value>
   </data>
   <data name="AutoRecordRefresh_ModeWeekly" xml:space="preserve">
     <value>Semanal</value>
@@ -4941,7 +4941,7 @@ You are welcome to submit exported data to:</value>
     <value>Habilidades prioritarias a Nv. 12</value>
   </data>
   <data name="ZZZCultivatePage_SearchPlaceholder" xml:space="preserve">
-    <value>Buscar agentes o facciones</value>
+    <value>Agente o facción</value>
   </data>
   <data name="ZZZCultivatePage_FilterOwnership" xml:space="preserve">
     <value>Posesión</value>
@@ -5040,10 +5040,10 @@ You are welcome to submit exported data to:</value>
     <value>{0} en disco</value>
   </data>
   <data name="GameSelector_HardLinkSaved" xml:space="preserve">
-    <value>{0} ahorrados con enlaces físicos</value>
+    <value>{0} ahorrados con enlaces</value>
   </data>
   <data name="GameSelector_SharedSize" xml:space="preserve">
-    <value>{0} compartidos</value>
+    <value>Común: {0}</value>
   </data>
   <data name="GameSelector_ColumnInstallTime" xml:space="preserve">
     <value>Instalado</value>

@@ -303,37 +303,51 @@
 
 
 
-        <!--  Size  -->
-        <StackPanel x:Name="StackPanel_FreeSpace"
-                    Margin="2,0,0,0"
-                    Orientation="Horizontal"
-                    Spacing="8"
-                    Visibility="{x:Bind ErrorMessage, Converter={StaticResource ObjectToVisibilityReversedConverter}}">
-            <TextBlock FontSize="12"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       IsTextScaleFactorEnabled="False">
-                <Run Text="{x:Bind lang:Lang.DownloadGameDialog_PackageSize}" />
-                <Run Text="" />
-                <Run Text="{x:Bind DownloadSizeText}" />
-            </TextBlock>
-            <AppBarSeparator Padding="2" />
-            <TextBlock FontSize="12"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       IsTextScaleFactorEnabled="False">
-                <Run Text="{x:Bind lang:Lang.InstallGameDialog_SpaceRequiredToUnzip}" />
-                <Run Text="" />
-                <Run Text="{x:Bind UnzipSpaceText}" />
-            </TextBlock>
-            <AppBarSeparator Padding="2" />
-            <TextBlock x:Name="TextBlock_AvailableSpace"
-                       FontSize="12"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       IsTextScaleFactorEnabled="False">
-                <Run Text="{x:Bind lang:Lang.InstallGameDialog_SpaceAvailable}" />
-                <Run Text="" />
-                <Run Text="{x:Bind AvailableSpaceText}" />
-            </TextBlock>
-        </StackPanel>
+        <!--
+          Size：安装包 | 解压占用 | 可用空间，放不下时自动换行。
+          每项自带左侧分隔线，整个面板左移一条分隔线的宽度（1 + 2 × 2 内边距 + 8 间距 = 13）并从左边裁掉，
+          所以无论在哪里换行，行首都不会多出一条分隔线
+        -->
+        <Grid Margin="2,0,0,0" Visibility="{x:Bind ErrorMessage, Converter={StaticResource ObjectToVisibilityReversedConverter}}">
+            <Grid.Clip>
+                <RectangleGeometry Rect="0,0,560,200" />
+            </Grid.Clip>
+            <cwc:WrapPanel Margin="-13,0,0,0"
+                           HorizontalSpacing="8"
+                           VerticalSpacing="4">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <AppBarSeparator Padding="2" />
+                    <TextBlock FontSize="12"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               IsTextScaleFactorEnabled="False">
+                        <Run Text="{x:Bind lang:Lang.DownloadGameDialog_PackageSize}" />
+                        <Run Text="" />
+                        <Run Text="{x:Bind DownloadSizeText}" />
+                    </TextBlock>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <AppBarSeparator Padding="2" />
+                    <TextBlock FontSize="12"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               IsTextScaleFactorEnabled="False">
+                        <Run Text="{x:Bind lang:Lang.InstallGameDialog_SpaceRequiredToUnzip}" />
+                        <Run Text="" />
+                        <Run Text="{x:Bind UnzipSpaceText}" />
+                    </TextBlock>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <AppBarSeparator Padding="2" />
+                    <TextBlock x:Name="TextBlock_AvailableSpace"
+                               FontSize="12"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               IsTextScaleFactorEnabled="False">
+                        <Run Text="{x:Bind lang:Lang.InstallGameDialog_SpaceAvailable}" />
+                        <Run Text="" />
+                        <Run Text="{x:Bind AvailableSpaceText}" />
+                    </TextBlock>
+                </StackPanel>
+            </cwc:WrapPanel>
+        </Grid>
 
         <!--  不要选择驱动器的根目录  -->
         <TextBlock Margin="2,0,2,0"

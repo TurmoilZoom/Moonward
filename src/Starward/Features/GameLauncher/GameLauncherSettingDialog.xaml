@@ -3,6 +3,7 @@
                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+               xmlns:cwc="using:CommunityToolkit.WinUI.Controls"
                xmlns:lang="using:Starward.Language"
                xmlns:dev="using:DevWin"
                xmlns:local="using:Starward.Features.GameLauncher"
@@ -35,39 +36,44 @@
 
             <StackPanel Spacing="12">
 
-                <Grid ColumnSpacing="20">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <!--  游戏图标  -->
-                    <Grid Width="40"
-                          Height="40"
-                          CornerRadius="8">
-                        <sc:CachedImage Width="40"
-                                        Height="40"
-                                        Source="{x:Bind CurrentGameBizIcon.GameIcon, FallbackValue={x:Null}}"
-                                        Visibility="{x:Bind CurrentGameBizIcon.IsNotCustom, FallbackValue=Collapsed}" />
-                        <!--  自定义游戏的图标是本地文件，用 BitmapImage 绝对路径（file:/// 遇中文路径解不出来）  -->
-                        <Image Width="40"
-                               Height="40"
-                               Source="{x:Bind CurrentGameBizIcon.GameIconSource, FallbackValue={x:Null}}"
-                               Stretch="UniformToFill"
-                               Visibility="{x:Bind CurrentGameBizIcon.IsCustom, FallbackValue=Collapsed}" />
-                        <sc:CachedImage Width="20"
-                                        Height="20"
-                                        HorizontalAlignment="Right"
-                                        VerticalAlignment="Bottom"
-                                        Source="{x:Bind CurrentGameBizIcon.ServerIcon, FallbackValue={x:Null}}" />
+                <!--  放得下时游戏名与操作按钮同一行；译文较长的语言放不下时，按钮整体换到下一行（仍靠右）  -->
+                <cwc:WrapPanel HorizontalSpacing="20"
+                               StretchChild="Last"
+                               VerticalSpacing="8">
+                    <Grid ColumnSpacing="20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <!--  游戏图标  -->
+                        <Grid Width="40"
+                              Height="40"
+                              CornerRadius="8">
+                            <sc:CachedImage Width="40"
+                                            Height="40"
+                                            Source="{x:Bind CurrentGameBizIcon.GameIcon, FallbackValue={x:Null}}"
+                                            Visibility="{x:Bind CurrentGameBizIcon.IsNotCustom, FallbackValue=Collapsed}" />
+                            <!--  自定义游戏的图标是本地文件，用 BitmapImage 绝对路径（file:/// 遇中文路径解不出来）  -->
+                            <Image Width="40"
+                                   Height="40"
+                                   Source="{x:Bind CurrentGameBizIcon.GameIconSource, FallbackValue={x:Null}}"
+                                   Stretch="UniformToFill"
+                                   Visibility="{x:Bind CurrentGameBizIcon.IsCustom, FallbackValue=Collapsed}" />
+                            <sc:CachedImage Width="20"
+                                            Height="20"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Bottom"
+                                            Source="{x:Bind CurrentGameBizIcon.ServerIcon, FallbackValue={x:Null}}" />
+                        </Grid>
+                        <!--  游戏名  -->
+                        <TextBlock Grid.Column="1"
+                                   VerticalAlignment="Center"
+                                   FontSize="16"
+                                   Text="{x:Bind CurrentGameBizIcon.GameName}"
+                                   TextTrimming="CharacterEllipsis" />
                     </Grid>
-                    <!--  游戏名  -->
-                    <TextBlock Grid.Column="1"
-                               VerticalAlignment="Center"
-                               FontSize="16"
-                               Text="{x:Bind CurrentGameBizIcon.GameName}" />
                     <!--  右侧操作：自动查找 / 定位 / 重新定位 / 修复 / 卸载  -->
-                    <StackPanel Grid.Column="2"
+                    <StackPanel HorizontalAlignment="Right"
                                 Orientation="Horizontal"
                                 Spacing="12">
                         <!--  自动查找：只查当前游戏  -->
@@ -130,7 +136,7 @@
                             </StackPanel>
                         </Button>
                     </StackPanel>
-                </Grid>
+                </cwc:WrapPanel>
 
                 <!--  网络驱动器警告  -->
                 <TextBlock x:Name="TextBlock_NetworkDriveWarning"

@@ -14646,7 +14646,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Search agents or factions 的本地化字符串。
+        ///   查找类似 Agent or faction 的本地化字符串。
         /// </summary>
         public static string ZZZCultivatePage_SearchPlaceholder {
             get {

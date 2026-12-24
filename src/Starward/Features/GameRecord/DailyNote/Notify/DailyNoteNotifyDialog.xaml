@@ -110,6 +110,7 @@
                                         <TextBlock Text="{x:Bind Nickname}" TextTrimming="CharacterEllipsis" />
                                         <TextBlock FontSize="12"
                                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                                   sc:TrimmedTextTooltip.IsEnabled="True"
                                                    Text="{x:Bind GameAndServer}"
                                                    TextTrimming="CharacterEllipsis" />
                                     </StackPanel>

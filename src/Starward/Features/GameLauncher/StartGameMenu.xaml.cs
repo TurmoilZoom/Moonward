@@ -155,11 +155,64 @@ public sealed partial class StartGameMenu : UserControl
             CollapseShortcutSection();
             LoadProfiles();
             RefreshUrlProtocolState();
+            UpdateMenuWidth();
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "StartGameMenu OnOpening ({biz})", CurrentGameBiz);
         }
+    }
+
+
+    /// <summary>菜单的最小宽度，够放下大多数语言的菜单行</summary>
+    private const double MenuMinWidth = 240;
+
+    /// <summary>菜单的最大宽度：只有很长的自定义配置文件名才会到这个宽度</summary>
+    private const double MenuMaxWidth = 340;
+
+
+    /// <summary>
+    /// 按菜单里各行文字定菜单宽度。各语言译文长短差很多，写死宽度时下拉框里的「跟随软件设置」在所有语言下都显示不全。
+    /// <para>两个下拉框按全部选项算，不按当前选中项算，切换选项时菜单宽度不变。</para>
+    /// </summary>
+    private void UpdateMenuWidth()
+    {
+        // 菜单行：面板内边距 16 + 行内边距 24 + 图标 16 + 间距 12；「游戏快捷方式」行右侧还有箭头 12 + 间距 12
+        const double rowChrome = 68;
+        const double chevron = 24;
+        // 下拉框行：面板内边距 16 + 左右缩进 24 + 与按钮的间距 8；下拉框自身左内边距 12 + 右侧箭头区 38
+        const double comboBoxRowChrome = 48 + 50;
+
+        double width = rowChrome + MeasureText(Lang.LauncherPage_GameSetting);
+        width = Math.Max(width, rowChrome + MeasureText(Lang.StartGameMenu_LaunchProfileConfig));
+        width = Math.Max(width, rowChrome + chevron + MeasureText(Lang.StartGameMenu_AddTaskbarLaunch));
+
+        // 「应用」按钮：内边距 22，生效后文字右侧多一个对勾 14 + 间距 6；「创建」按钮：内边距 24
+        double applyButton = Math.Max(72, MeasureText(Lang.Common_Apply) + 22 + 20);
+        double createButton = Math.Max(72, MeasureText(Lang.StartGameMenu_Generate) + 24);
+        foreach (GameLaunchProfile profile in Profiles)
+        {
+            width = Math.Max(width, comboBoxRowChrome + applyButton + MeasureText(profile.Name));
+        }
+        foreach (TaskbarLaunchOption option in TaskbarOptions)
+        {
+            width = Math.Max(width, comboBoxRowChrome + createButton + MeasureText(option.DisplayName));
+        }
+        // 多留 2，避免文字宽度取整后差一点点
+        StackPanel_Root.Width = Math.Clamp(Math.Ceiling(width) + 2, MenuMinWidth, MenuMaxWidth);
+    }
+
+
+    /// <summary>
+    /// 单行文字（默认字号）的宽度
+    /// </summary>
+    /// <param name="text">文字</param>
+    /// <returns>宽度（DIP）</returns>
+    private static double MeasureText(string? text)
+    {
+        TextBlock textBlock = new() { Text = text ?? "" };
+        textBlock.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        return textBlock.DesiredSize.Width;
     }
 
 

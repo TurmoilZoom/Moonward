@@ -76,6 +76,19 @@ public sealed partial class GachaStatsCard : UserControl, IGachaStatsDragCard
 
 
     /// <summary>
+    /// 切换标题行排法（见 <see cref="GachaStatsCardTitleLayout"/>）
+    /// </summary>
+    /// <param name="stacked">卡池名独占一行，胶囊与抽数换到第二行</param>
+    /// <param name="cardWidth">卡片宽度</param>
+    public void SetTitleStacked(bool stacked, double cardWidth)
+    {
+        // 入树前 x:Bind 尚未求值，换行后要按卡池名的宽度定字号，这里先填上
+        TextBlock_GachaTypeText.Text = WarpTypeStats?.GachaTypeText ?? "";
+        GachaStatsCardTitleLayout.Apply(stacked, cardWidth, TextBlock_GachaTypeText, Border_UpStreak, Border_MissStreak, TextBlock_GachaCount);
+    }
+
+
+    /// <summary>
     /// 本卡片绑定的卡池统计数据（抽数、UP 率、5/4 星列表等）。
     /// 页面复用卡片实例时会重新赋值；可为 null（未绑定数据时）。
     /// </summary>

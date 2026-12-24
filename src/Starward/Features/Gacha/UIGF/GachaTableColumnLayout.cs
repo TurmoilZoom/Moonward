@@ -16,8 +16,8 @@ namespace Starward.Features.Gacha.UIGF;
 public sealed partial class GachaTableColumnLayout : ObservableObject
 {
 
-    /// <summary>游戏名列（图标右侧的游戏名 / UIGF 字段名）宽度上限。</summary>
-    public const double GameTextMaxWidth = 120;
+    /// <summary>游戏名列（图标右侧的游戏名 / UIGF 字段名）宽度上限，按最长的日文「ゼンレスゾーンゼロ」（126）取。</summary>
+    public const double GameTextMaxWidth = 128;
 
     /// <summary>游戏名列窄于此值时直接收起（只剩图标），避免只露出半个字或省略号。</summary>
     private const double GameTextCollapseWidth = 28;

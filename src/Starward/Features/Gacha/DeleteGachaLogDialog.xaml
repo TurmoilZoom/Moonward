@@ -13,9 +13,17 @@
                Style="{ThemeResource DefaultContentDialogStyle}"
                mc:Ignorable="d">
 
+    <ContentDialog.Resources>
+        <!--  默认上限 548 装不下「较长的标签 + 日期 + 时间」一行，时间选择器右侧会被裁掉；标题与警告另外限宽，不会把对话框撑宽  -->
+        <x:Double x:Key="ContentDialogMaxWidth">720</x:Double>
+    </ContentDialog.Resources>
 
     <StackPanel Spacing="12">
-        <TextBlock FontSize="20" Text="{x:Bind lang:Lang.DeleteGachaLogDialog_DeleteGachaRecordsForASpecificTimePeriod}" />
+        <TextBlock MaxWidth="500"
+                   HorizontalAlignment="Left"
+                   FontSize="20"
+                   Text="{x:Bind lang:Lang.DeleteGachaLogDialog_DeleteGachaRecordsForASpecificTimePeriod}"
+                   TextWrapping="Wrap" />
         <StackPanel Margin="0,8,0,0"
                     Orientation="Horizontal"
                     Spacing="12">
@@ -64,6 +72,8 @@
                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                    Visibility="Collapsed" />
         <TextBlock Name="TextBlock_Warning"
+                   MaxWidth="500"
+                   HorizontalAlignment="Left"
                    Foreground="{ThemeResource SystemFillColorCautionBrush}"
                    Text="{x:Bind lang:Lang.DeleteGachaLogDialog_6MonthsDeletingWarning}"
                    TextWrapping="Wrap"

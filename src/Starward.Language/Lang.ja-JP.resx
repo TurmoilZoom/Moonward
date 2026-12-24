@@ -4172,7 +4172,7 @@
     <value>またはアドレスを入力</value>
   </data>
   <data name="LanSync_ManualAddressPlaceholder" xml:space="preserve">
-    <value>IP またはコンピューター名（例: 192.168.1.10）</value>
+    <value>IP または PC 名（例: 192.168.1.10）</value>
   </data>
   <data name="LanSync_CodePlaceholder" xml:space="preserve">
     <value>6 桁の数字</value>
@@ -4940,7 +4940,7 @@
     <value>優先スキルをLv.12まで</value>
   </data>
   <data name="ZZZCultivatePage_SearchPlaceholder" xml:space="preserve">
-    <value>エージェント・陣営を検索</value>
+    <value>名前・陣営で検索</value>
   </data>
   <data name="ZZZCultivatePage_FilterOwnership" xml:space="preserve">
     <value>所持状況</value>
@@ -5039,7 +5039,7 @@
     <value>実使用量 {0}</value>
   </data>
   <data name="GameSelector_HardLinkSaved" xml:space="preserve">
-    <value>ハードリンクで {0} 節約</value>
+    <value>{0} 節約</value>
   </data>
   <data name="GameSelector_SharedSize" xml:space="preserve">
     <value>共有 {0}</value>

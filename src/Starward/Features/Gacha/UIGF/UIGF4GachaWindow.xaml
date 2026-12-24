@@ -65,11 +65,14 @@
                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             </Style>
 
+            <!--  表头最多两行（行高 16，刚好放进 32 高的表头），列宽固定时译文长的语言不至于截断  -->
             <Style x:Key="GachaHeaderTextStyle" TargetType="TextBlock">
                 <Setter Property="VerticalAlignment" Value="Center" />
                 <Setter Property="FontSize" Value="12" />
                 <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Setter Property="MaxLines" Value="2" />
                 <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                <Setter Property="TextWrapping" Value="Wrap" />
             </Style>
 
             <Style x:Key="GachaCellTextStyle" TargetType="TextBlock">
@@ -357,13 +360,20 @@
                             <!--  结果列没有列名，占位保证与行同宽  -->
                             <Border Grid.Column="8" Width="{Binding ResultWidth, Source={StaticResource ImportColumnLayout}}" />
                             <!--  时区偏移说明（导入前核对时间）收进列名旁的说明图标，点击查看  -->
-                            <StackPanel Grid.Column="6"
-                                        Width="{StaticResource GachaColOffset}"
-                                        Orientation="Horizontal"
-                                        Spacing="2">
-                                <TextBlock Style="{StaticResource GachaHeaderTextStyle}" Text="{x:Bind lang:Lang.GachaImportAndExportWindow_TimeZoneOffset}" />
+                            <Grid Grid.Column="6"
+                                  Width="{StaticResource GachaColOffset}"
+                                  ColumnSpacing="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <!--  98 = 列宽 120 减去说明图标 20 和间距 2；Auto 列按无限宽测量，要限制文字本身才会折行  -->
+                                <TextBlock MaxWidth="98"
+                                           Style="{StaticResource GachaHeaderTextStyle}"
+                                           Text="{x:Bind lang:Lang.GachaImportAndExportWindow_TimeZoneOffset}" />
                                 <!--  透明 Border 兜住命中区域，裸 FontIcon 点击命中不稳  -->
-                                <Border Padding="4"
+                                <Border Grid.Column="1"
+                                        Padding="4"
                                         VerticalAlignment="Center"
                                         cc:InstantTooltip.Placement="Top"
                                         cc:InstantTooltip.Text="{x:Bind lang:Lang.GachaImportAndExportWindow_TimeZoneOffsetWarning}"
@@ -374,7 +384,7 @@
                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                               Glyph="&#xE9CE;" />
                                 </Border>
-                            </StackPanel>
+                            </Grid>
                             <TextBlock Grid.Column="7"
                                        Width="{StaticResource GachaColTime}"
                                        Style="{StaticResource GachaHeaderTextStyle}"

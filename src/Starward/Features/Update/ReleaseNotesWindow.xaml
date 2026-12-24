@@ -48,10 +48,14 @@
             </NavigationView.Resources>
 
             <NavigationView.PaneHeader>
-                <TextBlock Margin="16,0,0,8"
-                           FontSize="20"
-                           FontWeight="SemiBold"
-                           Text="{x:Bind lang:Lang.AboutSetting_ReleaseNotes}" />
+                <!--  译文比侧栏宽时整体缩小，不截断  -->
+                <Viewbox Margin="16,0,8,8"
+                         HorizontalAlignment="Left"
+                         StretchDirection="DownOnly">
+                    <TextBlock FontSize="20"
+                               FontWeight="SemiBold"
+                               Text="{x:Bind lang:Lang.AboutSetting_ReleaseNotes}" />
+                </Viewbox>
             </NavigationView.PaneHeader>
 
             <!--  列表只取最近几个月，更早的版本去 GitHub 看  -->

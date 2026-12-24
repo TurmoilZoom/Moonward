@@ -29,6 +29,9 @@ internal interface IGachaStatsDragCard
 
     /// <summary>紧凑视图每行图标数，0 = 自动；须在入树前赋值，由 <see cref="GachaTilePanel"/> 第一次测量时读取，运行中修改由页面重建卡片完成。</summary>
     int CompactColumns { get; set; }
+
+    /// <summary>切换标题行排法：<paramref name="stacked"/> 为 true 时卡池名独占一行，胶囊与抽数换到第二行。</summary>
+    void SetTitleStacked(bool stacked, double cardWidth);
 }
 
 

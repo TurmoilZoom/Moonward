@@ -305,6 +305,7 @@
                             <!--  文案按游戏区分（星布谷地叫星球名片），在 InitializeNavigationViewItemVisibility 里赋值  -->
                             <TextBlock x:Name="TextBlock_BattleChronicle"
                                        Grid.Column="1"
+                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -322,6 +323,7 @@
                             <Image Width="20" Source="ms-appx:///Assets/Image/4bb2f9e21b6c64201692c4ea76a2faca_7020708978085976578.png" />
                             <TextBlock Grid.Column="1"
                                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_TravelersDiary}"
+                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -339,6 +341,7 @@
                             <Image Width="20" Source="ms-appx:///Assets/Image/097aa51ae0b4bc0c9c9e6aca6dab0744_10826781894277788.png" />
                             <TextBlock Grid.Column="1"
                                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_TrailblazeMonthlyCalendar}"
+                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -356,6 +359,7 @@
                             <Image Width="20" Source="ms-appx:///Assets/Image/54085a560686bda74c3025944b65260e_8414768992789038554.gif" />
                             <TextBlock Grid.Column="1"
                                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_InterKnotMonthlyReport}"
+                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -374,6 +378,7 @@
                             <Image x:Name="Image_ActivityCalendar" Width="20" />
                             <TextBlock Grid.Column="1"
                                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_ActivityCalendar}"
+                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -391,6 +396,7 @@
                             <Image Width="20" Source="ms-appx:///Assets/Image/UI_MapIcon_Abyss.png" />
                             <TextBlock Grid.Column="1"
                                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_SpiralAbyss}"
+                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -408,6 +414,7 @@
                             <Image Width="20" Source="ms-appx:///Assets/Image/UI_MapIcon_RoleCombat.png" />
                             <TextBlock Grid.Column="1"
                                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_ImaginariumTheater}"
+                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -425,6 +432,7 @@
                             <Image Width="20" Source="ms-appx:///Assets/Image/UI_MapIcon_HardChallenge.png" />
                             <TextBlock Grid.Column="1"
                                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_StygianOnslaught}"
+                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -443,6 +451,7 @@
                             <Image Width="20" Source="ms-appx:///Assets/Image/RougeAchievementIcon_s.png" />
                             <TextBlock Grid.Column="1"
                                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_SimulatedUniverse}"
+                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -460,6 +469,7 @@
                             <Image Width="20" Source="ms-appx:///Assets/Image/AbyssIcon01.png" />
                             <TextBlock Grid.Column="1"
                                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_ForgottenHall}"
+                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -477,6 +487,7 @@
                             <Image Width="20" Source="ms-appx:///Assets/Image/ChallengeStory.png" />
                             <TextBlock Grid.Column="1"
                                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_PureFiction}"
+                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -494,6 +505,7 @@
                             <Image Width="20" Source="ms-appx:///Assets/Image/ApocalypticShadow.png" />
                             <TextBlock Grid.Column="1"
                                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_ApocalypticShadow}"
+                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -511,6 +523,7 @@
                             <Image Width="20" Source="ms-appx:///Assets/Image/ChallengePeak.png" />
                             <TextBlock Grid.Column="1"
                                        Text="{x:Bind lang:Lang.GameRecordPage_AnomalyArbitration}"
+                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -529,6 +542,7 @@
                             <Image Width="20" Source="ms-appx:///Assets/Image/d123daeb4a7960524371e769944555f1.png" />
                             <TextBlock Grid.Column="1"
                                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_ShiyuDefense}"
+                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -546,6 +560,7 @@
                             <Image Width="20" Source="ms-appx:///Assets/Image/286c59f117e997c10676888648b6e1b4.png" />
                             <TextBlock Grid.Column="1"
                                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_DeadlyAssault}"
+                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -563,6 +578,7 @@
                             <Image Width="20" Source="ms-appx:///static/zzz_cultivate_guide.gif" />
                             <TextBlock Grid.Column="1"
                                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_ZZZCultivateGuide}"
+                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>

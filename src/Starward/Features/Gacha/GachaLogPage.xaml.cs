@@ -1117,6 +1117,21 @@ public sealed partial class GachaLogPage : PageBase
         {
             card.Width = width;
         }
+        UpdateGachaCardTitles(width);
+    }
+
+
+    /// <summary>
+    /// 按当前卡片宽度决定标题行是否换行：只要有一张显示中的卡片放不下就全部换行，下方各统计行在卡片之间仍然对齐。
+    /// </summary>
+    /// <param name="width">卡片宽度</param>
+    private void UpdateGachaCardTitles(double width)
+    {
+        bool stacked = _gachaCardPool.Values.Any(x => x.Visibility is Visibility.Visible && GachaStatsCardTitleLayout.NeedsStacking(((IGachaStatsDragCard)x).WarpTypeStats, width));
+        foreach (FrameworkElement card in _gachaCardPool.Values)
+        {
+            ((IGachaStatsDragCard)card).SetTitleStacked(stacked, width);
+        }
     }
 
 
@@ -1244,6 +1259,7 @@ public sealed partial class GachaLogPage : PageBase
                 kv.Value.Visibility = Visibility.Collapsed;
             }
         }
+        UpdateGachaCardTitles(GetGachaCardWidth());
 
         // 按需播放入场动画。
         if (playEntranceAnimation && EntranceAnimation.AnimationsEnabled())

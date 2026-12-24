@@ -41,6 +41,10 @@ internal static class GachaShareImageRenderer
     private const float CardPaddingV = 12f;
     private const float CardCornerRadius = 12f;
     private const float RowSpacing = 4f;
+    private const float TitleRowHeight = 22f;
+    private const float TitleFontSize = 16f;
+    private const float CapsulePaddingH = 7f;
+    private const float CapsuleSpacing = 6f;
     private const float ListSectionSpacing = 10f;
     private const float ItemRowHeight = 28f;
     private const float IconSize = 28f;
@@ -164,7 +168,7 @@ internal static class GachaShareImageRenderer
         {
             await PreloadIconsAsync(stats, iconLoads, disposableBitmaps, cancellationToken);
 
-            using var titleFormat = CreateTextFormat(16f, SemiBoldFontWeight);
+            using var titleFormat = CreateTextFormat(TitleFontSize, SemiBoldFontWeight);
             using var bodyFormat = CreateTextFormat(14f, trimming: true);
             using var smallFormat = CreateTextFormat(12f);
             using var capsuleFormat = CreateTextFormat(11f, SemiBoldFontWeight);
@@ -177,7 +181,9 @@ internal static class GachaShareImageRenderer
 
             var cardHeights = stats.Select(s => MeasureCardHeight(s, viewMode)).ToArray();
             var iconBitmaps = iconLoads.ToDictionary(x => x.Key, x => x.Value.Result, StringComparer.Ordinal);
-            float contentHeight = cardHeights.Max();
+            // 与页面卡片一致：有一张卡的标题行放不下，就全部改成卡池名独占一行，下方各行仍对齐
+            bool stackTitle = stats.Any(s => NeedsTitleStacking(device, s, titleFormat, capsuleFormat));
+            float contentHeight = cardHeights.Max() + (stackTitle ? TitleRowHeight : 0f);
             float canvasWidth = OuterMargin * 2 + stats.Count * CardWidth + Math.Max(0, stats.Count - 1) * CardSpacing;
             float canvasHeight = OuterMargin + contentHeight + FooterGap + FooterHeight + FooterBottom;
 
@@ -204,7 +210,7 @@ internal static class GachaShareImageRenderer
                 {
                     GachaTypeStats stat = stats[i];
                     string rarityLabel = isZzz ? "S" : stat.TopRarityText;
-                    DrawCard(ds, device, stat, cardLeft, cardTop, contentHeight, rarityLabel, accentColor, viewMode,
+                    DrawCard(ds, device, stat, cardLeft, cardTop, contentHeight, rarityLabel, accentColor, viewMode, stackTitle,
                              titleFormat, bodyFormat, smallFormat, capsuleFormat, upFormat,
                              tilePityFormat, tileBadgeFormat, tileNameFormat, iconBitmaps, bgLayer);
                     cardLeft += CardWidth + CardSpacing;
@@ -271,7 +277,7 @@ internal static class GachaShareImageRenderer
     private static float MeasureCardHeight(GachaTypeStats stats, GachaRecordViewMode viewMode)
     {
         float height = CardPaddingV * 2;
-        height += 22f;
+        height += TitleRowHeight;
         height += RowSpacing + 16f;
         height += RowSpacing + 1 + RowSpacing;
         height += 20f + RowSpacing;
@@ -317,6 +323,7 @@ internal static class GachaShareImageRenderer
         string rarityLabel,
         Color accentColor,
         GachaRecordViewMode viewMode,
+        bool stackTitle,
         CanvasTextFormat titleFormat,
         CanvasTextFormat bodyFormat,
         CanvasTextFormat smallFormat,
@@ -337,6 +344,12 @@ internal static class GachaShareImageRenderer
         float innerWidth = CardWidth - CardPaddingH * 2;
         float rightX = x + innerWidth;
 
+        if (stackTitle)
+        {
+            DrawFittedTitle(ds, stats.GachaTypeText, x, y, innerWidth, titleFormat);
+            y += TitleRowHeight;
+        }
+
         float titleBlockRight = rightX;
         string countText = stats.Count.ToString();
         if (!string.IsNullOrEmpty(countText))
@@ -351,7 +364,7 @@ internal static class GachaShareImageRenderer
             float capsuleRight = titleBlockRight;
             if (stats.ShowFiftyFiftyMissStreakCapsule)
             {
-                capsuleRight = DrawCapsule(ds, device, stats.MaxFiftyFiftyMissStreakText, capsuleRight, y, capsuleFormat, accentColor) - 6f;
+                capsuleRight = DrawCapsule(ds, device, stats.MaxFiftyFiftyMissStreakText, capsuleRight, y, capsuleFormat, accentColor) - CapsuleSpacing;
             }
 
             if (stats.ShowFiftyFiftyUpStreakCapsule)
@@ -362,8 +375,11 @@ internal static class GachaShareImageRenderer
             titleBlockRight = Math.Min(titleBlockRight, capsuleRight - 120f);
         }
 
-        DrawText(ds, stats.GachaTypeText, x, y, titleFormat, PrimaryText, titleBlockRight - x);
-        y += 22f;
+        if (!stackTitle)
+        {
+            DrawText(ds, stats.GachaTypeText, x, y, titleFormat, PrimaryText, titleBlockRight - x);
+        }
+        y += TitleRowHeight;
 
         DrawText(ds, FormatTimeRange(stats), x, y, smallFormat, TertiaryText);
         y += 16f + RowSpacing;
@@ -854,6 +870,51 @@ internal static class GachaShareImageRenderer
 
 
     /// <summary>
+    /// 标题行（卡池名 + 胶囊 + 抽数）能否排在同一行；译文较长的语言放不下时卡池名会压到胶囊上，需要独占一行。
+    /// </summary>
+    /// <param name="resourceCreator">测量文字用的设备。</param>
+    /// <param name="stats">卡池统计。</param>
+    /// <param name="titleFormat">卡池名与抽数的文字格式。</param>
+    /// <param name="capsuleFormat">胶囊的文字格式。</param>
+    /// <returns>放不下时为 <see langword="true"/>。</returns>
+    private static bool NeedsTitleStacking(ICanvasResourceCreator resourceCreator, GachaTypeStats stats, CanvasTextFormat titleFormat, CanvasTextFormat capsuleFormat)
+    {
+        float width = MeasureTextWidth(resourceCreator, stats.GachaTypeText, titleFormat) + 8f + MeasureTextWidth(resourceCreator, stats.Count.ToString(), titleFormat);
+        if (stats.ShowFiftyFiftyUpStreakCapsule)
+        {
+            width += MeasureTextWidth(resourceCreator, stats.MaxFiftyFiftyUpStreakText, capsuleFormat) + CapsulePaddingH * 2 + CapsuleSpacing;
+        }
+        if (stats.ShowFiftyFiftyMissStreakCapsule)
+        {
+            width += MeasureTextWidth(resourceCreator, stats.MaxFiftyFiftyMissStreakText, capsuleFormat) + CapsulePaddingH * 2 + CapsuleSpacing;
+        }
+        return width > CardWidth - CardPaddingH * 2;
+    }
+
+
+    /// <summary>
+    /// 绘制独占一行的卡池名；仍超出可用宽度时按比例缩小字号。
+    /// </summary>
+    /// <param name="ds">绘制会话。</param>
+    /// <param name="text">卡池名。</param>
+    /// <param name="x">左侧位置。</param>
+    /// <param name="y">顶部位置。</param>
+    /// <param name="maxWidth">可用宽度。</param>
+    /// <param name="titleFormat">默认字号的文字格式。</param>
+    private static void DrawFittedTitle(CanvasDrawingSession ds, string text, float x, float y, float maxWidth, CanvasTextFormat titleFormat)
+    {
+        float width = MeasureTextWidth(ds, text, titleFormat);
+        if (width <= maxWidth)
+        {
+            DrawText(ds, text, x, y, titleFormat, PrimaryText);
+            return;
+        }
+        using var smallerFormat = CreateTextFormat(TitleFontSize * maxWidth / width, SemiBoldFontWeight);
+        DrawText(ds, text, x, y, smallerFormat, PrimaryText);
+    }
+
+
+    /// <summary>
     /// 绘制强调色圆角胶囊标签；返回胶囊左缘 X，供后续标签向右排列。
     /// </summary>
     private static float DrawCapsule(
@@ -871,9 +932,8 @@ internal static class GachaShareImageRenderer
         }
 
         float textWidth = MeasureTextWidth(ds, text, format);
-        float paddingH = 7f;
         float paddingV = 1f;
-        float capsuleWidth = textWidth + paddingH * 2;
+        float capsuleWidth = textWidth + CapsulePaddingH * 2;
         float capsuleHeight = 18f;
         float left = right - capsuleWidth;
         float capsuleTop = top + 2f;
@@ -881,7 +941,7 @@ internal static class GachaShareImageRenderer
         using var geometry = CanvasGeometry.CreateRoundedRectangle(device, left, capsuleTop, capsuleWidth, capsuleHeight, 9f, 9f);
         ds.FillGeometry(geometry, accentColor);
         ds.DrawGeometry(geometry, Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF), 1f);
-        DrawText(ds, text, left + paddingH, capsuleTop + paddingV, format, OnAccentText);
+        DrawText(ds, text, left + CapsulePaddingH, capsuleTop + paddingV, format, OnAccentText);
         return left;
     }
 
@@ -1123,7 +1183,7 @@ internal static class GachaShareImageRenderer
     }
 
 
-    private static float MeasureTextWidth(CanvasDrawingSession ds, string text, CanvasTextFormat format)
+    private static float MeasureTextWidth(ICanvasResourceCreator ds, string text, CanvasTextFormat format)
     {
         if (string.IsNullOrEmpty(text))
         {

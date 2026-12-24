@@ -5030,7 +5030,7 @@ Repository:</value>
     <value>Priority skills to Lv.12</value>
   </data>
   <data name="ZZZCultivatePage_SearchPlaceholder" xml:space="preserve">
-    <value>Search agents or factions</value>
+    <value>Agent or faction</value>
   </data>
   <data name="ZZZCultivatePage_FilterOwnership" xml:space="preserve">
     <value>Ownership</value>

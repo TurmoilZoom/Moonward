@@ -58,6 +58,19 @@ public sealed partial class ZZZGachaStatsCard : UserControl, IGachaStatsDragCard
     public FrameworkElement DragHandle => DragHandleBorder;
 
 
+    /// <summary>
+    /// 切换标题行排法（见 <see cref="GachaStatsCardTitleLayout"/>）
+    /// </summary>
+    /// <param name="stacked">卡池名独占一行，胶囊与抽数换到第二行</param>
+    /// <param name="cardWidth">卡片宽度</param>
+    public void SetTitleStacked(bool stacked, double cardWidth)
+    {
+        // 入树前 x:Bind 尚未求值，换行后要按卡池名的宽度定字号，这里先填上
+        TextBlock_GachaTypeText.Text = WarpTypeStats?.GachaTypeText ?? "";
+        GachaStatsCardTitleLayout.Apply(stacked, cardWidth, TextBlock_GachaTypeText, Border_UpStreak, Border_MissStreak, TextBlock_GachaCount);
+    }
+
+
     public GachaTypeStats WarpTypeStats
     {
         get { return (GachaTypeStats)GetValue(WarpTypeStatsProperty); }

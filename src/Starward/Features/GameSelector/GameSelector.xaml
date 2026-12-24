@@ -392,6 +392,8 @@
                                                    VerticalAlignment="Center"
                                                    FontSize="12"
                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                   sc:InstantTooltip.Placement="Top"
+                                                   sc:TrimmedTextTooltip.IsEnabled="True"
                                                    Text="{x:Bind InstalledGamesSummary}"
                                                    TextTrimming="CharacterEllipsis" />
                                         <!--  第一次统计完成前  -->
@@ -626,6 +628,8 @@
                                                                         <TextBlock FontSize="13" Text="{x:Bind SizeText}" />
                                                                         <TextBlock FontSize="12"
                                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                   sc:InstantTooltip.Placement="Top"
+                                                                                   sc:TrimmedTextTooltip.IsEnabled="True"
                                                                                    Text="{x:Bind SharedSizeText}"
                                                                                    TextTrimming="CharacterEllipsis"
                                                                                    Visibility="{x:Bind SharedSizeText, Converter={StaticResource ObjectToVisibilityConverter}}" />
@@ -646,7 +650,10 @@
                                                                                 Visibility="{x:Bind IsLinkSource}">
                                                                             <TextBlock FontSize="12"
                                                                                        Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
-                                                                                       Text="{x:Bind LinkRoleText}" />
+                                                                                       sc:InstantTooltip.Placement="Top"
+                                                                                       sc:TrimmedTextTooltip.IsEnabled="True"
+                                                                                       Text="{x:Bind LinkRoleText}"
+                                                                                       TextTrimming="CharacterEllipsis" />
                                                                         </Border>
                                                                         <!--  底色同磁盘类型标签：SubtleFillColorTertiary 在半透明面板上几乎看不出来  -->
                                                                         <Border Padding="6,0,6,1"
@@ -656,7 +663,10 @@
                                                                                 Visibility="{x:Bind IsHardLink}">
                                                                             <TextBlock FontSize="12"
                                                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                                       Text="{x:Bind LinkRoleText}" />
+                                                                                       sc:InstantTooltip.Placement="Top"
+                                                                                       sc:TrimmedTextTooltip.IsEnabled="True"
+                                                                                       Text="{x:Bind LinkRoleText}"
+                                                                                       TextTrimming="CharacterEllipsis" />
                                                                         </Border>
                                                                         <Border Padding="6,0,6,1"
                                                                                 HorizontalAlignment="Left"
@@ -665,7 +675,10 @@
                                                                                 Visibility="{x:Bind IsSameFolder}">
                                                                             <TextBlock FontSize="12"
                                                                                        Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                                                                                       Text="{x:Bind LinkRoleText}" />
+                                                                                       sc:InstantTooltip.Placement="Top"
+                                                                                       sc:TrimmedTextTooltip.IsEnabled="True"
+                                                                                       Text="{x:Bind LinkRoleText}"
+                                                                                       TextTrimming="CharacterEllipsis" />
                                                                         </Border>
                                                                         <StackPanel Orientation="Horizontal"
                                                                                     Spacing="4"
@@ -678,6 +691,8 @@
                                                                             <TextBlock MaxWidth="88"
                                                                                        FontSize="12"
                                                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                       sc:InstantTooltip.Placement="Top"
+                                                                                       sc:TrimmedTextTooltip.IsEnabled="True"
                                                                                        Text="{x:Bind PartnerText}"
                                                                                        TextTrimming="CharacterEllipsis" />
                                                                         </StackPanel>

@@ -2914,7 +2914,7 @@ You are welcome to submit exported data to:</value>
     <value>Tasti tastiera</value>
   </data>
   <data name="GamepadControlSetting_EnterKeyText" xml:space="preserve">
-    <value>Inserisci il testo del tasto</value>
+    <value>Testo del tasto</value>
   </data>
   <data name="GamepadControlSetting_ShareButton" xml:space="preserve">
     <value>Pulsante Condividi</value>
@@ -4173,7 +4173,7 @@ You are welcome to submit exported data to:</value>
     <value>Oppure inserisci un indirizzo</value>
   </data>
   <data name="LanSync_ManualAddressPlaceholder" xml:space="preserve">
-    <value>IP o nome del computer, ad es. 192.168.1.10</value>
+    <value>IP o nome del PC, ad es. 192.168.1.10</value>
   </data>
   <data name="LanSync_CodePlaceholder" xml:space="preserve">
     <value>6 cifre</value>
@@ -4941,7 +4941,7 @@ You are welcome to submit exported data to:</value>
     <value>Abilità prioritarie al Liv. 12</value>
   </data>
   <data name="ZZZCultivatePage_SearchPlaceholder" xml:space="preserve">
-    <value>Cerca agenti o fazioni</value>
+    <value>Agente o fazione</value>
   </data>
   <data name="ZZZCultivatePage_FilterOwnership" xml:space="preserve">
     <value>Possesso</value>
@@ -5040,10 +5040,10 @@ You are welcome to submit exported data to:</value>
     <value>{0} su disco</value>
   </data>
   <data name="GameSelector_HardLinkSaved" xml:space="preserve">
-    <value>{0} risparmiati con collegamenti fisici</value>
+    <value>{0} risparmiati con hard link</value>
   </data>
   <data name="GameSelector_SharedSize" xml:space="preserve">
-    <value>{0} condivisi</value>
+    <value>{0} comuni</value>
   </data>
   <data name="GameSelector_ColumnInstallTime" xml:space="preserve">
     <value>Installato il</value>

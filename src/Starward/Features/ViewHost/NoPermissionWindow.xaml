@@ -59,8 +59,11 @@
                 HorizontalAlignment="Stretch"
                 VerticalAlignment="Stretch"
                 Command="{x:Bind RestartAsAdminCommand}"
-                Content="{x:Bind lang:Lang.NoPermissionWindow_RestartAsAdministrator}"
-                Style="{ThemeResource AccentButtonStyle}" />
+                Style="{ThemeResource AccentButtonStyle}">
+            <TextBlock Text="{x:Bind lang:Lang.NoPermissionWindow_RestartAsAdministrator}"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap" />
+        </Button>
 
         <Button Grid.Row="2"
                 Grid.Column="1"

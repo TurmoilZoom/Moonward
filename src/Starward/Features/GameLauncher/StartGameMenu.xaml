@@ -36,7 +36,9 @@
 
     </UserControl.Resources>
 
-    <StackPanel Width="240"
+    <!--  宽度由 UpdateMenuWidth 按当前语言的文字定，中文等短译文为 240 出头  -->
+    <StackPanel x:Name="StackPanel_Root"
+                Width="240"
                 Padding="8"
                 Spacing="2">
 

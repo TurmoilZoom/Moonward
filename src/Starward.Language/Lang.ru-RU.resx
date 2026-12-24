@@ -107,7 +107,7 @@
     <value>Гарантия</value>
   </data>
   <data name="GachaStatsCard_Average" xml:space="preserve">
-    <value>Среднее значение</value>
+    <value>Среднее</value>
   </data>
   <data name="GachaStatsCard_Draggable" xml:space="preserve">
     <value>Перетаскиваемый</value>
@@ -116,7 +116,7 @@
     <value>Статистика</value>
   </data>
   <data name="GachaStatsCard_NoUpProbability" xml:space="preserve">
-    <value>Вероятность выпадения</value>
+    <value>Выигрыш 50/50</value>
   </data>
   <data name="GachaStatsCard_UpStreak" xml:space="preserve">
     <value>UP×{0}</value>
@@ -1855,7 +1855,7 @@
     <value>Ярлык игры</value>
   </data>
   <data name="StartGameMenu_FollowAppSetting" xml:space="preserve">
-    <value>Следовать настройкам приложения</value>
+    <value>Как в приложении</value>
   </data>
   <data name="StartGameMenu_LaunchMethodNone" xml:space="preserve">
     <value>Нет</value>
@@ -2434,7 +2434,7 @@ You are welcome to submit exported data to:</value>
     <value>Последняя крутка в Гачи</value>
   </data>
   <data name="GachaImportAndExportWindow_Count" xml:space="preserve">
-    <value>Количество</value>
+    <value>Кол-во</value>
   </data>
   <data name="GachaImportAndExportWindow_TimeServerTimeZone" xml:space="preserve">
     <value>Время (часовой пояс сервера)</value>
@@ -3399,7 +3399,7 @@ You are welcome to submit exported data to:</value>
     <value>Отметиться</value>
   </data>
   <data name="SignInButton_ReSign" xml:space="preserve">
-    <value>Дополнительная отметка</value>
+    <value>Доп. отметка</value>
   </data>
   <data name="SignInButton_SignedToday" xml:space="preserve">
     <value>Отмечено сегодня</value>
@@ -3981,13 +3981,13 @@ You are welcome to submit exported data to:</value>
     <value>Самое долгое время за один день</value>
   </data>
   <data name="PlayTimeStatsDialog_Last15Days" xml:space="preserve">
-    <value>Последние 15 дней</value>
+    <value>За 15 дней</value>
   </data>
   <data name="PlayTimeStatsDialog_Last12Weeks" xml:space="preserve">
-    <value>Последние 12 недель</value>
+    <value>За 12 недель</value>
   </data>
   <data name="PlayTimeStatsDialog_Last12Months" xml:space="preserve">
-    <value>Последние 12 месяцев</value>
+    <value>За 12 месяцев</value>
   </data>
   <data name="PlayTimeStatsDialog_LongestStreak" xml:space="preserve">
     <value>Самая длинная серия дней</value>
@@ -4050,7 +4050,7 @@ You are welcome to submit exported data to:</value>
     <value>Частота</value>
   </data>
   <data name="AutoRecordRefresh_ModeEveryDays" xml:space="preserve">
-    <value>Каждые несколько дней</value>
+    <value>Раз в N дней</value>
   </data>
   <data name="AutoRecordRefresh_ModeWeekly" xml:space="preserve">
     <value>Еженедельно</value>
@@ -4173,7 +4173,7 @@ You are welcome to submit exported data to:</value>
     <value>Или введите адрес</value>
   </data>
   <data name="LanSync_ManualAddressPlaceholder" xml:space="preserve">
-    <value>IP или имя компьютера, например 192.168.1.10</value>
+    <value>IP или имя ПК, например 192.168.1.10</value>
   </data>
   <data name="LanSync_CodePlaceholder" xml:space="preserve">
     <value>6 цифр</value>
@@ -4827,7 +4827,7 @@ You are welcome to submit exported data to:</value>
     <value>Значков в строке (компактный вид)</value>
   </data>
   <data name="GameSelector_PreRegister" xml:space="preserve">
-    <value>Предварительная регистрация</value>
+    <value>Предрегистрация</value>
   </data>
   <data name="GameSelector_ViewDetails" xml:space="preserve">
     <value>Подробнее</value>
@@ -4941,7 +4941,7 @@ You are welcome to submit exported data to:</value>
     <value>Приоритетные навыки до ур. 12</value>
   </data>
   <data name="ZZZCultivatePage_SearchPlaceholder" xml:space="preserve">
-    <value>Поиск агентов или фракций</value>
+    <value>Агент или фракция</value>
   </data>
   <data name="ZZZCultivatePage_FilterOwnership" xml:space="preserve">
     <value>Наличие</value>
@@ -5040,7 +5040,7 @@ You are welcome to submit exported data to:</value>
     <value>Занято {0}</value>
   </data>
   <data name="GameSelector_HardLinkSaved" xml:space="preserve">
-    <value>Сэкономлено жёсткими ссылками: {0}</value>
+    <value>Экономия: {0}</value>
   </data>
   <data name="GameSelector_SharedSize" xml:space="preserve">
     <value>Общие: {0}</value>

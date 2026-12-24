@@ -88,13 +88,16 @@ public sealed partial class ShiyuDefensePage : PageBase
         {
             SetProperty(ref field, value);
             ShareRecordImageCommand.NotifyCanExecuteChanged();
-            OnPropertyChanged(nameof(HeaderWidth));
+            OnPropertyChanged(nameof(HeaderMaxWidth));
         }
     }
 
 
-    /// <summary>标题行宽度：新版的卡片固定 680 宽居中，标题行跟着对齐；旧版占满。</summary>
-    public double HeaderWidth => CurrentShiyuDefenseV2 is null ? double.NaN : 680;
+    /// <summary>
+    /// 标题行最大宽度：新版的卡片最宽 680 居中，标题行跟着对齐；旧版占满。
+    /// 不用固定宽度：有些语言左侧「排名统计」按钮较宽，右侧不足 680，固定宽度会把刷新按钮裁掉一截。
+    /// </summary>
+    public double HeaderMaxWidth => CurrentShiyuDefenseV2 is null ? double.PositiveInfinity : 680;
 
 
     public bool IsSharingRecordImage

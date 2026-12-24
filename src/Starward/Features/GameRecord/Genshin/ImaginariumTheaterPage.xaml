@@ -2,6 +2,7 @@
 <sf:PageBase x:Class="Starward.Features.GameRecord.Genshin.ImaginariumTheaterPage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:cwc="using:CommunityToolkit.WinUI.Controls"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:lang="using:Starward.Language"
              xmlns:local="using:Starward.Features.GameRecord.Genshin"
@@ -223,10 +224,10 @@
                                Text="{x:Bind lang:Lang.ImaginariumTheaterPage_SupportingCastCharactersAssistOtherPlayers}" />
 
 
-                    <StackPanel Grid.Row="0"
-                                Grid.Column="1"
-                                Orientation="Horizontal"
-                                Spacing="8">
+                    <cwc:WrapPanel Grid.Row="0"
+                                   Grid.Column="1"
+                                   VerticalAlignment="Center"
+                                   HorizontalSpacing="8">
                         <Image Grid.Row="1"
                                Grid.Column="1"
                                Width="28"
@@ -241,7 +242,7 @@
                             <Run Text="{x:Bind lang:Lang.ImaginariumTheaterPage_Arcana}" />
                             <Run Text="{x:Bind CurrentTheater.Stat.TarotFinishedCnt}" />
                         </TextBlock>
-                    </StackPanel>
+                    </cwc:WrapPanel>
 
 
                     <ItemsControl Grid.Row="1"
@@ -344,7 +345,8 @@
                     <!--  最快完成演出队伍  -->
                     <TextBlock Grid.Row="4"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.ImaginariumTheaterPage_TeamThatCompletedThePerformanceFastest}" />
+                               Text="{x:Bind lang:Lang.ImaginariumTheaterPage_TeamThatCompletedThePerformanceFastest}"
+                               TextWrapping="Wrap" />
 
                     <TextBlock Grid.Row="0"
                                Grid.Column="1"

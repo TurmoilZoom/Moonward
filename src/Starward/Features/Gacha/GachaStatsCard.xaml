@@ -343,7 +343,12 @@
             <RowDefinition />
         </Grid.RowDefinitions>
 
+        <!--  标题行：第二行平时是空的，译文太长放不下时胶囊与抽数换到第二行（GachaStatsCardTitleLayout，由页面统一切换）  -->
         <Grid Grid.Row="0" ColumnSpacing="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition />
                 <ColumnDefinition Width="Auto" />
@@ -356,7 +361,8 @@
                        IsTextTrimmedChanged="TextBlock_GachaTypeText_IsTextTrimmedChanged"
                        Text="{x:Bind WarpTypeStats.GachaTypeText}"
                        TextTrimming="CharacterEllipsis" />
-            <Border Grid.Column="1"
+            <Border x:Name="Border_UpStreak"
+                    Grid.Column="1"
                     Padding="6,1,6,1"
                     VerticalAlignment="Center"
                     Background="{ThemeResource AccentFillColorDefaultBrush}"
@@ -367,7 +373,8 @@
                            IsTextScaleFactorEnabled="False"
                            Text="{x:Bind WarpTypeStats.MaxFiftyFiftyUpStreakText}" />
             </Border>
-            <Border Grid.Column="2"
+            <Border x:Name="Border_MissStreak"
+                    Grid.Column="2"
                     Padding="6,1,6,1"
                     VerticalAlignment="Center"
                     Background="{ThemeResource AccentFillColorDefaultBrush}"
@@ -378,7 +385,8 @@
                            IsTextScaleFactorEnabled="False"
                            Text="{x:Bind WarpTypeStats.MaxFiftyFiftyMissStreakText}" />
             </Border>
-            <TextBlock Grid.Column="3"
+            <TextBlock x:Name="TextBlock_GachaCount"
+                       Grid.Column="3"
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        Text="{x:Bind WarpTypeStats.Count}" />
@@ -396,16 +404,25 @@
 
         <MenuFlyoutSeparator Grid.Row="2" />
 
-        <!--  5★ 平均  -->
-        <TextBlock Grid.Row="3" Foreground="{ThemeResource Rarity2ForegroundBrush}">
-            <Run Text="{x:Bind WarpTypeStats.TopRarityText}" />
-            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Average}" /><Run Text="{x:Bind WarpTypeStats.Avarage_5_Desc_Text}" />
-        </TextBlock>
-        <TextBlock Grid.Row="3"
-                   HorizontalAlignment="Right"
-                   Foreground="{ThemeResource Rarity2ForegroundBrush}">
-            <Run Text="{x:Bind WarpTypeStats.Average_5_Text}" /><Run Text="{x:Bind WarpTypeStats.Avarage_5_Up_Text}" />
-        </TextBlock>
+        <!--  5★ 平均；左侧名称放不下时整体缩小，不压到数值上  -->
+        <Grid Grid.Row="3" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Viewbox HorizontalAlignment="Left"
+                     VerticalAlignment="Center"
+                     StretchDirection="DownOnly">
+                <TextBlock Foreground="{ThemeResource Rarity2ForegroundBrush}">
+                    <Run Text="{x:Bind WarpTypeStats.TopRarityText}" />
+                    <Run Text="{x:Bind lang:Lang.GachaStatsCard_Average}" /><Run Text="{x:Bind WarpTypeStats.Avarage_5_Desc_Text}" />
+                </TextBlock>
+            </Viewbox>
+            <TextBlock Grid.Column="1"
+                       Foreground="{ThemeResource Rarity2ForegroundBrush}">
+                <Run Text="{x:Bind WarpTypeStats.Average_5_Text}" /><Run Text="{x:Bind WarpTypeStats.Avarage_5_Up_Text}" />
+            </TextBlock>
+        </Grid>
 
         <!--  5★ 统计（非 UP 卡池显示）；UP 卡池此行改为显示「不歪概率」，二者互斥同占第 4 行  -->
         <TextBlock Grid.Row="4"
@@ -424,17 +441,24 @@
         </TextBlock>
 
         <!--  不歪概率（仅 UP 卡池显示）：小保底抽到当期 UP 的概率，形如 54.55% (6/11)  -->
-        <TextBlock Grid.Row="4"
-                   Foreground="{ThemeResource TopRarityForegroundBrush}"
-                   Visibility="{x:Bind WarpTypeStats.HasUpItem, Converter={StaticResource BoolToVisibilityConverter}}">
-            <Run Text="{x:Bind lang:Lang.GachaStatsCard_NoUpProbability}" />
-        </TextBlock>
-        <TextBlock Grid.Row="4"
-                   HorizontalAlignment="Right"
-                   HorizontalTextAlignment="Left"
-                   Foreground="{ThemeResource TopRarityForegroundBrush}"
-                   Text="{x:Bind WarpTypeStats.FiftyFiftyNoUpText}"
-                   Visibility="{x:Bind WarpTypeStats.HasUpItem, Converter={StaticResource BoolToVisibilityConverter}}" />
+        <Grid Grid.Row="4"
+              ColumnSpacing="8"
+              Visibility="{x:Bind WarpTypeStats.HasUpItem, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Viewbox HorizontalAlignment="Left"
+                     VerticalAlignment="Center"
+                     StretchDirection="DownOnly">
+                <TextBlock Foreground="{ThemeResource TopRarityForegroundBrush}">
+                    <Run Text="{x:Bind lang:Lang.GachaStatsCard_NoUpProbability}" />
+                </TextBlock>
+            </Viewbox>
+            <TextBlock Grid.Column="1"
+                       Foreground="{ThemeResource TopRarityForegroundBrush}"
+                       Text="{x:Bind WarpTypeStats.FiftyFiftyNoUpText}" />
+        </Grid>
 
         <!--  当前最高稀有度垫数：限定池同时标明下一次为小保底还是大保底。  -->
         <Grid Grid.Row="5"

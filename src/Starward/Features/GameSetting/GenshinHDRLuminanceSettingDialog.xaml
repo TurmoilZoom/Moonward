@@ -3,6 +3,7 @@
                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                xmlns:canvas="using:Microsoft.Graphics.Canvas.UI.Xaml"
+               xmlns:cwc="using:CommunityToolkit.WinUI.Controls"
                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                xmlns:lang="using:Starward.Language"
                xmlns:local="using:Starward.Features.GameSetting"
@@ -44,7 +45,7 @@
             <!--  显示器信息  -->
             <StackPanel Margin="48,48,0,0" Spacing="4">
                 <TextBlock FontSize="20" Text="{x:Bind lang:Lang.GenshinHDRLuminanceSettingDialog_MonitorInformation}" />
-                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind DisplayInfomation}" />
+                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind DisplayInfomation}" TextWrapping="Wrap" />
             </StackPanel>
 
             <!--  操作按键  -->
@@ -52,7 +53,7 @@
                         Margin="40,48,40,0"
                         VerticalAlignment="Center"
                         Spacing="12">
-                <StackPanel Orientation="Horizontal" Spacing="8">
+                <cwc:WrapPanel HorizontalSpacing="8" VerticalSpacing="8">
                     <!--  保存  -->
                     <Button Command="{x:Bind SaveCommand}"
                             Content="{x:Bind lang:Lang.Common_Save}"
@@ -66,7 +67,7 @@
                             IsEnabled="{x:Bind HDREnabled}" />
                     <!--  恢复默认值  -->
                     <Button Command="{x:Bind ResetCommand}" Content="{x:Bind lang:Lang.Common_RestoreDefaults}" />
-                </StackPanel>
+                </cwc:WrapPanel>
                 <InfoBar Title="{x:Bind lang:Lang.GameSettingPage_TheCurrentMonitorDoesNotSupportHDR}"
                          IsClosable="False"
                          IsOpen="True"

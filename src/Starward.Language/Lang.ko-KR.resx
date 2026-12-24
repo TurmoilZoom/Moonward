@@ -4941,7 +4941,7 @@
     <value>우선 스킬 Lv.12까지</value>
   </data>
   <data name="ZZZCultivatePage_SearchPlaceholder" xml:space="preserve">
-    <value>에이전트 또는 진영 검색</value>
+    <value>에이전트·진영 검색</value>
   </data>
   <data name="ZZZCultivatePage_FilterOwnership" xml:space="preserve">
     <value>보유 여부</value>

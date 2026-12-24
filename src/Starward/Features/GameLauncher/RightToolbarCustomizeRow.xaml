@@ -53,6 +53,7 @@
             <TextBlock x:Name="TextBlock_Subtitle"
                        FontSize="12"
                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                       IsTextTrimmedChanged="TextBlock_Subtitle_IsTextTrimmedChanged"
                        TextTrimming="CharacterEllipsis"
                        Visibility="Collapsed" />
         </StackPanel>

@@ -35,10 +35,14 @@
             </NavigationView.Resources>
 
             <NavigationView.PaneHeader>
-                <TextBlock Margin="16,12,0,8"
-                           FontSize="20"
-                           FontWeight="Bold"
-                           Text="{x:Bind lang:Lang.SettingPage_AppSettings}" />
+                <!--  译文比侧栏宽时整体缩小，不截断  -->
+                <Viewbox Margin="16,12,8,8"
+                         HorizontalAlignment="Left"
+                         StretchDirection="DownOnly">
+                    <TextBlock FontSize="20"
+                               FontWeight="Bold"
+                               Text="{x:Bind lang:Lang.SettingPage_AppSettings}" />
+                </Viewbox>
             </NavigationView.PaneHeader>
 
             <NavigationView.MenuItems>

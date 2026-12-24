@@ -305,7 +305,9 @@
                         PointerPressed="DailyTable_PointerPressed"
                         PointerReleased="DailyTable_PointerReleased"
                         PointerCanceled="DailyTable_PointerCanceled">
-                    <StackPanel Spacing="6" HorizontalAlignment="Center">
+                    <!--  表格是固定宽度；左侧列表列较宽的语言（如德语）放不下时等比缩小，避免右箭头被裁掉  -->
+                    <Viewbox HorizontalAlignment="Center" StretchDirection="DownOnly">
+                    <StackPanel Spacing="6">
                         <!-- 日期表头：拆分为两行，箭头放在日期圆圈所在行，与日期数字垂直居中对齐 -->
                         <!-- 左侧 86px 与资源图标列对齐，图标在该列居中 -->
                         <Grid RowSpacing="4">
@@ -438,6 +440,7 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </StackPanel>
+                    </Viewbox>
                 </Border>
 
 

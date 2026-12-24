@@ -23,12 +23,12 @@
     </ContentDialog.Resources>
 
     <!--
-      外框宽 640，Padding 24 后内容区宽 592。
+      外框宽 664，Padding 24 后内容区宽 616。
       自上而下：标题行（标题 + 关闭）→ 主体（左：游戏；右：该游戏的功能项）→ 底栏（说明 + 恢复默认）。
       主体固定高度，按功能项最多的游戏（6 行）算，切换游戏时对话框不跳动。
       改动即时保存并通知首页重排，没有确定按钮。
     -->
-    <Grid Width="640" Padding="24,24,24,20">
+    <Grid Width="664" Padding="24,24,24,20">
 
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -71,7 +71,7 @@
               Height="308"
               ColumnSpacing="12">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="180" />
+                <ColumnDefinition Width="204" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
