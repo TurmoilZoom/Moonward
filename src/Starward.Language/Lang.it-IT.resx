@@ -5222,7 +5222,7 @@ You are welcome to submit exported data to:</value>
   <data name="ScreenRecordSetting_Description" xml:space="preserve">
     <value>• I video vengono salvati in MP4 (H.264) e, quando possibile, codificati dalla scheda grafica.
 • Viene registrata solo la finestra del gioco, senza altre finestre.
-• L’HDR non è ancora supportato. I giochi in HDR vengono registrati in SDR.</value>
+• I giochi in HDR vengono convertiti in SDR durante la registrazione.</value>
   </data>
   <data name="ScreenRecord_MicrophoneIsNotRecorded" xml:space="preserve">
     <value>Il microfono non è disponibile, quindi la tua voce non viene registrata</value>

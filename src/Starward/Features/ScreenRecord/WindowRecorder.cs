@@ -41,6 +41,9 @@ internal sealed class WindowRecorderOptions
     /// <summary>只捕获不编码，用来区分「捕获」与「编码」各占多少开销。</summary>
     public bool CaptureOnly { get; init; }
 
+    /// <summary>窗口所在显示器的 HDR 参数，null 表示没有开 HDR，开始后可用 <see cref="WindowRecorder.Hdr"/> 更新。</summary>
+    public HdrDisplay? Hdr { get; init; }
+
     /// <summary>
     /// 系统两次送帧的最小间隔（Windows 11 24H2 起支持），null 表示用系统默认值。
     /// <para/>
@@ -102,7 +105,7 @@ internal sealed unsafe class WindowRecorder : IDisposable
     private FrameRateLimiter? _limiter;
     private readonly Lock _lock = new();
 
-    private nint _device, _context, _videoDevice, _videoContext;
+    private nint _device, _context, _multithread, _videoDevice, _videoContext;
     private nint _deviceManager, _allocator, _writer;
     private nint _enumerator, _processor;
     private IDirect3DDevice? _winrtDevice;
@@ -126,7 +129,10 @@ internal sealed unsafe class WindowRecorder : IDisposable
     private AudioMixer? _mixer;
     private uint _audioStreamIndex;
 
+    private HdrToSdrConverter? _hdrConverter;
+
     private SizeInt32 _captureSize;
+    private DirectXPixelFormat _captureFormat;
     private SizeInt32 _inputSize;
     private int _outputWidth, _outputHeight;
     private uint _streamIndex;
@@ -172,6 +178,27 @@ internal sealed unsafe class WindowRecorder : IDisposable
 
     private Exception? _gameAudioStartError, _microphoneStartError;
 
+    /// <summary>
+    /// 窗口所在显示器的 HDR 参数，null 表示没有开 HDR。
+    /// 录制途中有变化（开关了 HDR、窗口移到别的显示器）时直接更新，不用重新开始。
+    /// </summary>
+    public HdrDisplay? Hdr
+    {
+        get; set
+        {
+            if (field != value)
+            {
+                lock (_lock)
+                {
+                    field = value;
+                }
+            }
+        }
+    }
+
+    /// <summary>无法转换 HDR 画面的原因。不影响录制，但 HDR 游戏的亮部会过曝。</summary>
+    public Exception? HdrError { get; private set; }
+
     /// <summary>录制过程中发生的第一个错误；发生后不再写入新帧，已写入的部分仍可正常结束。</summary>
     public Exception? Error { get => field ?? _replayStream?.Error; private set; }
 
@@ -185,6 +212,7 @@ internal sealed unsafe class WindowRecorder : IDisposable
         _filePath = filePath;
         _options = options;
         CaptureCursor = options.CaptureCursor;
+        Hdr = options.Hdr;
     }
 
 
@@ -197,6 +225,7 @@ internal sealed unsafe class WindowRecorder : IDisposable
         _replayStream = new ReplayStream(buffer);
         _options = options;
         CaptureCursor = options.CaptureCursor;
+        Hdr = options.Hdr;
     }
 
 
@@ -296,9 +325,8 @@ internal sealed unsafe class WindowRecorder : IDisposable
             D3D11_CREATE_DEVICE_BGRA_SUPPORT | D3D11_CREATE_DEVICE_VIDEO_SUPPORT, 0, 0, D3D11_SDK_VERSION, out _device, out _, out _context));
 
         // 捕获回调与编码器在不同线程上使用同一个设备
-        nint multithread = Interop.QueryInterface(_context, in Interop.IID_ID3D11Multithread);
-        Interop.SetMultithreadProtected(multithread);
-        Interop.Release(ref multithread);
+        _multithread = Interop.QueryInterface(_context, in Interop.IID_ID3D11Multithread);
+        Interop.SetMultithreadProtected(_multithread);
 
         _videoDevice = Interop.QueryInterface(_device, in Interop.IID_ID3D11VideoDevice);
         _videoContext = Interop.QueryInterface(_context, in Interop.IID_ID3D11VideoContext);
@@ -581,9 +609,32 @@ internal sealed unsafe class WindowRecorder : IDisposable
     }
 
 
+    /// <summary>
+    /// 按显示器当前的状态决定捕获格式。开着 HDR 时要用浮点格式捕获再自己转成 SDR，原因见 <see cref="HdrToSdrConverter"/>；
+    /// 转换器创建不了就按 8 位捕获，SDR 游戏仍然正常。
+    /// </summary>
+    private DirectXPixelFormat GetCaptureFormat()
+    {
+        if (Hdr is not null && HdrError is null)
+        {
+            try
+            {
+                _hdrConverter ??= new HdrToSdrConverter(_device, _context, _multithread);
+                return DirectXPixelFormat.R16G16B16A16Float;
+            }
+            catch (Exception ex)
+            {
+                HdrError = ex;
+            }
+        }
+        return DirectXPixelFormat.B8G8R8A8UIntNormalized;
+    }
+
+
     private void StartCapture()
     {
-        _framePool = Direct3D11CaptureFramePool.CreateFreeThreaded(_winrtDevice, DirectXPixelFormat.B8G8R8A8UIntNormalized, 2, _captureSize);
+        _captureFormat = GetCaptureFormat();
+        _framePool = Direct3D11CaptureFramePool.CreateFreeThreaded(_winrtDevice, _captureFormat, 2, _captureSize);
         _framePool.FrameArrived += OnFrameArrived;
         _session = _framePool.CreateCaptureSession(_item);
         const string typeName = "Windows.Graphics.Capture.GraphicsCaptureSession";
@@ -623,6 +674,7 @@ internal sealed unsafe class WindowRecorder : IDisposable
             SizeInt32 newSize = default;
             try
             {
+                DirectXPixelFormat format = GetCaptureFormat();
                 using (Direct3D11CaptureFrame? frame = sender.TryGetNextFrame())
                 {
                     if (frame is null)
@@ -630,11 +682,12 @@ internal sealed unsafe class WindowRecorder : IDisposable
                         return;
                     }
                     _arrived++;
-                    if (frame.ContentSize != _captureSize)
+                    if (frame.ContentSize != _captureSize || format != _captureFormat)
                     {
                         newSize = frame.ContentSize;
                     }
-                    else if (_limiter!.ShouldAccept(frame.SystemRelativeTime))
+                    // 切换捕获格式后还会送来旧格式的帧，跳过它们，否则按错误的格式处理会出错
+                    else if (frame.Surface.Description.Format == _captureFormat && _limiter!.ShouldAccept(frame.SystemRelativeTime))
                     {
                         long start = Stopwatch.GetTimestamp();
                         if (_options.CaptureOnly || EncodeFrame(frame))
@@ -655,11 +708,12 @@ internal sealed unsafe class WindowRecorder : IDisposable
                         }
                     }
                 }
-                // 必须先释放旧尺寸的帧再重建缓冲。最小化时尺寸会变成 0，留着旧缓冲等窗口恢复。
+                // 必须先释放旧的帧再重建缓冲。最小化时尺寸会变成 0，留着旧缓冲等窗口恢复。
                 if (newSize is { Width: > 0, Height: > 0 })
                 {
                     _captureSize = newSize;
-                    sender.Recreate(_winrtDevice, DirectXPixelFormat.B8G8R8A8UIntNormalized, 2, newSize);
+                    _captureFormat = format;
+                    sender.Recreate(_winrtDevice, format, 2, newSize);
                 }
             }
             catch (Exception ex)
@@ -743,8 +797,14 @@ internal sealed unsafe class WindowRecorder : IDisposable
             }
 
             inputTexture = GetFrameTexture(frame.Surface);
+            nint sdrTexture = inputTexture;
+            if (_captureFormat is DirectXPixelFormat.R16G16B16A16Float)
+            {
+                // Hdr 变成 null 时捕获格式会先切换，走到这里时一定有值
+                sdrTexture = _hdrConverter!.Convert(inputTexture, size.Width, size.Height, Hdr!.Value);
+            }
             var inputDesc = new Interop.D3D11_VIDEO_PROCESSOR_INPUT_VIEW_DESC { ViewDimension = 1 };
-            Interop.ThrowIfFailed(Interop.CreateVideoProcessorInputView(_videoDevice, inputTexture, _enumerator, in inputDesc, out inputView));
+            Interop.ThrowIfFailed(Interop.CreateVideoProcessorInputView(_videoDevice, sdrTexture, _enumerator, in inputDesc, out inputView));
 
             RectInt32 source = GetSourceRect(size);
             Interop.SetStreamSourceRect(_videoContext, _processor, 0, new Interop.RECT
@@ -1002,6 +1062,7 @@ internal sealed unsafe class WindowRecorder : IDisposable
         lock (_lock)
         {
             ClearOutputViews();
+            _hdrConverter?.Dispose();
             Interop.Release(ref _processor);
             Interop.Release(ref _enumerator);
             Interop.Release(ref _writer);
@@ -1016,6 +1077,7 @@ internal sealed unsafe class WindowRecorder : IDisposable
             _winrtDevice = null;
             Interop.Release(ref _videoContext);
             Interop.Release(ref _videoDevice);
+            Interop.Release(ref _multithread);
             Interop.Release(ref _context);
             Interop.Release(ref _device);
         }

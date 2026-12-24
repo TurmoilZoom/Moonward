@@ -15332,7 +15332,7 @@ namespace Starward.Language {
         /// <summary>
         ///   查找类似 • Videos are saved as MP4 (H.264), encoded by the graphics card whenever possible.
         ///• Only the game window is recorded, without other windows.
-        ///• HDR is not supported yet. HDR games are recorded in SDR. 的本地化字符串。
+        ///• HDR games are converted to SDR for recording. 的本地化字符串。
         /// </summary>
         public static string ScreenRecordSetting_Description {
             get {

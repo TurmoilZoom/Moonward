@@ -5216,7 +5216,7 @@ You are welcome to submit exported data to:</value>
   <data name="ScreenRecordSetting_Description" xml:space="preserve">
     <value>• วิดีโอบันทึกเป็น MP4 (H.264) และเข้ารหัสด้วยการ์ดจอเมื่อทำได้
 • บันทึกเฉพาะหน้าต่างเกม ไม่รวมหน้าต่างอื่น
-• ยังไม่รองรับ HDR เกมที่เป็น HDR จะบันทึกเป็น SDR</value>
+• เกมที่เป็น HDR จะถูกแปลงเป็น SDR เมื่อบันทึก</value>
   </data>
   <data name="ScreenRecord_MicrophoneIsNotRecorded" xml:space="preserve">
     <value>ใช้ไมโครโฟนไม่ได้ จึงไม่ได้บันทึกเสียงพูด</value>

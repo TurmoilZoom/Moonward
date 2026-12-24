@@ -213,6 +213,7 @@ internal sealed class InstantReplayService
                 {
                     // 可以直接切换，不用重新开始，已缓冲的内容得以保留
                     recorder.CaptureCursor = AppConfig.ScreenRecordCursor;
+                    ScreenRecordService.UpdateHdrDisplay(recorder, _session.Game, hwnd);
                 }
                 return;
             }
@@ -256,8 +257,12 @@ internal sealed class InstantReplayService
         }
         _session?.Buffer.Dispose();
         _session = new Session { Recorder = recorder, Buffer = buffer, Game = game, GameWindow = hwnd, ClientSize = size, Settings = settings };
-        _logger.LogInformation("Instant replay started: {Name}, {Width}x{Height} @ {Fps}, {Bitrate} bps, encoder {Encoder} (hardware: {Hardware}), game audio {Audio}, microphone {Microphone}",
-            game.Name, recorder.OutputWidth, recorder.OutputHeight, recorder.Fps, recorder.Bitrate, recorder.EncoderName, recorder.IsHardwareEncoder, recorder.HasGameAudio, recorder.HasMicrophone);
+        _logger.LogInformation("Instant replay started: {Name}, {Width}x{Height} @ {Fps}, {Bitrate} bps, encoder {Encoder} (hardware: {Hardware}), game audio {Audio}, microphone {Microphone}, {Hdr}",
+            game.Name, recorder.OutputWidth, recorder.OutputHeight, recorder.Fps, recorder.Bitrate, recorder.EncoderName, recorder.IsHardwareEncoder, recorder.HasGameAudio, recorder.HasMicrophone, recorder.Hdr?.ToString() ?? "SDR display");
+        if (recorder.HdrError is Exception hdrError)
+        {
+            _logger.LogWarning(hdrError, "Cannot convert HDR to SDR.");
+        }
     }
 
 

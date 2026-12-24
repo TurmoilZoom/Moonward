@@ -16,8 +16,17 @@ internal static unsafe partial class ScreenRecordInterop
 
     public const int MF_E_SAMPLEALLOCATOR_EMPTY = unchecked((int)0xC00D4A3E);
 
+    public const int DXGI_ERROR_WAS_STILL_DRAWING = unchecked((int)0x887A000A);
+
+    public const uint D3D11_BIND_CONSTANT_BUFFER = 0x4;
     public const uint D3D11_BIND_RENDER_TARGET = 0x20;
+    public const uint D3D11_BIND_UNORDERED_ACCESS = 0x80;
     public const uint D3D11_BIND_VIDEO_ENCODER = 0x400;
+    public const uint D3D11_USAGE_STAGING = 3;
+    public const uint D3D11_CPU_ACCESS_READ = 0x20000;
+    public const uint D3D11_RESOURCE_MISC_BUFFER_STRUCTURED = 0x40;
+    public const uint D3D11_MAP_READ = 1;
+    public const uint D3D11_MAP_FLAG_DO_NOT_WAIT = 0x100000;
 
     public static Guid IID_ID3D11Texture2D = new("6f15aaf2-d208-4e89-9ab4-489535d34f9c");
     public static Guid IID_ID3D11VideoDevice = new("10EC4D5B-975A-4689-B9E4-D0AAC30FE333");
@@ -65,6 +74,37 @@ internal static unsafe partial class ScreenRecordInterop
         public int Left, Top, Right, Bottom;
         public readonly int Width => Right - Left;
         public readonly int Height => Bottom - Top;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    public struct D3D11_BUFFER_DESC
+    {
+        public uint ByteWidth;
+        public uint Usage;
+        public uint BindFlags;
+        public uint CPUAccessFlags;
+        public uint MiscFlags;
+        public uint StructureByteStride;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    public struct D3D11_TEXTURE2D_DESC
+    {
+        public uint Width, Height;
+        public uint MipLevels, ArraySize;
+        public uint Format;
+        public uint SampleCount, SampleQuality;
+        public uint Usage;
+        public uint BindFlags;
+        public uint CPUAccessFlags;
+        public uint MiscFlags;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    public struct D3D11_MAPPED_SUBRESOURCE
+    {
+        public nint Data;
+        public uint RowPitch, DepthPitch;
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -124,6 +164,9 @@ internal static unsafe partial class ScreenRecordInterop
     [LibraryImport("d3d11.dll")]
     public static partial int CreateDirect3D11DeviceFromDXGIDevice(nint dxgiDevice, out nint graphicsDevice);
 
+    [LibraryImport("d3dcompiler_47.dll", StringMarshalling = StringMarshalling.Utf8)]
+    public static partial int D3DCompile(byte[] source, nuint sourceLength, string? sourceName, nint defines, nint include, string entryPoint, string target, uint flags1, uint flags2, out nint code, out nint errors);
+
     [LibraryImport("mfplat.dll")]
     public static partial int MFCreateDXGIDeviceManager(out uint resetToken, out nint manager);
 
@@ -172,7 +215,97 @@ internal static unsafe partial class ScreenRecordInterop
     public static nint ToPointer<T>(T value) where T : class => (nint)ComInterfaceMarshaller<T>.ConvertToUnmanaged(value);
 
 
+    // ID3DBlob
+    public static nint GetBlobPointer(nint blob) => ((delegate* unmanaged<nint, nint>)Fn(blob, 3))(blob);
+
+    public static nuint GetBlobSize(nint blob) => ((delegate* unmanaged<nint, nuint>)Fn(blob, 4))(blob);
+
+    // ID3D11Device
+    public static int CreateBuffer(nint device, in D3D11_BUFFER_DESC desc, out nint buffer)
+    {
+        fixed (D3D11_BUFFER_DESC* pDesc = &desc)
+        fixed (nint* p = &buffer)
+        {
+            return ((delegate* unmanaged<nint, D3D11_BUFFER_DESC*, void*, nint*, int>)Fn(device, 3))(device, pDesc, null, p);
+        }
+    }
+
+    public static int CreateTexture2D(nint device, in D3D11_TEXTURE2D_DESC desc, out nint texture)
+    {
+        fixed (D3D11_TEXTURE2D_DESC* pDesc = &desc)
+        fixed (nint* p = &texture)
+        {
+            return ((delegate* unmanaged<nint, D3D11_TEXTURE2D_DESC*, void*, nint*, int>)Fn(device, 5))(device, pDesc, null, p);
+        }
+    }
+
+    /// <summary>按资源自身的格式创建整个资源的视图。</summary>
+    public static int CreateShaderResourceView(nint device, nint resource, out nint view)
+    {
+        fixed (nint* p = &view)
+        {
+            return ((delegate* unmanaged<nint, nint, void*, nint*, int>)Fn(device, 7))(device, resource, null, p);
+        }
+    }
+
+    /// <summary>按资源自身的格式创建整个资源的视图。</summary>
+    public static int CreateUnorderedAccessView(nint device, nint resource, out nint view)
+    {
+        fixed (nint* p = &view)
+        {
+            return ((delegate* unmanaged<nint, nint, void*, nint*, int>)Fn(device, 8))(device, resource, null, p);
+        }
+    }
+
+    public static int CreateComputeShader(nint device, nint code, nuint length, out nint shader)
+    {
+        fixed (nint* p = &shader)
+        {
+            return ((delegate* unmanaged<nint, nint, nuint, nint, nint*, int>)Fn(device, 18))(device, code, length, 0, p);
+        }
+    }
+
+    // ID3D11DeviceContext
+    public static int Map(nint context, nint resource, uint type, uint flags, out D3D11_MAPPED_SUBRESOURCE mapped)
+    {
+        fixed (D3D11_MAPPED_SUBRESOURCE* p = &mapped)
+        {
+            return ((delegate* unmanaged<nint, nint, uint, uint, uint, D3D11_MAPPED_SUBRESOURCE*, int>)Fn(context, 14))(context, resource, 0, type, flags, p);
+        }
+    }
+
+    public static void Unmap(nint context, nint resource) => ((delegate* unmanaged<nint, nint, uint, void>)Fn(context, 15))(context, resource, 0);
+
+    public static void Dispatch(nint context, uint x, uint y) => ((delegate* unmanaged<nint, uint, uint, uint, void>)Fn(context, 41))(context, x, y, 1);
+
+    public static void CopyResource(nint context, nint destination, nint source) => ((delegate* unmanaged<nint, nint, nint, void>)Fn(context, 47))(context, destination, source);
+
+    /// <summary>写入整个缓冲。</summary>
+    public static void UpdateSubresource(nint context, nint buffer, void* data)
+        => ((delegate* unmanaged<nint, nint, uint, void*, void*, uint, uint, void>)Fn(context, 48))(context, buffer, 0, null, data, 0, 0);
+
+    public static void ClearUnorderedAccessView(nint context, nint view)
+    {
+        uint* zero = stackalloc uint[4] { 0, 0, 0, 0 };
+        ((delegate* unmanaged<nint, nint, uint*, void>)Fn(context, 51))(context, view, zero);
+    }
+
+    public static void SetComputeShader(nint context, nint shader) => ((delegate* unmanaged<nint, nint, nint*, uint, void>)Fn(context, 69))(context, shader, null, 0);
+
+    /// <summary>绑定计算着色器的 b0、t0、u0、u1，传 0 解除绑定。</summary>
+    public static void SetComputeResources(nint context, nint constants, nint input, nint output, nint counter)
+    {
+        nint* outputs = stackalloc nint[2] { output, counter };
+        ((delegate* unmanaged<nint, uint, uint, nint*, void>)Fn(context, 71))(context, 0, 1, &constants);
+        ((delegate* unmanaged<nint, uint, uint, nint*, void>)Fn(context, 67))(context, 0, 1, &input);
+        ((delegate* unmanaged<nint, uint, uint, nint*, uint*, void>)Fn(context, 68))(context, 0, 2, outputs, null);
+    }
+
     // ID3D11Multithread
+    public static void EnterMultithread(nint multithread) => ((delegate* unmanaged<nint, void>)Fn(multithread, 3))(multithread);
+
+    public static void LeaveMultithread(nint multithread) => ((delegate* unmanaged<nint, void>)Fn(multithread, 4))(multithread);
+
     public static void SetMultithreadProtected(nint multithread) => ((delegate* unmanaged<nint, int, int>)Fn(multithread, 5))(multithread, 1);
 
     // IDirect3DDxgiInterfaceAccess

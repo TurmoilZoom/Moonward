@@ -5310,7 +5310,7 @@
   <data name="ScreenRecordSetting_Description" xml:space="preserve">
     <value>• 录像格式为 MP4（H.264），优先由显卡编码。
 • 只录制游戏窗口，不含其他窗口。
-• 暂不支持 HDR，HDR 画面按 SDR 录制。</value>
+• HDR 画面会转换成 SDR 录制。</value>
   </data>
   <data name="ScreenRecord_MicrophoneIsNotRecorded" xml:space="preserve">
     <value>无法使用麦克风，录像不含说话声</value>

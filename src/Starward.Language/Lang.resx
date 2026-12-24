@@ -5311,7 +5311,7 @@ Repository:</value>
   <data name="ScreenRecordSetting_Description" xml:space="preserve">
     <value>• Videos are saved as MP4 (H.264), encoded by the graphics card whenever possible.
 • Only the game window is recorded, without other windows.
-• HDR is not supported yet. HDR games are recorded in SDR.</value>
+• HDR games are converted to SDR for recording.</value>
   </data>
   <data name="ScreenRecord_MicrophoneIsNotRecorded" xml:space="preserve">
     <value>The microphone is unavailable, so your voice is not recorded</value>

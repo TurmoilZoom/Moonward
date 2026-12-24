@@ -5222,7 +5222,7 @@ You are welcome to submit exported data to:</value>
   <data name="ScreenRecordSetting_Description" xml:space="preserve">
     <value>• Video được lưu dạng MP4 (H.264) và do card đồ họa mã hóa khi có thể.
 • Chỉ quay cửa sổ game, không gồm các cửa sổ khác.
-• Chưa hỗ trợ HDR. Game HDR sẽ được quay ở SDR.</value>
+• Game HDR sẽ được chuyển sang SDR khi quay.</value>
   </data>
   <data name="ScreenRecord_MicrophoneIsNotRecorded" xml:space="preserve">
     <value>Không dùng được micrô nên giọng nói không được ghi</value>

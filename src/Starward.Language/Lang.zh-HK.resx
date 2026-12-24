@@ -5221,7 +5221,7 @@
   <data name="ScreenRecordSetting_Description" xml:space="preserve">
     <value>• 影片格式為 MP4（H.264），優先由顯示卡編碼。
 • 只會錄製遊戲視窗，唔包括其他視窗。
-• 暫時不支援 HDR，HDR 畫面會以 SDR 錄製。</value>
+• HDR 畫面會轉換成 SDR 錄製。</value>
   </data>
   <data name="ScreenRecord_MicrophoneIsNotRecorded" xml:space="preserve">
     <value>無法使用咪高峰，影片唔會有說話聲</value>

@@ -5221,7 +5221,7 @@
   <data name="ScreenRecordSetting_Description" xml:space="preserve">
     <value>• 動画は MP4（H.264）で保存し、可能な限りグラフィックカードでエンコードします。
 • 録画するのはゲームウィンドウのみで、他のウィンドウは含みません。
-• HDR にはまだ対応していません。HDR のゲームは SDR で録画します。</value>
+• HDR のゲームは SDR に変換して録画します。</value>
   </data>
   <data name="ScreenRecord_MicrophoneIsNotRecorded" xml:space="preserve">
     <value>マイクを使用できないため、音声は録音されません</value>

@@ -1,7 +1,10 @@
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
+using Microsoft.Graphics.Display;
 using Microsoft.UI.Dispatching;
+using Starward.Core;
 using Starward.Features.GameSelector;
+using Starward.Features.GameSetting;
 using Starward.Features.Overlay;
 using Starward.Features.Screenshot;
 using Starward.Features.Setting;
@@ -59,7 +62,7 @@ internal sealed class ScreenRecordService
     /// <param name="FilePath">输出文件。</param>
     /// <param name="StartTimestamp">开始录制的时刻，<see cref="Stopwatch.GetTimestamp"/> 的值。</param>
     /// <param name="Writing">释放后表示文件已写完。</param>
-    private sealed record Recording(WindowRecorder Recorder, nint GameWindow, string FilePath, long StartTimestamp, IDisposable Writing);
+    private sealed record Recording(WindowRecorder Recorder, RunningGame Game, nint GameWindow, string FilePath, long StartTimestamp, IDisposable Writing);
 
 
     /// <summary>新录像的路径：与截图同一个文件夹，按游戏进程名分目录，时间格式也相同。</summary>
@@ -82,7 +85,52 @@ internal sealed class ScreenRecordService
             Microphone = AppConfig.ScreenRecordMicrophone,
             CaptureCursor = AppConfig.ScreenRecordCursor,
             SourceRectProvider = size => GetClientArea(hwnd, size),
+            Hdr = GetHdrDisplay(game, hwnd),
         };
+    }
+
+
+    /// <summary>窗口所在显示器的 HDR 参数，没有开 HDR 时返回 null。须在 UI 线程调用。</summary>
+    /// <param name="game">游戏。</param>
+    /// <param name="hwnd">游戏窗口句柄。</param>
+    /// <param name="fallback">取不到时返回的值。</param>
+    private static HdrDisplay? GetHdrDisplay(RunningGame game, nint hwnd, HdrDisplay? fallback = null)
+    {
+        // 与截图一致，Windows 10 上只按 8 位捕获
+        if (ScreenCaptureHelper.IsWin10)
+        {
+            return null;
+        }
+        try
+        {
+            using DisplayInformation displayInfo = ScreenCaptureService.GetDisplayInformationFromWindowHandle(hwnd);
+            DisplayAdvancedColorInfo colorInfo = displayInfo.GetAdvancedColorInfo();
+            if (colorInfo.CurrentAdvancedColorKind is not DisplayAdvancedColorKind.HighDynamicRange)
+            {
+                return null;
+            }
+            float sdrWhite = Math.Max(80, (float)colorInfo.SdrWhiteLevelInNits);
+            // 原神可以自己设置画面亮度，其他游戏按 HDR 制作通用的 203 尼特；用户把 SDR 白色调得更亮时跟随用户
+            float referenceWhite = game.GameBiz.Game is GameBiz.hk4e
+                ? GameSettingService.GetGenshinHDRLuminance(game.GameBiz).SceneLuminance
+                : Math.Max(203, sdrWhite);
+            return new HdrDisplay(sdrWhite, referenceWhite);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Cannot get the HDR state of the display.");
+            return fallback;
+        }
+    }
+
+
+    /// <summary>录制期间定时调用，跟上 HDR 的开关和窗口所在显示器的变化。须在 UI 线程调用。</summary>
+    /// <param name="recorder">正在录制的录制器。</param>
+    /// <param name="game">游戏。</param>
+    /// <param name="hwnd">游戏窗口句柄。</param>
+    public static void UpdateHdrDisplay(WindowRecorder recorder, RunningGame game, nint hwnd)
+    {
+        recorder.Hdr = GetHdrDisplay(game, hwnd, recorder.Hdr);
     }
 
 
@@ -223,9 +271,13 @@ internal sealed class ScreenRecordService
             ShowState(hwnd, HotkeyInfoState.Error, Lang.ScreenRecord_RecordingFailed, Lang.ScreenCaptureInfoWindow_CheckTheLogForMoreInformation);
             return;
         }
-        _recording = new Recording(recorder, hwnd, filePath, Stopwatch.GetTimestamp(), writing);
-        _logger.LogInformation("Screen recording started: {File}, {Width}x{Height} @ {Fps}, {Bitrate} bps, encoder {Encoder} (hardware: {Hardware}), game audio {Audio} (game only: {GameOnly}), microphone {Microphone}",
-            filePath, recorder.OutputWidth, recorder.OutputHeight, recorder.Fps, recorder.Bitrate, recorder.EncoderName, recorder.IsHardwareEncoder, recorder.HasGameAudio, recorder.IsProcessAudio, recorder.HasMicrophone);
+        _recording = new Recording(recorder, game, hwnd, filePath, Stopwatch.GetTimestamp(), writing);
+        _logger.LogInformation("Screen recording started: {File}, {Width}x{Height} @ {Fps}, {Bitrate} bps, encoder {Encoder} (hardware: {Hardware}), game audio {Audio} (game only: {GameOnly}), microphone {Microphone}, {Hdr}",
+            filePath, recorder.OutputWidth, recorder.OutputHeight, recorder.Fps, recorder.Bitrate, recorder.EncoderName, recorder.IsHardwareEncoder, recorder.HasGameAudio, recorder.IsProcessAudio, recorder.HasMicrophone, recorder.Hdr?.ToString() ?? "SDR display");
+        if (recorder.HdrError is Exception hdrError)
+        {
+            _logger.LogWarning(hdrError, "Cannot convert HDR to SDR.");
+        }
         if (recorder.GameAudioError is Exception audioError)
         {
             _logger.LogWarning(audioError, "Cannot capture the sound of {Name} only.", game.Name);
@@ -371,6 +423,10 @@ internal sealed class ScreenRecordService
                 }
                 else
                 {
+                    if (_recording is not null)
+                    {
+                        UpdateHdrDisplay(_recording.Recorder, _recording.Game, _recording.GameWindow);
+                    }
                     UpdateIndicator();
                 }
             };

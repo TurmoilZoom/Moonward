@@ -5222,7 +5222,7 @@
   <data name="ScreenRecordSetting_Description" xml:space="preserve">
     <value>• 동영상은 MP4(H.264)로 저장되며 가능하면 그래픽 카드로 인코딩합니다.
 • 게임 창만 녹화하며 다른 창은 포함되지 않습니다.
-• HDR은 아직 지원하지 않습니다. HDR 게임은 SDR로 녹화합니다.</value>
+• HDR 게임은 SDR로 변환하여 녹화합니다.</value>
   </data>
   <data name="ScreenRecord_MicrophoneIsNotRecorded" xml:space="preserve">
     <value>마이크를 사용할 수 없어 음성이 녹음되지 않습니다</value>
