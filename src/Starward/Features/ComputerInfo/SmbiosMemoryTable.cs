@@ -27,6 +27,9 @@ internal static class SmbiosMemoryTable
 
     private const byte EndOfTableType = 127;
 
+    /// <summary>到 Memory Type（偏移 0x12）为止是 SMBIOS 2.1 就有的字段。</summary>
+    private const int MinDeviceLength = 0x13;
+
 
     /// <summary>
     /// 解析已插入的内存条。
@@ -36,34 +39,88 @@ internal static class SmbiosMemoryTable
     public static List<MemoryModule> Parse(ReadOnlySpan<byte> rawData)
     {
         var modules = new List<MemoryModule>();
-        if (rawData.Length <= RawHeaderLength)
+        int offset = RawHeaderLength;
+        while (TryReadNextDevice(rawData, ref offset, out ReadOnlySpan<byte> device))
         {
-            return modules;
-        }
-        ReadOnlySpan<byte> table = rawData[RawHeaderLength..];
-        int offset = 0;
-        while (offset + 4 <= table.Length)
-        {
-            byte type = table[offset];
-            int length = table[offset + 1];
-            // 结构长度至少包含 4 字节头部；更小说明表已损坏，继续会原地打转
-            if (length < 4 || offset + length > table.Length || type == EndOfTableType)
-            {
-                break;
-            }
-            if (type == MemoryDeviceType && TryParseModule(table.Slice(offset, length), out MemoryModule module))
+            if (TryParseModule(device, out MemoryModule module))
             {
                 modules.Add(module);
             }
+        }
+        return modules;
+    }
+
+
+    /// <summary>
+    /// 统计内存插槽，与任务管理器的「已使用的插槽」出自同一张表。
+    /// </summary>
+    /// <param name="rawData"><c>GetSystemFirmwareTable('RSMB')</c> 返回的完整数据</param>
+    /// <returns>已用数量与总数；内存焊在主板上，或固件没有写清楚时为 null</returns>
+    public static (int Used, int Total)? CountSlots(ReadOnlySpan<byte> rawData)
+    {
+        int used = 0, total = 0;
+        int offset = RawHeaderLength;
+        while (TryReadNextDevice(rawData, ref offset, out ReadOnlySpan<byte> device))
+        {
+            if (device.Length < MinDeviceLength)
+            {
+                return null;
+            }
+            if (IsFirmwareChip(device[0x12]))
+            {
+                continue;
+            }
+            total++;
+            // 容量为 0 是空插槽
+            if (BinaryPrimitives.ReadUInt16LittleEndian(device[0x0C..]) == 0)
+            {
+                continue;
+            }
+            used++;
+            // 外形是 DIMM 或 SODIMM 才有插槽。LPDDR 都是焊接的，部分笔记本却也填成 SODIMM，要另外排除
+            if (device[0x0E] is not (0x09 or 0x0D) || GetTypeName(device[0x12]).StartsWith("LPDDR", StringComparison.Ordinal))
+            {
+                return null;
+            }
+        }
+        return used > 0 ? (used, total) : null;
+    }
+
+
+    /// <summary>
+    /// 找到下一个 Memory Device 结构。
+    /// </summary>
+    /// <param name="rawData">完整数据</param>
+    /// <param name="offset">从这里开始找，返回时移到该结构之后</param>
+    /// <param name="device">结构内容，不含后面的字符串区</param>
+    /// <returns>到了表尾，或表已损坏时为 false</returns>
+    private static bool TryReadNextDevice(ReadOnlySpan<byte> rawData, ref int offset, out ReadOnlySpan<byte> device)
+    {
+        while (offset + 4 <= rawData.Length)
+        {
+            int start = offset;
+            byte type = rawData[start];
+            int length = rawData[start + 1];
+            // 结构长度至少包含 4 字节头部；更小说明表已损坏，继续会原地打转
+            if (length < 4 || start + length > rawData.Length || type == EndOfTableType)
+            {
+                break;
+            }
             // 结构后面跟着字符串区，以连续两个 0 结束
-            int end = offset + length;
-            while (end + 1 < table.Length && (table[end] != 0 || table[end + 1] != 0))
+            int end = start + length;
+            while (end + 1 < rawData.Length && (rawData[end] != 0 || rawData[end + 1] != 0))
             {
                 end++;
             }
             offset = end + 2;
+            if (type == MemoryDeviceType)
+            {
+                device = rawData.Slice(start, length);
+                return true;
+            }
         }
-        return modules;
+        device = default;
+        return false;
     }
 
 
@@ -101,15 +158,13 @@ internal static class SmbiosMemoryTable
     private static bool TryParseModule(ReadOnlySpan<byte> data, out MemoryModule module)
     {
         module = default;
-        // 到 Memory Type（偏移 0x12）为止是 SMBIOS 2.1 就有的字段
-        if (data.Length < 0x13)
+        if (data.Length < MinDeviceLength)
         {
             return false;
         }
         long sizeMB = GetSizeMB(data);
         byte memoryType = data[0x12];
-        // 部分主板把 BIOS 芯片也登记为 Memory Device：VRAM、ROM、FLASH、EEPROM、FEPROM、EPROM 不是内存条
-        if (sizeMB <= 0 || memoryType is 0x05 or (>= 0x08 and <= 0x0C))
+        if (sizeMB <= 0 || IsFirmwareChip(memoryType))
         {
             return false;
         }
@@ -122,6 +177,10 @@ internal static class SmbiosMemoryTable
         module = new MemoryModule(sizeMB, GetTypeName(memoryType), speed);
         return true;
     }
+
+
+    /// <summary>部分主板把 BIOS 芯片也登记为 Memory Device：VRAM、ROM、FLASH、EEPROM、FEPROM、EPROM 不是内存条。</summary>
+    private static bool IsFirmwareChip(byte memoryType) => memoryType is 0x05 or (>= 0x08 and <= 0x0C);
 
 
     private static long GetSizeMB(ReadOnlySpan<byte> data)

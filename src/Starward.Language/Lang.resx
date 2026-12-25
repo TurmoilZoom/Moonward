@@ -5508,6 +5508,12 @@ Repository:</value>
   <data name="ComputerInfoSetting_OperatingSystem" xml:space="preserve">
     <value>Operating System</value>
   </data>
+  <data name="ComputerInfoSetting_HardwareSchedulingOn" xml:space="preserve">
+    <value>Hardware-accelerated GPU scheduling on</value>
+  </data>
+  <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
+    <value>Hardware-accelerated GPU scheduling off</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>Device Model</value>
   </data>
@@ -5538,14 +5544,38 @@ Repository:</value>
   <data name="ComputerInfoSetting_DriverVersion" xml:space="preserve">
     <value>Driver {0}</value>
   </data>
+  <data name="ComputerInfoSetting_PowerLimit" xml:space="preserve">
+    <value>Power limit {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_RefreshRateMax" xml:space="preserve">
+    <value>{0} Hz (max)</value>
+  </data>
+  <data name="ComputerInfoSetting_RefreshRateLower" xml:space="preserve">
+    <value>{0} Hz (up to {1} Hz)</value>
+  </data>
+  <data name="ComputerInfoSetting_DriveFreeSpace" xml:space="preserve">
+    <value>{0} {1} free</value>
+  </data>
+  <data name="ComputerInfoSetting_MemorySlots" xml:space="preserve">
+    <value>{0} of {1} slots used</value>
+  </data>
   <data name="ComputerInfoSetting_HdrOn" xml:space="preserve">
     <value>HDR on</value>
+  </data>
+  <data name="ComputerInfoSetting_HdrSupported" xml:space="preserve">
+    <value>HDR supported</value>
   </data>
   <data name="ComputerInfoSetting_BuiltInDisplay" xml:space="preserve">
     <value>Built-in Display</value>
   </data>
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>Not detected</value>
+  </data>
+  <data name="ComputerInfoSetting_Copy" xml:space="preserve">
+    <value>Copy Specs</value>
+  </data>
+  <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
+    <value>Copy failed. The clipboard may be in use by another app.</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>Performance Monitor</value>

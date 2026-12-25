@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -128,6 +129,38 @@ internal static partial class ComputerInfoText
 
 
     /// <summary>
+    /// 找出比当前更高的刷新率。
+    /// </summary>
+    /// <param name="current">当前刷新率（Hz）</param>
+    /// <param name="supported">当前分辨率下能选的各个刷新率（Hz）</param>
+    /// <returns>能选的最高刷新率；当前已经是最高时为 null</returns>
+    public static int? GetHigherRefreshRate(double current, IEnumerable<int> supported)
+    {
+        // 143.86 Hz 这样的模式，系统列出时取整为 143 或 144，相差不到 1 是同一个
+        int max = supported.DefaultIfEmpty(0).Max();
+        return max - current > 1 ? max : null;
+    }
+
+
+    /// <summary>
+    /// 判断显示器的 HDR 状态。
+    /// </summary>
+    /// <param name="flags"><c>DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO_2</c> 的标志位</param>
+    /// <param name="activeColorMode">正在使用的颜色模式：0 为 SDR，1 为广色域，2 为 HDR</param>
+    /// <returns>已开启为 true，支持但没有开启为 false，不支持为 null</returns>
+    public static bool? GetHdrState(uint flags, int activeColorMode)
+    {
+        const uint HighDynamicRangeSupported = 0x10;
+        const int ColorModeHdr = 2;
+        if (activeColorMode == ColorModeHdr)
+        {
+            return true;
+        }
+        return (flags & HighDynamicRangeSupported) != 0 ? false : null;
+    }
+
+
+    /// <summary>
     /// 把 BIOS 日期（固定为 月/日/年）改为 <c>yyyy-MM-dd</c>，避免月日次序产生歧义。
     /// </summary>
     /// <param name="date">注册表里的日期，如 <c>04/02/2024</c></param>
@@ -197,6 +230,18 @@ internal static partial class ComputerInfoText
     public static string Join(params string?[] parts)
     {
         return string.Join(" · ", parts.Where(x => !string.IsNullOrWhiteSpace(x)));
+    }
+
+
+    /// <summary>
+    /// 把各类别的硬件拼成便于粘贴的纯文本，每项硬件一行。
+    /// </summary>
+    /// <param name="categories">类别名称与该类别下的各项硬件，按显示顺序排列；没有内容的类别跳过</param>
+    /// <returns>例如 <c>处理器: Intel Core i5-12600KF · 10 核 16 线程 · 3.7 GHz</c>；全部没有内容时为空字符串</returns>
+    public static string FormatPlainText(params (string Header, IReadOnlyCollection<ComputerInfoItem>? Items)[] categories)
+    {
+        // 同类有多项时每行都带类别名称，不用缩进分组：聊天软件和 Markdown 会去掉行首空格
+        return string.Join(Environment.NewLine, categories.SelectMany(x => (x.Items ?? []).Select(item => $"{x.Header}: {Join(item.Name, item.Detail)}")));
     }
 
 

@@ -14,9 +14,31 @@
         <StackPanel Padding="{StaticResource SettingPageContentPadding}" Spacing="8">
 
             <!--  我的配置  -->
-            <TextBlock Margin="0,0,0,4"
-                       FontSize="20"
-                       Text="{x:Bind lang:Lang.SettingPage_ComputerInfo}" />
+            <Grid Margin="0,0,0,4" ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center"
+                           FontSize="20"
+                           Text="{x:Bind lang:Lang.SettingPage_ComputerInfo}" />
+                <!--  复制配置：底部负边距让按钮不撑高标题行，标题和卡片的位置与其他设置页一致；顶部紧贴滚动区域边缘，按钮和焦点框都不能往上超出，否则会被裁掉  -->
+                <Button Grid.Column="1"
+                        Height="28"
+                        Margin="0,0,0,-4"
+                        Padding="10,0"
+                        VerticalAlignment="Top"
+                        Click="Button_Copy_Click"
+                        FocusVisualMargin="0"
+                        IsEnabled="{x:Bind CanCopy}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon x:Name="FontIcon_Copy"
+                                  FontSize="14"
+                                  Glyph="&#xE8C8;" />
+                        <TextBlock Text="{x:Bind lang:Lang.ComputerInfoSetting_Copy}" />
+                    </StackPanel>
+                </Button>
+            </Grid>
             <!--  操作系统  -->
             <local:ComputerInfoCard Glyph="&#xF0E2;"
                                     Header="{x:Bind lang:Lang.ComputerInfoSetting_OperatingSystem}"

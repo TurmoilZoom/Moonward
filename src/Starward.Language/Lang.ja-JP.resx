@@ -5418,6 +5418,12 @@
   <data name="ComputerInfoSetting_OperatingSystem" xml:space="preserve">
     <value>OS</value>
   </data>
+  <data name="ComputerInfoSetting_HardwareSchedulingOn" xml:space="preserve">
+    <value>ハードウェア アクセラレータによる GPU スケジューリング オン</value>
+  </data>
+  <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
+    <value>ハードウェア アクセラレータによる GPU スケジューリング オフ</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>機種名</value>
   </data>
@@ -5448,14 +5454,38 @@
   <data name="ComputerInfoSetting_DriverVersion" xml:space="preserve">
     <value>ドライバー {0}</value>
   </data>
+  <data name="ComputerInfoSetting_PowerLimit" xml:space="preserve">
+    <value>電力制限 {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_RefreshRateMax" xml:space="preserve">
+    <value>{0} Hz（最大）</value>
+  </data>
+  <data name="ComputerInfoSetting_RefreshRateLower" xml:space="preserve">
+    <value>{0} Hz（最大 {1} Hz）</value>
+  </data>
+  <data name="ComputerInfoSetting_DriveFreeSpace" xml:space="preserve">
+    <value>{0} 空き {1}</value>
+  </data>
+  <data name="ComputerInfoSetting_MemorySlots" xml:space="preserve">
+    <value>使用スロット {0}/{1}</value>
+  </data>
   <data name="ComputerInfoSetting_HdrOn" xml:space="preserve">
     <value>HDR オン</value>
+  </data>
+  <data name="ComputerInfoSetting_HdrSupported" xml:space="preserve">
+    <value>HDR 対応</value>
   </data>
   <data name="ComputerInfoSetting_BuiltInDisplay" xml:space="preserve">
     <value>内蔵ディスプレイ</value>
   </data>
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>検出できませんでした</value>
+  </data>
+  <data name="ComputerInfoSetting_Copy" xml:space="preserve">
+    <value>スペックをコピー</value>
+  </data>
+  <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
+    <value>コピーできませんでした。クリップボードが他のアプリで使用されている可能性があります。</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>パフォーマンスモニター</value>

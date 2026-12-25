@@ -5413,6 +5413,12 @@ You are welcome to submit exported data to:</value>
   <data name="ComputerInfoSetting_OperatingSystem" xml:space="preserve">
     <value>ระบบปฏิบัติการ</value>
   </data>
+  <data name="ComputerInfoSetting_HardwareSchedulingOn" xml:space="preserve">
+    <value>เปิดการจัดกำหนดการ GPU ที่เร่งด้วยฮาร์ดแวร์</value>
+  </data>
+  <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
+    <value>ปิดการจัดกำหนดการ GPU ที่เร่งด้วยฮาร์ดแวร์</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>รุ่นอุปกรณ์</value>
   </data>
@@ -5443,14 +5449,38 @@ You are welcome to submit exported data to:</value>
   <data name="ComputerInfoSetting_DriverVersion" xml:space="preserve">
     <value>ไดรเวอร์ {0}</value>
   </data>
+  <data name="ComputerInfoSetting_PowerLimit" xml:space="preserve">
+    <value>ขีดจำกัดพลังงาน {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_RefreshRateMax" xml:space="preserve">
+    <value>{0} Hz (สูงสุด)</value>
+  </data>
+  <data name="ComputerInfoSetting_RefreshRateLower" xml:space="preserve">
+    <value>{0} Hz (สูงสุด {1} Hz)</value>
+  </data>
+  <data name="ComputerInfoSetting_DriveFreeSpace" xml:space="preserve">
+    <value>{0} ว่าง {1}</value>
+  </data>
+  <data name="ComputerInfoSetting_MemorySlots" xml:space="preserve">
+    <value>ใช้สล็อต {0} จาก {1}</value>
+  </data>
   <data name="ComputerInfoSetting_HdrOn" xml:space="preserve">
     <value>เปิด HDR</value>
+  </data>
+  <data name="ComputerInfoSetting_HdrSupported" xml:space="preserve">
+    <value>รองรับ HDR</value>
   </data>
   <data name="ComputerInfoSetting_BuiltInDisplay" xml:space="preserve">
     <value>จอภาพในตัว</value>
   </data>
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>ตรวจไม่พบ</value>
+  </data>
+  <data name="ComputerInfoSetting_Copy" xml:space="preserve">
+    <value>คัดลอกสเปก</value>
+  </data>
+  <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
+    <value>คัดลอกไม่สำเร็จ คลิปบอร์ดอาจกำลังถูกใช้งานโดยแอปอื่น</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>ตัวตรวจสอบประสิทธิภาพ</value>

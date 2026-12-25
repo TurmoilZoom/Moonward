@@ -5419,6 +5419,12 @@ You are welcome to submit exported data to:</value>
   <data name="ComputerInfoSetting_OperatingSystem" xml:space="preserve">
     <value>Hệ điều hành</value>
   </data>
+  <data name="ComputerInfoSetting_HardwareSchedulingOn" xml:space="preserve">
+    <value>Lập lịch GPU tăng tốc phần cứng đang bật</value>
+  </data>
+  <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
+    <value>Lập lịch GPU tăng tốc phần cứng đang tắt</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>Mẫu thiết bị</value>
   </data>
@@ -5449,14 +5455,38 @@ You are welcome to submit exported data to:</value>
   <data name="ComputerInfoSetting_DriverVersion" xml:space="preserve">
     <value>Trình điều khiển {0}</value>
   </data>
+  <data name="ComputerInfoSetting_PowerLimit" xml:space="preserve">
+    <value>Giới hạn công suất {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_RefreshRateMax" xml:space="preserve">
+    <value>{0} Hz (tối đa)</value>
+  </data>
+  <data name="ComputerInfoSetting_RefreshRateLower" xml:space="preserve">
+    <value>{0} Hz (tối đa {1} Hz)</value>
+  </data>
+  <data name="ComputerInfoSetting_DriveFreeSpace" xml:space="preserve">
+    <value>{0} còn trống {1}</value>
+  </data>
+  <data name="ComputerInfoSetting_MemorySlots" xml:space="preserve">
+    <value>Đã dùng {0}/{1} khe</value>
+  </data>
   <data name="ComputerInfoSetting_HdrOn" xml:space="preserve">
     <value>HDR đang bật</value>
+  </data>
+  <data name="ComputerInfoSetting_HdrSupported" xml:space="preserve">
+    <value>Hỗ trợ HDR</value>
   </data>
   <data name="ComputerInfoSetting_BuiltInDisplay" xml:space="preserve">
     <value>Màn hình tích hợp</value>
   </data>
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>Không phát hiện được</value>
+  </data>
+  <data name="ComputerInfoSetting_Copy" xml:space="preserve">
+    <value>Sao chép cấu hình</value>
+  </data>
+  <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
+    <value>Sao chép không thành công. Bộ nhớ tạm có thể đang được ứng dụng khác sử dụng.</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>Giám sát hiệu năng</value>

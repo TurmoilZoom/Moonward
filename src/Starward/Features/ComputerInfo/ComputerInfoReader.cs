@@ -1,6 +1,7 @@
 using Microsoft.Win32;
 using Starward.Features.Feedback;
 using Starward.Features.HoYoPlay;
+using Starward.Features.PerformanceOverlay;
 using Starward.Helpers;
 using System;
 using System.Collections.Generic;
@@ -27,7 +28,7 @@ internal static partial class ComputerInfoReader
 
 
     /// <summary>
-    /// 操作系统版本与架构。
+    /// 操作系统版本、架构，以及是否开启了硬件加速 GPU 调度。
     /// </summary>
     public static List<ComputerInfoItem> GetOperatingSystem()
     {
@@ -39,7 +40,18 @@ internal static partial class ComputerInfoReader
             Architecture.Arm64 => "ARM64",
             var value => value.ToString(),
         };
-        return [new ComputerInfoItem { Name = name, Detail = ComputerInfoText.Join(build, architecture) }];
+        // 有多块显卡时看独立显卡的，游戏通常在它上面运行；核显不支持时也不会因此漏掉
+        bool? scheduling = GetDxgiAdapters().Where(x => !x.IsSoftware)
+                                            .OrderByDescending(x => x.DedicatedVideoMemory)
+                                            .Select(x => GpuPerformanceReader.IsHardwareSchedulingEnabled(x.Luid))
+                                            .FirstOrDefault(x => x is not null);
+        string? schedulingText = scheduling switch
+        {
+            true => Lang.ComputerInfoSetting_HardwareSchedulingOn,
+            false => Lang.ComputerInfoSetting_HardwareSchedulingOff,
+            null => null,
+        };
+        return [new ComputerInfoItem { Name = name, Detail = ComputerInfoText.Join(build, architecture, schedulingText) }];
     }
 
 
@@ -107,23 +119,25 @@ internal static partial class ComputerInfoReader
 
 
     /// <summary>
-    /// 内存总容量、类型与各内存条。
+    /// 内存总容量、类型、各内存条与插槽。
     /// </summary>
     public static List<ComputerInfoItem> GetMemory()
     {
-        List<MemoryModule> modules = SmbiosMemoryTable.Parse(GetSmbiosTable());
+        byte[] table = GetSmbiosTable();
+        List<MemoryModule> modules = SmbiosMemoryTable.Parse(table);
         long totalMB = GetTotalMemoryMB();
         if (totalMB <= 0)
         {
             return [];
         }
+        string? slots = SmbiosMemoryTable.CountSlots(table) is (int used, int total) ? string.Format(Lang.ComputerInfoSetting_MemorySlots, used, total) : null;
         string type = string.Join(" / ", modules.Select(x => x.TypeName).Where(x => x.Length > 0).Distinct());
         return
         [
             new ComputerInfoItem
             {
                 Name = $"{SmbiosMemoryTable.FormatSize(totalMB)} {type}".Trim(),
-                Detail = SmbiosMemoryTable.Describe(modules),
+                Detail = ComputerInfoText.Join(SmbiosMemoryTable.Describe(modules), slots),
             }
         ];
     }
@@ -131,7 +145,7 @@ internal static partial class ComputerInfoReader
 
 
     /// <summary>
-    /// 显卡名称、显存与驱动版本，独立显卡排在前面。
+    /// 显卡名称、显存、功耗上限、驱动版本与日期，独立显卡排在前面。
     /// </summary>
     public static List<ComputerInfoItem> GetGraphicsCards()
     {
@@ -149,19 +163,34 @@ internal static partial class ComputerInfoReader
                 {
                     adapters.Add(new GraphicsAdapter(name,
                                                      HoYoPlayService.GetDeviceProperty(devInfo, data, SetupAPI.DEVPKEY_Device_DriverVersion) ?? "",
-                                                     HoYoPlayService.GetDeviceProperty(devInfo, data, SetupAPI.DEVPKEY_Device_InstanceId) ?? ""));
+                                                     HoYoPlayService.GetDeviceProperty(devInfo, data, SetupAPI.DEVPKEY_Device_InstanceId) ?? "")
+                    {
+                        PciAddress = GetPciAddress(devInfo, data),
+                        DriverDate = GetDeviceValue<long>(devInfo, data, SetupAPI.DEVPKEY_Device_DriverDate) is long time and > 0 ? DateTime.FromFileTimeUtc(time) : null,
+                    });
                 }
             }
         }
+        // 功耗上限只有 NVIDIA 的驱动提供现成的数值；没有 N 卡时不加载它的库
+        using NvidiaPowerReader? powerReader = adapters.Any(x => x.IsNvidia) ? NvidiaPowerReader.TryOpen() : null;
         var items = new List<ComputerInfoItem>();
         foreach ((GraphicsAdapter adapter, ulong bytes) in GraphicsAdapter.SelectPhysical(adapters, GetDedicatedVideoMemory()))
         {
             string memory = ComputerInfoText.FormatVideoMemory(bytes);
             string driver = ComputerInfoText.FormatDriverVersion(adapter.Name, adapter.DriverVersion);
+            if (driver.Length > 0 && adapter.DriverDate is DateTime date)
+            {
+                driver = string.Create(CultureInfo.InvariantCulture, $"{driver} ({date:yyyy-MM-dd})");
+            }
+            // 当前生效的上限，笔记本上会随电源模式变化
+            double? powerLimit = adapter.PciAddress is (uint bus, uint device, uint function)
+                ? powerReader?.Find(new GpuLocation(0, bus, device, function))?.Read()?.LimitWatts
+                : null;
             items.Add(new ComputerInfoItem
             {
                 Name = ComputerInfoText.RemoveTrademarks(adapter.Name),
                 Detail = ComputerInfoText.Join(memory.Length > 0 ? string.Format(Lang.ComputerInfoSetting_VideoMemory, memory) : null,
+                                               powerLimit > 0 ? string.Format(Lang.ComputerInfoSetting_PowerLimit, string.Create(CultureInfo.InvariantCulture, $"{powerLimit:0} W")) : null,
                                                driver.Length > 0 ? string.Format(Lang.ComputerInfoSetting_DriverVersion, driver) : null),
             });
         }
@@ -171,7 +200,7 @@ internal static partial class ComputerInfoReader
 
 
     /// <summary>
-    /// 正在使用的显示器及其当前分辨率、刷新率，主显示器排在前面。
+    /// 正在使用的显示器及其当前分辨率、刷新率，并说明刷新率是不是最高，主显示器排在前面。
     /// </summary>
     public static List<ComputerInfoItem> GetDisplays()
     {
@@ -184,11 +213,11 @@ internal static partial class ComputerInfoReader
                                                                              && x.id == path.sourceInfo.id).sourceMode;
             string? resolution = source.width > 0 ? $"{source.width} × {source.height}" : null;
             Gdi32.DISPLAYCONFIG_RATIONAL rate = path.targetInfo.refreshRate;
-            string? refreshRate = rate.Numerator > 0 && rate.Denominator > 0 ? string.Create(CultureInfo.InvariantCulture, $"{Math.Round((double)rate.Numerator / rate.Denominator):0} Hz") : null;
+            string? refreshRate = rate.Numerator > 0 && rate.Denominator > 0 ? DescribeRefreshRate(path.sourceInfo, (double)rate.Numerator / rate.Denominator) : null;
             displays.Add((new ComputerInfoItem
             {
                 Name = GetDisplayName(path.targetInfo),
-                Detail = ComputerInfoText.Join(resolution, refreshRate, IsHdrEnabled(path.targetInfo) ? Lang.ComputerInfoSetting_HdrOn : null),
+                Detail = ComputerInfoText.Join(resolution, refreshRate, DescribeHdr(path.targetInfo)),
             }, source.position.X == 0 && source.position.Y == 0));
         }
         return displays.OrderByDescending(x => x.IsPrimary).Select(x => x.Item).ToList();
@@ -197,7 +226,7 @@ internal static partial class ComputerInfoReader
 
 
     /// <summary>
-    /// 物理磁盘的型号、类型、容量与盘符，不含网络驱动器和光驱。按盘符排列，没有盘符的在最后。
+    /// 物理磁盘的型号、类型、容量与各盘符的剩余空间，不含网络驱动器和光驱。按盘符排列，没有盘符的在最后。
     /// </summary>
     public static List<ComputerInfoItem> GetDisks()
     {
@@ -230,7 +259,7 @@ internal static partial class ComputerInfoReader
             disks.Add((new ComputerInfoItem
             {
                 Name = model.Length > 0 ? model : Lang.ComputerInfoSetting_Storage,
-                Detail = ComputerInfoText.Join(type, ComputerInfoText.FormatDiskSize(size), letters),
+                Detail = ComputerInfoText.Join([type, ComputerInfoText.FormatDiskSize(size), .. (list ?? []).Select(DescribeDrive)]),
             }, letters));
         }
         return disks.OrderBy(x => x.Letters is null).ThenBy(x => x.Letters, StringComparer.Ordinal).Select(x => x.Item).ToList();
@@ -358,6 +387,103 @@ internal static partial class ComputerInfoReader
 
 
 
+    /// <summary>
+    /// 显卡所在的 PCI 位置。
+    /// </summary>
+    /// <returns>不是 PCI 设备时，得到的数值没有意义，在驱动的库里会找不到</returns>
+    private static (uint Bus, uint Device, uint Function)? GetPciAddress(SetupAPI.SafeHDEVINFO devInfo, SetupAPI.SP_DEVINFO_DATA data)
+    {
+        // 地址的高 16 位是设备号，低 16 位是功能号
+        return GetDeviceValue<uint>(devInfo, data, SetupAPI.DEVPKEY_Device_BusNumber) is uint bus && GetDeviceValue<uint>(devInfo, data, SetupAPI.DEVPKEY_Device_Address) is uint address
+            ? (bus, address >> 16, address & 0xFFFF)
+            : null;
+    }
+
+
+
+    /// <summary>
+    /// 读取设备的一个固定长度的属性。
+    /// </summary>
+    /// <typeparam name="T">与属性长度一致的类型，如 UINT32 用 <see cref="uint"/>、FILETIME 用 <see cref="long"/></typeparam>
+    /// <returns>没有该属性时为 null</returns>
+    private static unsafe T? GetDeviceValue<T>(SetupAPI.SafeHDEVINFO devInfo, SetupAPI.SP_DEVINFO_DATA data, SetupAPI.DEVPROPKEY key) where T : unmanaged
+    {
+        T value = default;
+        return SetupAPI.SetupDiGetDeviceProperty(devInfo, data, key, out _, (nint)(&value), (uint)sizeof(T), out _) ? value : null;
+    }
+
+
+
+    /// <summary>
+    /// 描述刷新率，并与当前分辨率下能选的最高刷新率比较：高刷新率显示器停在 60 Hz 时能看出来。
+    /// </summary>
+    /// <param name="source">显示器显示的画面</param>
+    /// <param name="current">当前刷新率（Hz）</param>
+    private static string DescribeRefreshRate(Gdi32.DISPLAYCONFIG_PATH_SOURCE_INFO source, double current)
+    {
+        string text = current.ToString("0", CultureInfo.InvariantCulture);
+        List<int> supported = GetRefreshRates(source);
+        if (supported.Count == 0)
+        {
+            return $"{text} Hz";
+        }
+        return ComputerInfoText.GetHigherRefreshRate(current, supported) is int max
+            ? string.Format(Lang.ComputerInfoSetting_RefreshRateLower, text, max)
+            : string.Format(Lang.ComputerInfoSetting_RefreshRateMax, text);
+    }
+
+
+
+    /// <summary>
+    /// 当前分辨率下能选的各个刷新率，与系统设置里列出的一致。
+    /// </summary>
+    /// <returns>查询失败时为空</returns>
+    private static List<int> GetRefreshRates(Gdi32.DISPLAYCONFIG_PATH_SOURCE_INFO source)
+    {
+        const uint ENUM_CURRENT_SETTINGS = unchecked((uint)-1);
+        var rates = new List<int>();
+        try
+        {
+            string name = User32.DisplayConfigGetDeviceInfo<Gdi32.DISPLAYCONFIG_SOURCE_DEVICE_NAME>(source.adapterId, source.id, Gdi32.DISPLAYCONFIG_DEVICE_INFO_TYPE.DISPLAYCONFIG_DEVICE_INFO_GET_SOURCE_NAME).viewGdiDeviceName;
+            DEVMODE current = DEVMODE.Default;
+            if (User32.EnumDisplaySettings(name, ENUM_CURRENT_SETTINGS, ref current))
+            {
+                DEVMODE mode = DEVMODE.Default;
+                for (uint i = 0; User32.EnumDisplaySettings(name, i, ref mode); i++)
+                {
+                    // 0 和 1 表示硬件默认值，不是真正的刷新率
+                    if (mode.dmPelsWidth == current.dmPelsWidth && mode.dmPelsHeight == current.dmPelsHeight && mode.dmDisplayFrequency > 1)
+                    {
+                        rates.Add((int)mode.dmDisplayFrequency);
+                    }
+                }
+            }
+        }
+        catch { }
+        return rates;
+    }
+
+
+
+    /// <summary>
+    /// 描述一个盘符的剩余空间。
+    /// </summary>
+    /// <param name="letter">如 <c>C:</c></param>
+    /// <returns>没有解锁的 BitLocker 分区、没有格式化的分区读不到，只返回盘符</returns>
+    private static string DescribeDrive(string letter)
+    {
+        try
+        {
+            return string.Format(Lang.ComputerInfoSetting_DriveFreeSpace, letter, ComputerInfoText.FormatDiskSize(DriveHelper.GetDriveAvailableSpace(letter + '\\')));
+        }
+        catch
+        {
+            return letter;
+        }
+    }
+
+
+
     private static string GetDisplayName(Gdi32.DISPLAYCONFIG_PATH_TARGET_INFO target)
     {
         try
@@ -377,6 +503,53 @@ internal static partial class ComputerInfoReader
             ? Lang.ComputerInfoSetting_BuiltInDisplay
             : Lang.ComputerInfoSetting_Display;
     }
+
+
+
+    /// <summary>
+    /// 描述显示器的 HDR 状态。
+    /// </summary>
+    /// <returns>没有开启时只说明支持；不支持 HDR 时为 null</returns>
+    private static unsafe string? DescribeHdr(Gdi32.DISPLAYCONFIG_PATH_TARGET_INFO target)
+    {
+        var info = new DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO_2
+        {
+            Type = DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO_2.InfoType,
+            Size = (uint)sizeof(DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO_2),
+            AdapterId = target.adapterId,
+            Id = target.id,
+        };
+        // Windows 11 24H2 之前没有这个查询。旧的查询把只支持广色域的显示器也算进去，分不清是否支持 HDR，只能用来看有没有开启
+        bool? state = DisplayConfigGetDeviceInfo(ref info) == 0
+            ? ComputerInfoText.GetHdrState(info.Flags, info.ActiveColorMode)
+            : IsHdrEnabled(target) ? true : null;
+        return state switch
+        {
+            true => Lang.ComputerInfoSetting_HdrOn,
+            false => Lang.ComputerInfoSetting_HdrSupported,
+            null => null,
+        };
+    }
+
+
+    // 显卡标识按 4 字节对齐，写成 ulong 时要压到 4，否则结构大小不对，查询会失败
+    [StructLayout(LayoutKind.Sequential, Pack = 4)]
+    private struct DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO_2
+    {
+        public const int InfoType = 15;
+        public int Type;
+        public uint Size;
+        public ulong AdapterId;
+        public uint Id;
+        public uint Flags;
+        public int ColorEncoding;
+        public uint BitsPerColorChannel;
+        public int ActiveColorMode;
+    }
+
+
+    [LibraryImport("user32.dll")]
+    private static partial int DisplayConfigGetDeviceInfo(ref DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO_2 info);
 
 
 

@@ -76,6 +76,33 @@ public class ComputerInfoTests
     }
 
 
+    [Theory]
+    [InlineData(180, new[] { 60, 120, 144, 180 }, null)]
+    [InlineData(60, new[] { 60, 120, 144, 180 }, 180)]
+    // 实际是 143.86 Hz、59.94 Hz，系统取整后列为 144、60
+    [InlineData(143.86, new[] { 60, 144 }, null)]
+    [InlineData(59.94, new[] { 59, 60 }, null)]
+    [InlineData(60, new int[0], null)]
+    public void GetHigherRefreshRate(double current, int[] supported, int? expected)
+    {
+        Assert.Equal(expected, ComputerInfoText.GetHigherRefreshRate(current, supported));
+    }
+
+
+    [Theory]
+    // 支持 HDR 与广色域，当前是 SDR
+    [InlineData(0b1010001u, 0, false)]
+    [InlineData(0b1110011u, 2, true)]
+    // 只支持广色域，关闭和开启时都不算 HDR
+    [InlineData(0b1000001u, 0, null)]
+    [InlineData(0b11000011u, 1, null)]
+    [InlineData(0u, 0, null)]
+    public void GetHdrState(uint flags, int activeColorMode, bool? expected)
+    {
+        Assert.Equal(expected, ComputerInfoText.GetHdrState(flags, activeColorMode));
+    }
+
+
     [Fact]
     public void BiosText()
     {
@@ -152,6 +179,36 @@ public class ComputerInfoTests
 
 
     [Fact]
+    public void Memory_CountSlots()
+    {
+        const byte Dimm = 0x09, RowOfChips = 0x0B, Sodimm = 0x0D;
+        byte[] empty = BuildSlot(0, 0x02, Dimm);
+        byte[] ddr4 = BuildSlot(16384, 0x1A, Dimm);
+        // BIOS 芯片不算插槽
+        Assert.Equal((2, 4), SmbiosMemoryTable.CountSlots(BuildTable(empty, ddr4, empty, ddr4, BuildSlot(16, 0x09, 0x05))));
+        Assert.Equal((1, 2), SmbiosMemoryTable.CountSlots(BuildTable(BuildSlot(8192, 0x22, Sodimm), BuildSlot(0, 0x02, 0x02))));
+        // 焊在主板上的内存没有插槽，包括填成 SODIMM 的 LPDDR，以及焊接一条、另有一个插槽的
+        Assert.Null(SmbiosMemoryTable.CountSlots(BuildTable(BuildSlot(8192, 0x22, RowOfChips), BuildSlot(8192, 0x22, RowOfChips))));
+        Assert.Null(SmbiosMemoryTable.CountSlots(BuildTable(BuildSlot(8192, 0x23, Sodimm))));
+        Assert.Null(SmbiosMemoryTable.CountSlots(BuildTable(BuildSlot(8192, 0x1A, RowOfChips), BuildSlot(0, 0x02, Sodimm))));
+        Assert.Null(SmbiosMemoryTable.CountSlots(BuildTable(empty)));
+        Assert.Null(SmbiosMemoryTable.CountSlots([]));
+        byte[] table = BuildTable(ddr4, empty);
+        for (int length = 0; length < table.Length; length++)
+        {
+            Assert.InRange(SmbiosMemoryTable.CountSlots(table.AsSpan(0, length))?.Total ?? 1, 1, 2);
+        }
+
+        static byte[] BuildSlot(ushort size, byte memoryType, byte formFactor)
+        {
+            byte[] data = BuildModule(size, memoryType, 0, 0, "DIMM");
+            data[0x0E] = formFactor;
+            return data;
+        }
+    }
+
+
+    [Fact]
     public void Memory_BrokenTable_ReturnsParsedPart()
     {
         byte[] table = BuildTable(BuildModule(8192, 0x18, 1600, 1600, "DIMM1"), BuildModule(8192, 0x18, 1600, 1600, "DIMM2"));
@@ -163,6 +220,20 @@ public class ComputerInfoTests
         }
         Assert.Empty(SmbiosMemoryTable.Parse(new byte[64]));
         Assert.Equal("", SmbiosMemoryTable.Describe([]));
+    }
+
+
+    [Fact]
+    public void FormatPlainText()
+    {
+        string text = ComputerInfoText.FormatPlainText(
+            ("处理器", [new ComputerInfoItem { Name = "Intel Core i5-12600KF", Detail = "10 核 16 线程 · 3.7 GHz" }]),
+            // 组装机没有设备型号、还没读取完的类别为 null，都不占行
+            ("设备型号", []),
+            ("主板", null),
+            ("显示器", [new ComputerInfoItem { Name = "A", Detail = "2560 × 1440 · 180 Hz" }, new ComputerInfoItem { Name = "B" }]));
+        Assert.Equal(["处理器: Intel Core i5-12600KF · 10 核 16 线程 · 3.7 GHz", "显示器: A · 2560 × 1440 · 180 Hz", "显示器: B"], text.Split(Environment.NewLine));
+        Assert.Equal("", ComputerInfoText.FormatPlainText(("主板", null)));
     }
 
 

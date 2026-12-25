@@ -15926,6 +15926,24 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Hardware-accelerated GPU scheduling on 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_HardwareSchedulingOn {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_HardwareSchedulingOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Hardware-accelerated GPU scheduling off 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_HardwareSchedulingOff {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_HardwareSchedulingOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Device Model 的本地化字符串。
         /// </summary>
         public static string ComputerInfoSetting_DeviceModel {
@@ -16016,11 +16034,65 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Power limit {0} 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_PowerLimit {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_PowerLimit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} Hz (max) 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_RefreshRateMax {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_RefreshRateMax", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} Hz (up to {1} Hz) 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_RefreshRateLower {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_RefreshRateLower", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} {1} free 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_DriveFreeSpace {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_DriveFreeSpace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} of {1} slots used 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_MemorySlots {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_MemorySlots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 HDR on 的本地化字符串。
         /// </summary>
         public static string ComputerInfoSetting_HdrOn {
             get {
                 return ResourceManager.GetString("ComputerInfoSetting_HdrOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 HDR supported 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_HdrSupported {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_HdrSupported", resourceCulture);
             }
         }
         
@@ -16039,6 +16111,24 @@ namespace Starward.Language {
         public static string ComputerInfoSetting_NotDetected {
             get {
                 return ResourceManager.GetString("ComputerInfoSetting_NotDetected", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Copy Specs 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_Copy {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_Copy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Copy failed. The clipboard may be in use by another app. 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_CopyFailed {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_CopyFailed", resourceCulture);
             }
         }
 

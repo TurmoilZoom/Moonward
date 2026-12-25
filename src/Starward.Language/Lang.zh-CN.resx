@@ -5507,6 +5507,12 @@
   <data name="ComputerInfoSetting_OperatingSystem" xml:space="preserve">
     <value>操作系统</value>
   </data>
+  <data name="ComputerInfoSetting_HardwareSchedulingOn" xml:space="preserve">
+    <value>硬件加速 GPU 调度已开启</value>
+  </data>
+  <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
+    <value>硬件加速 GPU 调度未开启</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>设备型号</value>
   </data>
@@ -5537,14 +5543,38 @@
   <data name="ComputerInfoSetting_DriverVersion" xml:space="preserve">
     <value>驱动版本 {0}</value>
   </data>
+  <data name="ComputerInfoSetting_PowerLimit" xml:space="preserve">
+    <value>功耗上限 {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_RefreshRateMax" xml:space="preserve">
+    <value>{0} Hz（最高）</value>
+  </data>
+  <data name="ComputerInfoSetting_RefreshRateLower" xml:space="preserve">
+    <value>{0} Hz（最高 {1} Hz）</value>
+  </data>
+  <data name="ComputerInfoSetting_DriveFreeSpace" xml:space="preserve">
+    <value>{0} 剩余 {1}</value>
+  </data>
+  <data name="ComputerInfoSetting_MemorySlots" xml:space="preserve">
+    <value>已用插槽 {0}/{1}</value>
+  </data>
   <data name="ComputerInfoSetting_HdrOn" xml:space="preserve">
     <value>HDR 已开启</value>
+  </data>
+  <data name="ComputerInfoSetting_HdrSupported" xml:space="preserve">
+    <value>支持 HDR</value>
   </data>
   <data name="ComputerInfoSetting_BuiltInDisplay" xml:space="preserve">
     <value>内置显示屏</value>
   </data>
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>未识别到</value>
+  </data>
+  <data name="ComputerInfoSetting_Copy" xml:space="preserve">
+    <value>复制配置</value>
+  </data>
+  <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
+    <value>复制失败，剪贴板可能正被其他程序占用</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>性能监控</value>

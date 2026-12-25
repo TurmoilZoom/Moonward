@@ -5419,6 +5419,12 @@ You are welcome to submit exported data to:</value>
   <data name="ComputerInfoSetting_OperatingSystem" xml:space="preserve">
     <value>Sistema operativo</value>
   </data>
+  <data name="ComputerInfoSetting_HardwareSchedulingOn" xml:space="preserve">
+    <value>Pianificazione GPU con accelerazione hardware attiva</value>
+  </data>
+  <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
+    <value>Pianificazione GPU con accelerazione hardware non attiva</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>Modello del dispositivo</value>
   </data>
@@ -5449,14 +5455,38 @@ You are welcome to submit exported data to:</value>
   <data name="ComputerInfoSetting_DriverVersion" xml:space="preserve">
     <value>Driver {0}</value>
   </data>
+  <data name="ComputerInfoSetting_PowerLimit" xml:space="preserve">
+    <value>Limite di potenza {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_RefreshRateMax" xml:space="preserve">
+    <value>{0} Hz (massimo)</value>
+  </data>
+  <data name="ComputerInfoSetting_RefreshRateLower" xml:space="preserve">
+    <value>{0} Hz (fino a {1} Hz)</value>
+  </data>
+  <data name="ComputerInfoSetting_DriveFreeSpace" xml:space="preserve">
+    <value>{0} {1} liberi</value>
+  </data>
+  <data name="ComputerInfoSetting_MemorySlots" xml:space="preserve">
+    <value>{0} slot usati su {1}</value>
+  </data>
   <data name="ComputerInfoSetting_HdrOn" xml:space="preserve">
     <value>HDR attivo</value>
+  </data>
+  <data name="ComputerInfoSetting_HdrSupported" xml:space="preserve">
+    <value>HDR supportato</value>
   </data>
   <data name="ComputerInfoSetting_BuiltInDisplay" xml:space="preserve">
     <value>Schermo integrato</value>
   </data>
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>Non rilevato</value>
+  </data>
+  <data name="ComputerInfoSetting_Copy" xml:space="preserve">
+    <value>Copia specifiche</value>
+  </data>
+  <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
+    <value>Copia non riuscita. Gli appunti potrebbero essere in uso da un'altra app.</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>Monitor prestazioni</value>

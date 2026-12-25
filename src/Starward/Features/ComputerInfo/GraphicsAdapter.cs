@@ -14,6 +14,17 @@ namespace Starward.Features.ComputerInfo;
 internal partial record GraphicsAdapter(string Name, string DriverVersion, string InstanceId)
 {
 
+    /// <summary>PCI 位置，用来在驱动的库里找到同一块显卡；系统没有提供时为 null。</summary>
+    public (uint Bus, uint Device, uint Function)? PciAddress { get; init; }
+
+
+    /// <summary>驱动的发布日期，由厂商填写；没有时为 null。</summary>
+    public DateTime? DriverDate { get; init; }
+
+
+    public bool IsNvidia => PciId is { Vendor: 0x10DE };
+
+
     /// <summary>
     /// 挑出真正的显卡，按专用显存从大到小排列：双显卡笔记本的独立显卡排在核显前面。
     /// </summary>

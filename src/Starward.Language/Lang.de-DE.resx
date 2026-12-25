@@ -5417,6 +5417,12 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="ComputerInfoSetting_OperatingSystem" xml:space="preserve">
     <value>Betriebssystem</value>
   </data>
+  <data name="ComputerInfoSetting_HardwareSchedulingOn" xml:space="preserve">
+    <value>Hardwarebeschleunigte GPU-Planung ein</value>
+  </data>
+  <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
+    <value>Hardwarebeschleunigte GPU-Planung aus</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>Gerätemodell</value>
   </data>
@@ -5447,14 +5453,38 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="ComputerInfoSetting_DriverVersion" xml:space="preserve">
     <value>Treiber {0}</value>
   </data>
+  <data name="ComputerInfoSetting_PowerLimit" xml:space="preserve">
+    <value>Leistungslimit {0}</value>
+  </data>
+  <data name="ComputerInfoSetting_RefreshRateMax" xml:space="preserve">
+    <value>{0} Hz (Maximum)</value>
+  </data>
+  <data name="ComputerInfoSetting_RefreshRateLower" xml:space="preserve">
+    <value>{0} Hz (bis zu {1} Hz)</value>
+  </data>
+  <data name="ComputerInfoSetting_DriveFreeSpace" xml:space="preserve">
+    <value>{0} {1} frei</value>
+  </data>
+  <data name="ComputerInfoSetting_MemorySlots" xml:space="preserve">
+    <value>{0} von {1} Steckplätzen belegt</value>
+  </data>
   <data name="ComputerInfoSetting_HdrOn" xml:space="preserve">
     <value>HDR ein</value>
+  </data>
+  <data name="ComputerInfoSetting_HdrSupported" xml:space="preserve">
+    <value>HDR-fähig</value>
   </data>
   <data name="ComputerInfoSetting_BuiltInDisplay" xml:space="preserve">
     <value>Integrierter Bildschirm</value>
   </data>
   <data name="ComputerInfoSetting_NotDetected" xml:space="preserve">
     <value>Nicht erkannt</value>
+  </data>
+  <data name="ComputerInfoSetting_Copy" xml:space="preserve">
+    <value>Ausstattung kopieren</value>
+  </data>
+  <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
+    <value>Kopieren fehlgeschlagen. Die Zwischenablage wird möglicherweise von einer anderen App verwendet.</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>Leistungsanzeige</value>

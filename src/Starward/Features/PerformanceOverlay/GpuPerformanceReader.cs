@@ -264,6 +264,27 @@ internal sealed partial class GpuPerformanceReader : IDisposable
     }
 
 
+    /// <summary>
+    /// 查询「硬件加速 GPU 调度」是否正在生效。不读注册表里的 <c>HwSchMode</c>：用户没有改过设置时没有这个值，改过但还没重启时又与实际不符。
+    /// </summary>
+    /// <param name="luid">显卡在本次开机期间的标识</param>
+    /// <returns>显卡或驱动不支持，或系统低于 Windows 10 2004 时为 null</returns>
+    internal static bool? IsHardwareSchedulingEnabled(long luid)
+    {
+        const uint HwSchSupported = 1, HwSchEnabled = 2;
+        var open = new D3DKMT_OPENADAPTERFROMLUID { AdapterLuid = luid };
+        if (D3DKMTOpenAdapterFromLuid(ref open) < 0)
+        {
+            return null;
+        }
+        uint caps = 0;
+        bool success = QueryAdapterInfo(open.Handle, KMTQAITYPE_WDDM_2_7_CAPS, ref caps);
+        var close = new D3DKMT_CLOSEADAPTER { Handle = open.Handle };
+        _ = D3DKMTCloseAdapter(in close);
+        return success && (caps & HwSchSupported) != 0 ? (caps & HwSchEnabled) != 0 : null;
+    }
+
+
     private static List<Adapter> OpenAdapters()
     {
         var adapters = new List<Adapter>();
@@ -351,6 +372,8 @@ internal sealed partial class GpuPerformanceReader : IDisposable
     private const int KMTQAITYPE_ADAPTERPERFDATA = 62;
 
     private const int KMTQAITYPE_ADAPTERPERFDATA_CAPS = 63;
+
+    private const int KMTQAITYPE_WDDM_2_7_CAPS = 70;
 
     private const int DXGK_ENGINE_TYPE_3D = 1;
 

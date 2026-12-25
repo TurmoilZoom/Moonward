@@ -1,6 +1,8 @@
 using Microsoft.Extensions.Logging;
+using Microsoft.UI.Xaml;
 using Starward.Features.ComputerInfo;
 using Starward.Frameworks;
+using Starward.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -42,6 +44,11 @@ public sealed partial class ComputerInfoSetting : PageBase
 
     public List<ComputerInfoItem>? Disks { get; set => SetProperty(ref field, value); }
 
+    /// <summary>
+    /// 全部类别都读取完才能复制，避免复制出不完整的内容
+    /// </summary>
+    public bool CanCopy { get; set => SetProperty(ref field, value); }
+
 
 
     protected override async void OnLoaded()
@@ -56,6 +63,7 @@ public sealed partial class ComputerInfoSetting : PageBase
             LoadAsync(ComputerInfoReader.GetMotherboard, x => Motherboard = x),
             LoadAsync(ComputerInfoReader.GetDisplays, x => Displays = x),
             LoadAsync(ComputerInfoReader.GetDisks, x => Disks = x));
+        CanCopy = true;
     }
 
 
@@ -95,6 +103,40 @@ public sealed partial class ComputerInfoSetting : PageBase
         {
             _logger.LogError(ex, "Read computer info: {Method}", read.Method.Name);
             return [];
+        }
+    }
+
+
+
+    /// <summary>
+    /// 把整页内容复制成纯文本，顺序与页面一致。
+    /// </summary>
+    private async void Button_Copy_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            string text = ComputerInfoText.FormatPlainText(
+                (Lang.ComputerInfoSetting_OperatingSystem, OperatingSystem),
+                (Lang.ComputerInfoSetting_DeviceModel, DeviceModel),
+                (Lang.ComputerInfoSetting_Processor, Processor),
+                (Lang.ComputerInfoSetting_GraphicsCard, GraphicsCards),
+                (Lang.ComputerInfoSetting_Memory, Memory),
+                (Lang.ComputerInfoSetting_Motherboard, Motherboard),
+                (Lang.ComputerInfoSetting_Display, Displays),
+                (Lang.ComputerInfoSetting_Storage, Disks));
+            if (!await ClipboardHelper.SetTextAndFlushAsync(text))
+            {
+                InAppToast.MainWindow?.Error(Lang.ComputerInfoSetting_CopyFailed);
+                return;
+            }
+            // 图标变成对勾约 1 秒，与其他复制按钮的反馈一致
+            FontIcon_Copy.Glyph = "\uF78C";
+            await Task.Delay(1000);
+            FontIcon_Copy.Glyph = "\uE8C8";
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Copy computer info");
         }
     }
 
