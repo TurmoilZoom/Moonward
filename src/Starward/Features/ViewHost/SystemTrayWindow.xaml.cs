@@ -62,13 +62,24 @@ public sealed partial class SystemTrayWindow : WindowEx
 
 
 
+    /// <summary>
+    /// 窗口始终是展开「全局快捷键」后的大小，菜单以外的部分透明，见 <see cref="ToggleHotkeyGroup"/>。
+    /// </summary>
+    private readonly RoundedMaskBackdrop _menuBackdrop = new();
+
+
     private unsafe void InitializeWindow()
     {
-        new SystemBackdropHelper(this, SystemBackdropProperty.AcrylicDefault with
+        SystemBackdrop = _menuBackdrop;
+        bool acrylic = new SystemBackdropHelper(this, SystemBackdropProperty.AcrylicDefault with
         {
             TintColorLight = 0xFFE7E7E7,
             TintColorDark = 0xFF404040
-        }).TrySetAcrylic(true);
+        }).TrySetAcrylic(true, _menuBackdrop.MaterialTarget);
+        if (!acrylic)
+        {
+            Border_SolidBackground.Visibility = Visibility.Visible;
+        }
 
         AppWindow.IsShownInSwitchers = false;
         AppWindow.Closing += (s, e) => e.Cancel = true;
@@ -79,6 +90,7 @@ public sealed partial class SystemTrayWindow : WindowEx
             presenter.IsMinimizable = false;
             presenter.IsResizable = false;
             presenter.IsAlwaysOnTop = true;
+            presenter.SetBorderAndTitleBar(false, false);
         }
 
         var flag = User32.GetWindowLongPtr(WindowHandle, User32.WindowLongFlags.GWL_STYLE);
@@ -94,8 +106,13 @@ public sealed partial class SystemTrayWindow : WindowEx
                             User32.SetWindowPosFlags.SWP_NOMOVE
                             | User32.SetWindowPosFlags.SWP_NOSIZE
                             | User32.SetWindowPosFlags.SWP_NOACTIVATE);
-        var p = DwmApi.DWM_WINDOW_CORNER_PREFERENCE.DWMWCP_ROUND;
-        DwmApi.DwmSetWindowAttribute(WindowHandle, DwmApi.DWMWINDOWATTRIBUTE.DWMWA_WINDOW_CORNER_PREFERENCE, (nint)(&p), sizeof(DwmApi.DWM_WINDOW_CORNER_PREFERENCE));
+        // 系统的圆角、描边和阴影都按整个窗口画，收起时会在透明部分的外沿露出一圈，全部关掉，由 Border_Menu 自己画
+        var corner = DwmApi.DWM_WINDOW_CORNER_PREFERENCE.DWMWCP_DONOTROUND;
+        DwmApi.DwmSetWindowAttribute(WindowHandle, DwmApi.DWMWINDOWATTRIBUTE.DWMWA_WINDOW_CORNER_PREFERENCE, (nint)(&corner), sizeof(DwmApi.DWM_WINDOW_CORNER_PREFERENCE));
+        uint borderColor = 0xFFFFFFFE; // DWMWA_COLOR_NONE
+        DwmApi.DwmSetWindowAttribute(WindowHandle, DwmApi.DWMWINDOWATTRIBUTE.DWMWA_BORDER_COLOR, (nint)(&borderColor), sizeof(uint));
+        var ncRendering = DwmApi.DWMNCRENDERINGPOLICY.DWMNCRP_DISABLED;
+        DwmApi.DwmSetWindowAttribute(WindowHandle, DwmApi.DWMWINDOWATTRIBUTE.DWMWA_NCRENDERING_POLICY, (nint)(&ncRendering), sizeof(DwmApi.DWMNCRENDERINGPOLICY));
 
         Show();
         Hide();
@@ -133,18 +150,8 @@ public sealed partial class SystemTrayWindow : WindowEx
         // 设置页改键/删键不会通知托盘，每次弹出时兜底重读一遍
         RefreshHotkeyStates();
         RootGrid.RequestedTheme = ShouldSystemUseDarkMode() ? ElementTheme.Dark : ElementTheme.Light;
-        // 每次弹出都从收起开始。宽度取展开时的：快捷键行比其他行宽，按收起时量的话，展开那一下菜单会突然变宽
-        SetHotkeyGroupExpanded(true);
-        double menuWidth = MeasureMenu().Width;
-        SetHotkeyGroupExpanded(false);
-        SIZE windowSize = new()
-        {
-            Width = (int)(menuWidth * UIScale),
-            Height = (int)(MeasureMenu().Height * UIScale)
-        };
         User32.GetCursorPos(out POINT point);
-        User32.CalculatePopupWindowPosition(point, windowSize, User32.TrackPopupMenuFlags.TPM_RIGHTALIGN | User32.TrackPopupMenuFlags.TPM_BOTTOMALIGN | User32.TrackPopupMenuFlags.TPM_WORKAREA, null, out RECT windowPos);
-        User32.MoveWindow(WindowHandle, windowPos.X, windowPos.Y, windowPos.Width, windowPos.Height, true);
+        PlaceMenu(point);
         base.Show();
         RaiseMenuEvents(true);
     }
@@ -153,20 +160,66 @@ public sealed partial class SystemTrayWindow : WindowEx
     /// <summary>「全局快捷键」分组当前是否展开。</summary>
     private bool _hotkeyGroupExpanded;
 
-    /// <summary>展开前的窗口矩形（物理像素）：展开时底边与左右边不变，收起时原样恢复。</summary>
+    /// <summary>窗口的屏幕矩形（物理像素），即展开后菜单的位置，弹出期间不变。</summary>
+    private RECT _expandedMenuRect;
+
+    /// <summary>收起时菜单的屏幕矩形（物理像素），在 <see cref="_expandedMenuRect"/> 之内。</summary>
     private RECT _collapsedMenuRect;
+
+    /// <summary>菜单所在屏幕的缩放。</summary>
+    private double _menuScale = 1;
 
 
     /// <summary>
-    /// 展开或收起「全局快捷键」分组，窗口高度随之变化，底边不动。
+    /// 以收起状态把菜单放到指定位置旁边，窗口按展开后的大小预留。
+    /// </summary>
+    /// <param name="point">弹出位置的屏幕坐标，一般是光标处。</param>
+    private void PlaceMenu(POINT point)
+    {
+        _menuScale = GetScaleForPoint(point);
+        // 每次弹出都从收起开始。宽度取展开时的：快捷键行比其他行宽，按收起时量的话，展开那一下菜单会突然变宽
+        Size expanded = MeasureMenu(true);
+        Size collapsed = MeasureMenu(false);
+        SIZE collapsedSize = new()
+        {
+            Width = (int)Math.Ceiling(expanded.Width * _menuScale),
+            Height = (int)Math.Ceiling(collapsed.Height * _menuScale)
+        };
+        User32.CalculatePopupWindowPosition(point, collapsedSize, User32.TrackPopupMenuFlags.TPM_RIGHTALIGN | User32.TrackPopupMenuFlags.TPM_BOTTOMALIGN | User32.TrackPopupMenuFlags.TPM_WORKAREA, null, out _collapsedMenuRect);
+
+        // 展开时底边不动、向上长；上方放不下时（任务栏在屏幕顶部）顶边停在工作区上沿，改为向下长
+        int height = (int)Math.Ceiling(expanded.Height * _menuScale);
+        int workAreaTop = DisplayArea.GetFromPoint(new PointInt32(point.X, point.Y), DisplayAreaFallback.Nearest).WorkArea.Y;
+        int top = Math.Max(_collapsedMenuRect.Bottom - height, Math.Min(workAreaTop, _collapsedMenuRect.Top));
+        _expandedMenuRect = new RECT(_collapsedMenuRect.Left, top, _collapsedMenuRect.Right, top + height);
+
+        SetHotkeyGroupExpanded(false);
+        UpdateMenuBackdrop();
+        ClipWindow(true);
+        RectInt32 rect = new(_expandedMenuRect.Left, _expandedMenuRect.Top, _expandedMenuRect.Width, _expandedMenuRect.Height);
+        GameOverlayWindowHelper.MoveAndResize(AppWindow, rect);
+    }
+
+
+    /// <summary>
+    /// 展开或收起「全局快捷键」分组，菜单底边不动。
+    /// <para>
+    /// 窗口尺寸不随之变化。向上长时窗口顶边会移动，而内容按窗口左上角定位，两者不在同一帧生效，
+    /// 整个菜单会先跳上去再落回来，看着就是闪一下（<c>DwmFlush</c>、<c>UpdateLayout()</c> 都消不掉）。
+    /// 所以窗口一直是展开后的大小，切换时只改内容和背景的显示范围。
+    /// </para>
+    /// <para>
+    /// 内容和背景分属两个合成器，也不保证同一帧生效，所以总是让背景盖住内容：展开时先扩背景，收起时后缩背景。
+    /// 顺序反了会有一帧文字没有底色。
+    /// </para>
     /// </summary>
     [RelayCommand]
     private void ToggleHotkeyGroup()
     {
-        // 不能在点击事件里同步改布局再 MoveWindow，会直接 fail-fast（0xC000027B），须推到本轮布局之后
+        // 裁窗口会同步触发窗口消息，不能在点击事件里和布局改动一起做，推到本轮布局之后
         DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () =>
         {
-            // 排队期间菜单可能已因失焦收起，下次 Show() 会重新量
+            // 排队期间菜单可能已因失焦收起，下次 Show() 会重新排
             if (!AppWindow.IsVisible)
             {
                 return;
@@ -174,23 +227,20 @@ public sealed partial class SystemTrayWindow : WindowEx
             if (_hotkeyGroupExpanded)
             {
                 SetHotkeyGroupExpanded(false);
-                MoveMenu(_collapsedMenuRect);
-                return;
+                ShrinkToCollapsedMenuLater();
             }
-            // 现读而不是沿用 Show() 算出的位置：弹到缩放不同的屏幕时，系统会在弹出后再调整一次窗口大小
-            User32.GetWindowRect(WindowHandle, out _collapsedMenuRect);
-            SetHotkeyGroupExpanded(true);
-            int height = (int)(MeasureMenu().Height * UIScale);
-            // 上方放不下时（任务栏在屏幕顶部）顶边停在工作区上沿，改为向下长
-            int workAreaTop = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Nearest).WorkArea.Y;
-            int top = Math.Max(_collapsedMenuRect.Bottom - height, Math.Min(workAreaTop, _collapsedMenuRect.Top));
-            MoveMenu(new RECT(_collapsedMenuRect.Left, top, _collapsedMenuRect.Right, top + height));
+            else
+            {
+                SetHotkeyGroupExpanded(true);
+                UpdateMenuBackdrop();
+                ClipWindow(false);
+            }
         });
     }
 
 
     /// <summary>
-    /// 切换快捷键列表的显示与标题行箭头，不改窗口尺寸。
+    /// 切换快捷键列表的显示与标题行箭头，并把菜单放到窗口里对应的范围，不含背景。
     /// </summary>
     /// <param name="expanded">是否展开。</param>
     private void SetHotkeyGroupExpanded(bool expanded)
@@ -198,28 +248,107 @@ public sealed partial class SystemTrayWindow : WindowEx
         _hotkeyGroupExpanded = expanded;
         StackPanel_Hotkeys.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
         FontIcon_HotkeyGroupChevron.Glyph = expanded ? "\uE70D" : "\uE70E";
+
+        RECT menu = GetVisibleMenuRect();
+        int top = menu.Top - _expandedMenuRect.Top;
+        int bottom = _expandedMenuRect.Bottom - menu.Bottom;
+        Thickness margin = new(0, top / _menuScale, 0, bottom / _menuScale);
+        Border_Menu.Margin = margin;
+        StackPanel_Menu.Margin = margin;
     }
 
 
     /// <summary>
-    /// 按当前展开状态量菜单内容。
+    /// 取菜单当前看得见的范围。
     /// </summary>
-    /// <returns>内容需要的尺寸（逻辑像素）。</returns>
-    private Size MeasureMenu()
+    /// <returns>屏幕矩形（物理像素）。</returns>
+    private RECT GetVisibleMenuRect() => _hotkeyGroupExpanded ? _expandedMenuRect : _collapsedMenuRect;
+
+
+    /// <summary>
+    /// 让亚克力背景只显示在菜单当前的范围内。
+    /// </summary>
+    private void UpdateMenuBackdrop()
     {
+        RECT menu = GetVisibleMenuRect();
+        _menuBackdrop.SetMask(new Size(_expandedMenuRect.Width, _expandedMenuRect.Height),
+                              new Rect(0, menu.Top - _expandedMenuRect.Top, menu.Width, menu.Height),
+                              Border_Menu.CornerRadius.TopLeft * _menuScale);
+    }
+
+
+    /// <summary>
+    /// 把窗口裁到只剩收起时的菜单，或恢复完整。透明的部分看不见，但不裁掉会挡住下面窗口的点击。
+    /// </summary>
+    /// <param name="collapsed">true 只留收起时的菜单，false 恢复完整窗口。</param>
+    private void ClipWindow(bool collapsed)
+    {
+        HRGN region = default;
+        if (collapsed)
+        {
+            // 设置后归系统所有，不能再释放
+            region = Gdi32.CreateRectRgn(0,
+                                         _collapsedMenuRect.Top - _expandedMenuRect.Top,
+                                         _collapsedMenuRect.Width,
+                                         _collapsedMenuRect.Bottom - _expandedMenuRect.Top).ReleaseOwnership();
+        }
+        User32.SetWindowRgn(WindowHandle, region, false);
+    }
+
+
+    /// <summary>
+    /// 等收起后的内容显示出来，再把背景和窗口缩到收起时的菜单。
+    /// </summary>
+    private void ShrinkToCollapsedMenuLater()
+    {
+        int frames = 0;
+        void OnRendering(object? sender, object e)
+        {
+            if (++frames < 3)
+            {
+                return;
+            }
+            Microsoft.UI.Xaml.Media.CompositionTarget.Rendering -= OnRendering;
+            // 等待期间可能又展开了
+            if (!_hotkeyGroupExpanded)
+            {
+                UpdateMenuBackdrop();
+                ClipWindow(true);
+            }
+        }
+        Microsoft.UI.Xaml.Media.CompositionTarget.Rendering += OnRendering;
+    }
+
+
+    /// <summary>
+    /// 量菜单在指定状态下的尺寸。会改动内容的显示状态，量完要用 <see cref="SetHotkeyGroupExpanded"/> 归位。
+    /// </summary>
+    /// <param name="expanded">是否按展开状态量。</param>
+    /// <returns>内容需要的尺寸（逻辑像素）。</returns>
+    private Size MeasureMenu(bool expanded)
+    {
+        StackPanel_Hotkeys.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
+        Border_Menu.Margin = default;
+        StackPanel_Menu.Margin = default;
         RootGrid.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         return RootGrid.DesiredSize;
     }
 
 
     /// <summary>
-    /// 把菜单窗口移到指定位置并改为对应大小。
+    /// 取指定位置所在屏幕的缩放。不用 <see cref="WindowEx.UIScale"/>：窗口隐藏时可能还停在另一块缩放不同的屏幕上。
     /// </summary>
-    /// <param name="rect">目标矩形（物理像素）。</param>
-    private void MoveMenu(RECT rect)
+    /// <param name="point">屏幕坐标。</param>
+    /// <returns>缩放比例，100% 为 1；取不到时用本窗口的缩放。</returns>
+    private double GetScaleForPoint(POINT point)
     {
-        User32.MoveWindow(WindowHandle, rect.Left, rect.Top, rect.Width, rect.Height, true);
+        HMONITOR monitor = User32.MonitorFromPoint(point, User32.MonitorFlags.MONITOR_DEFAULTTONEAREST);
+        return GetDpiForMonitor(monitor.DangerousGetHandle(), 0, out uint dpi, out _) == 0 && dpi > 0 ? dpi / 96d : UIScale;
     }
+
+
+    [LibraryImport("Shcore.dll")]
+    private static partial int GetDpiForMonitor(nint hmonitor, int dpiType, out uint dpiX, out uint dpiY);
 
 
 
@@ -330,12 +459,12 @@ public sealed partial class SystemTrayWindow : WindowEx
 
 
     /// <summary>
-    /// 取托盘菜单窗口当前的屏幕矩形，供检查更新的结果提示窗贴着菜单原位弹出。
+    /// 取托盘菜单当前看得见的屏幕矩形，供检查更新的结果提示窗贴着菜单原位弹出。
     /// </summary>
-    /// <returns>菜单窗口的屏幕矩形（物理像素）。</returns>
+    /// <returns>菜单的屏幕矩形（物理像素）。</returns>
     private RectInt32 GetMenuRect()
     {
-        User32.GetWindowRect(WindowHandle, out RECT rect);
+        RECT rect = GetVisibleMenuRect();
         return new RectInt32(rect.X, rect.Y, rect.Width, rect.Height);
     }
 

@@ -20,7 +20,22 @@
                         RightClickCommand="{x:Bind ShowCommand}"
                         ToolTipText="Moonward" />
 
-        <StackPanel Padding="8">
+        <!--  窗口比菜单大：按展开「全局快捷键」后的大小预留，多出的部分透明。看得见的是下面这层描边和它上面的菜单内容，
+              两者的位置由代码用同一个 Margin 指定；亚克力由窗口背景按相同范围显示。  -->
+        <Border x:Name="Border_Menu"
+                BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+            <!--  系统不支持亚克力时的底色  -->
+            <Border x:Name="Border_SolidBackground"
+                    Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+                    Visibility="Collapsed" />
+        </Border>
+
+        <!--  靠底：展开和收起时标题行离底边的距离相同，在屏幕上才不会动  -->
+        <StackPanel x:Name="StackPanel_Menu"
+                    Padding="8"
+                    VerticalAlignment="Bottom">
 
             <Button Height="36"
                     HorizontalAlignment="Stretch"

@@ -104,7 +104,13 @@ public class SystemBackdropHelper
 
 
 
-    public bool TrySetAcrylic(bool alwaysActive = false)
+    /// <summary>
+    /// 给窗口设置亚克力背景。
+    /// </summary>
+    /// <param name="alwaysActive">窗口失去焦点后是否仍保持亚克力效果。</param>
+    /// <param name="target">接收亚克力的目标，为空则铺满整个窗口。</param>
+    /// <returns>系统不支持亚克力时返回 <see langword="false"/>。</returns>
+    public bool TrySetAcrylic(bool alwaysActive = false, ICompositionSupportsSystemBackdrop? target = null)
     {
         ResetBackdrop();
         if (DesktopAcrylicController.IsSupported())
@@ -127,7 +133,7 @@ public class SystemBackdropHelper
 
             // Enable the system backdrop.
             // Note: Be sure to have "using WinRT;" to support the Window.As<...>() call.
-            acrylicController.AddSystemBackdropTarget(_window.As<ICompositionSupportsSystemBackdrop>());
+            acrylicController.AddSystemBackdropTarget(target ?? _window.As<ICompositionSupportsSystemBackdrop>());
             acrylicController.SetSystemBackdropConfiguration(configurationSource);
 
             this.alwaysActive = alwaysActive;
