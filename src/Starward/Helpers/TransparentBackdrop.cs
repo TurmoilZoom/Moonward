@@ -69,6 +69,7 @@ public partial class TransparentBackdrop : SystemBackdrop
 
             var brush = Gdi32.GetStockObject(Gdi32.StockObjectType.BLACK_BRUSH);
             User32.FillRect(hdc, ps.rcPaint, brush);
+            User32.EndPaint(hWnd, ps);
             return new IntPtr(1);
         }
 
