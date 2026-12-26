@@ -25,10 +25,18 @@ internal static partial class ComputerInfoReader
 
     private const string ProcessorKey = @"HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\CentralProcessor\0";
 
+    private const string GraphicsSettingsKey = @"HKEY_CURRENT_USER\Software\Microsoft\DirectX\UserGpuPreferences";
 
 
     /// <summary>
-    /// 操作系统版本、架构，以及是否开启了硬件加速 GPU 调度。
+    /// 系统有没有「窗口化游戏优化」这项设置：从 Windows 11 22H2 开始才有
+    /// </summary>
+    public static bool HasWindowedGameOptimization => OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22621);
+
+
+
+    /// <summary>
+    /// 操作系统版本、架构，以及是否开启了硬件加速 GPU 调度和窗口化游戏优化。
     /// </summary>
     public static List<ComputerInfoItem> GetOperatingSystem()
     {
@@ -51,7 +59,25 @@ internal static partial class ComputerInfoReader
             false => Lang.ComputerInfoSetting_HardwareSchedulingOff,
             null => null,
         };
-        return [new ComputerInfoItem { Name = name, Detail = ComputerInfoText.Join(build, architecture, schedulingText) }];
+        string? windowedText = null;
+        if (HasWindowedGameOptimization)
+        {
+            windowedText = ComputerInfoText.GetWindowedGameOptimization(Registry.GetValue(GraphicsSettingsKey, "DirectXUserGlobalSettings", null) as string) switch
+            {
+                true => Lang.ComputerInfoSetting_WindowedOptimizationOn,
+                false => Lang.ComputerInfoSetting_WindowedOptimizationOff,
+                null => Lang.ComputerInfoSetting_WindowedOptimizationDefault,
+            };
+        }
+        return
+        [
+            new ComputerInfoItem
+            {
+                Name = name,
+                Detail = ComputerInfoText.Join(build, architecture, schedulingText, windowedText),
+                IsConfigurable = scheduling is not null || HasWindowedGameOptimization,
+            }
+        ];
     }
 
 
@@ -218,6 +244,7 @@ internal static partial class ComputerInfoReader
             {
                 Name = GetDisplayName(path.targetInfo),
                 Detail = ComputerInfoText.Join(resolution, refreshRate, DescribeHdr(path.targetInfo)),
+                IsConfigurable = true,
             }, source.position.X == 0 && source.position.Y == 0));
         }
         return displays.OrderByDescending(x => x.IsPrimary).Select(x => x.Item).ToList();

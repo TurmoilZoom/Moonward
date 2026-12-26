@@ -42,7 +42,9 @@
             <!--  操作系统  -->
             <local:ComputerInfoCard Glyph="&#xF0E2;"
                                     Header="{x:Bind lang:Lang.ComputerInfoSetting_OperatingSystem}"
-                                    Items="{x:Bind OperatingSystem}" />
+                                    Items="{x:Bind OperatingSystem}"
+                                    SettingsDescription="{x:Bind GraphicsSettingsDescription}"
+                                    SettingsUri="{x:Bind GraphicsSettingsUri}" />
             <!--  设备型号：组装机没有，不显示  -->
             <local:ComputerInfoCard Glyph="&#xE7F8;"
                                     Header="{x:Bind lang:Lang.ComputerInfoSetting_DeviceModel}"
@@ -67,7 +69,9 @@
             <!--  显示器  -->
             <local:ComputerInfoCard Glyph="&#xE7F4;"
                                     Header="{x:Bind lang:Lang.ComputerInfoSetting_Display}"
-                                    Items="{x:Bind Displays}" />
+                                    Items="{x:Bind Displays}"
+                                    SettingsDescription="{x:Bind lang:Lang.ComputerInfoSetting_ChangeDisplay}"
+                                    SettingsUri="ms-settings:display" />
             <!--  硬盘  -->
             <local:ComputerInfoCard Glyph="&#xEDA2;"
                                     Header="{x:Bind lang:Lang.ComputerInfoSetting_Storage}"

@@ -5652,6 +5652,15 @@ Repository:</value>
   <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
     <value>Hardware-accelerated GPU scheduling off</value>
   </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOn" xml:space="preserve">
+    <value>Windowed game optimizations on</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOff" xml:space="preserve">
+    <value>Windowed game optimizations off</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationDefault" xml:space="preserve">
+    <value>Windowed game optimizations: Windows default</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>Device Model</value>
   </data>
@@ -5714,6 +5723,15 @@ Repository:</value>
   </data>
   <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
     <value>Copy failed. The clipboard may be in use by another app.</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeHardwareScheduling" xml:space="preserve">
+    <value>Change hardware-accelerated GPU scheduling in Windows Settings</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeGraphics" xml:space="preserve">
+    <value>Change hardware-accelerated GPU scheduling and optimizations for windowed games in Windows Settings</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeDisplay" xml:space="preserve">
+    <value>Change resolution, refresh rate and HDR in Windows Settings</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>Performance Monitor</value>

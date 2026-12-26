@@ -5563,6 +5563,15 @@ You are welcome to submit exported data to:</value>
   <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
     <value>Lập lịch GPU tăng tốc phần cứng đang tắt</value>
   </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOn" xml:space="preserve">
+    <value>Tối ưu hóa cho trò chơi trong cửa sổ đang bật</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOff" xml:space="preserve">
+    <value>Tối ưu hóa cho trò chơi trong cửa sổ đang tắt</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationDefault" xml:space="preserve">
+    <value>Tối ưu hóa cho trò chơi trong cửa sổ: mặc định của Windows</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>Mẫu thiết bị</value>
   </data>
@@ -5625,6 +5634,15 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
     <value>Sao chép không thành công. Bộ nhớ tạm có thể đang được ứng dụng khác sử dụng.</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeHardwareScheduling" xml:space="preserve">
+    <value>Thay đổi lập lịch GPU tăng tốc phần cứng trong Cài đặt Windows</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeGraphics" xml:space="preserve">
+    <value>Thay đổi lập lịch GPU tăng tốc phần cứng và tối ưu hóa cho trò chơi trong cửa sổ trong Cài đặt Windows</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeDisplay" xml:space="preserve">
+    <value>Thay đổi độ phân giải, tần số quét và HDR trong Cài đặt Windows</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>Giám sát hiệu năng</value>

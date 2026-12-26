@@ -5561,6 +5561,15 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
     <value>Hardwarebeschleunigte GPU-Planung aus</value>
   </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOn" xml:space="preserve">
+    <value>Optimierungen für Fensterspiele ein</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOff" xml:space="preserve">
+    <value>Optimierungen für Fensterspiele aus</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationDefault" xml:space="preserve">
+    <value>Optimierungen für Fensterspiele: Windows-Standard</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>Gerätemodell</value>
   </data>
@@ -5623,6 +5632,15 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   </data>
   <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
     <value>Kopieren fehlgeschlagen. Die Zwischenablage wird möglicherweise von einer anderen App verwendet.</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeHardwareScheduling" xml:space="preserve">
+    <value>Hardwarebeschleunigte GPU-Planung in den Windows-Einstellungen ändern</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeGraphics" xml:space="preserve">
+    <value>Hardwarebeschleunigte GPU-Planung und Optimierungen für Fensterspiele in den Windows-Einstellungen ändern</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeDisplay" xml:space="preserve">
+    <value>Auflösung, Aktualisierungsrate und HDR in den Windows-Einstellungen ändern</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>Leistungsanzeige</value>

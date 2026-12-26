@@ -1,10 +1,13 @@
+using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Starward.Features.ComputerInfo;
+using Starward.Features.ViewHost;
 using Starward.Frameworks;
 using Starward.Helpers;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 
@@ -50,9 +53,27 @@ public sealed partial class ComputerInfoSetting : PageBase
     public bool CanCopy { get; set => SetProperty(ref field, value); }
 
 
+    /// <summary>
+    /// 硬件加速 GPU 调度所在的设置页。Win10 直接在「图形设置」里；Win11 在它的下一级，
+    /// 这里用的是下一级的地址，但 26300 上实测只会打开「图形设置」，还要再点「高级图形设置」。
+    /// </summary>
+    private string GraphicsSettingsUri => System.OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000) ? "ms-settings:display-advancedgraphics-default" : "ms-settings:display-advancedgraphics";
+
+    private string GraphicsSettingsDescription => ComputerInfoReader.HasWindowedGameOptimization ? Lang.ComputerInfoSetting_ChangeGraphics : Lang.ComputerInfoSetting_ChangeHardwareScheduling;
+
+
 
     protected override async void OnLoaded()
     {
+        // 去 Windows 设置改完窗口化游戏优化、刷新率或 HDR 回来时更新对应的卡片
+        WeakReferenceMessenger.Default.Register<MainWindowStateChangedMessage>(this, (_, message) =>
+        {
+            if (message.Activate)
+            {
+                _ = RefreshAsync(ComputerInfoReader.GetOperatingSystem, () => OperatingSystem, x => OperatingSystem = x);
+                _ = RefreshAsync(ComputerInfoReader.GetDisplays, () => Displays, x => Displays = x);
+            }
+        });
         // 各类别分开读取、读到一项显示一项，某个设备响应慢或读取失败不影响其他类别
         await Task.WhenAll(
             LoadAsync(ComputerInfoReader.GetOperatingSystem, x => OperatingSystem = x),
@@ -64,6 +85,30 @@ public sealed partial class ComputerInfoSetting : PageBase
             LoadAsync(ComputerInfoReader.GetDisplays, x => Displays = x),
             LoadAsync(ComputerInfoReader.GetDisks, x => Disks = x));
         CanCopy = true;
+    }
+
+
+
+    protected override void OnUnloaded()
+    {
+        WeakReferenceMessenger.Default.UnregisterAll(this);
+    }
+
+
+
+    /// <summary>
+    /// 重新读取一个类别，有变化才更新界面；还没有显示过或读不到时保留原来的内容。
+    /// </summary>
+    /// <param name="read">读取方法，在后台线程执行</param>
+    /// <param name="current">取得正在显示的内容，在 UI 线程执行</param>
+    /// <param name="apply">把结果赋给对应属性，在 UI 线程执行</param>
+    private async Task RefreshAsync(Func<List<ComputerInfoItem>> read, Func<List<ComputerInfoItem>?> current, Action<List<ComputerInfoItem>> apply)
+    {
+        List<ComputerInfoItem> items = await ReadAsync(read);
+        if (items.Count > 0 && current() is { } shown && !items.Select(x => (x.Name, x.Detail)).SequenceEqual(shown.Select(x => (x.Name, x.Detail))))
+        {
+            apply(items);
+        }
     }
 
 

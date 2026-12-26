@@ -5557,6 +5557,15 @@ You are welcome to submit exported data to:</value>
   <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
     <value>ปิดการจัดกำหนดการ GPU ที่เร่งด้วยฮาร์ดแวร์</value>
   </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOn" xml:space="preserve">
+    <value>เปิดการเพิ่มประสิทธิภาพสำหรับเกมแบบหน้าต่าง</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOff" xml:space="preserve">
+    <value>ปิดการเพิ่มประสิทธิภาพสำหรับเกมแบบหน้าต่าง</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationDefault" xml:space="preserve">
+    <value>การเพิ่มประสิทธิภาพสำหรับเกมแบบหน้าต่าง: ค่าเริ่มต้นของ Windows</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>รุ่นอุปกรณ์</value>
   </data>
@@ -5619,6 +5628,15 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
     <value>คัดลอกไม่สำเร็จ คลิปบอร์ดอาจกำลังถูกใช้งานโดยแอปอื่น</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeHardwareScheduling" xml:space="preserve">
+    <value>เปลี่ยนการจัดกำหนดการ GPU ที่เร่งด้วยฮาร์ดแวร์ในการตั้งค่า Windows</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeGraphics" xml:space="preserve">
+    <value>เปลี่ยนการจัดกำหนดการ GPU ที่เร่งด้วยฮาร์ดแวร์และการเพิ่มประสิทธิภาพสำหรับเกมแบบหน้าต่างในการตั้งค่า Windows</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeDisplay" xml:space="preserve">
+    <value>เปลี่ยนความละเอียด อัตราการรีเฟรช และ HDR ในการตั้งค่า Windows</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>ตัวตรวจสอบประสิทธิภาพ</value>

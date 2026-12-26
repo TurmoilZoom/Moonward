@@ -5651,6 +5651,15 @@
   <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
     <value>硬件加速 GPU 调度未开启</value>
   </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOn" xml:space="preserve">
+    <value>窗口化游戏优化已开启</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOff" xml:space="preserve">
+    <value>窗口化游戏优化未开启</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationDefault" xml:space="preserve">
+    <value>窗口化游戏优化：Windows 默认</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>设备型号</value>
   </data>
@@ -5713,6 +5722,15 @@
   </data>
   <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
     <value>复制失败，剪贴板可能正被其他程序占用</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeHardwareScheduling" xml:space="preserve">
+    <value>在 Windows 设置中更改硬件加速 GPU 调度</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeGraphics" xml:space="preserve">
+    <value>在 Windows 设置中更改硬件加速 GPU 调度和窗口化游戏优化</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeDisplay" xml:space="preserve">
+    <value>在 Windows 设置中更改分辨率、刷新率和 HDR</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>性能监控</value>

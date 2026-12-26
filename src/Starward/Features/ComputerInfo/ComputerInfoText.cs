@@ -77,6 +77,31 @@ internal static partial class ComputerInfoText
 
 
     /// <summary>
+    /// 从 Windows 保存的图形设置里读出「窗口化游戏优化」是否开启。
+    /// </summary>
+    /// <param name="settings">注册表里的全局图形设置，如 <c>VRROptimizeEnable=0;SwapEffectUpgradeEnable=1;</c></param>
+    /// <returns>从没设置过时为 null，此时由 Windows 决定，不同电脑的默认值可能不同，不能当成关闭</returns>
+    public static bool? GetWindowedGameOptimization(string? settings)
+    {
+        foreach (string item in (settings ?? "").Split(';'))
+        {
+            string[] pair = item.Split('=', 2, StringSplitOptions.TrimEntries);
+            if (pair.Length == 2 && pair[0].Equals("SwapEffectUpgradeEnable", StringComparison.OrdinalIgnoreCase))
+            {
+                // 系统设置里 1 和 2 都显示为开启，0 和空值显示为关闭；其他值含义不明，按没有设置处理
+                return pair[1] switch
+                {
+                    "1" or "2" => true,
+                    "0" or "" => false,
+                    _ => null,
+                };
+            }
+        }
+        return null;
+    }
+
+
+    /// <summary>
     /// 把 Windows 驱动版本转成显卡厂商常用的写法：NVIDIA 的 32.0.15.9186 显示为 591.86，其他厂商原样返回。
     /// </summary>
     /// <param name="gpuName">显卡名称，用来判断厂商</param>

@@ -6,10 +6,11 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="using:Starward.Features.Setting"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sc="using:Starward.Controls"
              x:DefaultBindMode="OneWay"
              mc:Ignorable="d">
 
-    <!--  与其他设置页相同的卡片外观：前导图标 · 类别 · 该类别下的各项硬件  -->
+    <!--  与其他设置页相同的卡片外观：前导图标 · 类别 · 该类别下的各项硬件 · 跳转到 Windows 设置  -->
     <Border Style="{StaticResource SettingCardStyle}">
         <Grid ColumnSpacing="16">
             <Grid.ColumnDefinitions>
@@ -26,7 +27,9 @@
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        Text="{x:Bind Header}"
                        TextWrapping="Wrap" />
+            <!--  右边留出跳转按钮的位置：没有按钮的卡片也留，分两列的显示器和硬盘才能上下对齐  -->
             <ItemsControl Grid.Column="2"
+                          Margin="0,0,28,0"
                           VerticalAlignment="Center"
                           IsTabStop="False"
                           ItemsSource="{x:Bind Items}">
@@ -51,6 +54,29 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
+            <!--  读取较慢时显示，位置与读完后的文字左对齐  -->
+            <ProgressRing x:Name="ProgressRing_Loading"
+                          Grid.Column="2"
+                          Width="20"
+                          Height="20"
+                          HorizontalAlignment="Left"
+                          VerticalAlignment="Center"
+                          IsActive="False" />
+            <!--  跳转到 Windows 设置：只有能更改的卡片才有。往右收回按钮内部的空白，少占文字的宽度  -->
+            <Button Grid.Column="2"
+                    Margin="0,0,-8,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="{x:Bind SettingsDescription}"
+                    Click="Button_Settings_Click"
+                    sc:InstantTooltip.Placement="Top"
+                    sc:InstantTooltip.Text="{x:Bind SettingsDescription}"
+                    Style="{StaticResource SettingCardIconButtonStyle}"
+                    Visibility="{x:Bind GetSettingsVisibility(Items)}">
+                <FontIcon FontSize="16"
+                          Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                          Glyph="&#xE8A7;" />
+            </Button>
         </Grid>
     </Border>
 

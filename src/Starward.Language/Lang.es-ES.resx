@@ -5563,6 +5563,15 @@ You are welcome to submit exported data to:</value>
   <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
     <value>Programación de GPU acelerada por hardware desactivada</value>
   </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOn" xml:space="preserve">
+    <value>Optimizaciones para juegos en ventana activadas</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOff" xml:space="preserve">
+    <value>Optimizaciones para juegos en ventana desactivadas</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationDefault" xml:space="preserve">
+    <value>Optimizaciones para juegos en ventana: valor predeterminado de Windows</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>Modelo del equipo</value>
   </data>
@@ -5625,6 +5634,15 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
     <value>No se pudo copiar. Es posible que otra aplicación esté usando el portapapeles.</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeHardwareScheduling" xml:space="preserve">
+    <value>Cambiar la programación de GPU acelerada por hardware en la configuración de Windows</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeGraphics" xml:space="preserve">
+    <value>Cambiar la programación de GPU acelerada por hardware y las optimizaciones para juegos en ventana en la configuración de Windows</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeDisplay" xml:space="preserve">
+    <value>Cambiar la resolución, la frecuencia de actualización y el HDR en la configuración de Windows</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>Monitor de rendimiento</value>

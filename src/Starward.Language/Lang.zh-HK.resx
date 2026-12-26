@@ -5562,6 +5562,15 @@
   <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
     <value>硬體加速 GPU 排程未開啟</value>
   </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOn" xml:space="preserve">
+    <value>視窗遊戲最佳化已開啟</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOff" xml:space="preserve">
+    <value>視窗遊戲最佳化未開啟</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationDefault" xml:space="preserve">
+    <value>視窗遊戲最佳化：Windows 預設</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>裝置型號</value>
   </data>
@@ -5624,6 +5633,15 @@
   </data>
   <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
     <value>複製失敗，剪貼簿可能正被其他程式佔用</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeHardwareScheduling" xml:space="preserve">
+    <value>喺 Windows 設定更改硬體加速 GPU 排程</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeGraphics" xml:space="preserve">
+    <value>喺 Windows 設定更改硬體加速 GPU 排程同視窗遊戲最佳化</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeDisplay" xml:space="preserve">
+    <value>喺 Windows 設定更改解析度、更新率同 HDR</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>效能監察</value>

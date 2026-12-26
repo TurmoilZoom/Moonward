@@ -103,6 +103,26 @@ public class ComputerInfoTests
     }
 
 
+    [Theory]
+    [InlineData(null, null)]
+    [InlineData("", null)]
+    [InlineData("VRROptimizeEnable=0;", null)]
+    [InlineData("AutoHDREnable=1;", null)]
+    [InlineData("SwapEffectUpgradeEnable=9;", null)]
+    [InlineData("SwapEffectUpgradeEnable=1;", true)]
+    [InlineData("SwapEffectUpgradeEnable=2;", true)]
+    [InlineData("VRROptimizeEnable=0;SwapEffectUpgradeEnable=1;AutoHDREnable=0;", true)]
+    [InlineData("SwapEffectUpgradeEnable=0;", false)]
+    [InlineData("SwapEffectUpgradeEnable=0", false)]
+    [InlineData("SwapEffectUpgradeEnable=;", false)]
+    [InlineData("swapeffectupgradeenable=0;", false)]
+    [InlineData("AutoHDREnable=1;SwapEffectUpgradeEnable=0;", false)]
+    public void GetWindowedGameOptimization(string? settings, bool? expected)
+    {
+        Assert.Equal(expected, ComputerInfoText.GetWindowedGameOptimization(settings));
+    }
+
+
     [Fact]
     public void BiosText()
     {

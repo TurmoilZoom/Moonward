@@ -5562,6 +5562,15 @@
   <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
     <value>ハードウェア アクセラレータによる GPU スケジューリング オフ</value>
   </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOn" xml:space="preserve">
+    <value>ウィンドウ ゲームの最適化 オン</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOff" xml:space="preserve">
+    <value>ウィンドウ ゲームの最適化 オフ</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationDefault" xml:space="preserve">
+    <value>ウィンドウ ゲームの最適化: Windows の既定値</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>機種名</value>
   </data>
@@ -5624,6 +5633,15 @@
   </data>
   <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
     <value>コピーできませんでした。クリップボードが他のアプリで使用されている可能性があります。</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeHardwareScheduling" xml:space="preserve">
+    <value>Windows の設定でハードウェア アクセラレータによる GPU スケジューリングを変更</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeGraphics" xml:space="preserve">
+    <value>Windows の設定でハードウェア アクセラレータによる GPU スケジューリングとウィンドウ ゲームの最適化を変更</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeDisplay" xml:space="preserve">
+    <value>Windows の設定で解像度、リフレッシュ レート、HDR を変更</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>パフォーマンスモニター</value>

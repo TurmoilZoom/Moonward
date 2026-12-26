@@ -5563,6 +5563,15 @@
   <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
     <value>하드웨어 가속 GPU 일정 예약 꺼짐</value>
   </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOn" xml:space="preserve">
+    <value>창 게임에 대한 최적화 켜짐</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOff" xml:space="preserve">
+    <value>창 게임에 대한 최적화 꺼짐</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationDefault" xml:space="preserve">
+    <value>창 게임에 대한 최적화: Windows 기본값</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>기기 모델</value>
   </data>
@@ -5625,6 +5634,15 @@
   </data>
   <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
     <value>복사하지 못했습니다. 다른 앱에서 클립보드를 사용 중일 수 있습니다.</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeHardwareScheduling" xml:space="preserve">
+    <value>Windows 설정에서 하드웨어 가속 GPU 일정 예약 변경</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeGraphics" xml:space="preserve">
+    <value>Windows 설정에서 하드웨어 가속 GPU 일정 예약 및 창 게임에 대한 최적화 변경</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeDisplay" xml:space="preserve">
+    <value>Windows 설정에서 해상도, 주사율, HDR 변경</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>성능 모니터</value>

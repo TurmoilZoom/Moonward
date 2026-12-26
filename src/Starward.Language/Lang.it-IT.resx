@@ -5563,6 +5563,15 @@ You are welcome to submit exported data to:</value>
   <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
     <value>Pianificazione GPU con accelerazione hardware non attiva</value>
   </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOn" xml:space="preserve">
+    <value>Ottimizzazioni per i giochi in finestra attive</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOff" xml:space="preserve">
+    <value>Ottimizzazioni per i giochi in finestra non attive</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationDefault" xml:space="preserve">
+    <value>Ottimizzazioni per i giochi in finestra: impostazione predefinita di Windows</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>Modello del dispositivo</value>
   </data>
@@ -5625,6 +5634,15 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
     <value>Copia non riuscita. Gli appunti potrebbero essere in uso da un'altra app.</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeHardwareScheduling" xml:space="preserve">
+    <value>Modifica la pianificazione GPU con accelerazione hardware nelle impostazioni di Windows</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeGraphics" xml:space="preserve">
+    <value>Modifica la pianificazione GPU con accelerazione hardware e le ottimizzazioni per i giochi in finestra nelle impostazioni di Windows</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeDisplay" xml:space="preserve">
+    <value>Modifica risoluzione, frequenza di aggiornamento e HDR nelle impostazioni di Windows</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>Monitor prestazioni</value>

@@ -5563,6 +5563,15 @@ You are welcome to submit exported data to:</value>
   <data name="ComputerInfoSetting_HardwareSchedulingOff" xml:space="preserve">
     <value>Планирование GPU с аппаратным ускорением выключено</value>
   </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOn" xml:space="preserve">
+    <value>Оптимизация оконных игр включена</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationOff" xml:space="preserve">
+    <value>Оптимизация оконных игр выключена</value>
+  </data>
+  <data name="ComputerInfoSetting_WindowedOptimizationDefault" xml:space="preserve">
+    <value>Оптимизация оконных игр: по умолчанию Windows</value>
+  </data>
   <data name="ComputerInfoSetting_DeviceModel" xml:space="preserve">
     <value>Модель устройства</value>
   </data>
@@ -5597,7 +5606,7 @@ You are welcome to submit exported data to:</value>
     <value>Лимит мощности {0}</value>
   </data>
   <data name="ComputerInfoSetting_RefreshRateMax" xml:space="preserve">
-    <value>{0} Hz (максимум)</value>
+    <value>{0} Hz (макс.)</value>
   </data>
   <data name="ComputerInfoSetting_RefreshRateLower" xml:space="preserve">
     <value>{0} Hz (до {1} Hz)</value>
@@ -5625,6 +5634,15 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ComputerInfoSetting_CopyFailed" xml:space="preserve">
     <value>Не удалось скопировать. Возможно, буфер обмена занят другим приложением.</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeHardwareScheduling" xml:space="preserve">
+    <value>Изменить планирование GPU с аппаратным ускорением в параметрах Windows</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeGraphics" xml:space="preserve">
+    <value>Изменить планирование GPU с аппаратным ускорением и оптимизацию оконных игр в параметрах Windows</value>
+  </data>
+  <data name="ComputerInfoSetting_ChangeDisplay" xml:space="preserve">
+    <value>Изменить разрешение, частоту обновления и HDR в параметрах Windows</value>
   </data>
   <data name="PerformanceOverlay_PerformanceMonitor" xml:space="preserve">
     <value>Монитор производительности</value>

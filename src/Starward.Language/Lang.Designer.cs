@@ -16358,6 +16358,33 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Windowed game optimizations on.
+        /// </summary>
+        public static string ComputerInfoSetting_WindowedOptimizationOn {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_WindowedOptimizationOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windowed game optimizations off.
+        /// </summary>
+        public static string ComputerInfoSetting_WindowedOptimizationOff {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_WindowedOptimizationOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windowed game optimizations: Windows default.
+        /// </summary>
+        public static string ComputerInfoSetting_WindowedOptimizationDefault {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_WindowedOptimizationDefault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Device Model 的本地化字符串。
         /// </summary>
         public static string ComputerInfoSetting_DeviceModel {
@@ -16543,6 +16570,33 @@ namespace Starward.Language {
         public static string ComputerInfoSetting_CopyFailed {
             get {
                 return ResourceManager.GetString("ComputerInfoSetting_CopyFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Change hardware-accelerated GPU scheduling in Windows Settings 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_ChangeHardwareScheduling {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_ChangeHardwareScheduling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change hardware-accelerated GPU scheduling and optimizations for windowed games in Windows Settings.
+        /// </summary>
+        public static string ComputerInfoSetting_ChangeGraphics {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_ChangeGraphics", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Change resolution, refresh rate and HDR in Windows Settings 的本地化字符串。
+        /// </summary>
+        public static string ComputerInfoSetting_ChangeDisplay {
+            get {
+                return ResourceManager.GetString("ComputerInfoSetting_ChangeDisplay", resourceCulture);
             }
         }
 

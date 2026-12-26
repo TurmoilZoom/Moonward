@@ -20,4 +20,10 @@ public sealed partial class ComputerInfoItem
 
     public bool HasDetail => !string.IsNullOrWhiteSpace(Detail);
 
+
+    /// <summary>
+    /// 这一项里有可以在 Windows 设置里更改的内容，所在卡片据此显示跳转按钮
+    /// </summary>
+    public bool IsConfigurable { get; set; }
+
 }
