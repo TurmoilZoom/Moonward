@@ -41,7 +41,7 @@
 
     <!--
       外框宽 600（同游戏设置、启动参数配置对话框），Padding 24 后内容区 552。
-      自上而下：标题行（标题 + 关闭）→ 图标与名称 → 可执行文件 → 背景 → 网络背景 → 底栏（错误提示 + 添加 / 保存）。
+      自上而下：标题行（标题 + 关闭）→ 图标与名称 → 可执行文件 → 背景 → 底栏（错误提示 + 添加 / 保存）。
       字段一律标签在上、控件占满整行，左缘对齐；「选择」按钮同宽、右缘对齐。
       启动参数不在这里：自定义游戏与官方游戏一样用「启动参数配置」。
     -->
@@ -284,28 +284,6 @@
         </StackPanel>
 
 
-        <!--  网络背景：每行一个链接，不自动换行，行号才和错误提示里的对得上；最多露出 3 行，再多在框内滚动  -->
-        <StackPanel Spacing="8">
-            <TextBlock Text="{x:Bind lang:Lang.CustomGame_BackgroundLinks}" />
-            <TextBox MinHeight="36"
-                     MaxHeight="76"
-                     AcceptsReturn="True"
-                     AutomationProperties.Name="{x:Bind lang:Lang.CustomGame_BackgroundLinks}"
-                     IsSpellCheckEnabled="False"
-                     PlaceholderText="{x:Bind lang:Lang.CustomGame_BackgroundLinksPlaceholder}"
-                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                     ScrollViewer.VerticalScrollBarVisibility="Auto"
-                     Text="{x:Bind BackgroundLinksText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                     TextWrapping="NoWrap" />
-            <CheckBox AutomationProperties.Name="{x:Bind lang:Lang.CustomGame_BackgroundLinksRefresh}" IsChecked="{x:Bind RefreshLinksOnSwitch, Mode=TwoWay}">
-                <StackPanel Spacing="2">
-                    <TextBlock Text="{x:Bind lang:Lang.CustomGame_BackgroundLinksRefresh}" TextWrapping="Wrap" />
-                    <TextBlock Style="{StaticResource CustomGameTipStyle}" Text="{x:Bind lang:Lang.CustomGame_BackgroundLinksRefreshTip}" />
-                </StackPanel>
-            </CheckBox>
-        </StackPanel>
-
-
         <!--  底栏（同启动参数配置对话框）：左错误提示，右添加 / 保存  -->
         <Grid Margin="0,4,0,0" ColumnSpacing="16">
             <Grid.ColumnDefinitions>
@@ -329,18 +307,7 @@
                     IsEnabled="{x:Bind CanSave}"
                     Style="{ThemeResource AccentButtonStyle}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <!--  检查新增的链接要下载，期间图标换成转圈  -->
-                    <Grid>
-                        <FontIcon FontSize="16"
-                                  Glyph="{x:Bind PrimaryButtonGlyph}"
-                                  Visibility="{x:Bind SaveCommand.IsRunning, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
-                        <ProgressRing Width="16"
-                                      Height="16"
-                                      MinWidth="16"
-                                      MinHeight="16"
-                                      IsActive="{x:Bind SaveCommand.IsRunning}"
-                                      Visibility="{x:Bind SaveCommand.IsRunning}" />
-                    </Grid>
+                    <FontIcon FontSize="16" Glyph="{x:Bind PrimaryButtonGlyph}" />
                     <TextBlock Text="{x:Bind PrimaryButtonLabel}" />
                 </StackPanel>
             </Button>

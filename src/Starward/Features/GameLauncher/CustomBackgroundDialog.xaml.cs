@@ -118,11 +118,6 @@ public sealed partial class CustomBackgroundDialog : ContentDialog
             {
                 AppConfig.SetBg(CurrentGameBiz, customBg);
             }
-            else if (CustomBgFolder is not null && !BackgroundFolder.TryParseRecord(AppConfig.GetBg(CurrentGameBiz), out _))
-            {
-                // 上次显示的是网络背景才需要改；本来就是文件夹时保留记录，重新打开后还是原来那张
-                AppConfig.SetBg(CurrentGameBiz, BackgroundFolder.ToRecord(null));
-            }
         }
         // 音量随自定义背景开关联动：关闭时静音，开启时恢复该游戏的音量。
         WeakReferenceMessenger.Default.Send(new VideoBgVolumeChangedMessage(value ? _videoBgVolume : 0));

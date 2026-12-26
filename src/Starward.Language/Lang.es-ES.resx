@@ -5180,27 +5180,6 @@ You are welcome to submit exported data to:</value>
   <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
     <value>Cada vez que cambies a este juego se muestra al azar una imagen o un vídeo de esta carpeta. No se incluyen las subcarpetas. Los archivos no se copian, así que conserva la carpeta original.</value>
   </data>
-  <data name="CustomGame_BackgroundLinkFailed" xml:space="preserve">
-    <value>Línea {0}: error al descargar. Comprueba el enlace y la red.</value>
-  </data>
-  <data name="CustomGame_BackgroundLinkInvalid" xml:space="preserve">
-    <value>La línea {0} no es un enlace válido. Debe empezar por http:// o https://.</value>
-  </data>
-  <data name="CustomGame_BackgroundLinkNotMedia" xml:space="preserve">
-    <value>Línea {0}: el enlace no devuelve una imagen o un vídeo compatible.</value>
-  </data>
-  <data name="CustomGame_BackgroundLinks" xml:space="preserve">
-    <value>Enlaces de fondo</value>
-  </data>
-  <data name="CustomGame_BackgroundLinksPlaceholder" xml:space="preserve">
-    <value>Enlaces a imágenes o vídeos, uno por línea</value>
-  </data>
-  <data name="CustomGame_BackgroundLinksRefresh" xml:space="preserve">
-    <value>Volver a obtener cada vez que cambie a este juego</value>
-  </data>
-  <data name="CustomGame_BackgroundLinksRefreshTip" xml:space="preserve">
-    <value>Para API de fondos aleatorios que devuelven una imagen distinta cada vez.</value>
-  </data>
   <data name="CustomGame_BackgroundPickFile" xml:space="preserve">
     <value>Elegir imagen o vídeo</value>
   </data>

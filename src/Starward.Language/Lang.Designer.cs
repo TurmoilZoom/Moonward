@@ -15213,69 +15213,6 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Line {0}: the download failed. Check the link and your network. 的本地化字符串。
-        /// </summary>
-        public static string CustomGame_BackgroundLinkFailed {
-            get {
-                return ResourceManager.GetString("CustomGame_BackgroundLinkFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 Line {0} is not a valid link. It must start with http:// or https://. 的本地化字符串。
-        /// </summary>
-        public static string CustomGame_BackgroundLinkInvalid {
-            get {
-                return ResourceManager.GetString("CustomGame_BackgroundLinkInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 Line {0}: the link does not return a supported image or video. 的本地化字符串。
-        /// </summary>
-        public static string CustomGame_BackgroundLinkNotMedia {
-            get {
-                return ResourceManager.GetString("CustomGame_BackgroundLinkNotMedia", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 Background links 的本地化字符串。
-        /// </summary>
-        public static string CustomGame_BackgroundLinks {
-            get {
-                return ResourceManager.GetString("CustomGame_BackgroundLinks", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 Links to images or videos, one per line 的本地化字符串。
-        /// </summary>
-        public static string CustomGame_BackgroundLinksPlaceholder {
-            get {
-                return ResourceManager.GetString("CustomGame_BackgroundLinksPlaceholder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 Fetch again every time I switch to this game 的本地化字符串。
-        /// </summary>
-        public static string CustomGame_BackgroundLinksRefresh {
-            get {
-                return ResourceManager.GetString("CustomGame_BackgroundLinksRefresh", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 For random wallpaper APIs that return a different image each time. 的本地化字符串。
-        /// </summary>
-        public static string CustomGame_BackgroundLinksRefreshTip {
-            get {
-                return ResourceManager.GetString("CustomGame_BackgroundLinksRefreshTip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 Choose image or video 的本地化字符串。
         /// </summary>
         public static string CustomGame_BackgroundPickFile {

@@ -13,7 +13,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Net.Http;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading;
@@ -30,7 +29,6 @@ namespace Starward.Features.GameSelector;
 /// 图标在确认时才生成并落盘（取消不留文件）；背景选中即复制进数据目录 <c>bg</c>，与「自定义背景」对话框一致，
 /// <c>bg</c> 里的文件按内容去重，取消后留下的文件之后还能在背景管理里用。
 /// 背景也可以选一个文件夹（与单个文件二选一），只记路径、不复制里面的文件。
-/// 网络背景在保存时下载一遍，确认是能用的图片或视频才存。
 /// </para>
 /// </summary>
 [INotifyPropertyChanged]
@@ -68,17 +66,10 @@ public sealed partial class AddCustomGameDialog : ContentDialog
             _keepExistingIcon = !string.IsNullOrWhiteSpace(CustomGameService.GetIconFilePath(editing));
             BackgroundFile = CustomGameService.GetBackground(editing.GameBiz);
             BackgroundFolder = CustomGameService.GetBackgroundFolder(editing.GameBiz);
-            _savedLinks = CustomGameService.GetBackgroundLinks(editing.GameBiz);
-            BackgroundLinksText = string.Join('\r', _savedLinks.Urls);
-            RefreshLinksOnSwitch = _savedLinks.RefreshOnSwitch;
         }
         RefreshIconPreview();
-        // 右上角关闭和 Esc 都算取消：停掉还在进行的链接与文件夹检查，不再保存
-        Closed += (_, _) =>
-        {
-            SaveCommand.Cancel();
-            PickBackgroundFolderCommand.Cancel();
-        };
+        // 关掉后不再检查文件夹
+        Closed += (_, _) => PickBackgroundFolderCommand.Cancel();
     }
 
 
@@ -510,82 +501,16 @@ public sealed partial class AddCustomGameDialog : ContentDialog
     }
 
 
-    /// <summary>
-    /// 打开对话框时已保存的网络背景；添加时为空的设置。
-    /// </summary>
-    private readonly BackgroundLinks _savedLinks = new();
-
-
-    /// <summary>
-    /// 网络背景输入框的内容，每行一个链接。
-    /// </summary>
-    public string? BackgroundLinksText { get; set => SetProperty(ref field, value); }
-
-
-    /// <summary>
-    /// 每次切换到这个游戏时重新获取网络背景。
-    /// </summary>
-    public bool RefreshLinksOnSwitch { get; set => SetProperty(ref field, value); }
-
-
-    /// <summary>
-    /// 解析输入框里的链接，并把新增的下载一遍，确认能用作背景；原来就有的不再检查，断网时也能改名称等其他内容。
-    /// </summary>
-    /// <param name="cancellationToken">取消令牌。</param>
-    /// <returns>
-    /// 要保存的链接设置，以及第一个新增链接的背景文件名（没有新增时为 <see langword="null"/>）；
-    /// 有链接不能用时返回 <see langword="null"/>，原因写进 <see cref="ErrorMessage"/>。
-    /// </returns>
-    private async Task<(BackgroundLinks Links, string? FirstNewFile)?> CheckBackgroundLinksAsync(CancellationToken cancellationToken)
-    {
-        BackgroundLinks result = new() { RefreshOnSwitch = RefreshLinksOnSwitch };
-        if (!BackgroundLinks.TryParse(BackgroundLinksText, out List<(int Line, string Url)> links, out int invalidLine))
-        {
-            ErrorMessage = string.Format(Lang.CustomGame_BackgroundLinkInvalid, invalidLine);
-            return null;
-        }
-        string? firstNewFile = null;
-        foreach ((int line, string url) in links)
-        {
-            result.Urls.Add(url);
-            if (_savedLinks.Urls.Contains(url))
-            {
-                continue;
-            }
-            try
-            {
-                string file = await _backgroundService.GetLinkBackgroundFileAsync(url, cancellationToken: cancellationToken);
-                firstNewFile ??= Path.GetFileName(file);
-            }
-            catch (InvalidDataException ex)
-            {
-                _logger.LogWarning(ex, "Background link is not a supported image or video");
-                ErrorMessage = string.Format(Lang.CustomGame_BackgroundLinkNotMedia, line);
-                return null;
-            }
-            catch (Exception ex) when (ex is HttpRequestException or TimeoutException or IOException)
-            {
-                _logger.LogWarning(ex, "Download background link");
-                ErrorMessage = string.Format(Lang.CustomGame_BackgroundLinkFailed, line);
-                return null;
-            }
-        }
-        return (result, firstNewFile);
-    }
-
-
     #endregion
 
 
 
 
     /// <summary>
-    /// 底栏「添加 / 保存」：检查新增的网络背景，生成图标并登记或保存，成功后关闭对话框（<see cref="Result"/> 不为空）；
-    /// 失败时留在对话框里显示原因。
+    /// 底栏「添加 / 保存」：生成图标并登记或保存，成功后关闭对话框（<see cref="Result"/> 不为空）；失败时留在对话框里显示原因。
     /// </summary>
-    /// <param name="cancellationToken">对话框关闭时取消。</param>
     [RelayCommand]
-    private async Task SaveAsync(CancellationToken cancellationToken)
+    private async Task SaveAsync()
     {
         try
         {
@@ -595,12 +520,6 @@ public sealed partial class AddCustomGameDialog : ContentDialog
                 ErrorMessage = Lang.CustomGame_ExeNotFound;
                 return;
             }
-            // 先查链接再写设置，链接有问题时什么都不改
-            if (await CheckBackgroundLinksAsync(cancellationToken) is not (BackgroundLinks links, var firstNewFile))
-            {
-                return;
-            }
-            cancellationToken.ThrowIfCancellationRequested();
             if (_editing is null)
             {
                 string? restoreId = RestorePlayTime ? RestoreCandidate?.Id : null;
@@ -625,17 +544,7 @@ public sealed partial class AddCustomGameDialog : ContentDialog
             {
                 CustomGameService.SetBackgroundFolder(Result.GameBiz, BackgroundFolder);
             }
-            if (!links.IsSameAs(_savedLinks))
-            {
-                // 这次选了本地文件或文件夹就显示它，否则显示新加的链接
-                bool pickedLocal = _backgroundChanged && BackgroundText is not null;
-                CustomGameService.SetBackgroundLinks(Result.GameBiz, links, pickedLocal ? null : firstNewFile);
-            }
             Hide();
-        }
-        catch (OperationCanceledException)
-        {
-            // 对话框已关闭
         }
         catch (Exception ex)
         {

@@ -105,7 +105,6 @@ public sealed class BackgroundFolderTests : IDisposable
 
     [Theory]
     [InlineData("a.png")]
-    [InlineData("link_0123456789abcdef_0123456789abcdef.png")]
     [InlineData(null)]
     public void Record_RoundTrips(string? fileName)
     {
@@ -119,21 +118,11 @@ public sealed class BackgroundFolderTests : IDisposable
     [InlineData("")]
     [InlineData("a.png")]
     [InlineData("folder.png")]
-    [InlineData("link_0123456789abcdef_0123456789abcdef.png")]
+    [InlineData("link_0123456789abcdef_0123456789abcdef.png")] // 2027.1.1-beta2 的网络背景留下的记录
     public void Record_OtherBackgrounds_AreNotFolder(string? record)
     {
         Assert.False(BackgroundFolder.TryParseRecord(record, out string? fileName));
         Assert.Null(fileName);
-    }
-
-
-    [Fact]
-    public void Record_IsNotMistakenForLinkFile()
-    {
-        string key = BackgroundLinkFile.GetKey("https://a.com/1.png");
-        string name = BackgroundLinkFile.GetFileName(key, "0123456789abcdef", ".png");
-        Assert.True(BackgroundLinkFile.IsFileOf(name, key));
-        Assert.False(BackgroundLinkFile.IsFileOf(BackgroundFolder.ToRecord(name), key));
     }
 
 

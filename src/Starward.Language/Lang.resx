@@ -5269,27 +5269,6 @@ Repository:</value>
   <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
     <value>Each time you switch to this game, a random image or video from this folder is shown. Subfolders are not included. The files are not copied, so keep the original folder.</value>
   </data>
-  <data name="CustomGame_BackgroundLinkFailed" xml:space="preserve">
-    <value>Line {0}: the download failed. Check the link and your network.</value>
-  </data>
-  <data name="CustomGame_BackgroundLinkInvalid" xml:space="preserve">
-    <value>Line {0} is not a valid link. It must start with http:// or https://.</value>
-  </data>
-  <data name="CustomGame_BackgroundLinkNotMedia" xml:space="preserve">
-    <value>Line {0}: the link does not return a supported image or video.</value>
-  </data>
-  <data name="CustomGame_BackgroundLinks" xml:space="preserve">
-    <value>Background links</value>
-  </data>
-  <data name="CustomGame_BackgroundLinksPlaceholder" xml:space="preserve">
-    <value>Links to images or videos, one per line</value>
-  </data>
-  <data name="CustomGame_BackgroundLinksRefresh" xml:space="preserve">
-    <value>Fetch again every time I switch to this game</value>
-  </data>
-  <data name="CustomGame_BackgroundLinksRefreshTip" xml:space="preserve">
-    <value>For random wallpaper APIs that return a different image each time.</value>
-  </data>
   <data name="CustomGame_BackgroundPickFile" xml:space="preserve">
     <value>Choose image or video</value>
   </data>

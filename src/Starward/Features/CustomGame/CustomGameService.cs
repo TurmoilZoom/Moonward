@@ -457,13 +457,13 @@ public static class CustomGameService
     /// 设置或清除自定义背景（与「游戏设置 → 自定义背景」写同一组设置），原来选的文件夹一并清掉。
     /// </summary>
     /// <param name="biz">区服。</param>
-    /// <param name="backgroundFile">数据目录 <c>bg</c> 中的文件名；为空时清除，没有网络链接的话同时关闭自定义背景。</param>
+    /// <param name="backgroundFile">数据目录 <c>bg</c> 中的文件名；为空时清除，同时关闭自定义背景。</param>
     public static void SetBackground(GameBiz biz, string? backgroundFile)
     {
         bool hasFile = !string.IsNullOrWhiteSpace(backgroundFile);
         AppConfig.SetCustomBg(biz, hasFile ? backgroundFile : null);
         AppConfig.SetBackgroundFolder(biz, null);
-        AppConfig.SetEnableCustomBg(biz, hasFile || GetBackgroundLinks(biz).Urls.Count > 0);
+        AppConfig.SetEnableCustomBg(biz, hasFile);
         AppConfig.SetBg(biz, hasFile ? backgroundFile : null);
     }
 
@@ -490,49 +490,6 @@ public static class CustomGameService
         AppConfig.SetBackgroundFolder(biz, folder);
         AppConfig.SetEnableCustomBg(biz, true);
         AppConfig.SetBg(biz, BackgroundFolder.ToRecord(null));
-    }
-
-
-    /// <summary>
-    /// 自定义游戏的网络背景链接，不管自定义背景的开关是否打开。
-    /// </summary>
-    /// <param name="biz">区服。</param>
-    /// <returns>链接设置；没有设置过或数据损坏时为空的设置。</returns>
-    public static BackgroundLinks GetBackgroundLinks(GameBiz biz)
-    {
-        string? json = AppConfig.GetBackgroundLinks(biz);
-        if (string.IsNullOrWhiteSpace(json))
-        {
-            return new BackgroundLinks();
-        }
-        try
-        {
-            return JsonSerializer.Deserialize(json, CustomGameJsonContext.Default.BackgroundLinks) ?? new BackgroundLinks();
-        }
-        catch (Exception ex)
-        {
-            _logger.LogWarning(ex, "Deserialize background links ({Biz})", biz);
-            return new BackgroundLinks();
-        }
-    }
-
-
-    /// <summary>
-    /// 设置或清除网络背景链接。有链接就打开自定义背景；不动已选的本地文件或文件夹，可以并存、在首页切换。
-    /// </summary>
-    /// <param name="biz">区服。</param>
-    /// <param name="links">链接设置；没有链接时清除。</param>
-    /// <param name="showFile">接下来要显示的背景文件名（数据目录 <c>bg</c> 中）；为空时沿用上次显示的那一张。</param>
-    public static void SetBackgroundLinks(GameBiz biz, BackgroundLinks links, string? showFile)
-    {
-        bool hasLinks = links.Urls.Count > 0;
-        AppConfig.SetBackgroundLinks(biz, hasLinks ? JsonSerializer.Serialize(links, CustomGameJsonContext.Default.BackgroundLinks) : null);
-        // 清空链接时，开关原来开着且还有本地文件或文件夹才继续开着
-        AppConfig.SetEnableCustomBg(biz, hasLinks || GetBackground(biz) is not null || GetBackgroundFolder(biz) is not null);
-        if (!string.IsNullOrWhiteSpace(showFile))
-        {
-            AppConfig.SetBg(biz, showFile);
-        }
     }
 
 

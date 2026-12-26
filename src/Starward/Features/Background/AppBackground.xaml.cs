@@ -151,8 +151,7 @@ public sealed partial class AppBackground : UserControl
     private double _lastScale = 1;
 
     /// <summary>
-    /// 刚切换到当前游戏（含软件启动），背景还没换过新的。只对自定义游戏有用：重新获取开了「每次切换时重新获取」的网络背景，
-    /// 或从背景文件夹里换一张。每次切换只换一次。
+    /// 刚切换到当前游戏（含软件启动），还没从背景文件夹里换过一张。只对用了背景文件夹的自定义游戏有用，每次切换只换一次。
     /// </summary>
     private bool _refreshBackground;
 
@@ -250,14 +249,11 @@ public sealed partial class AppBackground : UserControl
                 return;
             }
 
-            // 网络背景本次是否已经下载过，下载过就不再重新获取，否则随机接口会连着换两张
-            bool linkDownloaded = false;
             // 本次从背景文件夹里选出的文件，两轮用同一张
             string? folderFile = null;
             // 两轮策略：第一轮对网络请求设置短超时（快速回退），第二轮允许完整等待
             for (int i = 0; i < 2; i++)
             {
-                bool linkRefreshed = false;
                 bool apiCancelled = false;
                 string? filePath = null;
                 // 记入设置的背景文件名，取自本区服的链接或自定义背景设置。filePath 可能是其他区服下载的同内容文件（见 BackgroundService.ResolveBackgroundFile），
@@ -278,19 +274,6 @@ public sealed partial class AppBackground : UserControl
                     {
                         bgName = Path.GetFileName(gameBackground.Background.Url);
                         filePath = BackgroundService.ResolveBackgroundFile(gameBackground.Background.Url) ?? gameBackground.Background.Url;
-                    }
-                    else if (gameBackground.Type is GameBackground.BACKGROUND_TYPE_LINK)
-                    {
-                        string url = gameBackground.Background.Url;
-                        // 第一轮先显示上次下载的，第二轮再重新获取，切换时不用对着上一个游戏的背景等下载
-                        bool refresh = i > 0 && !linkDownloaded && _refreshBackground && CustomGameService.GetBackgroundLinks(CurrentGameId.GameBiz).RefreshOnSwitch;
-                        bool cached = BackgroundService.GetCachedLinkFile(url) is not null;
-                        // 跟随本轮取消：切走之后不必把过期的下载跑完
-                        using CancellationTokenSource linkCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, downloadCancellationToken);
-                        filePath = await _backgroundService.GetLinkBackgroundFileAsync(url, refresh, linkCts.Token);
-                        bgName = Path.GetFileName(filePath);
-                        linkDownloaded = refresh || !cached;
-                        linkRefreshed = refresh;
                     }
                     else if (gameBackground.Type is GameBackground.BACKGROUND_TYPE_FOLDER)
                     {
@@ -413,15 +396,10 @@ public sealed partial class AppBackground : UserControl
                         {
                             AppConfig.SetStopOfficialVideo(CurrentGameId.GameBiz, gameBackground.StopVideo);
                         }
-                        if (gameBackground.Type is not (GameBackground.BACKGROUND_TYPE_CUSTOM or GameBackground.BACKGROUND_TYPE_LINK or GameBackground.BACKGROUND_TYPE_FOLDER))
+                        if (gameBackground.Type is not (GameBackground.BACKGROUND_TYPE_CUSTOM or GameBackground.BACKGROUND_TYPE_FOLDER))
                         {
                             var list = await _backgroundService.GetGameBackgroundsAsync(CurrentGameId);
                             AppConfig.SetGameBackgroundIds(CurrentGameId.GameBiz, string.Join(',', list.Select(x => x.Id)));
-                        }
-                        if (linkRefreshed)
-                        {
-                            // 旧文件在上面切换背景时已经放开
-                            _backgroundService.DeleteOutdatedLinkFiles(gameBackground.Background.Url, filePath);
                         }
                     }
                 }

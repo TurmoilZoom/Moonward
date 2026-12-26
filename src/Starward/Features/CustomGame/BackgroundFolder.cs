@@ -14,7 +14,7 @@ internal static class BackgroundFolder
 {
 
     /// <summary>
-    /// 记录的前缀。文件名里不会有冒号，和 <c>bg</c> 目录里的文件名（单个文件、网络背景）不会混淆。
+    /// 记录的前缀。文件名里不会有冒号，和 <c>bg</c> 目录里的文件名（单个文件）不会混淆。
     /// </summary>
     private const string RecordPrefix = "folder:";
 
