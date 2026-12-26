@@ -25,6 +25,7 @@ Moonward（产品品牌；工程目录与 C# 命名空间仍为 `Starward.*`）�
 | 看日志、排查崩溃、评估近期提交有没有回归 | `.agents/skills/log-eval/SKILL.md` |
 | 需要运行 Debug 版看界面效果、截图核对 | `.agents/skills/debug-ui-verify/SKILL.md` |
 | 提交并推送 / 打 tag 发版 | `.agents/skills/commit-push/`、`.agents/skills/tag-release/` |
+| 合并本地未推送的提交、清理工作树 | `.agents/skills/tidy-commits/SKILL.md` |
 
 ## 解决方案结构
 
