@@ -5263,8 +5263,23 @@ Repository:</value>
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>This file cannot be used as the background. Try another image or video.</value>
   </data>
+  <data name="CustomGame_BackgroundFolderAutoChange" xml:space="preserve">
+    <value>Change automatically</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderAutoChangeMinutes" xml:space="preserve">
+    <value>Every {0} min</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderAutoChangeOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
   <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
     <value>There are no usable images or videos in this folder. Subfolders are not included.</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderNext" xml:space="preserve">
+    <value>Show another background</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderNoOther" xml:space="preserve">
+    <value>There are no other usable images or videos in the background folder.</value>
   </data>
   <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
     <value>Each time you switch to this game, a random image or video from this folder is shown. Subfolders are not included. The files are not copied, so keep the original folder.</value>

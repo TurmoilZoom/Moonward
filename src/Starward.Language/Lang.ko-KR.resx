@@ -5174,8 +5174,23 @@
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>이 파일은 배경으로 사용할 수 없습니다. 다른 이미지나 동영상을 선택하세요.</value>
   </data>
+  <data name="CustomGame_BackgroundFolderAutoChange" xml:space="preserve">
+    <value>자동 변경</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderAutoChangeMinutes" xml:space="preserve">
+    <value>{0}분마다</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderAutoChangeOff" xml:space="preserve">
+    <value>끄기</value>
+  </data>
   <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
     <value>이 폴더에 사용할 수 있는 이미지나 동영상이 없습니다. 하위 폴더는 포함되지 않습니다.</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderNext" xml:space="preserve">
+    <value>다른 배경 표시</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderNoOther" xml:space="preserve">
+    <value>배경 폴더에 사용할 수 있는 다른 이미지나 동영상이 없습니다.</value>
   </data>
   <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
     <value>이 게임으로 전환할 때마다 이 폴더의 이미지나 동영상 하나를 무작위로 표시합니다. 하위 폴더는 포함되지 않습니다. 파일은 복사되지 않으므로 원래 폴더를 그대로 두세요.</value>

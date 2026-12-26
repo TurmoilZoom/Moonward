@@ -5173,8 +5173,23 @@
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>このファイルを背景に使えません。別の画像か動画を選んでください。</value>
   </data>
+  <data name="CustomGame_BackgroundFolderAutoChange" xml:space="preserve">
+    <value>自動切り替え</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderAutoChangeMinutes" xml:space="preserve">
+    <value>{0} 分ごと</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderAutoChangeOff" xml:space="preserve">
+    <value>オフ</value>
+  </data>
   <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
     <value>このフォルダーには使える画像や動画がありません。サブフォルダーは対象外です。</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderNext" xml:space="preserve">
+    <value>別の背景を表示</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderNoOther" xml:space="preserve">
+    <value>背景フォルダーには、ほかに使える画像や動画がありません。</value>
   </data>
   <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
     <value>このゲームに切り替えるたびに、このフォルダーの画像か動画を 1 つランダムに表示します。サブフォルダーは対象外です。ファイルはコピーされないため、元のフォルダーを残しておいてください。</value>

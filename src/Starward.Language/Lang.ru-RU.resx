@@ -5174,8 +5174,23 @@ You are welcome to submit exported data to:</value>
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>Этот файл нельзя использовать как фон. Выберите другое изображение или видео.</value>
   </data>
+  <data name="CustomGame_BackgroundFolderAutoChange" xml:space="preserve">
+    <value>Менять автоматически</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderAutoChangeMinutes" xml:space="preserve">
+    <value>Раз в {0} мин</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderAutoChangeOff" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
   <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
     <value>В этой папке нет подходящих изображений или видео. Вложенные папки не учитываются.</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderNext" xml:space="preserve">
+    <value>Показать другой фон</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderNoOther" xml:space="preserve">
+    <value>В папке с фонами нет других подходящих изображений или видео.</value>
   </data>
   <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
     <value>При каждом переключении на эту игру показывается случайное изображение или видео из этой папки. Вложенные папки не учитываются. Файлы не копируются, поэтому сохраните исходную папку.</value>

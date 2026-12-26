@@ -157,6 +157,22 @@
                 </Grid>
             </Grid>
 
+            <!--  背景文件夹：停留在这个游戏时自动更换的间隔  -->
+            <StackPanel Orientation="Horizontal"
+                        Spacing="12"
+                        Visibility="{x:Bind CustomBgFolder, Converter={StaticResource ObjectToVisibilityConverter}}">
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.CustomGame_BackgroundFolderAutoChange}" />
+                <ComboBox x:Name="ComboBox_CustomBgFolderInterval"
+                          Height="36"
+                          MinWidth="136"
+                          AutomationProperties.Name="{x:Bind lang:Lang.CustomGame_BackgroundFolderAutoChange}"
+                          BorderThickness="0"
+                          CornerRadius="8"
+                          IsEnabled="{x:Bind EnableCustomBg}"
+                          ItemsSource="{x:Bind CustomBgFolderIntervals}"
+                          SelectedIndex="{x:Bind CustomBgFolderIntervalIndex, Mode=TwoWay}" />
+            </StackPanel>
+
             <!--  音量  -->
             <Grid Margin="0,-4,0,-8"
                   ColumnSpacing="12"

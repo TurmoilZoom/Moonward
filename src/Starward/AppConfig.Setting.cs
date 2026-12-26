@@ -1130,6 +1130,27 @@ public static partial class AppConfig
 
 
     /// <summary>
+    /// 停留在自定义游戏时，每隔多久从背景文件夹里自动换一张。
+    /// </summary>
+    /// <param name="biz">自定义游戏的区服。</param>
+    /// <returns>间隔分钟数；0 表示不自动更换。</returns>
+    public static int GetBackgroundFolderInterval(GameBiz biz)
+    {
+        return Math.Max(0, GetValue(0, $"background_folder_interval_{biz}"));
+    }
+
+    /// <summary>
+    /// 保存背景文件夹的自动更换间隔。
+    /// </summary>
+    /// <param name="biz">自定义游戏的区服。</param>
+    /// <param name="minutes">间隔分钟数；0 表示不自动更换。</param>
+    public static void SetBackgroundFolderInterval(GameBiz biz, int minutes)
+    {
+        SetValue(minutes, $"background_folder_interval_{biz}");
+    }
+
+
+    /// <summary>
     /// 好感壁纸对话框上次是否停在满影画模式。
     /// </summary>
     public static bool GetFavorWallpaperMindscapeMode(GameBiz biz)

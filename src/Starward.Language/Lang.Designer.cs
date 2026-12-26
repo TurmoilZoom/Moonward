@@ -15195,6 +15195,33 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Change automatically 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundFolderAutoChange {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundFolderAutoChange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Every {0} min 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundFolderAutoChangeMinutes {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundFolderAutoChangeMinutes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Off 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundFolderAutoChangeOff {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundFolderAutoChangeOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   查找类似 There are no usable images or videos in this folder. Subfolders are not included. 的本地化字符串。
         /// </summary>
         public static string CustomGame_BackgroundFolderEmpty {
@@ -15203,6 +15230,24 @@ namespace Starward.Language {
             }
         }
         
+        /// <summary>
+        ///   查找类似 Show another background 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundFolderNext {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundFolderNext", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 There are no other usable images or videos in the background folder. 的本地化字符串。
+        /// </summary>
+        public static string CustomGame_BackgroundFolderNoOther {
+            get {
+                return ResourceManager.GetString("CustomGame_BackgroundFolderNoOther", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   查找类似 Each time you switch to this game, a random image or video from this folder is shown. Subfolders are not included. The files are not copied, so keep the original folder. 的本地化字符串。
         /// </summary>

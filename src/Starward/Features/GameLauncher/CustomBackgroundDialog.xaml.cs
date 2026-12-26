@@ -11,6 +11,7 @@ using Starward.Features.Codec;
 using Starward.Features.CustomGame;
 using Starward.Helpers;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -179,6 +180,44 @@ public sealed partial class CustomBackgroundDialog : ContentDialog
 
 
     /// <summary>
+    /// 背景文件夹自动更换可选的间隔（分钟），0 为不自动更换。
+    /// </summary>
+    private static readonly int[] FolderIntervalMinutes = [0, 1, 5, 10, 30, 60];
+
+
+    /// <summary>
+    /// <see cref="FolderIntervalMinutes"/> 对应的选项文字。
+    /// </summary>
+    public List<string> CustomBgFolderIntervals { get; } = FolderIntervalMinutes
+        .Select(x => x == 0 ? Lang.CustomGame_BackgroundFolderAutoChangeOff : string.Format(Lang.CustomGame_BackgroundFolderAutoChangeMinutes, x))
+        .ToList();
+
+
+    /// <summary>
+    /// 当前选中的间隔，为 <see cref="FolderIntervalMinutes"/> 的序号。
+    /// </summary>
+    public int CustomBgFolderIntervalIndex
+    {
+        get;
+        set
+        {
+            if (value < 0 || !SetProperty(ref field, value))
+            {
+                return;
+            }
+            int minutes = FolderIntervalMinutes[value];
+            // 打开对话框时按设置赋初值也会走到这里
+            if (minutes != AppConfig.GetBackgroundFolderInterval(CurrentGameBiz))
+            {
+                AppConfig.SetBackgroundFolderInterval(CurrentGameBiz, minutes);
+                // 背景不变，只为按新间隔重新计时
+                WeakReferenceMessenger.Default.Send(new BackgroundChangedMessage());
+            }
+        }
+    }
+
+
+    /// <summary>
     /// 修改背景错误信息
     /// </summary>
     public string? ChangeBgError { get; set => SetProperty(ref field, value); }
@@ -189,6 +228,7 @@ public sealed partial class CustomBackgroundDialog : ContentDialog
         _EnableCustomBg = AppConfig.GetEnableCustomBg(CurrentGameBiz);
         CustomBg = AppConfig.GetCustomBg(CurrentGameBiz);
         CustomBgFolder = IsCustomGame && AppConfig.GetBackgroundFolder(CurrentGameBiz) is { Length: > 0 } folder ? folder : null;
+        CustomBgFolderIntervalIndex = Math.Max(0, Array.IndexOf(FolderIntervalMinutes, AppConfig.GetBackgroundFolderInterval(CurrentGameBiz)));
         _videoBgVolume = AppConfig.GetVideoBgVolume(CurrentGameBiz);
         OnPropertyChanged(nameof(EnableCustomBg));
         OnPropertyChanged(nameof(VideoBgVolume));

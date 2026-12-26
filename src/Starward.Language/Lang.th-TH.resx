@@ -5168,8 +5168,23 @@ You are welcome to submit exported data to:</value>
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>ใช้ไฟล์นี้เป็นภาพพื้นหลังไม่ได้ ลองรูปภาพหรือวิดีโออื่น</value>
   </data>
+  <data name="CustomGame_BackgroundFolderAutoChange" xml:space="preserve">
+    <value>เปลี่ยนอัตโนมัติ</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderAutoChangeMinutes" xml:space="preserve">
+    <value>ทุก {0} นาที</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderAutoChangeOff" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
   <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
     <value>ไม่มีรูปภาพหรือวิดีโอที่ใช้ได้ในโฟลเดอร์นี้ ไม่รวมโฟลเดอร์ย่อย</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderNext" xml:space="preserve">
+    <value>แสดงพื้นหลังอื่น</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderNoOther" xml:space="preserve">
+    <value>ไม่มีรูปภาพหรือวิดีโออื่นที่ใช้ได้ในโฟลเดอร์พื้นหลัง</value>
   </data>
   <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
     <value>ทุกครั้งที่สลับมาเกมนี้ จะสุ่มแสดงรูปภาพหรือวิดีโอหนึ่งรายการจากโฟลเดอร์นี้ ไม่รวมโฟลเดอร์ย่อย ไฟล์จะไม่ถูกคัดลอก โปรดเก็บโฟลเดอร์เดิมไว้</value>

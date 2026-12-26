@@ -550,6 +550,19 @@
                               Glyph="&#xF4AA;"
                               IsTextScaleFactorEnabled="False" />
                 </Button>
+                <!--  从背景文件夹里换一张（仅自定义游戏选了背景文件夹时显示）  -->
+                <Button Padding="4"
+                        VerticalAlignment="Center"
+                        Command="{x:Bind ShowNextFolderBackgroundCommand}"
+                        sc:InstantTooltip.Placement="Top"
+                        sc:InstantTooltip.Text="{x:Bind lang:Lang.CustomGame_BackgroundFolderNext}"
+                        Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
+                        Visibility="{x:Bind IsFolderBackground, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <FontIcon FontSize="16"
+                              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                              Glyph="&#xE8B1;"
+                              IsTextScaleFactorEnabled="False" />
+                </Button>
                 <!--  好感壁纸（所选视频仍作为自定义背景）  -->
                 <Button Padding="4"
                         VerticalAlignment="Center"

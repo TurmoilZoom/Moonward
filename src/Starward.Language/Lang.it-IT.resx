@@ -5174,8 +5174,23 @@ You are welcome to submit exported data to:</value>
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>Questo file non può essere usato come sfondo. Prova un'altra immagine o un video.</value>
   </data>
+  <data name="CustomGame_BackgroundFolderAutoChange" xml:space="preserve">
+    <value>Cambia automaticamente</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderAutoChangeMinutes" xml:space="preserve">
+    <value>Ogni {0} min</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderAutoChangeOff" xml:space="preserve">
+    <value>Disattivato</value>
+  </data>
   <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
     <value>In questa cartella non ci sono immagini o video utilizzabili. Le sottocartelle non sono incluse.</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderNext" xml:space="preserve">
+    <value>Mostra un altro sfondo</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderNoOther" xml:space="preserve">
+    <value>Nella cartella degli sfondi non ci sono altre immagini o altri video utilizzabili.</value>
   </data>
   <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
     <value>Ogni volta che passi a questo gioco viene mostrata a caso un'immagine o un video di questa cartella. Le sottocartelle non sono incluse. I file non vengono copiati, quindi conserva la cartella originale.</value>

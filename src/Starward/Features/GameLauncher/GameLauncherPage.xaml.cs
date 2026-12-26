@@ -1681,6 +1681,11 @@ public sealed partial class GameLauncherPage : PageBase
     /// </summary>
     public bool CanSwitchBackgroundImage { get; set => SetProperty(ref field, value); }
 
+    /// <summary>
+    /// 当前背景是不是自定义游戏的背景文件夹，是则显示「换一张」。
+    /// </summary>
+    public bool IsFolderBackground { get; set => SetProperty(ref field, value); }
+
     public string StartStopButtonIcon { get; set => SetProperty(ref field, value); }
 
     public bool IsToolbarPinned { get; set => SetProperty(ref field, value); }
@@ -1763,6 +1768,7 @@ public sealed partial class GameLauncherPage : PageBase
             BackgroundImages = backgrounds;
             // 工具栏始终可用（承载「显示游戏公告」开关等），仅页码指示器与分隔符随是否多图显隐。
             CanSwitchBackgroundImage = BackgroundImages.Count > 1;
+            IsFolderBackground = BackgroundImages.Any(x => x.Type is GameBackground.BACKGROUND_TYPE_FOLDER);
             Border_SwitchBackgroundImage.Visibility = Visibility.Visible;
             SetBottomToolbarRevealed(AppConfig.ToolbarPinned);
             if (CanSwitchBackgroundImage)
@@ -1891,6 +1897,27 @@ public sealed partial class GameLauncherPage : PageBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Open background view window.");
+        }
+    }
+
+
+    /// <summary>
+    /// 从背景文件夹里换一张。允许并发执行：选文件期间命令若变为不可用，按钮会灰一下、悬停提示也会消失；
+    /// 重复点击由 <see cref="AppBackground.ShowNextFolderBackgroundAsync"/> 忽略。
+    /// </summary>
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private async Task ShowNextFolderBackgroundAsync()
+    {
+        try
+        {
+            if (AppBackground.Current is AppBackground background && !await background.ShowNextFolderBackgroundAsync())
+            {
+                InAppToast.MainWindow?.Information(null, Lang.CustomGame_BackgroundFolderNoOther);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Show next folder background {GameBiz}", CurrentGameBiz);
         }
     }
 

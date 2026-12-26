@@ -130,6 +130,7 @@ public sealed class BackgroundFolderTests : IDisposable
     public void SettingKey_IsBackedUp()
     {
         Assert.True(BackupDataPolicy.IsSettingBackedUp("background_folder_custom_0123456789abcdef0123456789abcdef"));
+        Assert.True(BackupDataPolicy.IsSettingBackedUp("background_folder_interval_custom_0123456789abcdef0123456789abcdef"));
     }
 
 }

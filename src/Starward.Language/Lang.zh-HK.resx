@@ -5173,8 +5173,23 @@
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>無法將這個檔案用作背景，換一張圖片或影片試試。</value>
   </data>
+  <data name="CustomGame_BackgroundFolderAutoChange" xml:space="preserve">
+    <value>自動更換</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderAutoChangeMinutes" xml:space="preserve">
+    <value>每 {0} 分鐘</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderAutoChangeOff" xml:space="preserve">
+    <value>關閉</value>
+  </data>
   <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
     <value>這個資料夾裡沒有能用的圖片或影片，子資料夾裡的不算。</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderNext" xml:space="preserve">
+    <value>換一張</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderNoOther" xml:space="preserve">
+    <value>背景資料夾裡沒有其他能用的圖片或影片。</value>
   </data>
   <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
     <value>每次切換到這個遊戲時，隨機顯示這個資料夾裡的一張圖片或一個影片，不含子資料夾。檔案不會複製，請保留原資料夾。</value>

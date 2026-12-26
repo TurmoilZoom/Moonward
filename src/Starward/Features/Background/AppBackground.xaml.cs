@@ -8,6 +8,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
+using Starward.Core;
 using Starward.Core.HoYoPlay;
 using Starward.Features.Codec;
 using Starward.Features.CustomGame;
@@ -82,6 +83,7 @@ public sealed partial class AppBackground : UserControl
     {
         // 控件卸载时必须释放视频资源，否则 MediaPlayer 和 Win2D 资源会泄漏
         DisposeVideoResource();
+        StopFolderTimerOnUnloaded();
         this.XamlRoot?.Changed -= XamlRoot_Changed;
         // 静态事件会一直拿着本实例，必须退订
         MediaDevice.DefaultAudioRenderDeviceChanged -= MediaDevice_DefaultAudioRenderDeviceChanged;
@@ -115,6 +117,7 @@ public sealed partial class AppBackground : UserControl
             {
                 _favorWallpaperService.TryShuffleWallpaper(value.GameBiz);
                 _refreshBackground = true;
+                CancelPickingFolderFile();
             }
             if (field is null)
             {
@@ -230,6 +233,7 @@ public sealed partial class AppBackground : UserControl
     public async Task UpdateBackgroundAsync(GameBackground? background = null)
     {
         string? imageFilePath = null;
+        string? previousFile = _lastBackgroundFile;
         CancellationTokenSource? updateCts = null;
         try
         {
@@ -440,6 +444,7 @@ public sealed partial class AppBackground : UserControl
             if (updateCts is null || ReferenceEquals(updateBackgroundCts, updateCts))
             {
                 IsUpdateBackgroundRunning = false;
+                UpdateFolderTimer(restart: _lastBackgroundFile != previousFile);
             }
         }
     }
@@ -514,6 +519,141 @@ public sealed partial class AppBackground : UserControl
             BackgroundImageSource = softwareBitmapSource;
         }
     }
+
+
+
+    #region Background Folder
+
+
+    /// <summary>
+    /// 换一张时最多等文件夹多久。硬盘休眠时要等几秒，断开的网络盘可能一直没有回应。
+    /// </summary>
+    private static readonly TimeSpan PickFolderFileTimeout = TimeSpan.FromSeconds(30);
+
+    /// <summary>背景文件夹的自动更换计时器，没开启过时为 null。</summary>
+    private Microsoft.UI.Dispatching.DispatcherQueueTimer? _folderTimer;
+
+    /// <summary>控件已卸载，不能再启动计时器：运行中的计时器会一直拿着本实例。</summary>
+    private bool _folderTimerDisabled;
+
+    /// <summary>正在为「换一张」选文件；没有在选时为 null。</summary>
+    private CancellationTokenSource? _pickFolderFileCts;
+
+
+    /// <summary>
+    /// 从背景文件夹里换一张。先在后台选好再换，期间保持当前画面，不会因为文件夹读得慢而闪出默认背景图。
+    /// </summary>
+    /// <returns>文件夹里没有别的能用的文件时返回 false；其余情况返回 true，包括上一次还没选好、等待期间切走或换了背景。</returns>
+    public async Task<bool> ShowNextFolderBackgroundAsync()
+    {
+        if (_pickFolderFileCts is not null || !BackgroundService.IsFolderBackground(CurrentGameId))
+        {
+            return true;
+        }
+        GameBiz biz = CurrentGameId.GameBiz;
+        string folder = CustomGameService.GetBackgroundFolder(biz)!;
+        BackgroundFolder.TryParseRecord(AppConfig.GetBg(biz), out string? lastName);
+        string? file = null;
+        using CancellationTokenSource cts = new(PickFolderFileTimeout);
+        _pickFolderFileCts = cts;
+        try
+        {
+            // 读目录卡住时取消不掉，WaitAsync 只是不再等它
+            file = await _backgroundService.GetFolderBackgroundFileAsync(folder, lastName, true, cts.Token).WaitAsync(cts.Token);
+        }
+        catch (OperationCanceledException) { }
+        if (!ReferenceEquals(_pickFolderFileCts, cts))
+        {
+            // 已经切到别的游戏
+            return true;
+        }
+        _pickFolderFileCts = null;
+        if (CustomGameService.GetBackgroundFolder(biz) != folder)
+        {
+            return true;
+        }
+        if (file is null || file == _lastBackgroundFile)
+        {
+            return false;
+        }
+        AppConfig.SetBg(biz, BackgroundFolder.ToRecord(Path.GetFileName(file)));
+        // 已经选好了，更新时显示记下的这一张，不再随机
+        _refreshBackground = false;
+        _ = UpdateBackgroundAsync();
+        return true;
+    }
+
+
+    /// <summary>
+    /// 不再等正在选的文件，用于切换游戏和控件卸载。
+    /// </summary>
+    private void CancelPickingFolderFile()
+    {
+        CancellationTokenSource? cts = _pickFolderFileCts;
+        _pickFolderFileCts = null;
+        cts?.Cancel();
+    }
+
+
+    /// <summary>
+    /// 按当前游戏的设置启动或停止自动更换。
+    /// </summary>
+    /// <param name="restart">背景刚换过，重新计时；false 时间隔没变就不打断正在进行的计时。</param>
+    private void UpdateFolderTimer(bool restart)
+    {
+        int minutes = BackgroundService.IsFolderBackground(CurrentGameId) ? AppConfig.GetBackgroundFolderInterval(CurrentGameId.GameBiz) : 0;
+        if (minutes == 0 || _folderTimerDisabled)
+        {
+            _folderTimer?.Stop();
+            return;
+        }
+        if (_folderTimer is null)
+        {
+            _folderTimer = DispatcherQueue.CreateTimer();
+            _folderTimer.Tick += FolderTimer_Tick;
+        }
+        TimeSpan interval = TimeSpan.FromMinutes(minutes);
+        if (restart || !_folderTimer.IsRunning || _folderTimer.Interval != interval)
+        {
+            _folderTimer.Stop();
+            _folderTimer.Interval = interval;
+            _folderTimer.Start();
+        }
+    }
+
+
+    /// <summary>
+    /// 到了自动更换的时间。窗口不在眼前或已熄屏时跳过这一次：换了也看不到，视频还会在后台播起来。
+    /// </summary>
+    private async void FolderTimer_Tick(Microsoft.UI.Dispatching.DispatcherQueueTimer sender, object args)
+    {
+        try
+        {
+            if (IsUpdateBackgroundRunning || !IsMainWindowShowing() || IsDisplayOff())
+            {
+                return;
+            }
+            await ShowNextFolderBackgroundAsync();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Change folder background by timer");
+        }
+    }
+
+
+    /// <summary>
+    /// 控件卸载：停掉自动更换。还没结束的背景更新也不会再把它启动。
+    /// </summary>
+    private void StopFolderTimerOnUnloaded()
+    {
+        _folderTimerDisabled = true;
+        _folderTimer?.Stop();
+        CancelPickingFolderFile();
+    }
+
+
+    #endregion
 
 
 

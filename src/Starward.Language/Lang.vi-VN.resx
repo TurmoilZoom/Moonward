@@ -5174,8 +5174,23 @@ You are welcome to submit exported data to:</value>
   <data name="CustomGame_BackgroundFailed" xml:space="preserve">
     <value>Không dùng được tệp này làm nền. Hãy chọn ảnh hoặc video khác.</value>
   </data>
+  <data name="CustomGame_BackgroundFolderAutoChange" xml:space="preserve">
+    <value>Tự động thay đổi</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderAutoChangeMinutes" xml:space="preserve">
+    <value>Mỗi {0} phút</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderAutoChangeOff" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
   <data name="CustomGame_BackgroundFolderEmpty" xml:space="preserve">
     <value>Thư mục này không có ảnh hoặc video dùng được. Không tính thư mục con.</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderNext" xml:space="preserve">
+    <value>Hiển thị nền khác</value>
+  </data>
+  <data name="CustomGame_BackgroundFolderNoOther" xml:space="preserve">
+    <value>Thư mục nền không có ảnh hoặc video nào khác dùng được.</value>
   </data>
   <data name="CustomGame_BackgroundFolderTip" xml:space="preserve">
     <value>Mỗi khi chuyển sang trò chơi này, một ảnh hoặc video trong thư mục này sẽ được hiển thị ngẫu nhiên. Không tính thư mục con. Tệp không được sao chép, vì vậy hãy giữ lại thư mục gốc.</value>
