@@ -3530,7 +3530,7 @@
     <value>Selected arguments appear here; you can also edit freely</value>
   </data>
   <data name="CmdArg_PickerHint" xml:space="preserve">
-    <value>Whether an argument takes effect depends on the Unity version used by the game; some options may be ignored. Borderless window and DX12 in game settings also append arguments automatically at launch.</value>
+    <value>Whether an argument takes effect depends on the Unity version used by the game; some options may be ignored. Borderless window and DX12 in game settings also append arguments automatically at launch, except when a custom launcher is used.</value>
   </data>
   <data name="CmdArg_Category_Display" xml:space="preserve">
     <value>Display</value>

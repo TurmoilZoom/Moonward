@@ -989,18 +989,20 @@ internal partial class GameLauncherService
                     }
                 }
             }
-            // -popupwindow 与 -use-d3d12 是米哈游游戏（Unity）的参数，别的游戏未必认，自定义游戏要用就自己写进启动参数
-            if (customGame is null && AppConfig.GetUsePopupWindow(gameId.GameBiz))
+            // -popupwindow 与 -use-d3d12 是米哈游游戏（Unity）的参数，别的游戏未必认，自定义游戏要用就自己写进启动参数。
+            // 自定义启动程序同理：一条龙、三月七遇到不认识的参数会报错退出，BetterGI 会把它当成配置组名；工具会转交参数的话也由用户自己写
+            bool appendGameArgument = customGame is null && !thirdPartyTool;
+            if (appendGameArgument && AppConfig.GetUsePopupWindow(gameId.GameBiz))
             {
                 arg += " -popupwindow";
             }
-            if (customGame is null && ShouldAppendAutoDx12(gameId.GameBiz, profile, useNoneLaunchMethod))
+            if (appendGameArgument && ShouldAppendAutoDx12(gameId.GameBiz, profile, useNoneLaunchMethod))
             {
                 arg += " -use-d3d12";
             }
             if (thirdPartyUrl)
             {
-                // 按协议打开链接没有命令行，参数（含上面自动附加的）无处可传；对话框里也禁用了参数输入
+                // 按协议打开链接没有命令行，参数无处可传；对话框里也禁用了参数输入
                 arg = null;
             }
 

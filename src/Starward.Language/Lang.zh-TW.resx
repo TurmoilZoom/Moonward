@@ -3531,7 +3531,7 @@
     <value>勾選參數後顯示在這裡，也可直接編輯</value>
   </data>
   <data name="CmdArg_PickerHint" xml:space="preserve">
-    <value>參數是否生效取決於遊戲使用的 Unity 版本，部分選項可能被忽略。遊戲設定中的「無邊框視窗」與 DX12 開關也會在啟動時自動附加參數。</value>
+    <value>參數是否生效取決於遊戲使用的 Unity 版本，部分選項可能被忽略。遊戲設定中的「無邊框視窗」與 DX12 開關也會在啟動時自動附加參數，使用自訂啟動程式時不附加。</value>
   </data>
   <data name="CmdArg_Category_Display" xml:space="preserve">
     <value>顯示模式</value>

@@ -481,8 +481,15 @@ public sealed partial class GameLaunchProfileDialog : ContentDialog
     }
 
 
-    /// <summary>DX12 参数徽章可见性：全局已开启且本配置尚未关闭时显示；通过链接启动时不传参数，不显示。</summary>
-    public Visibility Dx12ArgumentVisibility => (ShowDx12Argument && !EditingSkipAutoDx12 && !IsThirdPartyToolUrl) ? Visibility.Visible : Visibility.Collapsed;
+    /// <summary>
+    /// 本配置启动时是否会自动附加 <c>-use-d3d12</c>：全局已开启且本配置尚未关闭；
+    /// 设了自定义启动程序（程序或链接）时启动的是工具而非游戏，不附加。
+    /// </summary>
+    private bool IsDx12ArgumentAutoAppended => ShowDx12Argument && !EditingSkipAutoDx12 && string.IsNullOrEmpty(EditingThirdPartyToolPath);
+
+
+    /// <summary>DX12 参数徽章可见性：只在启动时确实会自动附加的情况下显示。</summary>
+    public Visibility Dx12ArgumentVisibility => IsDx12ArgumentAutoAppended ? Visibility.Visible : Visibility.Collapsed;
 
 
     /// <summary>
@@ -1114,14 +1121,16 @@ public sealed partial class GameLaunchProfileDialog : ContentDialog
     /// </summary>
     private void Button_CommandLineArgumentPicker_Click(object sender, RoutedEventArgs e)
     {
-        // 本配置已关闭自动 DX12 时不再只读托管，允许在常用参数里改图形 API。
+        // 本配置已关闭自动 DX12，或设了自定义启动程序（不自动附加）时不再只读托管，允许在常用参数里改图形 API。
         // 否则 nap 始终走全局开关；其它游戏仅在已开启全局 DX12 时按只读同步，避免与启动附加重复。
-        bool isDx12ManagedByApp = !EditingSkipAutoDx12 && (CurrentGameBiz.Game is GameBiz.nap || ShowDx12Argument);
+        bool isDx12ManagedByApp = !EditingSkipAutoDx12
+            && string.IsNullOrEmpty(EditingThirdPartyToolPath)
+            && (CurrentGameBiz.Game is GameBiz.nap || ShowDx12Argument);
         CommandLineArgumentPicker.LoadFromArgument(
             EditingArgument,
             CurrentGameBiz,
             isDx12ManagedByApp: isDx12ManagedByApp,
-            isDx12Enabled: ShowDx12Argument && !EditingSkipAutoDx12);
+            isDx12Enabled: IsDx12ArgumentAutoAppended);
 
         SwitchPage(showArgumentPage: true);
         CommandLineArgumentPicker.ScrollToTop();

@@ -3589,7 +3589,7 @@
     <value>勾选参数后显示在这里，也可直接编辑</value>
   </data>
   <data name="CmdArg_PickerHint" xml:space="preserve">
-    <value>参数是否生效取决于游戏使用的 Unity 版本，部分选项可能被忽略。游戏设置中的「无边框窗口」与 DX12 开关也会在启动时自动附加参数。</value>
+    <value>参数是否生效取决于游戏使用的 Unity 版本，部分选项可能被忽略。游戏设置中的「无边框窗口」与 DX12 开关也会在启动时自动附加参数，使用自定义启动程序时不附加。</value>
   </data>
   <data name="CmdArg_Category_Display" xml:space="preserve">
     <value>显示模式</value>
