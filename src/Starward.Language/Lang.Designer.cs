@@ -1681,6 +1681,24 @@ namespace Starward.Language {
         }
 
         /// <summary>
+        ///   查找类似 Star Rail OneDragon 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_Category_StarRailOneDragon {
+            get {
+                return ResourceManager.GetString("CmdArg_Category_StarRailOneDragon", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 MaaPetit 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_Category_MaaPetit {
+            get {
+                return ResourceManager.GetString("CmdArg_Category_MaaPetit", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   查找类似 Run OneDragon 的本地化字符串。
         /// </summary>
         public static string CmdArg_OneDragon_Run {
@@ -1771,11 +1789,128 @@ namespace Starward.Language {
         }
 
         /// <summary>
+        ///   查找类似 Hibernate PC 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_OneDragon_Hibernate {
+            get {
+                return ResourceManager.GetString("CmdArg_OneDragon_Hibernate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Hibernate the PC when OneDragon finishes. Only one of shut down, hibernate and sleep can be selected. 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_OneDragon_Hibernate_Desc {
+            get {
+                return ResourceManager.GetString("CmdArg_OneDragon_Hibernate_Desc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Put PC to sleep 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_OneDragon_Sleep {
+            get {
+                return ResourceManager.GetString("CmdArg_OneDragon_Sleep", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Put the PC to sleep when OneDragon finishes. Only one of shut down, hibernate and sleep can be selected. 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_OneDragon_Sleep_Desc {
+            get {
+                return ResourceManager.GetString("CmdArg_OneDragon_Sleep_Desc", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   查找类似 Zenless OneDragon command-line documentation 的本地化字符串。
         /// </summary>
         public static string CmdArg_OneDragon_SeeDocs {
             get {
                 return ResourceManager.GetString("CmdArg_OneDragon_SeeDocs", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Star Rail OneDragon documentation 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_StarRailOneDragon_SeeDocs {
+            get {
+                return ResourceManager.GetString("CmdArg_StarRailOneDragon_SeeDocs", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Run tasks automatically 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_MaaPetit_Autostart {
+            get {
+                return ResourceManager.GetString("CmdArg_MaaPetit_Autostart", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Run tasks after startup. The configuration to run is the one selected under "Auto-execute on startup" in MaaPetit's settings, or the one given in "Choose configuration" below. Use after setting MaaPetit.exe as the custom launcher. 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_MaaPetit_Autostart_Desc {
+            get {
+                return ResourceManager.GetString("CmdArg_MaaPetit_Autostart_Desc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Choose configuration 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_MaaPetit_Instance {
+            get {
+                return ResourceManager.GetString("CmdArg_MaaPetit_Instance", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Name of the configuration in MaaPetit. Only takes effect together with "Run tasks automatically". If the name is not found, the one selected in MaaPetit's settings is used; if several share the name, nothing runs. 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_MaaPetit_Instance_Desc {
+            get {
+                return ResourceManager.GetString("CmdArg_MaaPetit_Instance_Desc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Configuration name 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_MaaPetit_Instance_Placeholder {
+            get {
+                return ResourceManager.GetString("CmdArg_MaaPetit_Instance_Placeholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Exit when done 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_MaaPetit_Quit {
+            get {
+                return ResourceManager.GetString("CmdArg_MaaPetit_Quit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Exit MaaPetit when the tasks finish. Only takes effect if tasks were run automatically on this launch. 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_MaaPetit_Quit_Desc {
+            get {
+                return ResourceManager.GetString("CmdArg_MaaPetit_Quit_Desc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 MaaPetit documentation 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_MaaPetit_SeeDocs {
+            get {
+                return ResourceManager.GetString("CmdArg_MaaPetit_SeeDocs", resourceCulture);
             }
         }
 
@@ -1933,6 +2068,42 @@ namespace Starward.Language {
         }
 
         /// <summary>
+        ///   查找类似 Simulated Universe: Unknowable Domain 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_March7th_Unknowable {
+            get {
+                return ResourceManager.GetString("CmdArg_March7th_Unknowable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Unknowable Domain (take over) 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_March7th_UnknowableTemp {
+            get {
+                return ResourceManager.GetString("CmdArg_March7th_UnknowableTemp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Planarcadia Dreamscape 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_March7th_Dreamland {
+            get {
+                return ResourceManager.GetString("CmdArg_March7th_Dreamland", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Bustling Kitchen 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_March7th_Kitchen {
+            get {
+                return ResourceManager.GetString("CmdArg_March7th_Kitchen", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   查找类似 Launch game 的本地化字符串。
         /// </summary>
         public static string CmdArg_March7th_Game {
@@ -2010,6 +2181,24 @@ namespace Starward.Language {
         public static string CmdArg_March7th_MobileUiUpdate {
             get {
                 return ResourceManager.GetString("CmdArg_March7th_MobileUiUpdate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Export character panel 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_March7th_CharacterExport {
+            get {
+                return ResourceManager.GetString("CmdArg_March7th_CharacterExport", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Sync preset teams 的本地化字符串。
+        /// </summary>
+        public static string CmdArg_March7th_PresetSync {
+            get {
+                return ResourceManager.GetString("CmdArg_March7th_PresetSync", resourceCulture);
             }
         }
 

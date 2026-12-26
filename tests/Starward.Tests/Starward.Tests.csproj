@@ -23,6 +23,8 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\src\Starward.Core\Starward.Core.csproj" />
+		<!-- 链接的 GameCommandLineArgumentHelper 用到 Lang -->
+		<ProjectReference Include="..\..\src\Starward.Language\Starward.Language.csproj" />
 		<ProjectReference Include="..\..\src\Starward.RPC\Starward.RPC.csproj" />
 		<!-- 链接的 ReleaseNotesFormatter 用到 GithubRelease -->
 		<ProjectReference Include="..\..\src\Starward.Setup.Core\Starward.Setup.Core.csproj" />
@@ -54,6 +56,7 @@
 		<Compile Include="..\..\src\Starward\Features\CustomGame\CustomGameMerge.cs" Link="Linked\CustomGame\CustomGameMerge.cs" />
 		<Compile Include="..\..\src\Starward\Features\GameRecord\DailyNote\Notify\DailyNoteNotifyEvaluator.cs" Link="Linked\GameRecord\DailyNoteNotifyEvaluator.cs" />
 		<Compile Include="..\..\src\Starward\Features\GameRecord\DailyNote\Notify\DailyNoteNotifyItem.cs" Link="Linked\GameRecord\DailyNoteNotifyItem.cs" />
+		<Compile Include="..\..\src\Starward\Features\GameLauncher\GameCommandLineArgumentHelper.cs" Link="Linked\GameLauncher\GameCommandLineArgumentHelper.cs" />
 		<Compile Include="..\..\src\Starward\Features\GameLauncher\RightToolbarItem.cs" Link="Linked\GameLauncher\RightToolbarItem.cs" />
 		<Compile Include="..\..\src\Starward\Features\GameLauncher\RightToolbarLayout.cs" Link="Linked\GameLauncher\RightToolbarLayout.cs" />
 		<Compile Include="..\..\src\Starward\Features\RedeemCode\RedeemCodeNotifySchedule.cs" Link="Linked\RedeemCode\RedeemCodeNotifySchedule.cs" />

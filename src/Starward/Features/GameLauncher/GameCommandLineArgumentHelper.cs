@@ -21,6 +21,8 @@ public enum GameCommandLineArgumentCategory
     BetterGI,
     OneDragon,
     March7th,
+    StarRailOneDragon,
+    MaaPetit,
 }
 
 
@@ -95,8 +97,11 @@ public sealed class GameCommandLineArgumentOption : ObservableObject
     /// <summary>窄输入框（分辨率宽高、显示器序号、一条龙 <c>-i</c>/<c>-s</c>）。</summary>
     public bool ShowCompactValueEditor => HasValue && CompactEditor;
 
-    /// <summary>宽输入框（BetterGI 配置名 / 配置组名）。</summary>
-    public bool ShowWideValueEditor => HasValue && !CompactEditor && (ValueOptional || ConsumeRemainingValues);
+    /// <summary>宽输入框（BetterGI 配置名 / 配置组名、MaaPetit 配置名）。带默认值的非窄输入项取值固定，不展示。</summary>
+    public bool ShowWideValueEditor => HasValue && !CompactEditor && DefaultValue is null;
+
+    /// <summary>取值是单个名称（BetterGI / MaaPetit 配置名）：可能含空格，写入命令行时要加引号，否则会被拆成多个参数。</summary>
+    private bool IsNameValue => ShowWideValueEditor && !ConsumeRemainingValues;
 
 
     /// <summary>展示标题（本地化）。</summary>
@@ -125,6 +130,11 @@ public sealed class GameCommandLineArgumentOption : ObservableObject
         "onedragon_close_game" => Lang.CmdArg_OneDragon_CloseGame,
         "onedragon_shutdown" => Lang.CmdArg_OneDragon_Shutdown,
         "onedragon_instance" => Lang.CmdArg_OneDragon_Instance,
+        "onedragon_hibernate" => Lang.CmdArg_OneDragon_Hibernate,
+        "onedragon_sleep" => Lang.CmdArg_OneDragon_Sleep,
+        "maapetit_autostart" => Lang.CmdArg_MaaPetit_Autostart,
+        "maapetit_instance" => Lang.CmdArg_MaaPetit_Instance,
+        "maapetit_quit" => Lang.CmdArg_MaaPetit_Quit,
         "m7a_main" => Lang.CmdArg_March7th_Main,
         "m7a_routine" => Lang.CmdArg_March7th_Routine,
         "m7a_daily" => Lang.CmdArg_March7th_Daily,
@@ -141,6 +151,12 @@ public sealed class GameCommandLineArgumentOption : ObservableObject
         "m7a_divergent" => Lang.CmdArg_March7th_Divergent,
         "m7a_divergentloop" => Lang.CmdArg_March7th_DivergentLoop,
         "m7a_divergenttemp" => Lang.CmdArg_March7th_DivergentTemp,
+        "m7a_unknowable" => Lang.CmdArg_March7th_Unknowable,
+        "m7a_unknowabletemp" => Lang.CmdArg_March7th_UnknowableTemp,
+        "m7a_dreamland" => Lang.CmdArg_March7th_Dreamland,
+        "m7a_kitchen" => Lang.CmdArg_March7th_Kitchen,
+        "m7a_character_export" => Lang.CmdArg_March7th_CharacterExport,
+        "m7a_preset_sync" => Lang.CmdArg_March7th_PresetSync,
         "m7a_game" => Lang.CmdArg_March7th_Game,
         "m7a_game_update" => Lang.CmdArg_March7th_GameUpdate,
         "m7a_game_pre_download" => Lang.CmdArg_March7th_GamePreDownload,
@@ -182,6 +198,11 @@ public sealed class GameCommandLineArgumentOption : ObservableObject
         "onedragon_close_game" => Lang.CmdArg_OneDragon_CloseGame_Desc,
         "onedragon_shutdown" => Lang.CmdArg_OneDragon_Shutdown_Desc,
         "onedragon_instance" => Lang.CmdArg_OneDragon_Instance_Desc,
+        "onedragon_hibernate" => Lang.CmdArg_OneDragon_Hibernate_Desc,
+        "onedragon_sleep" => Lang.CmdArg_OneDragon_Sleep_Desc,
+        "maapetit_autostart" => Lang.CmdArg_MaaPetit_Autostart_Desc,
+        "maapetit_instance" => Lang.CmdArg_MaaPetit_Instance_Desc,
+        "maapetit_quit" => Lang.CmdArg_MaaPetit_Quit_Desc,
         _ => "",
     };
 
@@ -197,6 +218,7 @@ public sealed class GameCommandLineArgumentOption : ObservableObject
         "bettergi_groups" => Lang.CmdArg_BetterGI_Groups_Placeholder,
         "bettergi_taskprogress" => Lang.CmdArg_BetterGI_TaskProgress_Placeholder,
         "onedragon_instance" => Lang.CmdArg_OneDragon_Instance_Placeholder,
+        "maapetit_instance" => Lang.CmdArg_MaaPetit_Instance_Placeholder,
         _ => DefaultValue,
     };
 
@@ -210,6 +232,8 @@ public sealed class GameCommandLineArgumentOption : ObservableObject
         GameCommandLineArgumentCategory.BetterGI => Lang.CmdArg_Category_BetterGI,
         GameCommandLineArgumentCategory.OneDragon => Lang.CmdArg_Category_OneDragon,
         GameCommandLineArgumentCategory.March7th => Lang.CmdArg_Category_March7th,
+        GameCommandLineArgumentCategory.StarRailOneDragon => Lang.CmdArg_Category_StarRailOneDragon,
+        GameCommandLineArgumentCategory.MaaPetit => Lang.CmdArg_Category_MaaPetit,
         _ => Lang.CmdArg_Category_Other,
     };
 
@@ -232,7 +256,7 @@ public sealed class GameCommandLineArgumentOption : ObservableObject
                 string fallback = DefaultValue ?? "…";
                 return $"{Key} {fallback}";
             }
-            return $"{Key} {Value.Trim()}";
+            return $"{Key} {FormatValue(Value)}";
         }
     }
 
@@ -298,7 +322,28 @@ public sealed class GameCommandLineArgumentOption : ObservableObject
             // 可选取值未填时仍写出开关本身（BetterGI startOneDragon、一条龙 -s）
             return ValueOptional || ConsumeRemainingValues ? Key : null;
         }
-        return $"{Key} {v}";
+        return $"{Key} {FormatValue(v)}";
+    }
+
+
+    /// <summary>
+    /// 用命令行里解析出的 token 设置取值；名称类取值去掉包裹的引号，写回时按需重新加上。
+    /// </summary>
+    /// <param name="token">紧跟在键后面的 token，可能带引号。</param>
+    public void SetValueFromToken(string token)
+    {
+        bool quoted = IsNameValue && token.Length > 2 && token[0] is '"' && token.IndexOf('"', 1) == token.Length - 1;
+        Value = quoted ? token[1..^1] : token;
+    }
+
+
+    /// <summary>
+    /// 把取值转成写入命令行的形式：名称类取值含空格时加引号；用户已自己写了引号的保持原样。
+    /// </summary>
+    private string FormatValue(string value)
+    {
+        value = value.Trim();
+        return IsNameValue && value.Any(char.IsWhiteSpace) && !value.Contains('"') ? $"\"{value}\"" : value;
     }
 
 
@@ -326,8 +371,10 @@ public sealed class GameCommandLineArgumentGroup
 /// Unity / 米哈游 PC 客户端常用启动参数，以及按游戏过滤的社区工具命令：预设目录、解析与组合。
 /// 参考 Unity Standalone Player 命令行参数文档、社区启动器常见开关；
 /// BetterGI（原神 hk4e：start / startOneDragon / --startGroups / --TaskProgress）、
-/// 绝区零一条龙（nap：-o / -c / -s / -i）、三月七小助手（星铁 hkrpg：位置参数 TASK）。
-/// 工具分组按 <see cref="GameBiz.Game"/> 过滤，只生成当前游戏对应的那一组。
+/// 绝区零一条龙（nap：-o / -c / -s / --hibernate / --sleep / -i）、
+/// 星穹铁道一条龙（hkrpg：-o / -c / -s / -i）与三月七小助手（hkrpg：位置参数 TASK）、
+/// MaaPetit（星布谷地 hyg：--autostart / -i / -q）。
+/// 工具分组按 <see cref="GameBiz.Game"/> 过滤，只生成当前游戏对应的分组。
 /// 显示与分辨率类预设统一在「启动参数配置」中管理（游戏设置页不再重复提供）。
 /// </summary>
 public static class GameCommandLineArgumentHelper
@@ -354,6 +401,10 @@ public static class GameCommandLineArgumentHelper
         ("m7a_divergent", "divergent"),
         ("m7a_divergentloop", "divergentloop"),
         ("m7a_divergenttemp", "divergenttemp"),
+        ("m7a_unknowable", "unknowable"),
+        ("m7a_unknowabletemp", "unknowabletemp"),
+        ("m7a_dreamland", "dreamland"),
+        ("m7a_kitchen", "kitchen"),
         ("m7a_game", "game"),
         ("m7a_game_update", "game_update"),
         ("m7a_game_pre_download", "game_pre_download"),
@@ -363,6 +414,8 @@ public static class GameCommandLineArgumentHelper
         ("m7a_universe_update", "universe_update"),
         ("m7a_fight_update", "fight_update"),
         ("m7a_mobileui_update", "mobileui_update"),
+        ("m7a_character_export", "character_export"),
+        ("m7a_preset_sync", "preset_sync"),
         ("m7a_notify", "notify"),
         ("m7a_screen_test", "screen_test"),
     ];
@@ -370,7 +423,7 @@ public static class GameCommandLineArgumentHelper
 
     /// <summary>
     /// 创建一套新的可编辑预设（每次打开选择面板时按当前游戏新建，避免跨配置串状态）。
-    /// 社区工具参数只生成与 <paramref name="gameBiz"/> 对应的那一组；Unity 通用项始终包含。
+    /// 社区工具参数只生成 <paramref name="gameBiz"/> 对应的分组；Unity 通用项始终包含。
     /// </summary>
     public static List<GameCommandLineArgumentOption> CreateOptions(GameBiz gameBiz)
     {
@@ -387,19 +440,26 @@ public static class GameCommandLineArgumentHelper
         }
         else if (gameBiz.Game is GameBiz.nap)
         {
-            // 绝区零一条龙（OneDragon-Launcher.exe，四项可组合，非互斥）
-            list.Add(new("onedragon_run", "-o", GameCommandLineArgumentCategory.OneDragon, alternateKey: "--onedragon"));
-            list.Add(new("onedragon_close_game", "-c", GameCommandLineArgumentCategory.OneDragon, alternateKey: "--close-game"));
-            list.Add(new("onedragon_shutdown", "-s", GameCommandLineArgumentCategory.OneDragon, hasValue: true, alternateKey: "--shutdown", valueOptional: true, compactEditor: true));
-            list.Add(new("onedragon_instance", "-i", GameCommandLineArgumentCategory.OneDragon, hasValue: true, alternateKey: "--instance", compactEditor: true));
+            AddOneDragonOptions(list, GameCommandLineArgumentCategory.OneDragon, supportsSleep: true);
         }
         else if (gameBiz.Game is GameBiz.hkrpg)
         {
+            // 星穹铁道一条龙与绝区零共用同一套启动器，但 v4.0.3 还没有 --hibernate / --sleep，传了会报错退出。
+            // 只有四项，排在三月七的长列表前面，两组都容易找到
+            AddOneDragonOptions(list, GameCommandLineArgumentCategory.StarRailOneDragon, supportsSleep: false);
+
             // 三月七小助手（March7th Assistant.exe，位置参数 TASK 单选互斥）
             foreach ((string id, string key) in March7thTasks)
             {
                 list.Add(new(id, key, GameCommandLineArgumentCategory.March7th, exclusiveGroup: "march7th"));
             }
+        }
+        else if (gameBiz.Game is GameBiz.hyg)
+        {
+            // MaaPetit（MaaPetit.exe，可组合；-i 与 -q 只在 --autostart 时起作用）
+            list.Add(new("maapetit_autostart", "--autostart", GameCommandLineArgumentCategory.MaaPetit));
+            list.Add(new("maapetit_instance", "-i", GameCommandLineArgumentCategory.MaaPetit, hasValue: true, alternateKey: "--instance"));
+            list.Add(new("maapetit_quit", "-q", GameCommandLineArgumentCategory.MaaPetit, alternateKey: "--quit-after-run"));
         }
 
         // 显示模式（互斥）
@@ -429,11 +489,48 @@ public static class GameCommandLineArgumentHelper
     }
 
 
-    /// <summary>社区工具参数（BetterGI / 一条龙 / 三月七），组合时排在 Unity 参数前面。</summary>
+    /// <summary>
+    /// 添加一条龙启动器（OneDragon-Launcher.exe）的参数。各项可组合，只有结束后的电源操作互斥。
+    /// </summary>
+    /// <param name="list">要追加到的预设列表。</param>
+    /// <param name="category">所属分组（绝区零 / 星穹铁道）。</param>
+    /// <param name="supportsSleep">启动器是否支持 <c>--hibernate</c> / <c>--sleep</c>；不支持的版本遇到会报错退出。</param>
+    private static void AddOneDragonOptions(List<GameCommandLineArgumentOption> list, GameCommandLineArgumentCategory category, bool supportsSleep)
+    {
+        const string powerGroup = "onedragon_power";
+        list.Add(new("onedragon_run", "-o", category, alternateKey: "--onedragon"));
+        list.Add(new("onedragon_close_game", "-c", category, alternateKey: "--close-game"));
+        list.Add(new("onedragon_shutdown", "-s", category, exclusiveGroup: powerGroup, hasValue: true, alternateKey: "--shutdown", valueOptional: true, compactEditor: true));
+        if (supportsSleep)
+        {
+            list.Add(new("onedragon_hibernate", "--hibernate", category, exclusiveGroup: powerGroup));
+            list.Add(new("onedragon_sleep", "--sleep", category, exclusiveGroup: powerGroup));
+        }
+        list.Add(new("onedragon_instance", "-i", category, hasValue: true, alternateKey: "--instance", compactEditor: true));
+    }
+
+
+    /// <summary>社区工具参数（BetterGI / 一条龙 / 三月七 / MaaPetit），组合时排在 Unity 参数前面。</summary>
     public static bool IsToolCategory(GameCommandLineArgumentCategory category) => category is
         GameCommandLineArgumentCategory.BetterGI
         or GameCommandLineArgumentCategory.OneDragon
-        or GameCommandLineArgumentCategory.March7th;
+        or GameCommandLineArgumentCategory.March7th
+        or GameCommandLineArgumentCategory.StarRailOneDragon
+        or GameCommandLineArgumentCategory.MaaPetit;
+
+
+    /// <summary>
+    /// 两项是否不能同时勾选：同一互斥组，或分属两个不同的社区工具
+    /// （自定义启动程序只有一个，另一个工具的参数它不认，会报错退出）。
+    /// </summary>
+    public static bool AreMutuallyExclusive(GameCommandLineArgumentOption a, GameCommandLineArgumentOption b)
+    {
+        if (!string.IsNullOrEmpty(a.ExclusiveGroup) && a.ExclusiveGroup == b.ExclusiveGroup)
+        {
+            return true;
+        }
+        return a.Category != b.Category && IsToolCategory(a.Category) && IsToolCategory(b.Category);
+    }
 
 
     /// <summary>
@@ -519,12 +616,12 @@ public static class GameCommandLineArgumentHelper
                     continue;
                 }
 
-                // 通用取值键（宽高、显示器）
-                match = options.FirstOrDefault(o => o.HasValue && o.MatchesKey(token) && IsGenericValueOption(o));
+                // 通用取值键（宽高、显示器、账号实例、MaaPetit 配置名）。后面紧跟另一个预设键说明取值还没填，不能把那个键吞成取值
+                match = options.FirstOrDefault(o => IsGenericValueOption(o) && o.MatchesKey(token) && !IsKnownOptionKey(options, next));
                 if (match is not null)
                 {
                     match.IsSelected = true;
-                    match.Value = next;
+                    match.SetValueFromToken(next);
                     consumed[i] = true;
                     consumed[i + 1] = true;
                     continue;
@@ -544,7 +641,7 @@ public static class GameCommandLineArgumentHelper
                 if (match is not null)
                 {
                     match.IsSelected = true;
-                    match.Value = next;
+                    match.SetValueFromToken(next);
                     consumed[i] = true;
                     consumed[i + 1] = true;
                     continue;
@@ -641,7 +738,7 @@ public static class GameCommandLineArgumentHelper
 
     private static bool IsGenericValueOption(GameCommandLineArgumentOption o)
     {
-        return o.HasValue && o.CompactEditor && !o.ValueOptional;
+        return o.ShowValueEditor && !o.ValueOptional && !o.ConsumeRemainingValues;
     }
 
 

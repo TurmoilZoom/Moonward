@@ -94,7 +94,7 @@
                                                          Text="{x:Bind Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                          Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowCompactValueEditor)}" />
 
-                                                <!--  宽输入：BetterGI 配置名 / 调度器组名  -->
+                                                <!--  宽输入：BetterGI 配置名 / 调度器组名、MaaPetit 配置名  -->
                                                 <TextBox Grid.Row="1"
                                                          Grid.Column="0"
                                                          Grid.ColumnSpan="2"
@@ -145,9 +145,23 @@
                     </HyperlinkButton>
                     <HyperlinkButton Padding="0"
                                      FontSize="11"
+                                     NavigateUri="https://one-dragon.com/sr/zh/quickstart.html"
+                                     Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowStarRailDocs)}">
+                        <TextBlock Text="{x:Bind lang:Lang.CmdArg_StarRailOneDragon_SeeDocs}"
+                                   TextWrapping="Wrap" />
+                    </HyperlinkButton>
+                    <HyperlinkButton Padding="0"
+                                     FontSize="11"
                                      NavigateUri="https://github.com/moesnow/March7thAssistant"
-                                     Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowMarch7thDocs)}">
+                                     Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowStarRailDocs)}">
                         <TextBlock Text="{x:Bind lang:Lang.CmdArg_March7th_SeeDocs}"
+                                   TextWrapping="Wrap" />
+                    </HyperlinkButton>
+                    <HyperlinkButton Padding="0"
+                                     FontSize="11"
+                                     NavigateUri="https://github.com/architect9331/MaaPetit"
+                                     Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowMaaPetitDocs)}">
+                        <TextBlock Text="{x:Bind lang:Lang.CmdArg_MaaPetit_SeeDocs}"
                                    TextWrapping="Wrap" />
                     </HyperlinkButton>
                 </StackPanel>

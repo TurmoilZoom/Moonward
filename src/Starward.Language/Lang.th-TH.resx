@@ -3674,6 +3674,12 @@ You are welcome to submit exported data to:</value>
   <data name="CmdArg_Category_March7th" xml:space="preserve">
     <value>March 7th Assistant</value>
   </data>
+  <data name="CmdArg_Category_StarRailOneDragon" xml:space="preserve">
+    <value>Star Rail OneDragon</value>
+  </data>
+  <data name="CmdArg_Category_MaaPetit" xml:space="preserve">
+    <value>MaaPetit</value>
+  </data>
   <data name="CmdArg_OneDragon_Run" xml:space="preserve">
     <value>Run OneDragon</value>
   </data>
@@ -3704,8 +3710,47 @@ You are welcome to submit exported data to:</value>
   <data name="CmdArg_OneDragon_Instance_Placeholder" xml:space="preserve">
     <value>1,2</value>
   </data>
+  <data name="CmdArg_OneDragon_Hibernate" xml:space="preserve">
+    <value>Hibernate PC</value>
+  </data>
+  <data name="CmdArg_OneDragon_Hibernate_Desc" xml:space="preserve">
+    <value>Hibernate the PC when OneDragon finishes. Only one of shut down, hibernate and sleep can be selected.</value>
+  </data>
+  <data name="CmdArg_OneDragon_Sleep" xml:space="preserve">
+    <value>Put PC to sleep</value>
+  </data>
+  <data name="CmdArg_OneDragon_Sleep_Desc" xml:space="preserve">
+    <value>Put the PC to sleep when OneDragon finishes. Only one of shut down, hibernate and sleep can be selected.</value>
+  </data>
   <data name="CmdArg_OneDragon_SeeDocs" xml:space="preserve">
     <value>Zenless OneDragon command-line documentation</value>
+  </data>
+  <data name="CmdArg_StarRailOneDragon_SeeDocs" xml:space="preserve">
+    <value>Star Rail OneDragon documentation</value>
+  </data>
+  <data name="CmdArg_MaaPetit_Autostart" xml:space="preserve">
+    <value>Run tasks automatically</value>
+  </data>
+  <data name="CmdArg_MaaPetit_Autostart_Desc" xml:space="preserve">
+    <value>Run tasks after startup. The configuration to run is the one selected under "Auto-execute on startup" in MaaPetit's settings, or the one given in "Choose configuration" below. Use after setting MaaPetit.exe as the custom launcher.</value>
+  </data>
+  <data name="CmdArg_MaaPetit_Instance" xml:space="preserve">
+    <value>Choose configuration</value>
+  </data>
+  <data name="CmdArg_MaaPetit_Instance_Desc" xml:space="preserve">
+    <value>Name of the configuration in MaaPetit. Only takes effect together with "Run tasks automatically". If the name is not found, the one selected in MaaPetit's settings is used; if several share the name, nothing runs.</value>
+  </data>
+  <data name="CmdArg_MaaPetit_Instance_Placeholder" xml:space="preserve">
+    <value>Configuration name</value>
+  </data>
+  <data name="CmdArg_MaaPetit_Quit" xml:space="preserve">
+    <value>Exit when done</value>
+  </data>
+  <data name="CmdArg_MaaPetit_Quit_Desc" xml:space="preserve">
+    <value>Exit MaaPetit when the tasks finish. Only takes effect if tasks were run automatically on this launch.</value>
+  </data>
+  <data name="CmdArg_MaaPetit_SeeDocs" xml:space="preserve">
+    <value>MaaPetit documentation</value>
   </data>
   <data name="CmdArg_March7th_SeeDocs" xml:space="preserve">
     <value>March 7th Assistant documentation</value>
@@ -3758,6 +3803,18 @@ You are welcome to submit exported data to:</value>
   <data name="CmdArg_March7th_DivergentTemp" xml:space="preserve">
     <value>Divergent Universe (take over)</value>
   </data>
+  <data name="CmdArg_March7th_Unknowable" xml:space="preserve">
+    <value>Simulated Universe: Unknowable Domain</value>
+  </data>
+  <data name="CmdArg_March7th_UnknowableTemp" xml:space="preserve">
+    <value>Unknowable Domain (take over)</value>
+  </data>
+  <data name="CmdArg_March7th_Dreamland" xml:space="preserve">
+    <value>Planarcadia Dreamscape</value>
+  </data>
+  <data name="CmdArg_March7th_Kitchen" xml:space="preserve">
+    <value>Bustling Kitchen</value>
+  </data>
   <data name="CmdArg_March7th_Game" xml:space="preserve">
     <value>Launch game</value>
   </data>
@@ -3784,6 +3841,12 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="CmdArg_March7th_MobileUiUpdate" xml:space="preserve">
     <value>Touch mode update</value>
+  </data>
+  <data name="CmdArg_March7th_CharacterExport" xml:space="preserve">
+    <value>Export character panel</value>
+  </data>
+  <data name="CmdArg_March7th_PresetSync" xml:space="preserve">
+    <value>Sync preset teams</value>
   </data>
   <data name="CmdArg_March7th_Notify" xml:space="preserve">
     <value>Test notification</value>

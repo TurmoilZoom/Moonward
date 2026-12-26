@@ -49,8 +49,11 @@ public sealed partial class GameCommandLineArgumentPicker : UserControl
     /// <summary>当前游戏为绝区零时显示一条龙文档链接。</summary>
     public bool ShowOneDragonDocs { get; private set => SetProperty(ref field, value); }
 
-    /// <summary>当前游戏为星穹铁道时显示三月七小助手文档链接。</summary>
-    public bool ShowMarch7thDocs { get; private set => SetProperty(ref field, value); }
+    /// <summary>当前游戏为星穹铁道时显示三月七小助手与星穹铁道一条龙文档链接。</summary>
+    public bool ShowStarRailDocs { get; private set => SetProperty(ref field, value); }
+
+    /// <summary>当前游戏为星布谷地时显示 MaaPetit 文档链接。</summary>
+    public bool ShowMaaPetitDocs { get; private set => SetProperty(ref field, value); }
 
 
     /// <summary>
@@ -144,7 +147,8 @@ public sealed partial class GameCommandLineArgumentPicker : UserControl
 
         ShowBetterGIDocs = gameBiz.Game is GameBiz.hk4e;
         ShowOneDragonDocs = gameBiz.Game is GameBiz.nap;
-        ShowMarch7thDocs = gameBiz.Game is GameBiz.hkrpg;
+        ShowStarRailDocs = gameBiz.Game is GameBiz.hkrpg;
+        ShowMaaPetitDocs = gameBiz.Game is GameBiz.hyg;
     }
 
 
@@ -237,10 +241,9 @@ public sealed partial class GameCommandLineArgumentPicker : UserControl
             if (sender is GameCommandLineArgumentOption option
                 && option.IsSelected
                 && option.IsEnabled
-                && !string.IsNullOrEmpty(option.ExclusiveGroup)
                 && e.PropertyName == nameof(GameCommandLineArgumentOption.IsSelected))
             {
-                ApplyExclusiveGroup(option);
+                DeselectConflicting(option);
             }
             // 只读全局项的勾选变化不驱动组合结果重写
             if (sender is GameCommandLineArgumentOption { IncludeInBuild: false }
@@ -253,7 +256,10 @@ public sealed partial class GameCommandLineArgumentPicker : UserControl
     }
 
 
-    private void ApplyExclusiveGroup(GameCommandLineArgumentOption selected)
+    /// <summary>
+    /// 取消与刚勾选的项冲突的其它项（同一互斥组，或另一个社区工具的参数）。
+    /// </summary>
+    private void DeselectConflicting(GameCommandLineArgumentOption selected)
     {
         _suppressOptionSync = true;
         try
@@ -266,8 +272,8 @@ public sealed partial class GameCommandLineArgumentPicker : UserControl
                     continue;
                 }
                 if (!ReferenceEquals(o, selected)
-                    && o.ExclusiveGroup == selected.ExclusiveGroup
-                    && o.IsSelected)
+                    && o.IsSelected
+                    && GameCommandLineArgumentHelper.AreMutuallyExclusive(o, selected))
                 {
                     o.IsSelected = false;
                 }

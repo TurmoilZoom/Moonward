@@ -3680,6 +3680,12 @@
   <data name="CmdArg_Category_March7th" xml:space="preserve">
     <value>三月七小助手</value>
   </data>
+  <data name="CmdArg_Category_StarRailOneDragon" xml:space="preserve">
+    <value>星穹鐵道一條龍</value>
+  </data>
+  <data name="CmdArg_Category_MaaPetit" xml:space="preserve">
+    <value>MaaPetit</value>
+  </data>
   <data name="CmdArg_OneDragon_Run" xml:space="preserve">
     <value>執行一條龍</value>
   </data>
@@ -3710,8 +3716,47 @@
   <data name="CmdArg_OneDragon_Instance_Placeholder" xml:space="preserve">
     <value>1,2</value>
   </data>
+  <data name="CmdArg_OneDragon_Hibernate" xml:space="preserve">
+    <value>結束後休眠</value>
+  </data>
+  <data name="CmdArg_OneDragon_Hibernate_Desc" xml:space="preserve">
+    <value>一條龍結束後讓電腦休眠。關機、休眠、睡眠只能選一項。</value>
+  </data>
+  <data name="CmdArg_OneDragon_Sleep" xml:space="preserve">
+    <value>結束後睡眠</value>
+  </data>
+  <data name="CmdArg_OneDragon_Sleep_Desc" xml:space="preserve">
+    <value>一條龍結束後讓電腦進入睡眠。關機、休眠、睡眠只能選一項。</value>
+  </data>
   <data name="CmdArg_OneDragon_SeeDocs" xml:space="preserve">
     <value>絕區零一條龍啟動參數說明</value>
+  </data>
+  <data name="CmdArg_StarRailOneDragon_SeeDocs" xml:space="preserve">
+    <value>星穹鐵道一條龍說明</value>
+  </data>
+  <data name="CmdArg_MaaPetit_Autostart" xml:space="preserve">
+    <value>自動執行任務</value>
+  </data>
+  <data name="CmdArg_MaaPetit_Autostart_Desc" xml:space="preserve">
+    <value>啟動後自動執行任務。執行的設定檔是 MaaPetit 設定中「啟動後自動執行」選定的那個，也可以用下面的「指定設定檔」填寫。請把 MaaPetit.exe 設為自訂啟動程式後使用。</value>
+  </data>
+  <data name="CmdArg_MaaPetit_Instance" xml:space="preserve">
+    <value>指定設定檔</value>
+  </data>
+  <data name="CmdArg_MaaPetit_Instance_Desc" xml:space="preserve">
+    <value>填寫 MaaPetit 中的設定檔名稱，需要與「自動執行任務」一起勾選。找不到該名稱時使用 MaaPetit 設定中選定的設定檔，有重名時不執行。</value>
+  </data>
+  <data name="CmdArg_MaaPetit_Instance_Placeholder" xml:space="preserve">
+    <value>設定檔名稱</value>
+  </data>
+  <data name="CmdArg_MaaPetit_Quit" xml:space="preserve">
+    <value>完成後結束程式</value>
+  </data>
+  <data name="CmdArg_MaaPetit_Quit_Desc" xml:space="preserve">
+    <value>任務完成後自動結束 MaaPetit，只在本次啟動自動執行了任務時生效。</value>
+  </data>
+  <data name="CmdArg_MaaPetit_SeeDocs" xml:space="preserve">
+    <value>MaaPetit 說明</value>
   </data>
   <data name="CmdArg_March7th_SeeDocs" xml:space="preserve">
     <value>三月七小助手說明</value>
@@ -3764,6 +3809,18 @@
   <data name="CmdArg_March7th_DivergentTemp" xml:space="preserve">
     <value>差分宇宙中途接管</value>
   </data>
+  <data name="CmdArg_March7th_Unknowable" xml:space="preserve">
+    <value>模擬宇宙·不可知域</value>
+  </data>
+  <data name="CmdArg_March7th_UnknowableTemp" xml:space="preserve">
+    <value>不可知域中途接管</value>
+  </data>
+  <data name="CmdArg_March7th_Dreamland" xml:space="preserve">
+    <value>二相樂園遊夢記</value>
+  </data>
+  <data name="CmdArg_March7th_Kitchen" xml:space="preserve">
+    <value>歡鬧廚房</value>
+  </data>
   <data name="CmdArg_March7th_Game" xml:space="preserve">
     <value>啟動遊戲</value>
   </data>
@@ -3790,6 +3847,12 @@
   </data>
   <data name="CmdArg_March7th_MobileUiUpdate" xml:space="preserve">
     <value>觸控模式更新</value>
+  </data>
+  <data name="CmdArg_March7th_CharacterExport" xml:space="preserve">
+    <value>角色面板匯出</value>
+  </data>
+  <data name="CmdArg_March7th_PresetSync" xml:space="preserve">
+    <value>同步預設編隊</value>
   </data>
   <data name="CmdArg_March7th_Notify" xml:space="preserve">
     <value>測試訊息推送</value>
