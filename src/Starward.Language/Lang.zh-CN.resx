@@ -4164,8 +4164,20 @@
   <data name="PlayTimeStatsDialog_HardwareNote" xml:space="preserve">
     <value>硬件数据是整台电脑的，包含同时运行的其他程序。耗电只按显卡和处理器的功耗粗略估算，不含内存、主板、显示器和电源损耗。</value>
   </data>
-  <data name="PlayTimeStatsDialog_HardwareOffNote" xml:space="preserve">
-    <value>在设置的「{0}」页开启「{1}」后，这里会列出每次游戏的显卡和处理器数据。</value>
+  <data name="PlayTimeStatsDialog_RecordHardwareTip" xml:space="preserve">
+    <value>开启后，这里会列出每次游戏的显卡和处理器数据，从下次启动游戏开始生效。以后也可以在设置的「{0}」页开关。</value>
+  </data>
+  <data name="PlayTimeStatsDialog_AllDates" xml:space="preserve">
+    <value>全部日期</value>
+  </data>
+  <data name="PlayTimeStatsDialog_FilterByDate" xml:space="preserve">
+    <value>按日期筛选</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Recording" xml:space="preserve">
+    <value>正在记录</value>
+  </data>
+  <data name="PlayTimeStatsDialog_RecordingTimeOnly" xml:space="preserve">
+    <value>正在记录时长，硬件数据从下次启动游戏开始记录</value>
   </data>
   <data name="PlayTimeStatsDialog_SwitchGame" xml:space="preserve">
     <value>切换游戏</value>

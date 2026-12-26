@@ -33,6 +33,16 @@
             <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
             <Setter Property="IsTextScaleFactorEnabled" Value="False" />
         </Style>
+        <!--  按日期筛选的日历：没玩过的日子只变暗，默认的斜线太杂乱；「今天」的实心圆比选中的圆圈还显眼，不标  -->
+        <Style x:Key="SessionCalendarStyle"
+               BasedOn="{StaticResource DefaultCalendarViewStyle}"
+               TargetType="CalendarView">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BlackoutForeground" Value="{ThemeResource TextFillColorDisabledBrush}" />
+            <Setter Property="BlackoutStrikethroughBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="IsTodayHighlighted" Value="False" />
+        </Style>
     </ContentDialog.Resources>
 
 
@@ -218,8 +228,8 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <!--  Stat Cards  -->
-            <ItemsRepeater ItemsSource="{x:Bind StatCards}">
+            <!--  Stat Cards：整体的汇总，看每次游戏时收起，地方留给列表  -->
+            <ItemsRepeater x:Name="ItemsRepeater_StatCards" ItemsSource="{x:Bind StatCards}">
                 <ItemsRepeater.Layout>
                     <UniformGridLayout x:Name="UniformGridLayout_StatCards"
                                        ItemsStretch="Fill"
@@ -271,12 +281,61 @@
             <Grid x:Name="Grid_BarChartSwitcher"
                   Grid.Row="1"
                   Margin="4,20,4,0">
-                <TextBlock x:Name="TextBlock_SessionsTitle"
-                           VerticalAlignment="Center"
-                           FontWeight="SemiBold"
-                           IsTextScaleFactorEnabled="False"
-                           Text="{x:Bind lang:Lang.PlayTimeStatsDialog_Sessions}"
-                           Visibility="Collapsed" />
+                <StackPanel x:Name="StackPanel_SessionsHeader"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="4"
+                            Visibility="Collapsed">
+                    <TextBlock Margin="0,0,8,0"
+                               VerticalAlignment="Center"
+                               FontWeight="SemiBold"
+                               IsTextScaleFactorEnabled="False"
+                               Text="{x:Bind lang:Lang.PlayTimeStatsDialog_Sessions}" />
+
+                    <!--  按日期筛选，日历在每次打开时生成  -->
+                    <DropDownButton x:Name="DropDownButton_SessionDay"
+                                    Height="32"
+                                    Padding="10,0,8,0"
+                                    AutomationProperties.Name="{x:Bind lang:Lang.PlayTimeStatsDialog_FilterByDate}"
+                                    sc:InstantTooltip.Placement="Top"
+                                    sc:InstantTooltip.Text="{x:Bind lang:Lang.PlayTimeStatsDialog_FilterByDate}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon FontSize="14"
+                                      Glyph="&#xE787;"
+                                      IsTextScaleFactorEnabled="False" />
+                            <TextBlock FontSize="13"
+                                       IsTextScaleFactorEnabled="False"
+                                       Text="{x:Bind SessionDayText}" />
+                        </StackPanel>
+                        <DropDownButton.Flyout>
+                            <Flyout x:Name="Flyout_SessionDay"
+                                    Closed="Flyout_SessionDay_Closed"
+                                    Opening="Flyout_SessionDay_Opening"
+                                    Placement="BottomEdgeAlignedLeft">
+                                <Flyout.FlyoutPresenterStyle>
+                                    <Style BasedOn="{StaticResource DefaultFlyoutPresenterStyle}" TargetType="FlyoutPresenter">
+                                        <Setter Property="Padding" Value="0" />
+                                    </Style>
+                                </Flyout.FlyoutPresenterStyle>
+                            </Flyout>
+                        </DropDownButton.Flyout>
+                    </DropDownButton>
+                    <Button Width="32"
+                            Height="32"
+                            Padding="0"
+                            AutomationProperties.Name="{x:Bind lang:Lang.PlayTimeStatsDialog_AllDates}"
+                            BorderThickness="0"
+                            Click="Button_ClearSessionDay_Click"
+                            Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
+                            Visibility="{x:Bind HasSessionDay}"
+                            sc:InstantTooltip.Placement="Top"
+                            sc:InstantTooltip.Text="{x:Bind lang:Lang.PlayTimeStatsDialog_AllDates}">
+                        <FontIcon FontSize="12"
+                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                  Glyph="&#xE711;"
+                                  IsTextScaleFactorEnabled="False" />
+                    </Button>
+                </StackPanel>
                 <StackPanel x:Name="StackPanel_BarRange"
                             Orientation="Horizontal"
                             Spacing="8">
@@ -320,16 +379,39 @@
                 <StackPanel HorizontalAlignment="Right"
                             VerticalAlignment="Center"
                             Orientation="Horizontal"
-                            Spacing="4"
-                            Visibility="{x:Bind HasHeaderTotal}">
-                    <TextBlock FontSize="12"
-                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               IsTextScaleFactorEnabled="False"
-                               Text="{x:Bind lang:Lang.PlayTimeStatsDialog_Total}" />
-                    <TextBlock FontSize="12"
-                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               IsTextScaleFactorEnabled="False"
-                               Text="{x:Bind HeaderTotalText}" />
+                            Spacing="20">
+                    <StackPanel VerticalAlignment="Center"
+                                Orientation="Horizontal"
+                                Spacing="4"
+                                Visibility="{x:Bind HasHeaderTotal}">
+                        <TextBlock FontSize="12"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   IsTextScaleFactorEnabled="False"
+                                   Text="{x:Bind lang:Lang.PlayTimeStatsDialog_Total}" />
+                        <TextBlock FontSize="12"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   IsTextScaleFactorEnabled="False"
+                                   Text="{x:Bind HeaderTotalText}" />
+                    </StackPanel>
+
+                    <!--  是否记录硬件数据，只在看每次游戏时显示。放在最右边，总计出现或消失时位置不变  -->
+                    <Border x:Name="Border_RecordHardware"
+                            Background="Transparent"
+                            Visibility="Collapsed"
+                            sc:InstantTooltip.Placement="Bottom"
+                            sc:InstantTooltip.Text="{x:Bind RecordHardwareTip}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock VerticalAlignment="Center"
+                                       FontSize="12"
+                                       IsTextScaleFactorEnabled="False"
+                                       Text="{x:Bind lang:Lang.PerformanceOverlay_RecordHardware}" />
+                            <!--  上下收回 4：开关自带空行，不收会把这一行撑高  -->
+                            <ToggleSwitch Margin="0,-4,-12,-4"
+                                          AutomationProperties.Name="{x:Bind lang:Lang.PerformanceOverlay_RecordHardware}"
+                                          IsOn="{x:Bind IsRecordingHardware, Mode=TwoWay}"
+                                          Style="{StaticResource SettingCardToggleSwitchStyle}" />
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
             </Grid>
 
@@ -348,7 +430,6 @@
                 <!--  每次游戏：与图表占同一块地方，二者只显示一个。表头与每一行的列宽必须相同  -->
                 <Grid x:Name="Grid_Sessions"
                       Margin="0,12,0,0"
-                      RowSpacing="8"
                       Visibility="Collapsed">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*" />
@@ -446,7 +527,11 @@
                             </ListView.ItemContainerStyle>
                             <ListView.ItemTemplate>
                                 <DataTemplate x:DataType="local:PlayTimeSessionItem">
-                                    <Grid ColumnSpacing="8">
+                                    <Grid Padding="0,6,0,6" ColumnSpacing="8">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="124" />
                                             <ColumnDefinition Width="72" />
@@ -494,6 +579,23 @@
                                                    FontSize="13"
                                                    IsTextScaleFactorEnabled="False"
                                                    Text="{x:Bind Energy}" />
+
+                                        <!--  正在记录  -->
+                                        <StackPanel Grid.Row="1"
+                                                    Grid.ColumnSpan="9"
+                                                    Margin="0,2,0,0"
+                                                    Orientation="Horizontal"
+                                                    Spacing="6"
+                                                    Visibility="{x:Bind HasStatus}">
+                                            <Ellipse Width="6"
+                                                     Height="6"
+                                                     VerticalAlignment="Center"
+                                                     Fill="{ThemeResource SystemFillColorSuccessBrush}" />
+                                            <TextBlock FontSize="12"
+                                                       Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                                       IsTextScaleFactorEnabled="False"
+                                                       Text="{x:Bind Status}" />
+                                        </StackPanel>
                                     </Grid>
                                 </DataTemplate>
                             </ListView.ItemTemplate>
@@ -507,7 +609,7 @@
                                    Visibility="Collapsed" />
                     </Grid>
                     <TextBlock Grid.Row="1"
-                               Margin="4,0,4,0"
+                               Margin="4,8,4,0"
                                FontSize="12"
                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                IsTextScaleFactorEnabled="False"

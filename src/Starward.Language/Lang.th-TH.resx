@@ -4100,8 +4100,20 @@ You are welcome to submit exported data to:</value>
   <data name="PlayTimeStatsDialog_HardwareNote" xml:space="preserve">
     <value>ข้อมูลฮาร์ดแวร์เป็นของทั้งเครื่อง รวมถึงโปรแกรมอื่นที่ทำงานอยู่ พลังงานเป็นค่าประมาณคร่าว ๆ จากกำลังไฟของการ์ดจอและโปรเซสเซอร์เท่านั้น ไม่รวมหน่วยความจำ เมนบอร์ด จอภาพ และการสูญเสียของพาวเวอร์ซัพพลาย</value>
   </data>
-  <data name="PlayTimeStatsDialog_HardwareOffNote" xml:space="preserve">
-    <value>หากต้องการบันทึกข้อมูลการ์ดจอและโปรเซสเซอร์ของแต่ละเซสชัน ให้เปิด “{1}” ในหน้า “{0}” ของการตั้งค่า</value>
+  <data name="PlayTimeStatsDialog_RecordHardwareTip" xml:space="preserve">
+    <value>เมื่อเปิด ข้อมูลการ์ดจอและโปรเซสเซอร์ของแต่ละเซสชันจะแสดงที่นี่ มีผลตั้งแต่การเปิดเกมครั้งถัดไป และเปลี่ยนได้ที่หน้า “{0}” ของการตั้งค่าเช่นกัน</value>
+  </data>
+  <data name="PlayTimeStatsDialog_AllDates" xml:space="preserve">
+    <value>ทุกวันที่</value>
+  </data>
+  <data name="PlayTimeStatsDialog_FilterByDate" xml:space="preserve">
+    <value>กรองตามวันที่</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Recording" xml:space="preserve">
+    <value>กำลังบันทึก</value>
+  </data>
+  <data name="PlayTimeStatsDialog_RecordingTimeOnly" xml:space="preserve">
+    <value>กำลังบันทึกเวลาเล่น ข้อมูลฮาร์ดแวร์จะบันทึกตั้งแต่การเปิดเกมครั้งถัดไป</value>
   </data>
   <data name="PlayTimeStatsDialog_SwitchGame" xml:space="preserve">
     <value>สลับเกม</value>

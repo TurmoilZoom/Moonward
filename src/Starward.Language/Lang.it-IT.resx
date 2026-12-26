@@ -4106,8 +4106,20 @@ You are welcome to submit exported data to:</value>
   <data name="PlayTimeStatsDialog_HardwareNote" xml:space="preserve">
     <value>I dati hardware riguardano l’intero PC, compresi gli altri programmi in esecuzione. L’energia è una stima approssimativa basata solo sul consumo di scheda grafica e processore; esclude memoria, scheda madre, monitor e perdite dell’alimentatore.</value>
   </data>
-  <data name="PlayTimeStatsDialog_HardwareOffNote" xml:space="preserve">
-    <value>Per registrare i dati di scheda grafica e processore di ogni sessione, attiva «{1}» nella pagina «{0}» delle Impostazioni.</value>
+  <data name="PlayTimeStatsDialog_RecordHardwareTip" xml:space="preserve">
+    <value>Se attivo, qui vengono mostrati i dati di scheda grafica e processore di ogni sessione, dal prossimo avvio di un gioco. Si può cambiare anche nella pagina «{0}» delle Impostazioni.</value>
+  </data>
+  <data name="PlayTimeStatsDialog_AllDates" xml:space="preserve">
+    <value>Tutte le date</value>
+  </data>
+  <data name="PlayTimeStatsDialog_FilterByDate" xml:space="preserve">
+    <value>Filtra per data</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Recording" xml:space="preserve">
+    <value>Registrazione in corso</value>
+  </data>
+  <data name="PlayTimeStatsDialog_RecordingTimeOnly" xml:space="preserve">
+    <value>Registrazione del tempo di gioco in corso; i dati hardware saranno registrati dal prossimo avvio del gioco</value>
   </data>
   <data name="PlayTimeStatsDialog_SwitchGame" xml:space="preserve">
     <value>Cambia gioco</value>

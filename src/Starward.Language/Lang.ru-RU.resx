@@ -4106,8 +4106,20 @@ You are welcome to submit exported data to:</value>
   <data name="PlayTimeStatsDialog_HardwareNote" xml:space="preserve">
     <value>Данные относятся ко всему компьютеру, включая другие запущенные программы. Энергия — грубая оценка только по мощности видеокарты и процессора; память, материнская плата, монитор и потери блока питания не учитываются.</value>
   </data>
-  <data name="PlayTimeStatsDialog_HardwareOffNote" xml:space="preserve">
-    <value>Чтобы записывать данные видеокарты и процессора для каждой сессии, включите «{1}» на странице «{0}» в настройках.</value>
+  <data name="PlayTimeStatsDialog_RecordHardwareTip" xml:space="preserve">
+    <value>Если включить, здесь будут данные видеокарты и процессора для каждой сессии, начиная со следующего запуска игры. Также можно изменить на странице «{0}» в настройках.</value>
+  </data>
+  <data name="PlayTimeStatsDialog_AllDates" xml:space="preserve">
+    <value>Все даты</value>
+  </data>
+  <data name="PlayTimeStatsDialog_FilterByDate" xml:space="preserve">
+    <value>Фильтр по дате</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Recording" xml:space="preserve">
+    <value>Идёт запись</value>
+  </data>
+  <data name="PlayTimeStatsDialog_RecordingTimeOnly" xml:space="preserve">
+    <value>Записывается время игры; данные оборудования — со следующего запуска игры</value>
   </data>
   <data name="PlayTimeStatsDialog_SwitchGame" xml:space="preserve">
     <value>Сменить игру</value>

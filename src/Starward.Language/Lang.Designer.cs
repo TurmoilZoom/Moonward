@@ -8845,6 +8845,15 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 All Dates 的本地化字符串。
+        /// </summary>
+        public static string PlayTimeStatsDialog_AllDates {
+            get {
+                return ResourceManager.GetString("PlayTimeStatsDialog_AllDates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Average Daily Playtime 的本地化字符串。
         /// </summary>
         public static string PlayTimeStatsDialog_AverageDailyPlaytime {
@@ -8862,6 +8871,42 @@ namespace Starward.Language {
             }
         }
 
+        /// <summary>
+        ///   查找类似 Filter by Date 的本地化字符串。
+        /// </summary>
+        public static string PlayTimeStatsDialog_FilterByDate {
+            get {
+                return ResourceManager.GetString("PlayTimeStatsDialog_FilterByDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 When on, graphics card and processor data for each session is listed here, starting with the next game start. You can also change this on the “{0}” page in Settings. 的本地化字符串。
+        /// </summary>
+        public static string PlayTimeStatsDialog_RecordHardwareTip {
+            get {
+                return ResourceManager.GetString("PlayTimeStatsDialog_RecordHardwareTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Recording 的本地化字符串。
+        /// </summary>
+        public static string PlayTimeStatsDialog_Recording {
+            get {
+                return ResourceManager.GetString("PlayTimeStatsDialog_Recording", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Recording playtime; hardware data will be recorded from the next game start 的本地化字符串。
+        /// </summary>
+        public static string PlayTimeStatsDialog_RecordingTimeOnly {
+            get {
+                return ResourceManager.GetString("PlayTimeStatsDialog_RecordingTimeOnly", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   查找类似 Sessions 的本地化字符串。
         /// </summary>
@@ -8925,15 +8970,6 @@ namespace Starward.Language {
             }
         }
 
-        /// <summary>
-        ///   查找类似 To record graphics card and processor data for each session, turn on “{1}” on the “{0}” page in Settings. 的本地化字符串。
-        /// </summary>
-        public static string PlayTimeStatsDialog_HardwareOffNote {
-            get {
-                return ResourceManager.GetString("PlayTimeStatsDialog_HardwareOffNote", resourceCulture);
-            }
-        }
-        
         /// <summary>
         ///   查找类似 Last 12 Months 的本地化字符串。
         /// </summary>

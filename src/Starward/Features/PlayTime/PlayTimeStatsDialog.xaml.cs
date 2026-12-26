@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Starward.Core;
@@ -74,6 +75,7 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
     {
         this.Loaded -= PlayTimeStatsDialog_Loaded;
         this.Unloaded -= PlayTimeStatsDialog_Unloaded;
+        _sessionTimer?.Stop();
         StatCards?.Clear();
         GameBizIcons.Clear();
         PlayTimeBarChart.Items = null;
@@ -158,6 +160,7 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
         }
         SelectedGameBiz = icon.GameBiz;
         SelectedGameIcon = icon;
+        SessionDay = null;
         LoadPlayTimeStats();
     }
 
@@ -264,6 +267,10 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
 
 
 
+    /// <summary>当前语言的统计卡片标题是否要折成两行，折行后下面各处的间距要收紧。</summary>
+    private static bool IsStatCardTitleWrapped => Lang.PlayTimeStatsDialog_AverageDailyPlaytime.Length > 22;
+
+
     /// <summary>
     /// 加载全部统计：单次查询会话区间，内存中派生所有属性与图表数据
     /// </summary>
@@ -285,7 +292,7 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
             Dictionary<DateOnly, long> timePerDay = new Dictionary<DateOnly, long>();
 
             // 启动次数、最长单次、上次启动按「一次启动」算，睡眠空档切出的多段不重复计数
-            List<(long Start, long End, long Span)> launches = GroupSessionsByLaunch(sessions);
+            List<PlayTimeLaunch> launches = PlayTimeLaunch.Group(sessions);
             foreach (var launch in launches)
             {
                 if (launch.Span > longestSpan)
@@ -455,43 +462,12 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
 
         UpdateSessions();
 
-        if (Lang.PlayTimeStatsDialog_AverageDailyPlaytime.Length > 22)
+        if (IsStatCardTitleWrapped)
         {
             UniformGridLayout_StatCards.MinItemHeight = 98;
-            Grid_BarChartSwitcher.Margin = new Thickness(4, 16, 4, 0);
             PlayTimeHeatmap.Margin = new Thickness(0, 20, 0, 0);
         }
 
-    }
-
-
-
-    /// <summary>
-    /// 把同一游戏进程的相邻会话合并成一次启动。
-    /// 电脑睡眠等心跳空档会把一次游戏切成多段（前面各段 Interruption 为 true 且 Pid 相同）；
-    /// 正常结束（Interruption 为 false）之后的会话一定属于新的启动。
-    /// </summary>
-    /// <param name="sessions">按 StartTime 升序的会话。</param>
-    /// <returns>每次启动的首段开始时间、末段结束时间与各段时长之和，按开始时间升序。</returns>
-    private static List<(long Start, long End, long Span)> GroupSessionsByLaunch(List<PlayTimeStats> sessions)
-    {
-        var launches = new List<(long Start, long End, long Span)>();
-        PlayTimeStats? previous = null;
-        foreach (var session in sessions)
-        {
-            long span = session.EndTime - session.StartTime;
-            if (previous is not null && previous.Pid == session.Pid && previous.Interruption)
-            {
-                var last = launches[^1];
-                launches[^1] = (last.Start, session.EndTime, last.Span + span);
-            }
-            else
-            {
-                launches.Add((session.StartTime, session.EndTime, span));
-            }
-            previous = session;
-        }
-        return launches;
     }
 
 
@@ -577,10 +553,29 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
 
 
     /// <summary>当前游戏的每次启动，按开始时间升序。</summary>
-    private List<(long Start, long End, long Span)> _launches = [];
+    private List<PlayTimeLaunch> _launches = [];
 
 
-    /// <summary>列表里全部记录的耗电合计，没有时为空。</summary>
+    /// <summary>当前游戏的硬件数据，以启动时间为键。</summary>
+    private Dictionary<long, PlayTimeHardware> _hardware = [];
+
+
+    /// <summary>正在被记录时长的游戏进程。</summary>
+    private HashSet<int> _recordingPids = [];
+
+
+    /// <summary>列表里显示的各行，最近的在最前面。</summary>
+    private List<PlayTimeSessionItem> _sessionItems = [];
+
+
+    /// <summary>显示列表时定时更新正在记录的那一次。</summary>
+    private DispatcherQueueTimer? _sessionTimer;
+
+
+    private bool _isRefreshingSessions;
+
+
+    /// <summary>列表里各行的耗电合计，没有时为空。</summary>
     private string _sessionTotalText = "";
 
 
@@ -592,35 +587,90 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
     public bool HasHeaderTotal { get; set => SetProperty(ref field, value); }
 
 
+    /// <summary>只列出这一天玩过的，为 null 时列出全部。</summary>
+    private DateOnly? SessionDay
+    {
+        get; set
+        {
+            field = value;
+            OnPropertyChanged(nameof(SessionDayText));
+            OnPropertyChanged(nameof(HasSessionDay));
+        }
+    }
+
+
+    /// <summary>日期筛选按钮上的文字。</summary>
+    public string SessionDayText => SessionDay?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? Lang.PlayTimeStatsDialog_AllDates;
+
+
+    /// <summary>是否正在按日期筛选。</summary>
+    public bool HasSessionDay => SessionDay is not null;
+
+
     /// <summary>列表下方的说明。</summary>
     public string SessionNoteText { get; set => SetProperty(ref field, value); } = "";
 
 
+    /// <summary>「记录每次游戏的硬件数据」的说明，写明以后在哪里开关。</summary>
+    public string RecordHardwareTip => string.Format(Lang.PlayTimeStatsDialog_RecordHardwareTip, Lang.PerformanceOverlay_PerformanceMonitor);
+
+
+    /// <summary>是否记录每次游戏的硬件数据，与性能监控设置页里的是同一个设置。</summary>
+    public bool IsRecordingHardware
+    {
+        get; set
+        {
+            if (SetProperty(ref field, value))
+            {
+                AppConfig.EnablePlayTimeHardware = value;
+                // 正在记录的那一行要跟着说明硬件数据从什么时候开始有
+                ShowSessions();
+            }
+        }
+    } = AppConfig.EnablePlayTimeHardware;
+
+
     private void ToggleButton_Sessions_Click(object sender, RoutedEventArgs e)
     {
-        UpdateSessions();
+        UpdateSessions(reload: true);
     }
 
 
     /// <summary>
-    /// 按标题栏的切换按钮显示图表或每次游戏的列表；显示后者时重新列出当前游戏的全部记录，最近的在最前面。
+    /// 按标题栏的切换按钮显示图表或每次游戏的列表；显示后者时重新列出当前游戏的记录，最近的在最前面。
     /// </summary>
-    private void UpdateSessions()
+    /// <param name="reload">是否重新读取时长。窗口可能已经开了一阵，期间又玩了一会儿。</param>
+    private void UpdateSessions(bool reload = false)
     {
         try
         {
             bool showSessions = ToggleButton_Sessions.IsChecked is true;
             Visibility sessions = showSessions ? Visibility.Visible : Visibility.Collapsed;
             Visibility charts = showSessions ? Visibility.Collapsed : Visibility.Visible;
-            TextBlock_SessionsTitle.Visibility = sessions;
+            ItemsRepeater_StatCards.Visibility = charts;
+            // 卡片收起后标题行就在最上面，不用再留间距；卡片标题要折行的语言少留一点
+            Grid_BarChartSwitcher.Margin = new Thickness(4, showSessions ? 0 : IsStatCardTitleWrapped ? 16 : 20, 4, 0);
+            StackPanel_SessionsHeader.Visibility = sessions;
+            Border_RecordHardware.Visibility = sessions;
             Grid_Sessions.Visibility = sessions;
             StackPanel_BarRange.Visibility = charts;
             StackPanel_Charts.Visibility = charts;
             if (showSessions)
             {
-                LoadSessions();
+                if (reload)
+                {
+                    _launches = GetLaunches(SelectedGameBiz);
+                }
+                _hardware = _playTimeStatsService.GetHardware(SelectedGameBiz);
+                _recordingPids = PlayTimeRecordService.GetRecordingPids();
+                ShowSessions();
+                StartSessionTimer();
             }
-            UpdateHeaderTotal();
+            else
+            {
+                _sessionTimer?.Stop();
+                UpdateHeaderTotal();
+            }
         }
         catch (Exception ex)
         {
@@ -629,26 +679,184 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
     }
 
 
-    private void LoadSessions()
+    private List<PlayTimeLaunch> GetLaunches(GameBiz biz)
     {
-        Dictionary<long, PlayTimeHardware> records = _playTimeStatsService.GetHardware(SelectedGameBiz);
-        var items = new List<PlayTimeSessionItem>(_launches.Count);
-        double energy = 0;
-        foreach ((long start, _, long span) in Enumerable.Reverse(_launches))
+        return PlayTimeLaunch.Group(_playTimeStatsService.GetPlayTimeInRange(biz, default, DateTimeOffset.Now));
+    }
+
+
+    /// <summary>
+    /// 把已经读到的数据显示出来。列出的还是那几次启动时只改各行的内容，不重建列表，滚动位置不变。
+    /// </summary>
+    private void ShowSessions()
+    {
+        List<PlayTimeLaunch> launches = _launches.Where(x => SessionDay is not DateOnly day || x.Days.Contains(day)).Reverse().ToList();
+        bool rebuild = ListView_Sessions.ItemsSource is null || !_sessionItems.Select(x => x.LaunchTime).SequenceEqual(launches.Select(x => x.Start));
+        if (rebuild)
         {
-            PlayTimeHardware? hardware = records.GetValueOrDefault(start);
-            energy += hardware?.GetEnergy() ?? 0;
-            items.Add(new PlayTimeSessionItem(
-                DateTimeOffset.FromUnixTimeMilliseconds(start).LocalDateTime.ToString("yyyy-MM-dd HH:mm"),
-                TimeSpanToString(TimeSpan.FromMilliseconds(Math.Max(span, 60_000))),
-                hardware));
+            _sessionItems = launches.Select(x => new PlayTimeSessionItem(x.Start, DateTimeOffset.FromUnixTimeMilliseconds(x.Start).LocalDateTime.ToString("yyyy-MM-dd HH:mm"))).ToList();
         }
-        ListView_Sessions.ItemsSource = items;
-        TextBlock_NoSessions.Visibility = items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        long now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+        double energy = 0;
+        foreach ((PlayTimeLaunch launch, PlayTimeSessionItem item) in launches.Zip(_sessionItems))
+        {
+            PlayTimeHardware? hardware = _hardware.GetValueOrDefault(launch.Start);
+            energy += hardware?.GetEnergy() ?? 0;
+            item.Update(TimeSpanToString(TimeSpan.FromMilliseconds(Math.Max(launch.Span, 60_000))), hardware, GetSessionStatus(launch, hardware, now));
+        }
+        if (rebuild)
+        {
+            ListView_Sessions.ItemsSource = _sessionItems;
+        }
+        TextBlock_NoSessions.Visibility = launches.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        // 还没有硬件数据时，列表里空着的那几列要说明怎么才会有
+        SessionNoteText = _hardware.Count > 0 ? Lang.PlayTimeStatsDialog_HardwareNote : RecordHardwareTip;
+        DropDownButton_SessionDay.IsEnabled = _launches.Count > 0;
         _sessionTotalText = energy > 0 ? PlayTimeSessionItem.GetEnergyText(energy) : "";
-        SessionNoteText = records.Count > 0 || AppConfig.EnablePlayTimeHardware
-            ? Lang.PlayTimeStatsDialog_HardwareNote
-            : string.Format(Lang.PlayTimeStatsDialog_HardwareOffNote, Lang.PerformanceOverlay_PerformanceMonitor, Lang.PerformanceOverlay_RecordHardware);
+        UpdateHeaderTotal();
+    }
+
+
+    /// <summary>正在记录的那一次的说明，已经结束的为空。</summary>
+    private string GetSessionStatus(PlayTimeLaunch launch, PlayTimeHardware? hardware, long now)
+    {
+        if (!launch.IsRecording(_recordingPids, now))
+        {
+            return "";
+        }
+        // 硬件数据每 30 秒存一次，过了一分钟还没有，说明开关是在游戏启动之后才打开的
+        return hardware is null && AppConfig.EnablePlayTimeHardware && now - launch.Start > 60_000
+            ? Lang.PlayTimeStatsDialog_RecordingTimeOnly
+            : Lang.PlayTimeStatsDialog_Recording;
+    }
+
+
+    private void StartSessionTimer()
+    {
+        if (_sessionTimer is null)
+        {
+            _sessionTimer = DispatcherQueue.CreateTimer();
+            _sessionTimer.Interval = TimeSpan.FromSeconds(10);
+            _sessionTimer.Tick += async (_, _) => await RefreshSessionsAsync();
+        }
+        _sessionTimer.Start();
+    }
+
+
+    /// <summary>
+    /// 有游戏在记录时重新读取时长和硬件数据，正在记录的那一行跟着变；没有时什么都不做。
+    /// </summary>
+    private async Task RefreshSessionsAsync()
+    {
+        if (_isRefreshingSessions || this.XamlRoot?.IsHostVisible is not true)
+        {
+            return;
+        }
+        GameBiz biz = SelectedGameBiz;
+        try
+        {
+            _isRefreshingSessions = true;
+            HashSet<int> pids = await Task.Run(PlayTimeRecordService.GetRecordingPids);
+            // 上一次还有、这一次没有，是游戏刚退出，要再读一次最终的结果
+            if (pids.Count == 0 && _recordingPids.Count == 0)
+            {
+                return;
+            }
+            (List<PlayTimeLaunch> launches, Dictionary<long, PlayTimeHardware> hardware) = await Task.Run(() => (GetLaunches(biz), _playTimeStatsService.GetHardware(biz)));
+            if (!_playTimeLoaded || biz != SelectedGameBiz || ToggleButton_Sessions.IsChecked is not true)
+            {
+                return;
+            }
+            _recordingPids = pids;
+            _launches = launches;
+            _hardware = hardware;
+            ShowSessions();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Refresh play time sessions: GameBiz {biz}", biz);
+        }
+        finally
+        {
+            _isRefreshingSessions = false;
+        }
+    }
+
+
+    /// <summary>
+    /// 每次打开都新建日历：已经生成的日期不会重新判断能不能选，切换游戏后会留着上一个游戏的。
+    /// </summary>
+    private void Flyout_SessionDay_Opening(object sender, object e)
+    {
+        try
+        {
+            HashSet<DateOnly> days = _launches.SelectMany(x => x.Days).ToHashSet();
+            if (days.Count == 0)
+            {
+                return;
+            }
+            DateOnly first = days.Min(), last = days.Max();
+            var calendar = new CalendarView
+            {
+                Style = (Style)this.Resources["SessionCalendarStyle"],
+                // 应用内切换的语言不影响系统控件，要单独指定
+                Language = CultureInfo.CurrentUICulture.Name,
+                // 与热力图一致，周一为一周的第一天
+                FirstDayOfWeek = Windows.Globalization.DayOfWeek.Monday,
+                MinDate = ToDateTimeOffset(new DateOnly(first.Year, first.Month, 1)),
+                MaxDate = ToDateTimeOffset(new DateOnly(last.Year, last.Month, 1).AddMonths(1).AddDays(-1)),
+            };
+            // 没玩过的日子不能选
+            calendar.CalendarViewDayItemChanging += (_, args) =>
+            {
+                if (!args.InRecycleQueue)
+                {
+                    args.Item.IsBlackout = !days.Contains(DateOnly.FromDateTime(args.Item.Date.LocalDateTime));
+                }
+            };
+            if (SessionDay is DateOnly day && days.Contains(day))
+            {
+                calendar.SelectedDates.Add(ToDateTimeOffset(day));
+            }
+            calendar.SetDisplayDate(ToDateTimeOffset(SessionDay ?? last));
+            calendar.SelectedDatesChanged += (_, args) =>
+            {
+                Flyout_SessionDay.Hide();
+                // 再点一次已选的日期是取消选择
+                SetSessionDay(args.AddedDates.Count > 0 ? DateOnly.FromDateTime(args.AddedDates[0].LocalDateTime) : null);
+            };
+            Flyout_SessionDay.Content = calendar;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Open play time calendar: GameBiz {biz}", SelectedGameBiz);
+        }
+    }
+
+
+    private void Flyout_SessionDay_Closed(object sender, object e)
+    {
+        Flyout_SessionDay.Content = null;
+    }
+
+
+    private void Button_ClearSessionDay_Click(object sender, RoutedEventArgs e)
+    {
+        SetSessionDay(null);
+    }
+
+
+    private void SetSessionDay(DateOnly? day)
+    {
+        SessionDay = day;
+        ShowSessions();
+    }
+
+
+    /// <summary>取当天中午，避免有的时区夏令时在零点切换，换算后落到前一天。</summary>
+    private static DateTimeOffset ToDateTimeOffset(DateOnly day)
+    {
+        return new DateTimeOffset(day.ToDateTime(new TimeOnly(12, 0)));
     }
 
 

@@ -4106,8 +4106,20 @@ You are welcome to submit exported data to:</value>
   <data name="PlayTimeStatsDialog_HardwareNote" xml:space="preserve">
     <value>Dữ liệu phần cứng là của toàn bộ máy tính, gồm cả các chương trình khác đang chạy. Điện tiêu thụ chỉ được ước tính sơ bộ từ công suất của card đồ họa và bộ xử lý, không gồm bộ nhớ, bo mạch chủ, màn hình và hao hụt của bộ nguồn.</value>
   </data>
-  <data name="PlayTimeStatsDialog_HardwareOffNote" xml:space="preserve">
-    <value>Để ghi lại dữ liệu card đồ họa và bộ xử lý của từng phiên, hãy bật “{1}” ở trang “{0}” trong Cài đặt.</value>
+  <data name="PlayTimeStatsDialog_RecordHardwareTip" xml:space="preserve">
+    <value>Khi bật, dữ liệu card đồ họa và bộ xử lý của từng phiên sẽ hiển thị ở đây, có hiệu lực từ lần mở trò chơi tiếp theo. Bạn cũng có thể thay đổi ở trang “{0}” trong Cài đặt.</value>
+  </data>
+  <data name="PlayTimeStatsDialog_AllDates" xml:space="preserve">
+    <value>Tất cả ngày</value>
+  </data>
+  <data name="PlayTimeStatsDialog_FilterByDate" xml:space="preserve">
+    <value>Lọc theo ngày</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Recording" xml:space="preserve">
+    <value>Đang ghi</value>
+  </data>
+  <data name="PlayTimeStatsDialog_RecordingTimeOnly" xml:space="preserve">
+    <value>Đang ghi thời gian chơi; dữ liệu phần cứng sẽ được ghi từ lần mở trò chơi tiếp theo</value>
   </data>
   <data name="PlayTimeStatsDialog_SwitchGame" xml:space="preserve">
     <value>Chuyển game</value>

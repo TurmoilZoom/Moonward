@@ -1,5 +1,6 @@
 using Starward.Core;
 using Starward.Features.PlayTime;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Xunit;
@@ -189,6 +190,61 @@ public class PlayTimeSessionTests
         Assert.Equal((1, T0, T0 + 50 * Second), (sessions[0].Pid, sessions[0].StartTime, sessions[0].EndTime));
         Assert.Equal((2, T0 + 10 * Second, T0 + 70 * Second), (sessions[1].Pid, sessions[1].StartTime, sessions[1].EndTime));
         Assert.All(sessions, x => Assert.False(x.Interruption));
+    }
+
+
+    [Fact]
+    public void Launch_JoinsSessionsSplitBySleep()
+    {
+        var items = new List<PlayTimeItemStruct> { Item(T0, PlayTimeState.Start) };
+        items.AddRange(Heartbeats(T0 + 30 * Second, T0 + 300 * Second));
+        items.AddRange(Heartbeats(T0 + 3600 * Second, T0 + 3900 * Second));
+        items.Add(Item(T0 + 3910 * Second, PlayTimeState.Stop));
+        // 正常结束之后又启动，进程 ID 碰巧相同
+        items.Add(Item(T0 + 4000 * Second, PlayTimeState.Start));
+        items.AddRange(Heartbeats(T0 + 4030 * Second, T0 + 4060 * Second));
+
+        List<PlayTimeLaunch> launches = PlayTimeLaunch.Group(Sessions(items));
+
+        Assert.Equal(2, launches.Count);
+        Assert.Equal((T0, T0 + 3910 * Second, 610 * Second, false), (launches[0].Start, launches[0].End, launches[0].Span, launches[0].Interruption));
+        Assert.Equal((T0 + 4000 * Second, 60 * Second, true), (launches[1].Start, launches[1].Span, launches[1].Interruption));
+    }
+
+
+    [Fact]
+    public void Launch_IsRecordingOnlyWithRecentHeartbeatAndRecorder()
+    {
+        var items = new List<PlayTimeItemStruct> { Item(T0, PlayTimeState.Start) };
+        items.AddRange(Heartbeats(T0 + 30 * Second, T0 + 300 * Second));
+        PlayTimeLaunch launch = Assert.Single(PlayTimeLaunch.Group(Sessions(items)));
+
+        Assert.True(launch.IsRecording([Pid], T0 + 331 * Second));
+        // 记录进程没了
+        Assert.False(launch.IsRecording([], T0 + 331 * Second));
+        // 以前没有正常结束的启动，进程 ID 后来被别的游戏复用
+        Assert.False(launch.IsRecording([Pid], T0 + 86400 * Second));
+
+        // 游戏已退出，记录进程还在收尾
+        items.Add(Item(T0 + 310 * Second, PlayTimeState.Stop));
+        launch = Assert.Single(PlayTimeLaunch.Group(Sessions(items)));
+        Assert.False(launch.IsRecording([Pid], T0 + 311 * Second));
+    }
+
+
+    [Fact]
+    public void Launch_DaysCoverMidnightButNotSleptDays()
+    {
+        static long At(int day, int hour, int minute) => new DateTimeOffset(new DateTime(2026, 3, day, hour, minute, 0, DateTimeKind.Local)).ToUnixTimeMilliseconds();
+
+        // 10 日 23:50 玩到 11 日 0:10，睡眠两天，14 日接着玩
+        var items = new List<PlayTimeItemStruct> { Item(At(10, 23, 50), PlayTimeState.Start) };
+        items.AddRange(Heartbeats(At(10, 23, 50) + 30 * Second, At(11, 0, 10)));
+        items.AddRange(Heartbeats(At(14, 9, 0), At(14, 9, 30)));
+
+        PlayTimeLaunch launch = Assert.Single(PlayTimeLaunch.Group(Sessions(items)));
+
+        Assert.Equal([new DateOnly(2026, 3, 10), new DateOnly(2026, 3, 11), new DateOnly(2026, 3, 14)], launch.Days.Order());
     }
 
 }

@@ -4105,8 +4105,20 @@
   <data name="PlayTimeStatsDialog_HardwareNote" xml:space="preserve">
     <value>ハードウェアのデータはPC全体の値で、同時に実行中の他のプログラムも含みます。消費電力量はグラフィックカードとプロセッサの電力だけから求めた概算で、メモリ、マザーボード、モニター、電源の損失は含みません。</value>
   </data>
-  <data name="PlayTimeStatsDialog_HardwareOffNote" xml:space="preserve">
-    <value>設定の「{0}」ページで「{1}」をオンにすると、プレイごとのグラフィックカードとプロセッサのデータがここに表示されます。</value>
+  <data name="PlayTimeStatsDialog_RecordHardwareTip" xml:space="preserve">
+    <value>オンにすると、プレイごとのグラフィックカードとプロセッサのデータがここに表示されます。次にゲームを起動したときから有効です。設定の「{0}」ページでも切り替えられます。</value>
+  </data>
+  <data name="PlayTimeStatsDialog_AllDates" xml:space="preserve">
+    <value>すべての日付</value>
+  </data>
+  <data name="PlayTimeStatsDialog_FilterByDate" xml:space="preserve">
+    <value>日付で絞り込み</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Recording" xml:space="preserve">
+    <value>記録中</value>
+  </data>
+  <data name="PlayTimeStatsDialog_RecordingTimeOnly" xml:space="preserve">
+    <value>プレイ時間を記録中。ハードウェアデータは次にゲームを起動したときから記録します</value>
   </data>
   <data name="PlayTimeStatsDialog_SwitchGame" xml:space="preserve">
     <value>ゲームを切り替え</value>

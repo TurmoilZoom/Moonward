@@ -435,6 +435,29 @@ internal class PlayTimeRecordService
 
 
     /// <summary>
+    /// 正在被记录时长的游戏进程（以记录进程注册的 <c>playtime_{pid}</c> 实例键为准）。
+    /// </summary>
+    /// <returns>游戏进程 ID，没有或查询失败时为空。</returns>
+    public static HashSet<int> GetRecordingPids()
+    {
+        const string prefix = "playtime_";
+        var pids = new HashSet<int>();
+        try
+        {
+            foreach (AppInstance instance in AppInstance.GetInstances())
+            {
+                if (instance.Key.StartsWith(prefix, StringComparison.Ordinal) && int.TryParse(instance.Key.AsSpan(prefix.Length), out int pid))
+                {
+                    pids.Add(pid);
+                }
+            }
+        }
+        catch { }
+        return pids;
+    }
+
+
+    /// <summary>
     /// 给「记录进程中途没了、游戏还在运行」的会话重新拉起记录进程，例如在更新窗口点了重启，
     /// Update.exe 安装前把记录进程一并结束了。新的记录进程会在 <see cref="LogStartState"/> 里补齐中断期间的心跳。
     /// <para>

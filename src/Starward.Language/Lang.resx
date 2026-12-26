@@ -4165,8 +4165,20 @@ Repository:</value>
   <data name="PlayTimeStatsDialog_HardwareNote" xml:space="preserve">
     <value>Hardware data covers the whole PC, including other running programs. Energy is a rough estimate based on graphics card and processor power only; it excludes memory, motherboard, monitor and power supply losses.</value>
   </data>
-  <data name="PlayTimeStatsDialog_HardwareOffNote" xml:space="preserve">
-    <value>To record graphics card and processor data for each session, turn on “{1}” on the “{0}” page in Settings.</value>
+  <data name="PlayTimeStatsDialog_RecordHardwareTip" xml:space="preserve">
+    <value>When on, graphics card and processor data for each session is listed here, starting with the next game start. You can also change this on the “{0}” page in Settings.</value>
+  </data>
+  <data name="PlayTimeStatsDialog_AllDates" xml:space="preserve">
+    <value>All Dates</value>
+  </data>
+  <data name="PlayTimeStatsDialog_FilterByDate" xml:space="preserve">
+    <value>Filter by Date</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Recording" xml:space="preserve">
+    <value>Recording</value>
+  </data>
+  <data name="PlayTimeStatsDialog_RecordingTimeOnly" xml:space="preserve">
+    <value>Recording playtime; hardware data will be recorded from the next game start</value>
   </data>
   <data name="PlayTimeStatsDialog_SwitchGame" xml:space="preserve">
     <value>Switch Game</value>

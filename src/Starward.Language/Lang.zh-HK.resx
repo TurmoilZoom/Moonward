@@ -4105,8 +4105,20 @@
   <data name="PlayTimeStatsDialog_HardwareNote" xml:space="preserve">
     <value>硬件數據屬於整部電腦，包括同時執行的其他程式。耗電量只按顯示卡和處理器的功耗粗略估算，不包括記憶體、主機板、顯示器和電源損耗。</value>
   </data>
-  <data name="PlayTimeStatsDialog_HardwareOffNote" xml:space="preserve">
-    <value>在設定的「{0}」頁面開啟「{1}」後，這裡會列出每次遊戲的顯示卡和處理器數據。</value>
+  <data name="PlayTimeStatsDialog_RecordHardwareTip" xml:space="preserve">
+    <value>開啟後，這裡會列出每次遊戲的顯示卡和處理器數據，由下次啟動遊戲起生效。之後也可以在設定的「{0}」頁面開關。</value>
+  </data>
+  <data name="PlayTimeStatsDialog_AllDates" xml:space="preserve">
+    <value>全部日期</value>
+  </data>
+  <data name="PlayTimeStatsDialog_FilterByDate" xml:space="preserve">
+    <value>按日期篩選</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Recording" xml:space="preserve">
+    <value>正在記錄</value>
+  </data>
+  <data name="PlayTimeStatsDialog_RecordingTimeOnly" xml:space="preserve">
+    <value>正在記錄時長，硬件數據由下次啟動遊戲起記錄</value>
   </data>
   <data name="PlayTimeStatsDialog_SwitchGame" xml:space="preserve">
     <value>切換遊戲</value>

@@ -4104,8 +4104,20 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="PlayTimeStatsDialog_HardwareNote" xml:space="preserve">
     <value>Die Hardwaredaten gelten für den gesamten PC, einschließlich anderer laufender Programme. Der Energieverbrauch ist eine grobe Schätzung nur aus der Leistung von Grafikkarte und Prozessor, ohne Arbeitsspeicher, Mainboard, Monitor und Netzteilverluste.</value>
   </data>
-  <data name="PlayTimeStatsDialog_HardwareOffNote" xml:space="preserve">
-    <value>Um Grafikkarten- und Prozessordaten für jede Sitzung aufzuzeichnen, aktivieren Sie in den Einstellungen auf der Seite „{0}“ die Option „{1}“.</value>
+  <data name="PlayTimeStatsDialog_RecordHardwareTip" xml:space="preserve">
+    <value>Wenn aktiviert, werden hier ab dem nächsten Spielstart die Grafikkarten- und Prozessordaten jeder Sitzung angezeigt. Auch in den Einstellungen auf der Seite „{0}“ änderbar.</value>
+  </data>
+  <data name="PlayTimeStatsDialog_AllDates" xml:space="preserve">
+    <value>Alle Tage</value>
+  </data>
+  <data name="PlayTimeStatsDialog_FilterByDate" xml:space="preserve">
+    <value>Nach Datum filtern</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Recording" xml:space="preserve">
+    <value>Wird aufgezeichnet</value>
+  </data>
+  <data name="PlayTimeStatsDialog_RecordingTimeOnly" xml:space="preserve">
+    <value>Spielzeit wird aufgezeichnet; Hardwaredaten ab dem nächsten Spielstart</value>
   </data>
   <data name="PlayTimeStatsDialog_SwitchGame" xml:space="preserve">
     <value>Spiel wechseln</value>

@@ -34,6 +34,7 @@
 	<ItemGroup>
 		<Compile Include="..\..\src\Starward\Features\PlayTime\PlayTimeItem.cs" Link="Linked\PlayTime\PlayTimeItem.cs" />
 		<Compile Include="..\..\src\Starward\Features\PlayTime\PlayTimeState.cs" Link="Linked\PlayTime\PlayTimeState.cs" />
+		<Compile Include="..\..\src\Starward\Features\PlayTime\PlayTimeLaunch.cs" Link="Linked\PlayTime\PlayTimeLaunch.cs" />
 		<Compile Include="..\..\src\Starward\Features\PlayTime\PlayTimeStatsService.Sessions.cs" Link="Linked\PlayTime\PlayTimeStatsService.Sessions.cs" />
 		<Compile Include="..\..\src\Starward\Features\PlayTime\PlayTimeHardware.cs" Link="Linked\PlayTime\PlayTimeHardware.cs" />
 		<Compile Include="..\..\src\Starward\Features\PlayTime\PlayTimeHardwareJsonContext.cs" Link="Linked\PlayTime\PlayTimeHardwareJsonContext.cs" />

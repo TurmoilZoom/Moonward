@@ -132,7 +132,7 @@ public class PlayTimeHardwareTests
         var hardware = new PlayTimeHardware();
         hardware.Add(Snapshot(1800, 200.4, 99.6));
         hardware.Add(new PerformanceSnapshot { Seconds = 1800, GpuTemperature = 71, GpuUsage = 99, GpuPowerWatts = 300, CpuUsage = 30, CpuPower = 120 });
-        var item = new PlayTimeSessionItem("2026-12-25 20:00", "1h", hardware);
+        var item = SessionItem(hardware);
         Assert.Equal("66 / 71 °C", item.GpuTemperature);
         Assert.Equal("95 / 99%", item.GpuUsage);
         Assert.Equal("250 / 300 W", item.GpuPower);
@@ -142,17 +142,44 @@ public class PlayTimeHardwareTests
     }
 
 
+    private static PlayTimeSessionItem SessionItem(PlayTimeHardware? hardware, string status = "")
+    {
+        var item = new PlayTimeSessionItem(0, "2026-12-25 20:00");
+        item.Update("1h", hardware, status);
+        return item;
+    }
+
+
+    [Fact]
+    public void SessionItem_UpdateReplacesEverythingAndNotifies()
+    {
+        var hardware = new PlayTimeHardware();
+        hardware.Add(Snapshot(1800, 200, 100));
+        PlayTimeSessionItem item = SessionItem(hardware, "Recording");
+        Assert.True(item.HasStatus);
+        Assert.NotEqual("", item.Energy);
+
+        int notified = 0;
+        item.PropertyChanged += (_, e) => notified += string.IsNullOrEmpty(e.PropertyName) ? 1 : 0;
+        item.Update("2h", null, "");
+        Assert.Equal(1, notified);
+        Assert.False(item.HasStatus);
+        Assert.Equal(("2h", "", "", "", "", "", "", ""),
+            (item.Duration, item.GpuTemperature, item.GpuThermalThrottling, item.GpuUsage, item.GpuPower, item.CpuUsage, item.CpuPower, item.Energy));
+    }
+
+
     [Fact]
     public void SessionItem_DistinguishesMissingItemFromNoRecord()
     {
         var hardware = new PlayTimeHardware();
         hardware.Add(Snapshot(2, null, 100));
-        var item = new PlayTimeSessionItem("", "", hardware);
+        var item = SessionItem(hardware);
         Assert.Equal("-", item.GpuPower);
         Assert.Equal("-", item.Energy);
         Assert.Equal("100 / 100 W", item.CpuPower);
 
-        item = new PlayTimeSessionItem("", "", null);
+        item = SessionItem(null);
         Assert.Equal("", item.GpuPower);
         Assert.Equal("", item.Energy);
     }
@@ -168,7 +195,7 @@ public class PlayTimeHardwareTests
         // 读不到的时间不能算成没有降频
         hardware.Add(new PerformanceSnapshot { Seconds = 1000 });
         Assert.Equal(15, hardware.GpuThermalThrottling.Average, 9);
-        Assert.Equal("15%", new PlayTimeSessionItem("", "", hardware).GpuThermalThrottling);
+        Assert.Equal("15%", SessionItem(hardware).GpuThermalThrottling);
     }
 
 
@@ -176,7 +203,7 @@ public class PlayTimeHardwareTests
     public void ThermalThrottling_IsMissingInOldRecords()
     {
         PlayTimeHardware hardware = JsonSerializer.Deserialize("""{"GpuTemperature":{"Average":60,"Maximum":70,"Seconds":10}}""", PlayTimeHardwareJsonContext.Default.PlayTimeHardware)!;
-        var item = new PlayTimeSessionItem("", "", hardware);
+        var item = SessionItem(hardware);
         Assert.Equal(("60 / 70 °C", "-"), (item.GpuTemperature, item.GpuThermalThrottling));
     }
 
