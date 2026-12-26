@@ -20,7 +20,7 @@ internal sealed class ReplayTrack
     /// <summary>时间刻度：每秒多少单位。</summary>
     public uint TimeScale { get; private init; }
 
-    /// <summary>下一个分段的起始时间。分段里只有每个采样的时长，起始时间由累加得出。</summary>
+    /// <summary>下一个分段的起始时间。分段里没有写明起始时间时，由每个采样的时长累加得出。</summary>
     public long NextTime { get; private set; }
 
 
@@ -106,6 +106,13 @@ internal sealed class ReplayTrack
             if ((flags & 0x8) != 0) { duration = Mp4Box.U32(tfhd, offset); offset += 4; }
             if ((flags & 0x10) != 0) { size = Mp4Box.U32(tfhd, offset); offset += 4; }
             if ((flags & 0x20) != 0) { sampleFlags = Mp4Box.U32(tfhd, offset); }
+
+            // 系统写出的分段首尾相接，累加即可；有的软件写明了起始时间，中间可以有空档
+            ReadOnlySpan<byte> tfdt = Mp4Box.Find(body, Mp4Box.TFDT);
+            if (!tfdt.IsEmpty)
+            {
+                track.NextTime = tfdt[0] == 1 ? BinaryPrimitives.ReadInt64BigEndian(tfdt[4..]) : Mp4Box.U32(tfdt, 4);
+            }
 
             var samples = new List<ReplaySample>();
             long startTime = track.NextTime;

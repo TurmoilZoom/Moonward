@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Starward.Features.Gacha.ZZZGachaToolbox;
 using Starward.Features.Screenshot;
+using Starward.Features.VideoTrim;
 using Starward.Frameworks;
 using System.Collections.Generic;
 
@@ -36,6 +37,11 @@ public sealed partial class ToolboxSetting : PageBase
                             nameof(ImageViewWindow2),
                             nameof(Lang.ToolboxSetting_ImageViewer),
                             nameof(Lang.ToolboxSetting_ViewOrEditImage)),
+            new ToolboxItem("\xE8C6",
+                            null,
+                            nameof(VideoTrimWindow),
+                            nameof(Lang.VideoTrimWindow_Title),
+                            nameof(Lang.ToolboxSetting_VideoTrimDescription)),
         ];
     }
 
@@ -76,6 +82,10 @@ public sealed partial class ToolboxSetting : PageBase
                 if (item.Tag is nameof(ImageViewWindow2))
                 {
                     new ImageViewWindow2().ShowWindow(XamlRoot.ContentIslandEnvironment.AppWindowId);
+                }
+                if (item.Tag is nameof(VideoTrimWindow))
+                {
+                    new VideoTrimWindow().Activate();
                 }
             }
         }

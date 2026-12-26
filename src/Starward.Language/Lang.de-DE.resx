@@ -4890,6 +4890,87 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="ScreenshotPage_CopyFileName" xml:space="preserve">
     <value>Dateinamen kopieren</value>
   </data>
+  <data name="VideoTrimWindow_Title" xml:space="preserve">
+    <value>Video zuschneiden</value>
+  </data>
+  <data name="VideoTrimWindow_SelectOrDrop" xml:space="preserve">
+    <value>Wählen Sie ein MP4-Video aus oder ziehen Sie es hierher</value>
+  </data>
+  <data name="VideoTrimWindow_SelectVideo" xml:space="preserve">
+    <value>Video auswählen</value>
+  </data>
+  <data name="VideoTrimWindow_CannotPreview" xml:space="preserve">
+    <value>Für dieses Video ist keine Vorschau möglich, es kann aber trotzdem zugeschnitten werden</value>
+  </data>
+  <data name="VideoTrimWindow_SetStart" xml:space="preserve">
+    <value>Hier beginnen</value>
+  </data>
+  <data name="VideoTrimWindow_SetStartTooltip" xml:space="preserve">
+    <value>Alles vor der Wiedergabeposition abschneiden (I)</value>
+  </data>
+  <data name="VideoTrimWindow_SetEnd" xml:space="preserve">
+    <value>Hier enden</value>
+  </data>
+  <data name="VideoTrimWindow_SetEndTooltip" xml:space="preserve">
+    <value>Alles nach der Wiedergabeposition abschneiden (O)</value>
+  </data>
+  <data name="VideoTrimWindow_KeyFrameHint" xml:space="preserve">
+    <value>Das Video wird ohne Neukodierung zugeschnitten, also schnell und ohne Qualitätsverlust. Der Anfang kann daher nur an bestimmten Stellen liegen, in diesem Video etwa alle {0} Sekunden. Das Ende lässt sich auf das Bild genau festlegen.</value>
+  </data>
+  <data name="VideoTrimWindow_Selection" xml:space="preserve">
+    <value>{0} behalten  ·  etwa {1}</value>
+  </data>
+  <data name="VideoTrimWindow_PlayPause" xml:space="preserve">
+    <value>Wiedergabe / Pause</value>
+  </data>
+  <data name="VideoTrimWindow_Mute" xml:space="preserve">
+    <value>Vorschau stummschalten</value>
+  </data>
+  <data name="VideoTrimWindow_Overwrite" xml:space="preserve">
+    <value>Original überschreiben</value>
+  </data>
+  <data name="VideoTrimWindow_OverwriteConfirm" xml:space="preserve">
+    <value>Die Originaldatei wird ersetzt. Die abgeschnittenen Teile können nicht wiederhergestellt werden.</value>
+  </data>
+  <data name="VideoTrimWindow_CannotOpen" xml:space="preserve">
+    <value>Dieses Video kann nicht geöffnet werden</value>
+  </data>
+  <data name="VideoTrimWindow_UnsupportedFile" xml:space="preserve">
+    <value>Die Datei ist unvollständig oder kein unterstütztes MP4-Video.</value>
+  </data>
+  <data name="VideoTrimWindow_Saved" xml:space="preserve">
+    <value>Video gespeichert</value>
+  </data>
+  <data name="VideoTrimWindow_SaveFailed" xml:space="preserve">
+    <value>Das Video konnte nicht gespeichert werden</value>
+  </data>
+  <data name="ToolboxSetting_VideoTrimDescription" xml:space="preserve">
+    <value>Anfang und Ende einer Aufnahme ohne Qualitätsverlust abschneiden</value>
+  </data>
+  <data name="ScreenshotPage_TrimVideo" xml:space="preserve">
+    <value>Zuschneiden</value>
+  </data>
+  <data name="ScreenshotPage_TrimWithLosslessCut" xml:space="preserve">
+    <value>Mit LosslessCut bearbeiten</value>
+  </data>
+  <data name="LosslessCut_NotFound" xml:space="preserve">
+    <value>LosslessCut wurde nicht gefunden</value>
+  </data>
+  <data name="LosslessCut_NotFoundDescription" xml:space="preserve">
+    <value>LosslessCut ist ein kostenloses Open-Source-Programm zum Schneiden von Videos. Laden Sie zuerst die Windows-Version herunter und entpacken Sie sie. Wählen Sie dann LosslessCut.exe aus; das ist nur einmal nötig.</value>
+  </data>
+  <data name="LosslessCut_SelectProgram" xml:space="preserve">
+    <value>Programm auswählen</value>
+  </data>
+  <data name="LosslessCut_OpenDownloadPage" xml:space="preserve">
+    <value>Downloadseite öffnen</value>
+  </data>
+  <data name="LosslessCut_WrongProgram" xml:space="preserve">
+    <value>Das ausgewählte Programm ist nicht LosslessCut</value>
+  </data>
+  <data name="LosslessCut_CannotStart" xml:space="preserve">
+    <value>LosslessCut kann nicht gestartet werden</value>
+  </data>
   <data name="ScreenshotPage_NoScreenshots" xml:space="preserve">
     <value>Noch keine Screenshots oder Aufnahmen</value>
   </data>

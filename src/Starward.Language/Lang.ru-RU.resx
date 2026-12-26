@@ -4892,6 +4892,87 @@ You are welcome to submit exported data to:</value>
   <data name="ScreenshotPage_CopyFileName" xml:space="preserve">
     <value>Копировать имя файла</value>
   </data>
+  <data name="VideoTrimWindow_Title" xml:space="preserve">
+    <value>Обрезка видео</value>
+  </data>
+  <data name="VideoTrimWindow_SelectOrDrop" xml:space="preserve">
+    <value>Выберите видео MP4 или перетащите его сюда</value>
+  </data>
+  <data name="VideoTrimWindow_SelectVideo" xml:space="preserve">
+    <value>Выбрать видео</value>
+  </data>
+  <data name="VideoTrimWindow_CannotPreview" xml:space="preserve">
+    <value>Предпросмотр этого видео недоступен, но его всё равно можно обрезать</value>
+  </data>
+  <data name="VideoTrimWindow_SetStart" xml:space="preserve">
+    <value>Начать здесь</value>
+  </data>
+  <data name="VideoTrimWindow_SetStartTooltip" xml:space="preserve">
+    <value>Отрезать всё до текущей позиции (I)</value>
+  </data>
+  <data name="VideoTrimWindow_SetEnd" xml:space="preserve">
+    <value>Закончить здесь</value>
+  </data>
+  <data name="VideoTrimWindow_SetEndTooltip" xml:space="preserve">
+    <value>Отрезать всё после текущей позиции (O)</value>
+  </data>
+  <data name="VideoTrimWindow_KeyFrameHint" xml:space="preserve">
+    <value>Видео обрезается без перекодирования: быстро и без потери качества. Поэтому начало можно поставить только в определённых местах — в этом видео примерно через каждые {0} с. Конец можно выбрать с точностью до кадра.</value>
+  </data>
+  <data name="VideoTrimWindow_Selection" xml:space="preserve">
+    <value>Останется {0}  ·  около {1}</value>
+  </data>
+  <data name="VideoTrimWindow_PlayPause" xml:space="preserve">
+    <value>Воспроизведение / Пауза</value>
+  </data>
+  <data name="VideoTrimWindow_Mute" xml:space="preserve">
+    <value>Выключить звук предпросмотра</value>
+  </data>
+  <data name="VideoTrimWindow_Overwrite" xml:space="preserve">
+    <value>Перезаписать исходный файл</value>
+  </data>
+  <data name="VideoTrimWindow_OverwriteConfirm" xml:space="preserve">
+    <value>Исходный файл будет заменён, вырезанные части восстановить нельзя.</value>
+  </data>
+  <data name="VideoTrimWindow_CannotOpen" xml:space="preserve">
+    <value>Не удалось открыть это видео</value>
+  </data>
+  <data name="VideoTrimWindow_UnsupportedFile" xml:space="preserve">
+    <value>Файл неполный или не является поддерживаемым видео MP4.</value>
+  </data>
+  <data name="VideoTrimWindow_Saved" xml:space="preserve">
+    <value>Видео сохранено</value>
+  </data>
+  <data name="VideoTrimWindow_SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить видео</value>
+  </data>
+  <data name="ToolboxSetting_VideoTrimDescription" xml:space="preserve">
+    <value>Обрезка начала и конца записи без потери качества</value>
+  </data>
+  <data name="ScreenshotPage_TrimVideo" xml:space="preserve">
+    <value>Обрезать</value>
+  </data>
+  <data name="ScreenshotPage_TrimWithLosslessCut" xml:space="preserve">
+    <value>Редактировать в LosslessCut</value>
+  </data>
+  <data name="LosslessCut_NotFound" xml:space="preserve">
+    <value>LosslessCut не найден</value>
+  </data>
+  <data name="LosslessCut_NotFoundDescription" xml:space="preserve">
+    <value>LosslessCut — бесплатный видеоредактор с открытым исходным кодом. Сначала скачайте и распакуйте версию для Windows, затем выберите LosslessCut.exe. Это нужно сделать только один раз.</value>
+  </data>
+  <data name="LosslessCut_SelectProgram" xml:space="preserve">
+    <value>Выбрать программу</value>
+  </data>
+  <data name="LosslessCut_OpenDownloadPage" xml:space="preserve">
+    <value>Открыть страницу загрузки</value>
+  </data>
+  <data name="LosslessCut_WrongProgram" xml:space="preserve">
+    <value>Выбранная программа — не LosslessCut</value>
+  </data>
+  <data name="LosslessCut_CannotStart" xml:space="preserve">
+    <value>Не удалось запустить LosslessCut</value>
+  </data>
   <data name="ScreenshotPage_NoScreenshots" xml:space="preserve">
     <value>Скриншотов и записей пока нет</value>
   </data>

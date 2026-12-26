@@ -12,6 +12,7 @@ using Starward.Features.CustomGame;
 using Starward.Features.GameLauncher;
 using Starward.Features.HoYoPlay;
 using Starward.Features.ScreenRecord;
+using Starward.Features.VideoTrim;
 using Starward.Frameworks;
 using Starward.Helpers;
 using System;
@@ -303,7 +304,7 @@ public sealed partial class ScreenshotPage : PageBase
     }
 
 
-    /// <summary>录像写完后加入列表。开始录制时文件就已创建，但那时还不能播放，所以不能只靠文件监视。</summary>
+    /// <summary>录像写完、剪辑完成后加入列表。开始录制时文件就已创建，但那时还不能播放，所以不能只靠文件监视。</summary>
     private void OnScreenRecordSaved(object recipient, ScreenRecordSavedMessage message)
     {
         DispatcherQueue.TryEnqueue(() =>
@@ -314,6 +315,11 @@ public sealed partial class ScreenshotPage : PageBase
                 string? folder = Path.GetDirectoryName(message.FilePath);
                 if (_folders?.Exists(x => string.Equals(x.Folder, folder, StringComparison.OrdinalIgnoreCase)) is true)
                 {
+                    // 剪辑后覆盖了已有的文件：时长、大小和缩略图都变了，换成新的一项
+                    if (_screenshotDict.TryGetValue(Path.GetFileName(message.FilePath), out ScreenshotItem? old) && VideoTrimService.IsSamePath(old.FilePath, message.FilePath))
+                    {
+                        RemoveItem(old);
+                    }
                     AddItem(new ScreenshotItem(message.FilePath));
                 }
             }
@@ -539,6 +545,11 @@ public sealed partial class ScreenshotPage : PageBase
                 {
                     DispatcherQueue.TryEnqueue(() =>
                     {
+                        // 被同名文件覆盖时也会通知删除
+                        if (File.Exists(item.FilePath))
+                        {
+                            return;
+                        }
                         RemoveItem(item);
                         UpdateSelectCountText();
                     });
@@ -822,6 +833,48 @@ public sealed partial class ScreenshotPage : PageBase
             }
         }
         catch { }
+    }
+
+
+    private void MenuFlyoutItem_Trim_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (sender is FrameworkElement { DataContext: ScreenshotItem item })
+            {
+                var window = new VideoTrimWindow();
+                window.Activate();
+                _ = window.OpenAsync(item.FilePath);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Open video trim window");
+        }
+    }
+
+
+    private async void MenuFlyoutItem_LosslessCut_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (sender is FrameworkElement { DataContext: ScreenshotItem item })
+            {
+                if (File.Exists(item.FilePath))
+                {
+                    await LosslessCutLauncher.OpenAsync(item.FilePath, this.XamlRoot);
+                }
+                else
+                {
+                    InAppToast.MainWindow?.Warning(Lang.ImageViewWindow2_FileDoesNotExist, item.FilePath, 3000);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Open recording with LosslessCut");
+            InAppToast.MainWindow?.Error(Lang.LosslessCut_CannotStart, ex.Message);
+        }
     }
 
 

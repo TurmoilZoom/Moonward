@@ -4891,6 +4891,87 @@
   <data name="ScreenshotPage_CopyFileName" xml:space="preserve">
     <value>複製檔案名稱</value>
   </data>
+  <data name="VideoTrimWindow_Title" xml:space="preserve">
+    <value>影片剪輯</value>
+  </data>
+  <data name="VideoTrimWindow_SelectOrDrop" xml:space="preserve">
+    <value>選擇一個 MP4 影片，或拖放到這裏</value>
+  </data>
+  <data name="VideoTrimWindow_SelectVideo" xml:space="preserve">
+    <value>選擇影片</value>
+  </data>
+  <data name="VideoTrimWindow_CannotPreview" xml:space="preserve">
+    <value>無法預覽這個影片的畫面，但仍然可以剪輯</value>
+  </data>
+  <data name="VideoTrimWindow_SetStart" xml:space="preserve">
+    <value>從這裏開始</value>
+  </data>
+  <data name="VideoTrimWindow_SetStartTooltip" xml:space="preserve">
+    <value>剪掉播放位置之前的內容（I）</value>
+  </data>
+  <data name="VideoTrimWindow_SetEnd" xml:space="preserve">
+    <value>到這裏結束</value>
+  </data>
+  <data name="VideoTrimWindow_SetEndTooltip" xml:space="preserve">
+    <value>剪掉播放位置之後的內容（O）</value>
+  </data>
+  <data name="VideoTrimWindow_KeyFrameHint" xml:space="preserve">
+    <value>剪輯時不重新編碼，速度快，畫質沒有損失。因此開頭只能選在特定的位置，這個影片大約每 {0} 秒有一個；結尾可以精確到影格。</value>
+  </data>
+  <data name="VideoTrimWindow_Selection" xml:space="preserve">
+    <value>保留 {0}  ·  約 {1}</value>
+  </data>
+  <data name="VideoTrimWindow_PlayPause" xml:space="preserve">
+    <value>播放 / 暫停</value>
+  </data>
+  <data name="VideoTrimWindow_Mute" xml:space="preserve">
+    <value>預覽靜音</value>
+  </data>
+  <data name="VideoTrimWindow_Overwrite" xml:space="preserve">
+    <value>覆蓋原檔案</value>
+  </data>
+  <data name="VideoTrimWindow_OverwriteConfirm" xml:space="preserve">
+    <value>原檔案會被取代，剪掉的部分無法找回。</value>
+  </data>
+  <data name="VideoTrimWindow_CannotOpen" xml:space="preserve">
+    <value>無法開啟這個影片</value>
+  </data>
+  <data name="VideoTrimWindow_UnsupportedFile" xml:space="preserve">
+    <value>檔案不完整，或者不是支援的 MP4 影片。</value>
+  </data>
+  <data name="VideoTrimWindow_Saved" xml:space="preserve">
+    <value>影片已儲存</value>
+  </data>
+  <data name="VideoTrimWindow_SaveFailed" xml:space="preserve">
+    <value>影片儲存失敗</value>
+  </data>
+  <data name="ToolboxSetting_VideoTrimDescription" xml:space="preserve">
+    <value>剪掉錄影的開頭和結尾，畫質沒有損失</value>
+  </data>
+  <data name="ScreenshotPage_TrimVideo" xml:space="preserve">
+    <value>剪輯</value>
+  </data>
+  <data name="ScreenshotPage_TrimWithLosslessCut" xml:space="preserve">
+    <value>用 LosslessCut 剪輯</value>
+  </data>
+  <data name="LosslessCut_NotFound" xml:space="preserve">
+    <value>找不到 LosslessCut</value>
+  </data>
+  <data name="LosslessCut_NotFoundDescription" xml:space="preserve">
+    <value>LosslessCut 是免費的開源影片剪輯軟件。請先下載 Windows 版並解壓縮，再選擇其中的 LosslessCut.exe，只需要選一次。</value>
+  </data>
+  <data name="LosslessCut_SelectProgram" xml:space="preserve">
+    <value>選擇程式</value>
+  </data>
+  <data name="LosslessCut_OpenDownloadPage" xml:space="preserve">
+    <value>開啟下載頁面</value>
+  </data>
+  <data name="LosslessCut_WrongProgram" xml:space="preserve">
+    <value>選擇的程式不是 LosslessCut</value>
+  </data>
+  <data name="LosslessCut_CannotStart" xml:space="preserve">
+    <value>無法啟動 LosslessCut</value>
+  </data>
   <data name="ScreenshotPage_NoScreenshots" xml:space="preserve">
     <value>仲未有截圖同錄影</value>
   </data>

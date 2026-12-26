@@ -4892,6 +4892,87 @@ You are welcome to submit exported data to:</value>
   <data name="ScreenshotPage_CopyFileName" xml:space="preserve">
     <value>Copia nome file</value>
   </data>
+  <data name="VideoTrimWindow_Title" xml:space="preserve">
+    <value>Taglia video</value>
+  </data>
+  <data name="VideoTrimWindow_SelectOrDrop" xml:space="preserve">
+    <value>Seleziona un video MP4 o trascinalo qui</value>
+  </data>
+  <data name="VideoTrimWindow_SelectVideo" xml:space="preserve">
+    <value>Seleziona video</value>
+  </data>
+  <data name="VideoTrimWindow_CannotPreview" xml:space="preserve">
+    <value>Impossibile visualizzare l’anteprima di questo video, ma è comunque possibile tagliarlo</value>
+  </data>
+  <data name="VideoTrimWindow_SetStart" xml:space="preserve">
+    <value>Inizia qui</value>
+  </data>
+  <data name="VideoTrimWindow_SetStartTooltip" xml:space="preserve">
+    <value>Taglia tutto ciò che precede la posizione di riproduzione (I)</value>
+  </data>
+  <data name="VideoTrimWindow_SetEnd" xml:space="preserve">
+    <value>Termina qui</value>
+  </data>
+  <data name="VideoTrimWindow_SetEndTooltip" xml:space="preserve">
+    <value>Taglia tutto ciò che segue la posizione di riproduzione (O)</value>
+  </data>
+  <data name="VideoTrimWindow_KeyFrameHint" xml:space="preserve">
+    <value>Il video viene tagliato senza ricodifica, quindi rapidamente e senza perdita di qualità. Per questo l’inizio può trovarsi solo in determinati punti, circa ogni {0} secondi in questo video. La fine può trovarsi su qualsiasi fotogramma.</value>
+  </data>
+  <data name="VideoTrimWindow_Selection" xml:space="preserve">
+    <value>Mantieni {0}  ·  circa {1}</value>
+  </data>
+  <data name="VideoTrimWindow_PlayPause" xml:space="preserve">
+    <value>Riproduci / Pausa</value>
+  </data>
+  <data name="VideoTrimWindow_Mute" xml:space="preserve">
+    <value>Disattiva audio anteprima</value>
+  </data>
+  <data name="VideoTrimWindow_Overwrite" xml:space="preserve">
+    <value>Sovrascrivi originale</value>
+  </data>
+  <data name="VideoTrimWindow_OverwriteConfirm" xml:space="preserve">
+    <value>Il file originale verrà sostituito e le parti tagliate non potranno essere recuperate.</value>
+  </data>
+  <data name="VideoTrimWindow_CannotOpen" xml:space="preserve">
+    <value>Impossibile aprire questo video</value>
+  </data>
+  <data name="VideoTrimWindow_UnsupportedFile" xml:space="preserve">
+    <value>Il file è incompleto o non è un video MP4 supportato.</value>
+  </data>
+  <data name="VideoTrimWindow_Saved" xml:space="preserve">
+    <value>Video salvato</value>
+  </data>
+  <data name="VideoTrimWindow_SaveFailed" xml:space="preserve">
+    <value>Impossibile salvare il video</value>
+  </data>
+  <data name="ToolboxSetting_VideoTrimDescription" xml:space="preserve">
+    <value>Taglia l’inizio e la fine di una registrazione senza perdita di qualità</value>
+  </data>
+  <data name="ScreenshotPage_TrimVideo" xml:space="preserve">
+    <value>Taglia</value>
+  </data>
+  <data name="ScreenshotPage_TrimWithLosslessCut" xml:space="preserve">
+    <value>Modifica con LosslessCut</value>
+  </data>
+  <data name="LosslessCut_NotFound" xml:space="preserve">
+    <value>LosslessCut non trovato</value>
+  </data>
+  <data name="LosslessCut_NotFoundDescription" xml:space="preserve">
+    <value>LosslessCut è un editor video gratuito e open source. Prima scarica la versione per Windows ed estraila, poi seleziona LosslessCut.exe. Basta farlo una sola volta.</value>
+  </data>
+  <data name="LosslessCut_SelectProgram" xml:space="preserve">
+    <value>Seleziona programma</value>
+  </data>
+  <data name="LosslessCut_OpenDownloadPage" xml:space="preserve">
+    <value>Apri pagina di download</value>
+  </data>
+  <data name="LosslessCut_WrongProgram" xml:space="preserve">
+    <value>Il programma selezionato non è LosslessCut</value>
+  </data>
+  <data name="LosslessCut_CannotStart" xml:space="preserve">
+    <value>Impossibile avviare LosslessCut</value>
+  </data>
   <data name="ScreenshotPage_NoScreenshots" xml:space="preserve">
     <value>Ancora nessuno screenshot o registrazione</value>
   </data>

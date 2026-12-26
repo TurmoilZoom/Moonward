@@ -528,6 +528,14 @@ public static partial class AppConfig
         set => SetValue(value);
     }
 
+
+    /// <summary>LosslessCut 程序的位置，由用户选择，见 <see cref="Features.VideoTrim.LosslessCutLauncher"/>。</summary>
+    public static string? LosslessCutPath
+    {
+        get => GetValue<string>();
+        set => SetValue(value);
+    }
+
     /// <summary>
     /// 用户选的备份目录，为空时用数据目录下的 DatabaseBackup。读取时用 <see cref="Features.Database.DatabaseBackupService.GetBackupFolder"/>，它会核对目录是否还在。
     /// </summary>

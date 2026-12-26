@@ -359,7 +359,8 @@ internal static class ImageThumbnail
 
     public static async Task<BitmapSource> GetVideoThumbnailAsync(string path, CancellationToken cancellation = default)
     {
-        string fileName = GetCachedThumbnailName(path);
+        // 视频可能被剪辑后的内容覆盖，文件名带上修改时间，内容变了就不会再用旧的缩略图
+        string fileName = GetCachedThumbnailName($"{path}|{File.GetLastWriteTimeUtc(path).Ticks}");
         string cachePath = Path.Combine(CacheFolder, fileName);
         if (File.Exists(cachePath))
         {

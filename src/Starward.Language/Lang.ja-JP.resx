@@ -4891,6 +4891,87 @@
   <data name="ScreenshotPage_CopyFileName" xml:space="preserve">
     <value>ファイル名をコピー</value>
   </data>
+  <data name="VideoTrimWindow_Title" xml:space="preserve">
+    <value>動画のトリミング</value>
+  </data>
+  <data name="VideoTrimWindow_SelectOrDrop" xml:space="preserve">
+    <value>MP4 動画を選択するか、ここにドロップしてください</value>
+  </data>
+  <data name="VideoTrimWindow_SelectVideo" xml:space="preserve">
+    <value>動画を選択</value>
+  </data>
+  <data name="VideoTrimWindow_CannotPreview" xml:space="preserve">
+    <value>この動画はプレビューできませんが、トリミングはできます</value>
+  </data>
+  <data name="VideoTrimWindow_SetStart" xml:space="preserve">
+    <value>ここから開始</value>
+  </data>
+  <data name="VideoTrimWindow_SetStartTooltip" xml:space="preserve">
+    <value>再生位置より前を切り取る (I)</value>
+  </data>
+  <data name="VideoTrimWindow_SetEnd" xml:space="preserve">
+    <value>ここで終了</value>
+  </data>
+  <data name="VideoTrimWindow_SetEndTooltip" xml:space="preserve">
+    <value>再生位置より後を切り取る (O)</value>
+  </data>
+  <data name="VideoTrimWindow_KeyFrameHint" xml:space="preserve">
+    <value>再エンコードせずにトリミングするため、高速で画質も劣化しません。そのため開始位置は特定の位置にしか置けません（この動画では約 {0} 秒ごと）。終了位置はフレーム単位で指定できます。</value>
+  </data>
+  <data name="VideoTrimWindow_Selection" xml:space="preserve">
+    <value>{0} を残す  ·  約 {1}</value>
+  </data>
+  <data name="VideoTrimWindow_PlayPause" xml:space="preserve">
+    <value>再生 / 一時停止</value>
+  </data>
+  <data name="VideoTrimWindow_Mute" xml:space="preserve">
+    <value>プレビューをミュート</value>
+  </data>
+  <data name="VideoTrimWindow_Overwrite" xml:space="preserve">
+    <value>元のファイルに上書き</value>
+  </data>
+  <data name="VideoTrimWindow_OverwriteConfirm" xml:space="preserve">
+    <value>元のファイルは置き換えられ、切り取った部分は元に戻せません。</value>
+  </data>
+  <data name="VideoTrimWindow_CannotOpen" xml:space="preserve">
+    <value>この動画を開けません</value>
+  </data>
+  <data name="VideoTrimWindow_UnsupportedFile" xml:space="preserve">
+    <value>ファイルが不完全か、対応している MP4 動画ではありません。</value>
+  </data>
+  <data name="VideoTrimWindow_Saved" xml:space="preserve">
+    <value>動画を保存しました</value>
+  </data>
+  <data name="VideoTrimWindow_SaveFailed" xml:space="preserve">
+    <value>動画を保存できませんでした</value>
+  </data>
+  <data name="ToolboxSetting_VideoTrimDescription" xml:space="preserve">
+    <value>録画の最初と最後を画質を落とさずに切り取ります</value>
+  </data>
+  <data name="ScreenshotPage_TrimVideo" xml:space="preserve">
+    <value>トリミング</value>
+  </data>
+  <data name="ScreenshotPage_TrimWithLosslessCut" xml:space="preserve">
+    <value>LosslessCut で編集</value>
+  </data>
+  <data name="LosslessCut_NotFound" xml:space="preserve">
+    <value>LosslessCut が見つかりません</value>
+  </data>
+  <data name="LosslessCut_NotFoundDescription" xml:space="preserve">
+    <value>LosslessCut は無料のオープンソース動画編集ソフトです。先に Windows 版をダウンロードして展開し、LosslessCut.exe を選択してください。選択は一度だけで済みます。</value>
+  </data>
+  <data name="LosslessCut_SelectProgram" xml:space="preserve">
+    <value>プログラムを選択</value>
+  </data>
+  <data name="LosslessCut_OpenDownloadPage" xml:space="preserve">
+    <value>ダウンロードページを開く</value>
+  </data>
+  <data name="LosslessCut_WrongProgram" xml:space="preserve">
+    <value>選択したプログラムは LosslessCut ではありません</value>
+  </data>
+  <data name="LosslessCut_CannotStart" xml:space="preserve">
+    <value>LosslessCut を起動できません</value>
+  </data>
   <data name="ScreenshotPage_NoScreenshots" xml:space="preserve">
     <value>スクリーンショットと録画はまだありません</value>
   </data>

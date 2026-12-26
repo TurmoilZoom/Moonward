@@ -170,6 +170,26 @@
                                         <FontIcon Glyph="&#xE8A7;" IsTextScaleFactorEnabled="False" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
+                                <!--  剪辑录像  -->
+                                <MenuFlyoutItem x:Name="MenuFlyoutItem_Trim"
+                                                Click="MenuFlyoutItem_Trim_Click"
+                                                IsTextScaleFactorEnabled="False"
+                                                Text="{x:Bind lang:Lang.ScreenshotPage_TrimVideo}"
+                                                Visibility="{x:Bind IsVideo}">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE8C6;" IsTextScaleFactorEnabled="False" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <!--  用 LosslessCut 剪辑，需要用户自己下载  -->
+                                <MenuFlyoutItem x:Name="MenuFlyoutItem_LosslessCut"
+                                                Click="MenuFlyoutItem_LosslessCut_Click"
+                                                IsTextScaleFactorEnabled="False"
+                                                Text="{x:Bind lang:Lang.ScreenshotPage_TrimWithLosslessCut}"
+                                                Visibility="{x:Bind IsVideo}">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE8B2;" IsTextScaleFactorEnabled="False" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
                                 <!--  复制文件  -->
                                 <MenuFlyoutItem x:Name="MenuFlyoutItem_CopyFile"
                                                 Click="MenuFlyoutItem_CopyFile_Click"

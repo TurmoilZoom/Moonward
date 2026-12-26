@@ -14547,6 +14547,249 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Trim Video 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_Title {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Select an MP4 video, or drop it here 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_SelectOrDrop {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_SelectOrDrop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Select Video 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_SelectVideo {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_SelectVideo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 This video can’t be previewed, but it can still be trimmed 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_CannotPreview {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_CannotPreview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Start Here 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_SetStart {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_SetStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Cut everything before the playback position (I) 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_SetStartTooltip {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_SetStartTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 End Here 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_SetEnd {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_SetEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Cut everything after the playback position (O) 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_SetEndTooltip {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_SetEndTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The video is trimmed without re-encoding, so it is fast and loses no quality. Because of this, the start can only be placed at certain points, about every {0} seconds in this video. The end can be placed on any frame. 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_KeyFrameHint {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_KeyFrameHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Keep {0}  ·  about {1} 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_Selection {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_Selection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Play / Pause 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_PlayPause {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_PlayPause", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Mute Preview 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_Mute {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_Mute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Overwrite Original 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_Overwrite {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_Overwrite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The original file will be replaced, and the parts you cut can’t be recovered. 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_OverwriteConfirm {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_OverwriteConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Can’t open this video 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_CannotOpen {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_CannotOpen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The file is incomplete, or it isn’t a supported MP4 video. 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_UnsupportedFile {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_UnsupportedFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Video saved 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_Saved {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_Saved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Can’t save the video 的本地化字符串。
+        /// </summary>
+        public static string VideoTrimWindow_SaveFailed {
+            get {
+                return ResourceManager.GetString("VideoTrimWindow_SaveFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Cut the start and end of a recording without losing quality 的本地化字符串。
+        /// </summary>
+        public static string ToolboxSetting_VideoTrimDescription {
+            get {
+                return ResourceManager.GetString("ToolboxSetting_VideoTrimDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Trim 的本地化字符串。
+        /// </summary>
+        public static string ScreenshotPage_TrimVideo {
+            get {
+                return ResourceManager.GetString("ScreenshotPage_TrimVideo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Edit with LosslessCut 的本地化字符串。
+        /// </summary>
+        public static string ScreenshotPage_TrimWithLosslessCut {
+            get {
+                return ResourceManager.GetString("ScreenshotPage_TrimWithLosslessCut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 LosslessCut not found 的本地化字符串。
+        /// </summary>
+        public static string LosslessCut_NotFound {
+            get {
+                return ResourceManager.GetString("LosslessCut_NotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 LosslessCut is a free, open-source video editor. Download the Windows version and extract it first, then select LosslessCut.exe. You only need to select it once. 的本地化字符串。
+        /// </summary>
+        public static string LosslessCut_NotFoundDescription {
+            get {
+                return ResourceManager.GetString("LosslessCut_NotFoundDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Select Program 的本地化字符串。
+        /// </summary>
+        public static string LosslessCut_SelectProgram {
+            get {
+                return ResourceManager.GetString("LosslessCut_SelectProgram", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Open Download Page 的本地化字符串。
+        /// </summary>
+        public static string LosslessCut_OpenDownloadPage {
+            get {
+                return ResourceManager.GetString("LosslessCut_OpenDownloadPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 This isn’t LosslessCut 的本地化字符串。
+        /// </summary>
+        public static string LosslessCut_WrongProgram {
+            get {
+                return ResourceManager.GetString("LosslessCut_WrongProgram", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Can’t start LosslessCut 的本地化字符串。
+        /// </summary>
+        public static string LosslessCut_CannotStart {
+            get {
+                return ResourceManager.GetString("LosslessCut_CannotStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 No screenshots or recordings yet 的本地化字符串。
         /// </summary>
         public static string ScreenshotPage_NoScreenshots {

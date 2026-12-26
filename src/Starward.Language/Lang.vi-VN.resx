@@ -4892,6 +4892,87 @@ You are welcome to submit exported data to:</value>
   <data name="ScreenshotPage_CopyFileName" xml:space="preserve">
     <value>Sao chép tên tệp</value>
   </data>
+  <data name="VideoTrimWindow_Title" xml:space="preserve">
+    <value>Cắt video</value>
+  </data>
+  <data name="VideoTrimWindow_SelectOrDrop" xml:space="preserve">
+    <value>Chọn một video MP4 hoặc kéo thả vào đây</value>
+  </data>
+  <data name="VideoTrimWindow_SelectVideo" xml:space="preserve">
+    <value>Chọn video</value>
+  </data>
+  <data name="VideoTrimWindow_CannotPreview" xml:space="preserve">
+    <value>Không thể xem trước video này nhưng vẫn có thể cắt</value>
+  </data>
+  <data name="VideoTrimWindow_SetStart" xml:space="preserve">
+    <value>Bắt đầu từ đây</value>
+  </data>
+  <data name="VideoTrimWindow_SetStartTooltip" xml:space="preserve">
+    <value>Cắt bỏ mọi thứ trước vị trí đang phát (I)</value>
+  </data>
+  <data name="VideoTrimWindow_SetEnd" xml:space="preserve">
+    <value>Kết thúc tại đây</value>
+  </data>
+  <data name="VideoTrimWindow_SetEndTooltip" xml:space="preserve">
+    <value>Cắt bỏ mọi thứ sau vị trí đang phát (O)</value>
+  </data>
+  <data name="VideoTrimWindow_KeyFrameHint" xml:space="preserve">
+    <value>Video được cắt mà không mã hóa lại nên nhanh và không giảm chất lượng. Vì vậy điểm bắt đầu chỉ có thể đặt ở một số vị trí nhất định, trong video này khoảng mỗi {0} giây một vị trí. Điểm kết thúc có thể đặt chính xác đến từng khung hình.</value>
+  </data>
+  <data name="VideoTrimWindow_Selection" xml:space="preserve">
+    <value>Giữ lại {0}  ·  khoảng {1}</value>
+  </data>
+  <data name="VideoTrimWindow_PlayPause" xml:space="preserve">
+    <value>Phát / Tạm dừng</value>
+  </data>
+  <data name="VideoTrimWindow_Mute" xml:space="preserve">
+    <value>Tắt tiếng bản xem trước</value>
+  </data>
+  <data name="VideoTrimWindow_Overwrite" xml:space="preserve">
+    <value>Ghi đè tệp gốc</value>
+  </data>
+  <data name="VideoTrimWindow_OverwriteConfirm" xml:space="preserve">
+    <value>Tệp gốc sẽ bị thay thế và không thể khôi phục các phần đã cắt.</value>
+  </data>
+  <data name="VideoTrimWindow_CannotOpen" xml:space="preserve">
+    <value>Không thể mở video này</value>
+  </data>
+  <data name="VideoTrimWindow_UnsupportedFile" xml:space="preserve">
+    <value>Tệp không đầy đủ hoặc không phải là video MP4 được hỗ trợ.</value>
+  </data>
+  <data name="VideoTrimWindow_Saved" xml:space="preserve">
+    <value>Đã lưu video</value>
+  </data>
+  <data name="VideoTrimWindow_SaveFailed" xml:space="preserve">
+    <value>Không thể lưu video</value>
+  </data>
+  <data name="ToolboxSetting_VideoTrimDescription" xml:space="preserve">
+    <value>Cắt phần đầu và phần cuối của video mà không giảm chất lượng</value>
+  </data>
+  <data name="ScreenshotPage_TrimVideo" xml:space="preserve">
+    <value>Cắt video</value>
+  </data>
+  <data name="ScreenshotPage_TrimWithLosslessCut" xml:space="preserve">
+    <value>Chỉnh sửa bằng LosslessCut</value>
+  </data>
+  <data name="LosslessCut_NotFound" xml:space="preserve">
+    <value>Không tìm thấy LosslessCut</value>
+  </data>
+  <data name="LosslessCut_NotFoundDescription" xml:space="preserve">
+    <value>LosslessCut là phần mềm chỉnh sửa video miễn phí, mã nguồn mở. Trước tiên hãy tải phiên bản Windows về và giải nén, sau đó chọn LosslessCut.exe. Bạn chỉ cần chọn một lần.</value>
+  </data>
+  <data name="LosslessCut_SelectProgram" xml:space="preserve">
+    <value>Chọn chương trình</value>
+  </data>
+  <data name="LosslessCut_OpenDownloadPage" xml:space="preserve">
+    <value>Mở trang tải về</value>
+  </data>
+  <data name="LosslessCut_WrongProgram" xml:space="preserve">
+    <value>Chương trình đã chọn không phải là LosslessCut</value>
+  </data>
+  <data name="LosslessCut_CannotStart" xml:space="preserve">
+    <value>Không thể khởi động LosslessCut</value>
+  </data>
   <data name="ScreenshotPage_NoScreenshots" xml:space="preserve">
     <value>Chưa có ảnh chụp hay bản ghi</value>
   </data>

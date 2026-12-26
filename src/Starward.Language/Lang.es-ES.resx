@@ -4892,6 +4892,87 @@ You are welcome to submit exported data to:</value>
   <data name="ScreenshotPage_CopyFileName" xml:space="preserve">
     <value>Copiar nombre de archivo</value>
   </data>
+  <data name="VideoTrimWindow_Title" xml:space="preserve">
+    <value>Recortar vídeo</value>
+  </data>
+  <data name="VideoTrimWindow_SelectOrDrop" xml:space="preserve">
+    <value>Selecciona un vídeo MP4 o arrástralo aquí</value>
+  </data>
+  <data name="VideoTrimWindow_SelectVideo" xml:space="preserve">
+    <value>Seleccionar vídeo</value>
+  </data>
+  <data name="VideoTrimWindow_CannotPreview" xml:space="preserve">
+    <value>No se puede previsualizar este vídeo, pero sí se puede recortar</value>
+  </data>
+  <data name="VideoTrimWindow_SetStart" xml:space="preserve">
+    <value>Empezar aquí</value>
+  </data>
+  <data name="VideoTrimWindow_SetStartTooltip" xml:space="preserve">
+    <value>Cortar todo lo anterior a la posición de reproducción (I)</value>
+  </data>
+  <data name="VideoTrimWindow_SetEnd" xml:space="preserve">
+    <value>Terminar aquí</value>
+  </data>
+  <data name="VideoTrimWindow_SetEndTooltip" xml:space="preserve">
+    <value>Cortar todo lo posterior a la posición de reproducción (O)</value>
+  </data>
+  <data name="VideoTrimWindow_KeyFrameHint" xml:space="preserve">
+    <value>El vídeo se recorta sin volver a codificarlo, así que es rápido y no pierde calidad. Por eso el inicio solo puede situarse en ciertos puntos, aproximadamente cada {0} segundos en este vídeo. El final puede situarse en cualquier fotograma.</value>
+  </data>
+  <data name="VideoTrimWindow_Selection" xml:space="preserve">
+    <value>Conservar {0}  ·  unos {1}</value>
+  </data>
+  <data name="VideoTrimWindow_PlayPause" xml:space="preserve">
+    <value>Reproducir / Pausar</value>
+  </data>
+  <data name="VideoTrimWindow_Mute" xml:space="preserve">
+    <value>Silenciar vista previa</value>
+  </data>
+  <data name="VideoTrimWindow_Overwrite" xml:space="preserve">
+    <value>Sobrescribir original</value>
+  </data>
+  <data name="VideoTrimWindow_OverwriteConfirm" xml:space="preserve">
+    <value>El archivo original se reemplazará y las partes cortadas no se podrán recuperar.</value>
+  </data>
+  <data name="VideoTrimWindow_CannotOpen" xml:space="preserve">
+    <value>No se puede abrir este vídeo</value>
+  </data>
+  <data name="VideoTrimWindow_UnsupportedFile" xml:space="preserve">
+    <value>El archivo está incompleto o no es un vídeo MP4 compatible.</value>
+  </data>
+  <data name="VideoTrimWindow_Saved" xml:space="preserve">
+    <value>Vídeo guardado</value>
+  </data>
+  <data name="VideoTrimWindow_SaveFailed" xml:space="preserve">
+    <value>No se pudo guardar el vídeo</value>
+  </data>
+  <data name="ToolboxSetting_VideoTrimDescription" xml:space="preserve">
+    <value>Corta el principio y el final de una grabación sin perder calidad</value>
+  </data>
+  <data name="ScreenshotPage_TrimVideo" xml:space="preserve">
+    <value>Recortar</value>
+  </data>
+  <data name="ScreenshotPage_TrimWithLosslessCut" xml:space="preserve">
+    <value>Editar con LosslessCut</value>
+  </data>
+  <data name="LosslessCut_NotFound" xml:space="preserve">
+    <value>No se encontró LosslessCut</value>
+  </data>
+  <data name="LosslessCut_NotFoundDescription" xml:space="preserve">
+    <value>LosslessCut es un editor de vídeo gratuito y de código abierto. Primero descarga la versión para Windows y descomprímela; después selecciona LosslessCut.exe. Solo hay que hacerlo una vez.</value>
+  </data>
+  <data name="LosslessCut_SelectProgram" xml:space="preserve">
+    <value>Seleccionar programa</value>
+  </data>
+  <data name="LosslessCut_OpenDownloadPage" xml:space="preserve">
+    <value>Abrir página de descarga</value>
+  </data>
+  <data name="LosslessCut_WrongProgram" xml:space="preserve">
+    <value>El programa seleccionado no es LosslessCut</value>
+  </data>
+  <data name="LosslessCut_CannotStart" xml:space="preserve">
+    <value>No se puede iniciar LosslessCut</value>
+  </data>
   <data name="ScreenshotPage_NoScreenshots" xml:space="preserve">
     <value>Aún no hay capturas ni grabaciones</value>
   </data>

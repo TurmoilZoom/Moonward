@@ -492,7 +492,7 @@ internal sealed class ScreenRecordService
 
 
     /// <summary>打开所在文件夹并选中录像。</summary>
-    private static async void OpenInFolder(string filePath)
+    public static async void OpenInFolder(string filePath)
     {
         try
         {

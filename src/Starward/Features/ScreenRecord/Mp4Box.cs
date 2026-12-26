@@ -4,15 +4,16 @@ using System.IO;
 
 namespace Starward.Features.ScreenRecord;
 
-/// <summary>MP4 的基本单元：4 字节长度 + 4 字节类型 + 内容，内容里可以再嵌套。这里只有即时回放用得到的部分。</summary>
+/// <summary>MP4 的基本单元：4 字节长度 + 4 字节类型 + 内容，内容里可以再嵌套。这里只有即时回放和视频剪辑用得到的部分。</summary>
 internal static class Mp4Box
 {
 
     public const uint FTYP = 0x66747970, MOOV = 0x6D6F6F76, MOOF = 0x6D6F6F66, MDAT = 0x6D646174;
     public const uint MVHD = 0x6D766864, TRAK = 0x7472616B, TKHD = 0x746B6864, MDIA = 0x6D646961, MDHD = 0x6D646864, HDLR = 0x68646C72;
     public const uint MINF = 0x6D696E66, STBL = 0x7374626C, STSD = 0x73747364, STTS = 0x73747473, CTTS = 0x63747473;
-    public const uint STSS = 0x73747373, STSC = 0x73747363, STSZ = 0x7374737A, STCO = 0x7374636F, EDTS = 0x65647473;
-    public const uint MVEX = 0x6D766578, TREX = 0x74726578, TRAF = 0x74726166, TFHD = 0x74666864, TRUN = 0x7472756E;
+    public const uint STSS = 0x73747373, STSC = 0x73747363, STSZ = 0x7374737A, STCO = 0x7374636F, CO64 = 0x636F3634;
+    public const uint EDTS = 0x65647473, ELST = 0x656C7374, TREF = 0x74726566;
+    public const uint MVEX = 0x6D766578, TREX = 0x74726578, TRAF = 0x74726166, TFHD = 0x74666864, TFDT = 0x74666474, TRUN = 0x7472756E;
 
 
     /// <summary>读出开头的一个子 box，并从 <paramref name="data"/> 里移除。</summary>

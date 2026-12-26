@@ -4886,6 +4886,87 @@ You are welcome to submit exported data to:</value>
   <data name="ScreenshotPage_CopyFileName" xml:space="preserve">
     <value>คัดลอกชื่อไฟล์</value>
   </data>
+  <data name="VideoTrimWindow_Title" xml:space="preserve">
+    <value>ตัดวิดีโอ</value>
+  </data>
+  <data name="VideoTrimWindow_SelectOrDrop" xml:space="preserve">
+    <value>เลือกวิดีโอ MP4 หรือลากมาวางที่นี่</value>
+  </data>
+  <data name="VideoTrimWindow_SelectVideo" xml:space="preserve">
+    <value>เลือกวิดีโอ</value>
+  </data>
+  <data name="VideoTrimWindow_CannotPreview" xml:space="preserve">
+    <value>ไม่สามารถแสดงตัวอย่างวิดีโอนี้ได้ แต่ยังตัดได้</value>
+  </data>
+  <data name="VideoTrimWindow_SetStart" xml:space="preserve">
+    <value>เริ่มที่นี่</value>
+  </data>
+  <data name="VideoTrimWindow_SetStartTooltip" xml:space="preserve">
+    <value>ตัดทุกอย่างก่อนตำแหน่งที่เล่นอยู่ (I)</value>
+  </data>
+  <data name="VideoTrimWindow_SetEnd" xml:space="preserve">
+    <value>จบที่นี่</value>
+  </data>
+  <data name="VideoTrimWindow_SetEndTooltip" xml:space="preserve">
+    <value>ตัดทุกอย่างหลังตำแหน่งที่เล่นอยู่ (O)</value>
+  </data>
+  <data name="VideoTrimWindow_KeyFrameHint" xml:space="preserve">
+    <value>วิดีโอถูกตัดโดยไม่เข้ารหัสใหม่ จึงรวดเร็วและไม่เสียคุณภาพ ดังนั้นจุดเริ่มต้นจึงเลือกได้เฉพาะบางตำแหน่ง สำหรับวิดีโอนี้ประมาณทุก {0} วินาที ส่วนจุดสิ้นสุดเลือกได้ละเอียดถึงระดับเฟรม</value>
+  </data>
+  <data name="VideoTrimWindow_Selection" xml:space="preserve">
+    <value>เก็บไว้ {0}  ·  ประมาณ {1}</value>
+  </data>
+  <data name="VideoTrimWindow_PlayPause" xml:space="preserve">
+    <value>เล่น / หยุดชั่วคราว</value>
+  </data>
+  <data name="VideoTrimWindow_Mute" xml:space="preserve">
+    <value>ปิดเสียงตัวอย่าง</value>
+  </data>
+  <data name="VideoTrimWindow_Overwrite" xml:space="preserve">
+    <value>เขียนทับไฟล์เดิม</value>
+  </data>
+  <data name="VideoTrimWindow_OverwriteConfirm" xml:space="preserve">
+    <value>ไฟล์เดิมจะถูกแทนที่ และส่วนที่ตัดออกจะกู้คืนไม่ได้</value>
+  </data>
+  <data name="VideoTrimWindow_CannotOpen" xml:space="preserve">
+    <value>ไม่สามารถเปิดวิดีโอนี้ได้</value>
+  </data>
+  <data name="VideoTrimWindow_UnsupportedFile" xml:space="preserve">
+    <value>ไฟล์ไม่สมบูรณ์ หรือไม่ใช่วิดีโอ MP4 ที่รองรับ</value>
+  </data>
+  <data name="VideoTrimWindow_Saved" xml:space="preserve">
+    <value>บันทึกวิดีโอแล้ว</value>
+  </data>
+  <data name="VideoTrimWindow_SaveFailed" xml:space="preserve">
+    <value>บันทึกวิดีโอไม่สำเร็จ</value>
+  </data>
+  <data name="ToolboxSetting_VideoTrimDescription" xml:space="preserve">
+    <value>ตัดส่วนต้นและท้ายของวิดีโอโดยไม่เสียคุณภาพ</value>
+  </data>
+  <data name="ScreenshotPage_TrimVideo" xml:space="preserve">
+    <value>ตัดวิดีโอ</value>
+  </data>
+  <data name="ScreenshotPage_TrimWithLosslessCut" xml:space="preserve">
+    <value>แก้ไขด้วย LosslessCut</value>
+  </data>
+  <data name="LosslessCut_NotFound" xml:space="preserve">
+    <value>ไม่พบ LosslessCut</value>
+  </data>
+  <data name="LosslessCut_NotFoundDescription" xml:space="preserve">
+    <value>LosslessCut เป็นโปรแกรมตัดต่อวิดีโอโอเพนซอร์สที่ใช้ฟรี โปรดดาวน์โหลดเวอร์ชัน Windows และแตกไฟล์ก่อน แล้วเลือก LosslessCut.exe โดยเลือกเพียงครั้งเดียว</value>
+  </data>
+  <data name="LosslessCut_SelectProgram" xml:space="preserve">
+    <value>เลือกโปรแกรม</value>
+  </data>
+  <data name="LosslessCut_OpenDownloadPage" xml:space="preserve">
+    <value>เปิดหน้าดาวน์โหลด</value>
+  </data>
+  <data name="LosslessCut_WrongProgram" xml:space="preserve">
+    <value>โปรแกรมที่เลือกไม่ใช่ LosslessCut</value>
+  </data>
+  <data name="LosslessCut_CannotStart" xml:space="preserve">
+    <value>ไม่สามารถเปิด LosslessCut ได้</value>
+  </data>
   <data name="ScreenshotPage_NoScreenshots" xml:space="preserve">
     <value>ยังไม่มีภาพหน้าจอหรือวิดีโอ</value>
   </data>

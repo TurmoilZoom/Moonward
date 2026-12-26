@@ -29,7 +29,7 @@ public class ScreenRecordReplayTests
     /// </summary>
     /// <param name="seconds">时长。</param>
     /// <param name="audio">是否带声音。</param>
-    private static byte[] CreateFragmentedMp4(int seconds, bool audio = true)
+    internal static byte[] CreateFragmentedMp4(int seconds, bool audio = true)
     {
         var writer = new Mp4BoxWriter();
         writer.Box(Mp4Box.FTYP, new byte[16]);
@@ -137,7 +137,7 @@ public class ScreenRecordReplayTests
 
 
     /// <summary>按普通 MP4 的采样表读出一条轨道的全部采样序号，以及轨道的总时长和关键帧。</summary>
-    private static (uint[] Samples, uint Duration, uint[] KeyFrames) ReadTrack(byte[] file, uint handler)
+    internal static (uint[] Samples, uint Duration, uint[] KeyFrames) ReadTrack(byte[] file, uint handler)
     {
         ReadOnlySpan<byte> movie = Mp4Box.Find(file, Mp4Box.MOOV);
         while (Mp4Box.TryRead(ref movie, out uint type, out ReadOnlySpan<byte> trak))

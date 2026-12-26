@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<sf:WindowEx x:Class="Starward.Features.VideoTrim.VideoTrimWindow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:lang="using:Starward.Language"
+             xmlns:local="using:Starward.Features.VideoTrim"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:mxi="using:Microsoft.Xaml.Interactivity"
+             xmlns:sc="using:Starward.Controls"
+             xmlns:sf="using:Starward.Frameworks"
+             xmlns:sh="using:Starward.Helpers"
+             Title="{x:Bind lang:Lang.VideoTrimWindow_Title}"
+             x:DefaultBindMode="OneWay"
+             mc:Ignorable="d">
+
+
+    <Grid x:Name="RootGrid"
+          AllowDrop="True"
+          Background="Transparent"
+          DragOver="RootGrid_DragOver"
+          Drop="RootGrid_Drop"
+          KeyDown="RootGrid_KeyDown"
+          Loaded="RootGrid_Loaded"
+          Unloaded="RootGrid_Unloaded">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="32" />
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  标题：打开视频后显示文件名。右边给系统的窗口按钮留位置  -->
+        <TextBlock Margin="16,0,160,0"
+                   VerticalAlignment="Center"
+                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                   Text="{x:Bind TitleText}"
+                   TextTrimming="CharacterEllipsis" />
+
+
+        <!--  画面  -->
+        <Grid Grid.Row="1"
+              Margin="16,4,16,12"
+              Background="{ThemeResource ControlAltFillColorTertiaryBrush}"
+              CornerRadius="8">
+            <MediaPlayerElement x:Name="MediaPlayerElement_Preview"
+                                AreTransportControlsEnabled="False"
+                                Stretch="Uniform"
+                                Tapped="MediaPlayerElement_Preview_Tapped"
+                                Visibility="{x:Bind CanEdit}" />
+            <!--  还没有打开视频  -->
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="16"
+                        Visibility="{x:Bind ShowEmpty}">
+                <FontIcon FontSize="48"
+                          Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                          Glyph="&#xE714;"
+                          IsTextScaleFactorEnabled="False" />
+                <TextBlock HorizontalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Text="{x:Bind lang:Lang.VideoTrimWindow_SelectOrDrop}"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap" />
+                <Button HorizontalAlignment="Center"
+                        Click="Button_SelectVideo_Click"
+                        Content="{x:Bind lang:Lang.VideoTrimWindow_SelectVideo}"
+                        Style="{ThemeResource AccentButtonStyle}" />
+            </StackPanel>
+            <ProgressRing Width="40"
+                          Height="40"
+                          IsActive="{x:Bind IsLoading}" />
+            <!--  缺少解码器时没有画面，但剪辑不需要解码  -->
+            <TextBlock Margin="24"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Text="{x:Bind lang:Lang.VideoTrimWindow_CannotPreview}"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       Visibility="{x:Bind PreviewFailed}" />
+        </Grid>
+
+
+        <!--  时间轴  -->
+        <local:VideoTrimTimeline x:Name="Timeline"
+                                 Grid.Row="2"
+                                 Margin="16,0"
+                                 AutomationProperties.Name="{x:Bind lang:Lang.VideoTrimWindow_Title}"
+                                 EndChanged="Timeline_EndChanged"
+                                 IsEnabled="{x:Bind CanOperate}"
+                                 PositionChanged="Timeline_PositionChanged"
+                                 StartChanged="Timeline_StartChanged"
+                                 Visibility="{x:Bind ShowEditor}" />
+
+
+        <!--  开头、保留时长、结尾  -->
+        <Grid Grid.Row="3"
+              Margin="16,8,16,0"
+              ColumnSpacing="12"
+              Visibility="{x:Bind ShowEditor}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button x:Name="Button_SetStart"
+                        sc:InstantTooltip.Text="{x:Bind lang:Lang.VideoTrimWindow_SetStartTooltip}"
+                        Click="Button_SetStart_Click"
+                        Content="{x:Bind lang:Lang.VideoTrimWindow_SetStart}"
+                        IsEnabled="{x:Bind CanOperate}" />
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind StartText}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="6"
+                        Visibility="{x:Bind CanEdit}">
+                <TextBlock VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Text="{x:Bind SelectionText}" />
+                <Border Padding="4"
+                        VerticalAlignment="Center"
+                        sc:InstantTooltip.Placement="Top"
+                        sc:InstantTooltip.Text="{x:Bind KeyFrameHint}"
+                        sc:InstantTooltip.Trigger="Click"
+                        sh:PointerCursor.CursorShape="Hand"
+                        Background="Transparent">
+                    <FontIcon FontSize="14"
+                              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                              Glyph="&#xE946;"
+                              IsTextScaleFactorEnabled="False" />
+                </Border>
+            </StackPanel>
+            <StackPanel Grid.Column="2"
+                        HorizontalAlignment="Right"
+                        Orientation="Horizontal"
+                        Spacing="12">
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind EndText}" />
+                <Button x:Name="Button_SetEnd"
+                        sc:InstantTooltip.Text="{x:Bind lang:Lang.VideoTrimWindow_SetEndTooltip}"
+                        Click="Button_SetEnd_Click"
+                        Content="{x:Bind lang:Lang.VideoTrimWindow_SetEnd}"
+                        IsEnabled="{x:Bind CanOperate}" />
+            </StackPanel>
+        </Grid>
+
+
+        <!--  播放和保存  -->
+        <Grid Grid.Row="4"
+              Margin="16,12,16,16"
+              ColumnSpacing="12"
+              Visibility="{x:Bind ShowEditor}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="Button_PlayPause"
+                        Width="40"
+                        Height="32"
+                        Padding="0"
+                        sc:InstantTooltip.Text="{x:Bind lang:Lang.VideoTrimWindow_PlayPause}"
+                        AutomationProperties.Name="{x:Bind lang:Lang.VideoTrimWindow_PlayPause}"
+                        Click="Button_PlayPause_Click"
+                        IsEnabled="{x:Bind CanPlay}">
+                    <FontIcon FontSize="16"
+                              Glyph="{x:Bind PlayPauseGlyph}"
+                              IsTextScaleFactorEnabled="False" />
+                </Button>
+                <Button x:Name="Button_Mute"
+                        Width="40"
+                        Height="32"
+                        Padding="0"
+                        sc:InstantTooltip.Text="{x:Bind lang:Lang.VideoTrimWindow_Mute}"
+                        AutomationProperties.Name="{x:Bind lang:Lang.VideoTrimWindow_Mute}"
+                        Click="Button_Mute_Click"
+                        IsEnabled="{x:Bind CanPlay}">
+                    <FontIcon FontSize="16"
+                              Glyph="{x:Bind MuteGlyph}"
+                              IsTextScaleFactorEnabled="False" />
+                </Button>
+                <TextBlock Margin="4,0,0,0"
+                           VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Text="{x:Bind PositionText}" />
+            </StackPanel>
+
+            <!--  保存进度  -->
+            <ProgressBar Grid.Column="1"
+                         MaxWidth="320"
+                         VerticalAlignment="Center"
+                         Maximum="1"
+                         Visibility="{x:Bind IsSaving}"
+                         Value="{x:Bind SaveProgress}" />
+
+            <StackPanel Grid.Column="2"
+                        Orientation="Horizontal"
+                        Spacing="12">
+                <Button Click="Button_SelectVideo_Click"
+                        Content="{x:Bind lang:Lang.VideoTrimWindow_SelectVideo}"
+                        IsEnabled="{x:Bind CanOperate}"
+                        Visibility="{x:Bind CanEdit}" />
+                <Button Click="Button_CancelSave_Click"
+                        Content="{x:Bind lang:Lang.Common_Cancel}"
+                        Visibility="{x:Bind IsSaving}" />
+                <!--  覆盖后截掉的部分找不回来，先确认  -->
+                <Button Content="{x:Bind lang:Lang.VideoTrimWindow_Overwrite}" IsEnabled="{x:Bind CanSave}">
+                    <Button.Flyout>
+                        <Flyout x:Name="Flyout_Overwrite" Placement="Top">
+                            <StackPanel MaxWidth="280" Spacing="12">
+                                <TextBlock Text="{x:Bind lang:Lang.VideoTrimWindow_OverwriteConfirm}" TextWrapping="Wrap" />
+                                <Button HorizontalAlignment="Right"
+                                        Click="Button_Overwrite_Click"
+                                        Content="{x:Bind lang:Lang.ImageBatchConvertWindow_Overwrite}"
+                                        Style="{ThemeResource AccentButtonStyle}" />
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+                <Button x:Name="Button_SaveAs"
+                        Click="Button_SaveAs_Click"
+                        Content="{x:Bind lang:Lang.ImageViewWindow2_SaveAs}"
+                        IsEnabled="{x:Bind CanSave}"
+                        Style="{ThemeResource AccentButtonStyle}" />
+            </StackPanel>
+        </Grid>
+
+
+        <!--  提示  -->
+        <StackPanel x:Name="StackPanel_InAppToast"
+                    Grid.Row="1"
+                    MaxWidth="600"
+                    Margin="24,24,24,24"
+                    VerticalAlignment="Bottom">
+            <StackPanel.Transitions>
+                <TransitionCollection>
+                    <AddDeleteThemeTransition />
+                </TransitionCollection>
+            </StackPanel.Transitions>
+            <mxi:Interaction.Behaviors>
+                <sh:InAppToast x:Name="Toast" />
+            </mxi:Interaction.Behaviors>
+        </StackPanel>
+
+
+    </Grid>
+
+</sf:WindowEx>
