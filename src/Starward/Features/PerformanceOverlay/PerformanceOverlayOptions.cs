@@ -7,18 +7,20 @@ namespace Starward.Features.PerformanceOverlay;
 public enum PerformanceOverlayItems
 {
     None = 0,
-    GpuUsage = 1 << 0,
-    GpuTemperature = 1 << 1,
-    GpuFan = 1 << 2,
-    GpuClock = 1 << 3,
-    GpuPower = 1 << 4,
-    GpuMemory = 1 << 5,
-    CpuUsage = 1 << 6,
-    CpuCoreUsage = 1 << 7,
-    CpuClock = 1 << 8,
-    CpuPower = 1 << 9,
-    Memory = 1 << 10,
-    All = GpuUsage | GpuTemperature | GpuFan | GpuClock | GpuPower | GpuMemory | CpuUsage | CpuCoreUsage | CpuClock | CpuPower | Memory,
+    FrameRate = 1 << 0,
+    FrameRateLow = 1 << 1,
+    GpuUsage = 1 << 2,
+    GpuTemperature = 1 << 3,
+    GpuFan = 1 << 4,
+    GpuClock = 1 << 5,
+    GpuPower = 1 << 6,
+    GpuMemory = 1 << 7,
+    CpuUsage = 1 << 8,
+    CpuCoreUsage = 1 << 9,
+    CpuClock = 1 << 10,
+    CpuPower = 1 << 11,
+    Memory = 1 << 12,
+    All = FrameRate | FrameRateLow | GpuUsage | GpuTemperature | GpuFan | GpuClock | GpuPower | GpuMemory | CpuUsage | CpuCoreUsage | CpuClock | CpuPower | Memory,
 }
 
 
@@ -28,6 +30,9 @@ public enum PerformanceOverlayItems
 /// </summary>
 internal static class PerformanceOverlayPresets
 {
+
+    /// <summary>与帧率有关的项目，要授权后才读得到，见 <see cref="FrameRateAccess"/>。</summary>
+    public const PerformanceOverlayItems FrameRates = PerformanceOverlayItems.FrameRate | PerformanceOverlayItems.FrameRateLow;
 
     /// <summary>精简：只看显卡和处理器忙不忙、显卡热不热。</summary>
     public const PerformanceOverlayItems Compact = PerformanceOverlayItems.GpuUsage | PerformanceOverlayItems.GpuTemperature | PerformanceOverlayItems.CpuUsage;

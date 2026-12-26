@@ -16745,6 +16745,141 @@ namespace Starward.Language {
         }
 
         /// <summary>
+        ///   查找类似 Minimal 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleMinimal {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleMinimal", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Compact 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleCompact {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleCompact", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Capsule 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleCapsule {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleCapsule", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Big Numbers 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleBigNumbers {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleBigNumbers", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Dashboard 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleDashboard {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleDashboard", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 High Contrast 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleHighContrast {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleHighContrast", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Neon 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleNeon {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleNeon", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Amber 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleAmber {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleAmber", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Sunset 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleSunset {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleSunset", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Deep Sea 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleOcean {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleOcean", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Forest 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleForest {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleForest", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Carbon 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleCarbon {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleCarbon", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Mint 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleMint {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleMint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Lavender 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StyleLavender {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StyleLavender", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Paper 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_StylePaper {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_StylePaper", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   查找类似 Sakura 的本地化字符串。
         /// </summary>
         public static string PerformanceOverlay_StyleSakura {
@@ -17579,7 +17714,8 @@ namespace Starward.Language {
         ///• Drawing over the game may slightly increase display latency.
         ///• The GPU temperature turns yellow, then red, as it approaches the card’s limit.
         ///• “temperature limit” after the GPU clock means the card is slowing down because it is too hot; check its cooling. “power limit” is common under full load and does not indicate a problem.
-        ///• If the busiest core stays near 100%, the game is probably limited by the processor. 的本地化字符串。
+        ///• If the busiest core stays near 100%, the game is probably limited by the processor.
+        ///• “1% Low” is the average frame rate of the slowest 1% of frames in the last 30 seconds. If it is far below the frame rate, the game is stuttering. 的本地化字符串。
         /// </summary>
         public static string PerformanceOverlay_Notes {
             get {
@@ -17728,6 +17864,78 @@ namespace Starward.Language {
         public static string PerformanceOverlay_GamepadDescription {
             get {
                 return ResourceManager.GetString("PerformanceOverlay_GamepadDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The panel was hidden with the shortcut or a gamepad button and will not appear in games 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_HiddenTip {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_HiddenTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Show Again 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_ShowAgain {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_ShowAgain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Frame Rate 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_FrameRate {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_FrameRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Frame rate needs permission first 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_FrameRateAccess {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_FrameRateAccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Frame rate comes from Windows event tracing, which standard accounts cannot read by default. Allowing it adds your account to the “{0}” group in Windows and takes effect after you sign out and back in 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_FrameRateAccessDescription {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_FrameRateAccessDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Allow 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_FrameRateAccessButton {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_FrameRateAccessButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Permission granted. Sign out of Windows and back in to show the frame rate 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_FrameRateSignOut {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_FrameRateSignOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Failed to grant permission 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_FrameRateAccessFailed {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_FrameRateAccessFailed", resourceCulture);
             }
         }
         

@@ -5690,6 +5690,51 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="PerformanceOverlay_StyleTerminal" xml:space="preserve">
     <value>Terminal</value>
   </data>
+  <data name="PerformanceOverlay_StyleMinimal" xml:space="preserve">
+    <value>Minimal</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCompact" xml:space="preserve">
+    <value>Kompakt</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCapsule" xml:space="preserve">
+    <value>Kapsel</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBigNumbers" xml:space="preserve">
+    <value>Große Zahlen</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHighContrast" xml:space="preserve">
+    <value>Hoher Kontrast</value>
+  </data>
+  <data name="PerformanceOverlay_StyleNeon" xml:space="preserve">
+    <value>Neon</value>
+  </data>
+  <data name="PerformanceOverlay_StyleAmber" xml:space="preserve">
+    <value>Bernstein</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSunset" xml:space="preserve">
+    <value>Sonnenuntergang</value>
+  </data>
+  <data name="PerformanceOverlay_StyleOcean" xml:space="preserve">
+    <value>Tiefsee</value>
+  </data>
+  <data name="PerformanceOverlay_StyleForest" xml:space="preserve">
+    <value>Wald</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCarbon" xml:space="preserve">
+    <value>Carbon</value>
+  </data>
+  <data name="PerformanceOverlay_StyleMint" xml:space="preserve">
+    <value>Minze</value>
+  </data>
+  <data name="PerformanceOverlay_StyleLavender" xml:space="preserve">
+    <value>Lavendel</value>
+  </data>
+  <data name="PerformanceOverlay_StylePaper" xml:space="preserve">
+    <value>Papier</value>
+  </data>
   <data name="PerformanceOverlay_StyleSakura" xml:space="preserve">
     <value>Sakura</value>
   </data>
@@ -5973,7 +6018,8 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
 • Die Einblendung über dem Spiel kann die Bildlatenz geringfügig erhöhen.
 • Die GPU-Temperatur wird gelb und dann rot, wenn sie sich dem Limit der Grafikkarte nähert.
 • Steht „Temperaturlimit“ hinter dem GPU-Takt, taktet die Grafikkarte wegen Überhitzung herunter; prüfen Sie die Kühlung. „Leistungslimit“ ist unter Volllast üblich und kein Hinweis auf ein Problem.
-• Liegt der aktivste Kern dauerhaft bei fast 100 %, bremst wahrscheinlich der Prozessor das Spiel.</value>
+• Liegt der aktivste Kern dauerhaft bei fast 100 %, bremst wahrscheinlich der Prozessor das Spiel.
+• „1% Low“ ist die durchschnittliche Bildrate der langsamsten 1 % der Bilder in den letzten 30 Sekunden. Liegt sie weit unter der Bildrate, ruckelt das Spiel.</value>
   </data>
   <data name="PerformanceOverlay_Preview" xml:space="preserve">
     <value>Vorschau</value>
@@ -6022,6 +6068,30 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   </data>
   <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
     <value>• {0}: blendet die Anzeige ein oder aus. Sie muss zuerst auf der Seite „{0}“ aktiviert werden.</value>
+  </data>
+  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
+    <value>Die Anzeige wurde per Tastenkombination oder Gamepad-Taste ausgeblendet und erscheint nicht im Spiel</value>
+  </data>
+  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
+    <value>Wieder einblenden</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
+    <value>Bildrate</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccess" xml:space="preserve">
+    <value>Für die Bildrate ist eine Berechtigung nötig</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessDescription" xml:space="preserve">
+    <value>Die Bildrate stammt aus der Windows-Ereignisablaufverfolgung, die normale Konten standardmäßig nicht lesen dürfen. Beim Zulassen wird Ihr Konto zur Windows-Gruppe „{0}“ hinzugefügt; das gilt, sobald Sie sich ab- und wieder anmelden</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessButton" xml:space="preserve">
+    <value>Zulassen</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateSignOut" xml:space="preserve">
+    <value>Berechtigung erteilt. Melden Sie sich bei Windows ab und wieder an, um die Bildrate anzuzeigen</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessFailed" xml:space="preserve">
+    <value>Berechtigung konnte nicht erteilt werden</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
     <value>Während ein Spiel läuft drücken, um das Spielbild aufzunehmen</value>

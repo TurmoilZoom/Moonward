@@ -18,6 +18,8 @@ internal sealed class PerformanceSampler(int maxInterval = 2500) : IDisposable
 
     private SystemPerformanceReader? _system;
 
+    private FrameRateReader? _frameRate;
+
     private long _lastSampleTime;
 
     private bool _disposed;
@@ -26,8 +28,9 @@ internal sealed class PerformanceSampler(int maxInterval = 2500) : IDisposable
     /// <summary>
     /// 采样。占用、频率等按与上一次采样之间的平均值计算。
     /// </summary>
+    /// <param name="gamePid">要读取帧率的游戏的进程号，为 0 时不读取帧率。</param>
     /// <returns>刚开始采样或中断过，还没有可用的值时为 null，过一会儿再调用即可。</returns>
-    public PerformanceSnapshot? Sample()
+    public PerformanceSnapshot? Sample(int gamePid = 0)
     {
         lock (_lock)
         {
@@ -39,6 +42,11 @@ internal sealed class PerformanceSampler(int maxInterval = 2500) : IDisposable
             _system ??= new SystemPerformanceReader();
             GpuReading gpu = _gpu.Read();
             _system.Collect();
+            (double? Average, double? Low) frameRate = default;
+            if (gamePid != 0 || _frameRate is not null)
+            {
+                frameRate = (_frameRate ??= new FrameRateReader()).Read(gamePid);
+            }
             // 不能用 Environment.TickCount64：.NET 11 起它不计入电脑睡眠的时间，睡眠前后两次采样会被当成连续的
             long now = Stopwatch.GetTimestamp();
             double interval = Stopwatch.GetElapsedTime(_lastSampleTime, now).TotalMilliseconds;
@@ -46,6 +54,7 @@ internal sealed class PerformanceSampler(int maxInterval = 2500) : IDisposable
             _lastSampleTime = now;
             if (isBaseline)
             {
+                _frameRate?.Reset();
                 return null;
             }
             var memory = Kernel32.MEMORYSTATUSEX.Default;
@@ -53,6 +62,8 @@ internal sealed class PerformanceSampler(int maxInterval = 2500) : IDisposable
             return new PerformanceSnapshot
             {
                 Seconds = interval / 1000.0,
+                FrameRate = frameRate.Average,
+                FrameRateLow = frameRate.Low,
                 GpuUsage = gpu.Usage,
                 GpuTemperature = gpu.Temperature,
                 GpuTemperatureLevel = PerformanceOverlayText.GetTemperatureLevel(gpu.Temperature, gpu.TemperatureWarning, gpu.TemperatureMax),
@@ -84,8 +95,10 @@ internal sealed class PerformanceSampler(int maxInterval = 2500) : IDisposable
             _disposed = true;
             _gpu?.Dispose();
             _system?.Dispose();
+            _frameRate?.Dispose();
             _gpu = null;
             _system = null;
+            _frameRate = null;
         }
     }
 

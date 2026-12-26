@@ -10,6 +10,8 @@ internal static class PerformanceOverlaySample
     /// <summary>一份像在玩游戏的数值。温度偏高，看得到偏高时的颜色。</summary>
     public static PerformanceSnapshot Snapshot { get; } = new()
     {
+        FrameRate = 117,
+        FrameRateLow = 84,
         GpuUsage = 86,
         GpuTemperature = 81,
         GpuTemperatureLevel = PerformanceOverlayLevel.Warning,

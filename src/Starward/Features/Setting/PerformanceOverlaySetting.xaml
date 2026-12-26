@@ -30,6 +30,14 @@
                                   IsOn="{x:Bind IsOverlayEnabled, Mode=TwoWay}"
                                   Style="{StaticResource SettingCardToggleSwitchStyle}" />
                 </sc:SettingCard>
+                <!--  面板被快捷键或手柄按键隐藏了  -->
+                <sc:SettingCard Glyph="&#xED1A;"
+                                Header="{x:Bind lang:Lang.PerformanceOverlay_HiddenTip}"
+                                Visibility="{x:Bind IsPanelHidden}">
+                    <Button Click="Button_ShowPanel_Click"
+                            Content="{x:Bind lang:Lang.PerformanceOverlay_ShowAgain}"
+                            Style="{StaticResource SettingCardActionButtonStyle}" />
+                </sc:SettingCard>
                 <!--  预览  -->
                 <sc:SettingCard Description="{x:Bind lang:Lang.PerformanceOverlay_PreviewDescription}"
                                 Glyph="&#xE7B3;"
@@ -50,7 +58,7 @@
                                        HotkeyEditing="HotkeyInput_HotkeyEditing"
                                        HotkeyId="44449" />
                 </sc:SettingCard>
-                <!--  样式：上面是当前效果，下面列出全部样式，都由代码生成。列表的左右外边距抵消每一项自带的留白，让缩略图与上面的预览两边对齐  -->
+                <!--  样式：上面是当前效果，下面分页列出全部样式，都由代码生成。列表的左右外边距抵消每一项自带的留白，让缩略图与上面的预览两边对齐  -->
                 <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16" RowSpacing="12">
                         <Grid.ColumnDefinitions>
@@ -59,6 +67,7 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
@@ -128,8 +137,18 @@
                                 </ItemsPanelTemplate>
                             </GridView.ItemsPanel>
                         </GridView>
+                        <PipsPager x:Name="PipsPager_Styles"
+                                   Grid.Row="3"
+                                   Grid.ColumnSpan="3"
+                                   Margin="0,-8,0,0"
+                                   HorizontalAlignment="Center"
+                                   AutomationProperties.Name="{x:Bind lang:Lang.PerformanceOverlay_Style}"
+                                   MaxVisiblePips="10"
+                                   NextButtonVisibility="Visible"
+                                   PreviousButtonVisibility="Visible"
+                                   SelectedIndexChanged="PipsPager_Styles_SelectedIndexChanged" />
                         <!--  其他软件的官方样式。地址里用 HEAD，对方的主分支改名后仍能打开  -->
-                        <TextBlock Grid.Row="3"
+                        <TextBlock Grid.Row="4"
                                    Grid.ColumnSpan="3"
                                    Style="{StaticResource SettingCardDescriptionStyle}">
                             <Run Text="{x:Bind lang:Lang.PerformanceOverlay_StyleDownload}" />
@@ -294,6 +313,17 @@
                         </Grid>
                     </Grid>
                 </Border>
+                <!--  勾选了帧率但还没有权限。授权后要重新登录 Windows，这时只留说明  -->
+                <sc:SettingCard Description="{x:Bind FrameRateAccessDescription}"
+                                Glyph="&#xE72E;"
+                                Header="{x:Bind FrameRateAccessTitle}"
+                                Visibility="{x:Bind IsFrameRateUnavailable}">
+                    <Button Click="Button_FrameRateAccess_Click"
+                            Content="{x:Bind lang:Lang.PerformanceOverlay_FrameRateAccessButton}"
+                            IsEnabled="{x:Bind IsRequestingFrameRateAccess, Converter={StaticResource BoolReversedConverter}}"
+                            Style="{StaticResource SettingCardActionButtonStyle}"
+                            Visibility="{x:Bind IsFrameRateNotGranted}" />
+                </sc:SettingCard>
             </StackPanel>
 
             <!--  限制说明  -->

@@ -34,11 +34,11 @@ public static class DataMigrationService
     ];
 
     /// <summary>
-    /// 需要搬运的 Starward 数据文件（白名单，含 SQLite WAL/SHM）。
+    /// 需要搬运的 Starward 数据文件（白名单）：数据库（含 SQLite WAL/SHM）、性能监控的在线样式列表。
     /// </summary>
     private static readonly string[] DataFileNames =
     [
-        "StarwardDatabase.db", "StarwardDatabase.db-wal", "StarwardDatabase.db-shm",
+        "StarwardDatabase.db", "StarwardDatabase.db-wal", "StarwardDatabase.db-shm", "PerformanceOverlayOnlineStyles.json",
     ];
 
 

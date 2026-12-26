@@ -9,6 +9,12 @@ internal sealed record PerformanceSnapshot
     /// <summary>与上一次采样隔了多久（秒），占用、功耗等是这段时间的平均值。</summary>
     public double Seconds { get; init; }
 
+    /// <summary>游戏的帧率，画面停住时为 0；没有游戏、没有授权时为 null。</summary>
+    public double? FrameRate { get; init; }
+
+    /// <summary>1% Low：最近一段时间里最慢的 1% 的帧的平均帧率。</summary>
+    public double? FrameRateLow { get; init; }
+
     /// <summary>显卡占用（%），取最忙的引擎，与任务管理器一致。</summary>
     public double? GpuUsage { get; init; }
 

@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using NuGet.Versioning;
+using Starward.Features.PerformanceOverlay;
 using Starward.Features.PlayTime;
 using Starward.Features.RPC;
 using Starward.Features.ScreenRecord;
@@ -583,9 +584,10 @@ internal class UpdateService
         AppConfig.PendingSilentUpdateContent = showUpdateContentAfterRestart;
         // _downloadedUpdate 为 null 时（如重开更新窗口）传 null，Velopack 会应用已下载/暂存的最新包。
         _logger.LogInformation("Apply update and restart: {version}", _downloadedUpdate?.TargetFullRelease?.Version);
-        // Velopack 直接结束进程，不经过 App.Exit，正在录制的录像要在这里写完
+        // Velopack 直接结束进程，不经过 App.Exit，正在录制的录像要在这里写完，帧率的事件跟踪也要停掉
         ScreenRecordService.StopOnExit();
         InstantReplayService.StopOnExit();
+        PerformanceOverlayService.StopOnExit();
         manager.ApplyUpdatesAndRestart(_downloadedUpdate?.TargetFullRelease);
     }
 

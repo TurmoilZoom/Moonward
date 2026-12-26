@@ -5691,6 +5691,51 @@
   <data name="PerformanceOverlay_StyleTerminal" xml:space="preserve">
     <value>終端機</value>
   </data>
+  <data name="PerformanceOverlay_StyleMinimal" xml:space="preserve">
+    <value>極簡</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCompact" xml:space="preserve">
+    <value>緊湊</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCapsule" xml:space="preserve">
+    <value>膠囊</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBigNumbers" xml:space="preserve">
+    <value>大數字</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDashboard" xml:space="preserve">
+    <value>儀錶板</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHighContrast" xml:space="preserve">
+    <value>高對比度</value>
+  </data>
+  <data name="PerformanceOverlay_StyleNeon" xml:space="preserve">
+    <value>霓虹</value>
+  </data>
+  <data name="PerformanceOverlay_StyleAmber" xml:space="preserve">
+    <value>琥珀</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSunset" xml:space="preserve">
+    <value>落日</value>
+  </data>
+  <data name="PerformanceOverlay_StyleOcean" xml:space="preserve">
+    <value>深海</value>
+  </data>
+  <data name="PerformanceOverlay_StyleForest" xml:space="preserve">
+    <value>森林</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCarbon" xml:space="preserve">
+    <value>炭黑</value>
+  </data>
+  <data name="PerformanceOverlay_StyleMint" xml:space="preserve">
+    <value>薄荷</value>
+  </data>
+  <data name="PerformanceOverlay_StyleLavender" xml:space="preserve">
+    <value>薰衣草</value>
+  </data>
+  <data name="PerformanceOverlay_StylePaper" xml:space="preserve">
+    <value>紙張</value>
+  </data>
   <data name="PerformanceOverlay_StyleSakura" xml:space="preserve">
     <value>櫻花</value>
   </data>
@@ -5974,7 +6019,8 @@
 • 面板疊加喺遊戲畫面上，可能會略微增加畫面延遲。
 • GPU 溫度接近顯示卡上限時，會依次變成黃色同紅色。
 • GPU 頻率後面出現「溫度限制」，即係顯示卡過熱、正在降頻，請檢查散熱；「功耗限制」喺滿載時好常見，唔代表有問題。
-• 最忙核心一直接近 100% 時，多數係處理器限制咗遊戲幀率。</value>
+• 最忙核心一直接近 100% 時，多數係處理器限制咗遊戲幀率。
+• 「1% Low」係最近 30 秒入面最慢嘅 1% 嘅幀嘅平均幀率，比幀率低好多時，即係畫面有窒機。</value>
   </data>
   <data name="PerformanceOverlay_Preview" xml:space="preserve">
     <value>預覽</value>
@@ -6023,6 +6069,30 @@
   </data>
   <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
     <value>• {0}：顯示或者隱藏面板，需要先喺「{0}」頁面啟用。</value>
+  </data>
+  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
+    <value>面板已經畀快捷鍵或者手掣按鍵隱藏，喺遊戲入面唔會顯示</value>
+  </data>
+  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
+    <value>重新顯示</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
+    <value>幀率</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccess" xml:space="preserve">
+    <value>顯示幀率要先授權</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessDescription" xml:space="preserve">
+    <value>幀率嚟自 Windows 嘅事件追蹤，一般帳戶預設無權讀取。授權會將目前嘅帳戶加入系統嘅「{0}」群組，登出再重新登入 Windows 後生效</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessButton" xml:space="preserve">
+    <value>授權</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateSignOut" xml:space="preserve">
+    <value>已授權，登出再重新登入 Windows 後就會顯示幀率</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessFailed" xml:space="preserve">
+    <value>授權失敗</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
     <value>遊戲執行時按下，擷取目前嘅遊戲畫面</value>

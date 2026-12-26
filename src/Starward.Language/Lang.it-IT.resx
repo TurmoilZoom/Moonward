@@ -5692,6 +5692,51 @@ You are welcome to submit exported data to:</value>
   <data name="PerformanceOverlay_StyleTerminal" xml:space="preserve">
     <value>Terminale</value>
   </data>
+  <data name="PerformanceOverlay_StyleMinimal" xml:space="preserve">
+    <value>Minimale</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCompact" xml:space="preserve">
+    <value>Compatto</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCapsule" xml:space="preserve">
+    <value>Capsula</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBigNumbers" xml:space="preserve">
+    <value>Numeri grandi</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDashboard" xml:space="preserve">
+    <value>Cruscotto</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHighContrast" xml:space="preserve">
+    <value>Alto contrasto</value>
+  </data>
+  <data name="PerformanceOverlay_StyleNeon" xml:space="preserve">
+    <value>Neon</value>
+  </data>
+  <data name="PerformanceOverlay_StyleAmber" xml:space="preserve">
+    <value>Ambra</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSunset" xml:space="preserve">
+    <value>Tramonto</value>
+  </data>
+  <data name="PerformanceOverlay_StyleOcean" xml:space="preserve">
+    <value>Mare profondo</value>
+  </data>
+  <data name="PerformanceOverlay_StyleForest" xml:space="preserve">
+    <value>Foresta</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCarbon" xml:space="preserve">
+    <value>Carbonio</value>
+  </data>
+  <data name="PerformanceOverlay_StyleMint" xml:space="preserve">
+    <value>Menta</value>
+  </data>
+  <data name="PerformanceOverlay_StyleLavender" xml:space="preserve">
+    <value>Lavanda</value>
+  </data>
+  <data name="PerformanceOverlay_StylePaper" xml:space="preserve">
+    <value>Carta</value>
+  </data>
   <data name="PerformanceOverlay_StyleSakura" xml:space="preserve">
     <value>Sakura</value>
   </data>
@@ -5975,7 +6020,8 @@ You are welcome to submit exported data to:</value>
 • Il pannello sovrapposto al gioco può aumentare leggermente la latenza dell’immagine.
 • La temperatura della GPU diventa gialla e poi rossa avvicinandosi al limite della scheda.
 • Se accanto alla frequenza GPU compare «limite di temperatura», la scheda grafica sta rallentando perché è troppo calda: controlla il raffreddamento. «limite di consumo» è normale a pieno carico e non indica un problema.
-• Se il core più occupato resta vicino al 100%, probabilmente è il processore a limitare il gioco.</value>
+• Se il core più occupato resta vicino al 100%, probabilmente è il processore a limitare il gioco.
+• «1% Low» è la media degli FPS dell’1% di fotogrammi più lenti negli ultimi 30 secondi. Se è molto inferiore agli FPS, il gioco va a scatti.</value>
   </data>
   <data name="PerformanceOverlay_Preview" xml:space="preserve">
     <value>Anteprima</value>
@@ -6024,6 +6070,30 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
     <value>• {0}: mostra o nasconde il pannello. Va prima attivato nella pagina «{0}».</value>
+  </data>
+  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
+    <value>Il pannello è stato nascosto con la scorciatoia o un pulsante del gamepad e non comparirà nei giochi</value>
+  </data>
+  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
+    <value>Mostra di nuovo</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
+    <value>Frequenza fotogrammi</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccess" xml:space="preserve">
+    <value>Per mostrare gli FPS serve un’autorizzazione</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessDescription" xml:space="preserve">
+    <value>Gli FPS provengono dalla traccia eventi di Windows, che gli account normali non possono leggere per impostazione predefinita. Consentendo l’accesso, il tuo account viene aggiunto al gruppo «{0}» di Windows; ha effetto dopo la disconnessione e un nuovo accesso</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessButton" xml:space="preserve">
+    <value>Consenti</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateSignOut" xml:space="preserve">
+    <value>Autorizzazione concessa. Disconnettiti da Windows e accedi di nuovo per vedere gli FPS</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessFailed" xml:space="preserve">
+    <value>Impossibile concedere l’autorizzazione</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
     <value>Premila mentre un gioco è in esecuzione per catturare la schermata del gioco</value>

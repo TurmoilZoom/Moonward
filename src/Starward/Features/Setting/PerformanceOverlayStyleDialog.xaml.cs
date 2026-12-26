@@ -4,12 +4,14 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Starward.Features.PerformanceOverlay;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Windows.System;
 using Windows.UI;
 
 namespace Starward.Features.Setting;
@@ -47,10 +49,11 @@ public sealed partial class PerformanceOverlayStyleDialog : ContentDialog
         if (item.IsCustom)
         {
             _id = item.Id;
-            SecondaryButtonText = Lang.PerformanceOverlay_StyleSaveAsNew;
         }
         else
         {
+            // 保存时本来就是另存
+            Button_SaveAsNew.Visibility = Visibility.Collapsed;
             _style.Name = Lang.PerformanceOverlay_StyleNewName;
         }
         TextBox_Name.MaxLength = PerformanceOverlayStyle.MaxNameLength;
@@ -363,37 +366,44 @@ public sealed partial class PerformanceOverlayStyleDialog : ContentDialog
 
     private void TextBox_Name_TextChanged(object sender, TextChangedEventArgs e)
     {
-        IsPrimaryButtonEnabled = IsSecondaryButtonEnabled = !string.IsNullOrWhiteSpace(TextBox_Name.Text);
+        Button_Save.IsEnabled = Button_SaveAsNew.IsEnabled = !string.IsNullOrWhiteSpace(TextBox_Name.Text);
     }
 
 
-    private void ContentDialog_PrimaryButtonClick(ContentDialog sender, ContentDialogButtonClickEventArgs args)
+    private void TextBox_Name_KeyDown(object sender, KeyRoutedEventArgs e)
     {
-        args.Cancel = !Save(_id);
+        if (e.Key is VirtualKey.Enter && Button_Save.IsEnabled)
+        {
+            e.Handled = true;
+            Save(_id);
+        }
     }
 
 
-    private void ContentDialog_SecondaryButtonClick(ContentDialog sender, ContentDialogButtonClickEventArgs args)
-    {
-        args.Cancel = !Save(null);
-    }
+    private void Button_Cancel_Click(object sender, RoutedEventArgs e) => Hide();
 
 
-    /// <returns>没保存成功时为 false，错误显示在对话框里。</returns>
-    private bool Save(string? id)
+    private void Button_SaveAsNew_Click(object sender, RoutedEventArgs e) => Save(null);
+
+
+    private void Button_Save_Click(object sender, RoutedEventArgs e) => Save(_id);
+
+
+    /// <summary>保存并关闭；没保存成功时不关闭，错误显示在对话框里。</summary>
+    /// <param name="id">要覆盖的样式，另存为新的时为 null。</param>
+    private void Save(string? id)
     {
         try
         {
             _style.Name = TextBox_Name.Text.Trim();
             SavedStyle = PerformanceOverlayStyleStore.Save(_style, id);
-            return true;
+            Hide();
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Save performance overlay style");
             InfoBar_Error.Message = ex.Message;
             InfoBar_Error.IsOpen = true;
-            return false;
         }
     }
 

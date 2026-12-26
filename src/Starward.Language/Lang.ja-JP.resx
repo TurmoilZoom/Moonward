@@ -5691,6 +5691,51 @@
   <data name="PerformanceOverlay_StyleTerminal" xml:space="preserve">
     <value>ターミナル</value>
   </data>
+  <data name="PerformanceOverlay_StyleMinimal" xml:space="preserve">
+    <value>ミニマル</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCompact" xml:space="preserve">
+    <value>コンパクト</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCapsule" xml:space="preserve">
+    <value>カプセル</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBigNumbers" xml:space="preserve">
+    <value>大きな数字</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDashboard" xml:space="preserve">
+    <value>ダッシュボード</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHighContrast" xml:space="preserve">
+    <value>ハイコントラスト</value>
+  </data>
+  <data name="PerformanceOverlay_StyleNeon" xml:space="preserve">
+    <value>ネオン</value>
+  </data>
+  <data name="PerformanceOverlay_StyleAmber" xml:space="preserve">
+    <value>アンバー</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSunset" xml:space="preserve">
+    <value>サンセット</value>
+  </data>
+  <data name="PerformanceOverlay_StyleOcean" xml:space="preserve">
+    <value>深海</value>
+  </data>
+  <data name="PerformanceOverlay_StyleForest" xml:space="preserve">
+    <value>フォレスト</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCarbon" xml:space="preserve">
+    <value>カーボン</value>
+  </data>
+  <data name="PerformanceOverlay_StyleMint" xml:space="preserve">
+    <value>ミント</value>
+  </data>
+  <data name="PerformanceOverlay_StyleLavender" xml:space="preserve">
+    <value>ラベンダー</value>
+  </data>
+  <data name="PerformanceOverlay_StylePaper" xml:space="preserve">
+    <value>ペーパー</value>
+  </data>
   <data name="PerformanceOverlay_StyleSakura" xml:space="preserve">
     <value>桜</value>
   </data>
@@ -5974,7 +6019,8 @@
 • ゲーム画面に重ねて表示するため、表示遅延がわずかに増えることがあります。
 • GPU 温度はグラフィックカードの上限に近づくと、黄色、赤色の順に変わります。
 • GPU クロックの後ろに「温度制限」と表示されたら、グラフィックカードが高温のためクロックを下げています。冷却を確認してください。「電力制限」は高負荷時によくあることで、問題ではありません。
-• 最も忙しいコアが 100% 近くのままなら、プロセッサがゲームのボトルネックになっている可能性が高いです。</value>
+• 最も忙しいコアが 100% 近くのままなら、プロセッサがゲームのボトルネックになっている可能性が高いです。
+• 「1% Low」は、直近 30 秒間で最も遅い 1% のフレームの平均フレームレートです。フレームレートより大幅に低い場合は、画面がカクついています。</value>
   </data>
   <data name="PerformanceOverlay_Preview" xml:space="preserve">
     <value>プレビュー</value>
@@ -6023,6 +6069,30 @@
   </data>
   <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
     <value>• {0}：パネルの表示・非表示を切り替えます。先に「{0}」ページで有効にしてください。</value>
+  </data>
+  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
+    <value>ショートカットまたはゲームパッドのボタンでパネルが非表示になっているため、ゲーム中は表示されません</value>
+  </data>
+  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
+    <value>再表示</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
+    <value>フレームレート</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccess" xml:space="preserve">
+    <value>フレームレートの表示には許可が必要です</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessDescription" xml:space="preserve">
+    <value>フレームレートは Windows のイベントトレースから取得しますが、通常のアカウントには既定で読み取り権限がありません。許可すると現在のアカウントが Windows の「{0}」グループに追加され、サインアウトして再度サインインすると有効になります</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessButton" xml:space="preserve">
+    <value>許可</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateSignOut" xml:space="preserve">
+    <value>許可済みです。Windows からサインアウトして再度サインインすると、フレームレートが表示されます</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessFailed" xml:space="preserve">
+    <value>許可できませんでした</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
     <value>ゲームの実行中に押すと、ゲーム画面を撮影します</value>

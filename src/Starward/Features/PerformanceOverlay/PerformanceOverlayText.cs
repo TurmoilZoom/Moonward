@@ -63,6 +63,9 @@ internal static class PerformanceOverlayText
         GpuThrottle throttle = snapshot.GpuThrottle ?? GpuThrottle.None;
         // 功耗限制在满载时很常见，不用颜色提醒
         PerformanceOverlayLevel throttleLevel = throttle is GpuThrottle.Temperature ? PerformanceOverlayLevel.Warning : PerformanceOverlayLevel.Normal;
+        // 帧率没有上限可言，不画进度条
+        AddNumber(PerformanceOverlayItems.FrameRate, snapshot.FrameRate, "0", "", GetFrameRateTemplate(snapshot.FrameRate), null);
+        AddNumber(PerformanceOverlayItems.FrameRateLow, snapshot.FrameRateLow, "0", "", GetFrameRateTemplate(snapshot.FrameRateLow), null);
         AddNumber(PerformanceOverlayItems.GpuUsage, snapshot.GpuUsage, "0", "%", "100", 100);
         // 有的显卡不给温度上限，已经在降频时照样提醒
         AddNumber(PerformanceOverlayItems.GpuTemperature, snapshot.GpuTemperature, "0", " °C", "100", 100, snapshot.GpuTemperatureLevel > throttleLevel ? snapshot.GpuTemperatureLevel : throttleLevel);
@@ -105,6 +108,10 @@ internal static class PerformanceOverlayText
             }
         }
     }
+
+
+    /// <summary>帧率一般不到四位数，只有不限帧的菜单和加载画面例外，平时不多留一位的空。</summary>
+    private static string GetFrameRateTemplate(double? value) => value >= 999.5 ? "0000" : "000";
 
 
     /// <summary>

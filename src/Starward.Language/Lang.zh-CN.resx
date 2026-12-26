@@ -5780,6 +5780,51 @@
   <data name="PerformanceOverlay_StyleTerminal" xml:space="preserve">
     <value>终端</value>
   </data>
+  <data name="PerformanceOverlay_StyleMinimal" xml:space="preserve">
+    <value>极简</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCompact" xml:space="preserve">
+    <value>紧凑</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCapsule" xml:space="preserve">
+    <value>胶囊</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBigNumbers" xml:space="preserve">
+    <value>大数字</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDashboard" xml:space="preserve">
+    <value>仪表盘</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHighContrast" xml:space="preserve">
+    <value>高对比度</value>
+  </data>
+  <data name="PerformanceOverlay_StyleNeon" xml:space="preserve">
+    <value>霓虹</value>
+  </data>
+  <data name="PerformanceOverlay_StyleAmber" xml:space="preserve">
+    <value>琥珀</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSunset" xml:space="preserve">
+    <value>落日</value>
+  </data>
+  <data name="PerformanceOverlay_StyleOcean" xml:space="preserve">
+    <value>深海</value>
+  </data>
+  <data name="PerformanceOverlay_StyleForest" xml:space="preserve">
+    <value>森林</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCarbon" xml:space="preserve">
+    <value>炭黑</value>
+  </data>
+  <data name="PerformanceOverlay_StyleMint" xml:space="preserve">
+    <value>薄荷</value>
+  </data>
+  <data name="PerformanceOverlay_StyleLavender" xml:space="preserve">
+    <value>薰衣草</value>
+  </data>
+  <data name="PerformanceOverlay_StylePaper" xml:space="preserve">
+    <value>纸张</value>
+  </data>
   <data name="PerformanceOverlay_StyleSakura" xml:space="preserve">
     <value>樱花</value>
   </data>
@@ -6063,7 +6108,8 @@
 • 面板叠加在游戏画面上，可能略微增加画面延迟。
 • GPU 温度接近显卡上限时，会依次变成黄色和红色。
 • GPU 频率后面出现「温度限制」，说明显卡过热、正在降频，请检查散热；「功耗限制」在满载时很常见，不代表有问题。
-• 最忙核心一直接近 100% 时，多半是处理器限制了游戏帧率。</value>
+• 最忙核心一直接近 100% 时，多半是处理器限制了游戏帧率。
+• 「1% Low」是最近 30 秒里最慢的 1% 的帧的平均帧率，比帧率低很多时，说明画面有卡顿。</value>
   </data>
   <data name="PerformanceOverlay_Preview" xml:space="preserve">
     <value>预览</value>
@@ -6112,6 +6158,30 @@
   </data>
   <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
     <value>• {0}：显示或隐藏面板，需要先在「{0}」页面启用。</value>
+  </data>
+  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
+    <value>面板已被快捷键或手柄按键隐藏，在游戏中不会显示</value>
+  </data>
+  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
+    <value>重新显示</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
+    <value>帧率</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccess" xml:space="preserve">
+    <value>显示帧率需要先授权</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessDescription" xml:space="preserve">
+    <value>帧率来自 Windows 的事件跟踪，普通账户默认无权读取。授权会把当前账户加入系统的「{0}」组，注销并重新登录 Windows 后生效</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessButton" xml:space="preserve">
+    <value>授权</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateSignOut" xml:space="preserve">
+    <value>已授权，注销并重新登录 Windows 后显示帧率</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessFailed" xml:space="preserve">
+    <value>授权失败</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
     <value>游戏运行时按下，截取当前的游戏画面</value>

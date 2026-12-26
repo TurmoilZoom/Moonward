@@ -76,7 +76,11 @@
 		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayPresentMon.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayPresentMon.cs" />
 		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayMangoHud.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayMangoHud.cs" />
 		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayBuiltInStyles.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayBuiltInStyles.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayOnlineStyles.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayOnlineStyles.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceMissingItems.cs" Link="Linked\PerformanceOverlay\PerformanceMissingItems.cs" />
 		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceSnapshot.cs" Link="Linked\PerformanceOverlay\PerformanceSnapshot.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\EventTraceInterop.cs" Link="Linked\PerformanceOverlay\EventTraceInterop.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\FrameRateCalculator.cs" Link="Linked\PerformanceOverlay\FrameRateCalculator.cs" />
 		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\GpuPowerCalculator.cs" Link="Linked\PerformanceOverlay\GpuPowerCalculator.cs" />
 		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\GpuThrottle.cs" Link="Linked\PerformanceOverlay\GpuThrottle.cs" />
 		<Compile Include="..\..\src\Starward\Features\GamepadControl\ButtonGestureRecognizer.cs" Link="Linked\GamepadControl\ButtonGestureRecognizer.cs" />

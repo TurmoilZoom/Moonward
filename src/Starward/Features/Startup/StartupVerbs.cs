@@ -16,6 +16,9 @@ internal static class StartupVerbs
     /// <summary>命令行直接启动游戏：<c>Moonward.exe startgame --biz {game_biz}</c>。</summary>
     public const string StartGame = "startgame";
 
+    /// <summary>授权读取帧率（以管理员权限启动）：<c>Moonward.exe framerate-access {sid}</c>。</summary>
+    public const string FrameRateAccess = "framerate-access";
+
     // 点击系统通知的协议激活（moonward-notify://）不在此列：协议名随 Debug / 安装版不同，
     // 见 Features.Notification.SystemNotificationService.ActivationScheme
 

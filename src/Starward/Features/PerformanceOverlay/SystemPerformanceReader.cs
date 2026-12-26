@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
@@ -15,6 +16,8 @@ namespace Starward.Features.PerformanceOverlay;
 internal sealed partial class SystemPerformanceReader : IDisposable
 {
 
+    private readonly ILogger<SystemPerformanceReader> _logger = AppConfig.GetLogger<SystemPerformanceReader>();
+
     private nint _query;
 
     private CoreTimes[] _coreTimes = [];
@@ -29,11 +32,16 @@ internal sealed partial class SystemPerformanceReader : IDisposable
 
     private bool _hasIntegratedGpuPower;
 
+    /// <summary>采集失败已经写过日志，不再每次都写。</summary>
+    private bool _isCollectFailureLogged;
+
 
     public SystemPerformanceReader()
     {
-        if (PdhOpenQuery(null, 0, out _query) != 0)
+        int error = PdhOpenQuery(null, 0, out _query);
+        if (error != 0)
         {
+            _logger.LogWarning("Open performance counter query failed: 0x{error:X8}", error);
             _query = 0;
             return;
         }
@@ -49,7 +57,14 @@ internal sealed partial class SystemPerformanceReader : IDisposable
     /// <returns>计数器句柄，本机没有时为 0。</returns>
     private nint AddCounter(string path)
     {
-        return PdhAddEnglishCounter(_query, path, 0, out nint counter) == 0 ? counter : 0;
+        int error = PdhAddEnglishCounter(_query, path, 0, out nint counter);
+        if (error == 0)
+        {
+            return counter;
+        }
+        // 可能是本机不支持，也可能是系统的性能计数器损坏了，看错误码区分
+        _logger.LogInformation("Performance counter not available: {path} (0x{error:X8})", path, error);
+        return 0;
     }
 
 
@@ -61,7 +76,12 @@ internal sealed partial class SystemPerformanceReader : IDisposable
         _coreTimes = coreTimes;
         if (_query != 0)
         {
-            _ = PdhCollectQueryData(_query);
+            int error = PdhCollectQueryData(_query);
+            if (error != 0 && !_isCollectFailureLogged)
+            {
+                _isCollectFailureLogged = true;
+                _logger.LogWarning("Collect performance counters failed: 0x{error:X8}", error);
+            }
         }
     }
 

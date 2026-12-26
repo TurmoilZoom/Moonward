@@ -1,7 +1,9 @@
 using Starward.Features.PerformanceOverlay;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using Xunit;
 
 namespace Starward.Tests;
@@ -116,6 +118,49 @@ public class PerformanceOverlayStyleTests
         }
         Assert.NotNull(PerformanceOverlayBuiltInStyles.Find(PerformanceOverlayBuiltInStyles.DefaultId));
         Assert.Null(PerformanceOverlayBuiltInStyles.Find("none"));
+    }
+
+
+    [Fact]
+    public void OnlineStyles_SkipOnlyWhatCannotBeRead()
+    {
+        const string json = """
+            {
+              "newThing": 1,
+              "styles": [
+                { "id": "Coral", "names": { "zh-CN": " 珊瑚 ", "ja-JP": "コーラル", "ko-KR": "" }, "style": { "name": "Coral", "layout": "tiles" } },
+                { "id": "coral", "style": { "name": "Duplicate" } },
+                { "id": "custom:x", "style": { "name": "Bad id" } },
+                { "id": "Bad", "style": { "name": "Bad", "columns": 99 } },
+                { "id": "Newer", "style": { "name": "Newer", "version": 2, "newThing": true } },
+                { "id": "Empty" },
+                null,
+                { "id": "Last", "newThing": 1, "style": { "name": "Last" } },
+              ]
+            }
+            """;
+        List<PerformanceOverlayOnlineStyle> styles = PerformanceOverlayOnlineStyles.Parse(Encoding.UTF8.GetBytes(json), out List<string> skipped);
+        Assert.Equal(["Coral", "Last"], styles.Select(x => x.Id));
+        Assert.Equal(6, skipped.Count);
+        Assert.Contains("Newer (newer version)", skipped);
+        Assert.Equal(PerformanceOverlayLayout.Tiles, styles[0].Style.Layout);
+        // 依次为：有这种语言、同一语言的其他地区、没有或是空的
+        Assert.Equal("珊瑚", styles[0].GetName("zh-CN"));
+        Assert.Equal("珊瑚", styles[0].GetName("zh-TW"));
+        Assert.Equal("Coral", styles[0].GetName("ko-KR"));
+        Assert.Equal("Last", styles[1].GetName("zh-CN"));
+    }
+
+
+    [Theory]
+    [InlineData("<!DOCTYPE html><html></html>")]
+    [InlineData("")]
+    [InlineData("null")]
+    [InlineData("{}")]
+    [InlineData("[]")]
+    public void OnlineStyles_RejectOtherContent(string content)
+    {
+        Assert.ThrowsAny<JsonException>(() => PerformanceOverlayOnlineStyles.Parse(Encoding.UTF8.GetBytes(content), out _));
     }
 
 

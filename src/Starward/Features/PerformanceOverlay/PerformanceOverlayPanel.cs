@@ -412,6 +412,7 @@ internal sealed partial class PerformanceOverlayPanel : Grid
     /// <summary>项目所属硬件的名称，横条和分行的样式里只在开头写一次。</summary>
     private static string GetHardwareName(PerformanceOverlayItems item) => item switch
     {
+        PerformanceOverlayItems.FrameRate or PerformanceOverlayItems.FrameRateLow => "FPS",
         PerformanceOverlayItems.GpuMemory => Lang.PerformanceOverlay_VideoMemory,
         PerformanceOverlayItems.Memory => Lang.PerformanceOverlay_Memory,
         PerformanceOverlayItems.CpuUsage or PerformanceOverlayItems.CpuCoreUsage or PerformanceOverlayItems.CpuClock or PerformanceOverlayItems.CpuPower => "CPU",
@@ -431,7 +432,7 @@ internal sealed partial class PerformanceOverlayPanel : Grid
 
 
     /// <summary>
-    /// 数值前面的名称。同一硬件的数值排在一起时，单位已经能区分大多数项目，只有与占用同为百分比的显卡功耗、最忙核心要另外写明。
+    /// 数值前面的名称。同一硬件的数值排在一起时，单位已经能区分大多数项目，只有与占用同为百分比的显卡功耗、最忙核心，以及没有单位的 1% Low 要另外写明。
     /// </summary>
     private static string GetLabel(PerformanceOverlayItems item, PerformanceOverlayLayout layout)
     {
@@ -441,6 +442,7 @@ internal sealed partial class PerformanceOverlayPanel : Grid
         }
         return item switch
         {
+            PerformanceOverlayItems.FrameRateLow => GetItemName(item),
             PerformanceOverlayItems.GpuPower => Lang.PerformanceOverlay_Power,
             PerformanceOverlayItems.CpuCoreUsage => Lang.PerformanceOverlay_MaxCore,
             _ => GetHardwareName(item),
@@ -451,6 +453,9 @@ internal sealed partial class PerformanceOverlayPanel : Grid
     /// <summary>项目的完整名称，也用于设置页。</summary>
     public static string GetItemName(PerformanceOverlayItems item) => item switch
     {
+        PerformanceOverlayItems.FrameRate => Lang.PerformanceOverlay_FrameRate,
+        // 各语言都直接用这个说法
+        PerformanceOverlayItems.FrameRateLow => "1% Low",
         PerformanceOverlayItems.GpuUsage => Lang.PerformanceOverlay_GpuUsage,
         PerformanceOverlayItems.GpuTemperature => Lang.PerformanceOverlay_GpuTemperature,
         PerformanceOverlayItems.GpuFan => Lang.PerformanceOverlay_GpuFan,

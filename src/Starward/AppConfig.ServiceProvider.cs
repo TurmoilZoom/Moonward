@@ -155,6 +155,7 @@ public static partial class AppConfig
 
             // 命令行启动模式处理器（职责链）：注册顺序即匹配优先级，由 App.OnLaunched 在环境初始化后依次询问。
             sc.AddSingleton<IStartupHandler, RpcStartupHandler>();
+            sc.AddSingleton<IStartupHandler, FrameRateAccessStartupHandler>();
             sc.AddSingleton<IStartupHandler, PlayTimeStartupHandler>();
             sc.AddSingleton<IStartupHandler, StartGameStartupHandler>();
             sc.AddSingleton<IStartupHandler, UrlProtocolStartupHandler>();

@@ -5781,6 +5781,51 @@ Repository:</value>
   <data name="PerformanceOverlay_StyleTerminal" xml:space="preserve">
     <value>Terminal</value>
   </data>
+  <data name="PerformanceOverlay_StyleMinimal" xml:space="preserve">
+    <value>Minimal</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCompact" xml:space="preserve">
+    <value>Compact</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCapsule" xml:space="preserve">
+    <value>Capsule</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBigNumbers" xml:space="preserve">
+    <value>Big Numbers</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHighContrast" xml:space="preserve">
+    <value>High Contrast</value>
+  </data>
+  <data name="PerformanceOverlay_StyleNeon" xml:space="preserve">
+    <value>Neon</value>
+  </data>
+  <data name="PerformanceOverlay_StyleAmber" xml:space="preserve">
+    <value>Amber</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSunset" xml:space="preserve">
+    <value>Sunset</value>
+  </data>
+  <data name="PerformanceOverlay_StyleOcean" xml:space="preserve">
+    <value>Deep Sea</value>
+  </data>
+  <data name="PerformanceOverlay_StyleForest" xml:space="preserve">
+    <value>Forest</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCarbon" xml:space="preserve">
+    <value>Carbon</value>
+  </data>
+  <data name="PerformanceOverlay_StyleMint" xml:space="preserve">
+    <value>Mint</value>
+  </data>
+  <data name="PerformanceOverlay_StyleLavender" xml:space="preserve">
+    <value>Lavender</value>
+  </data>
+  <data name="PerformanceOverlay_StylePaper" xml:space="preserve">
+    <value>Paper</value>
+  </data>
   <data name="PerformanceOverlay_StyleSakura" xml:space="preserve">
     <value>Sakura</value>
   </data>
@@ -6064,7 +6109,8 @@ Repository:</value>
 • Drawing over the game may slightly increase display latency.
 • The GPU temperature turns yellow, then red, as it approaches the card’s limit.
 • “temperature limit” after the GPU clock means the card is slowing down because it is too hot; check its cooling. “power limit” is common under full load and does not indicate a problem.
-• If the busiest core stays near 100%, the game is probably limited by the processor.</value>
+• If the busiest core stays near 100%, the game is probably limited by the processor.
+• “1% Low” is the average frame rate of the slowest 1% of frames in the last 30 seconds. If it is far below the frame rate, the game is stuttering.</value>
   </data>
   <data name="PerformanceOverlay_Preview" xml:space="preserve">
     <value>Preview</value>
@@ -6113,6 +6159,30 @@ Repository:</value>
   </data>
   <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
     <value>• {0}: shows or hides the panel. It must first be enabled on the “{0}” page.</value>
+  </data>
+  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
+    <value>The panel was hidden with the shortcut or a gamepad button and will not appear in games</value>
+  </data>
+  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
+    <value>Show Again</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
+    <value>Frame Rate</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccess" xml:space="preserve">
+    <value>Frame rate needs permission first</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessDescription" xml:space="preserve">
+    <value>Frame rate comes from Windows event tracing, which standard accounts cannot read by default. Allowing it adds your account to the “{0}” group in Windows and takes effect after you sign out and back in</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessButton" xml:space="preserve">
+    <value>Allow</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateSignOut" xml:space="preserve">
+    <value>Permission granted. Sign out of Windows and back in to show the frame rate</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessFailed" xml:space="preserve">
+    <value>Failed to grant permission</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
     <value>Press it while a game is running to capture the game screen</value>

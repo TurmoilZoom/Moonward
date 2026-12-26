@@ -2,6 +2,8 @@
 
 In “Settings > Performance Monitor > Style” you can pick a built-in style, or select “Customize” to adjust it and save your own. While a game is running, the panel on the game follows your changes, and canceling restores it. Your styles can be exported to a file and imported by others.
 
+When you open this settings page, the app gets newly added styles from [Moonward-Assets](https://github.com/TurmoilZoom/Moonward-Assets) without an app update. Offline, it uses the built-in styles and the ones it got last time.
+
 Every monitoring tool has its own style format and there is no common standard. Moonward uses the JSON files described here. You can also import files from CapFrameX, PresentMon and MangoHud, which are converted automatically.
 
 
@@ -64,7 +66,7 @@ Everything except `name` is optional and falls back to the default. `//` comment
 | `valueColor` | Color | Color of the device | Color of the values |
 | `indicatorColor` | Color | Color of the device | Color of progress bars and graphs |
 | `trackColor` | Color | `#30FFFFFF` | Background of progress bars and graphs |
-| `gpuColor` | Color | `#FFFFFF` | Color of the graphics card |
+| `gpuColor` | Color | `#FFFFFF` | Color of the graphics card and the frame rate |
 | `videoMemoryColor` | Color | Same as the graphics card | Color of the video memory |
 | `cpuColor` | Color | `#FFFFFF` | Color of the processor |
 | `memoryColor` | Color | `#FFFFFF` | Color of the memory |

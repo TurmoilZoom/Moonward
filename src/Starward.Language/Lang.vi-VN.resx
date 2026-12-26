@@ -5692,6 +5692,51 @@ You are welcome to submit exported data to:</value>
   <data name="PerformanceOverlay_StyleTerminal" xml:space="preserve">
     <value>Terminal</value>
   </data>
+  <data name="PerformanceOverlay_StyleMinimal" xml:space="preserve">
+    <value>Tối giản</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCompact" xml:space="preserve">
+    <value>Gọn</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCapsule" xml:space="preserve">
+    <value>Viên nang</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBigNumbers" xml:space="preserve">
+    <value>Số lớn</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDashboard" xml:space="preserve">
+    <value>Bảng điều khiển</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHighContrast" xml:space="preserve">
+    <value>Tương phản cao</value>
+  </data>
+  <data name="PerformanceOverlay_StyleNeon" xml:space="preserve">
+    <value>Neon</value>
+  </data>
+  <data name="PerformanceOverlay_StyleAmber" xml:space="preserve">
+    <value>Hổ phách</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSunset" xml:space="preserve">
+    <value>Hoàng hôn</value>
+  </data>
+  <data name="PerformanceOverlay_StyleOcean" xml:space="preserve">
+    <value>Biển sâu</value>
+  </data>
+  <data name="PerformanceOverlay_StyleForest" xml:space="preserve">
+    <value>Rừng</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCarbon" xml:space="preserve">
+    <value>Than chì</value>
+  </data>
+  <data name="PerformanceOverlay_StyleMint" xml:space="preserve">
+    <value>Bạc hà</value>
+  </data>
+  <data name="PerformanceOverlay_StyleLavender" xml:space="preserve">
+    <value>Oải hương</value>
+  </data>
+  <data name="PerformanceOverlay_StylePaper" xml:space="preserve">
+    <value>Giấy</value>
+  </data>
   <data name="PerformanceOverlay_StyleSakura" xml:space="preserve">
     <value>Hoa anh đào</value>
   </data>
@@ -5975,7 +6020,8 @@ You are welcome to submit exported data to:</value>
 • Bảng hiển thị chồng lên game nên có thể làm tăng nhẹ độ trễ hình ảnh.
 • Nhiệt độ GPU chuyển sang vàng rồi đỏ khi gần tới giới hạn của card.
 • Nếu sau xung nhịp GPU có “giới hạn nhiệt độ”, card đồ họa đang quá nóng và phải giảm xung; hãy kiểm tra tản nhiệt. “giới hạn điện năng” thường gặp khi chạy hết tải và không phải là lỗi.
-• Nếu nhân bận nhất luôn gần 100% thì nhiều khả năng bộ xử lý đang giới hạn game.</value>
+• Nếu nhân bận nhất luôn gần 100% thì nhiều khả năng bộ xử lý đang giới hạn game.
+• “1% Low” là tốc độ khung hình trung bình của 1% khung hình chậm nhất trong 30 giây gần đây. Nếu thấp hơn nhiều so với tốc độ khung hình thì game đang bị giật.</value>
   </data>
   <data name="PerformanceOverlay_Preview" xml:space="preserve">
     <value>Xem trước</value>
@@ -6024,6 +6070,30 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
     <value>• {0}: hiện hoặc ẩn bảng. Trước tiên cần bật ở trang “{0}”.</value>
+  </data>
+  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
+    <value>Bảng đã bị ẩn bằng phím tắt hoặc nút tay cầm và sẽ không hiện trong game</value>
+  </data>
+  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
+    <value>Hiện lại</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
+    <value>Tốc độ khung hình</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccess" xml:space="preserve">
+    <value>Cần cấp quyền để hiện tốc độ khung hình</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessDescription" xml:space="preserve">
+    <value>Tốc độ khung hình lấy từ tính năng theo dõi sự kiện của Windows mà tài khoản thường mặc định không đọc được. Khi cho phép, tài khoản của bạn được thêm vào nhóm “{0}” của Windows và có hiệu lực sau khi đăng xuất rồi đăng nhập lại</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessButton" xml:space="preserve">
+    <value>Cho phép</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateSignOut" xml:space="preserve">
+    <value>Đã cấp quyền. Hãy đăng xuất khỏi Windows rồi đăng nhập lại để hiện tốc độ khung hình</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessFailed" xml:space="preserve">
+    <value>Không cấp được quyền</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
     <value>Nhấn khi game đang chạy để chụp màn hình game</value>

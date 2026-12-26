@@ -12,6 +12,8 @@ public class PerformanceOverlayTests
 
     private static readonly PerformanceSnapshot FullSnapshot = new()
     {
+        FrameRate = 117.4,
+        FrameRateLow = 83.6,
         GpuUsage = 99.6,
         GpuTemperature = 54.4,
         GpuFanSpeed = 1602,
@@ -33,7 +35,7 @@ public class PerformanceOverlayTests
     public void Entries_AreFormattedInDisplayOrder()
     {
         string[] values = [.. PerformanceOverlayText.GetEntries(FullSnapshot, PerformanceOverlayItems.All).Select(x => x.Value)];
-        Assert.Equal(["100%", "54 °C", "1602 RPM", "2985 MHz", "56%", "3.1 / 16.0 GB", "9%", "71%", "3.95 GHz", "30 W", "18.0 / 32.0 GB"], values);
+        Assert.Equal(["117", "84", "100%", "54 °C", "1602 RPM", "2985 MHz", "56%", "3.1 / 16.0 GB", "9%", "71%", "3.95 GHz", "30 W", "18.0 / 32.0 GB"], values);
     }
 
 
@@ -50,6 +52,8 @@ public class PerformanceOverlayTests
         PerformanceSnapshot snapshot = FullSnapshot with { CpuPower = null, GpuTemperature = null };
         PerformanceOverlayItems[] items = [.. PerformanceOverlayText.GetEntries(snapshot, PerformanceOverlayItems.All & ~PerformanceOverlayItems.GpuClock).Select(x => x.Item)];
         Assert.Equal([
+            PerformanceOverlayItems.FrameRate,
+            PerformanceOverlayItems.FrameRateLow,
             PerformanceOverlayItems.GpuUsage,
             PerformanceOverlayItems.GpuFan,
             PerformanceOverlayItems.GpuPower,
@@ -61,6 +65,17 @@ public class PerformanceOverlayTests
         ], items);
         Assert.Empty(PerformanceOverlayText.GetEntries(FullSnapshot, PerformanceOverlayItems.None));
         Assert.Empty(PerformanceOverlayText.GetEntries(new PerformanceSnapshot(), PerformanceOverlayItems.All));
+    }
+
+
+    [Theory]
+    [InlineData(0, "0", "000")]
+    [InlineData(999.4, "999", "000")]
+    [InlineData(999.5, "1000", "0000")]
+    public void Entries_FrameRateReservesAFourthDigitOnlyWhenNeeded(double value, string text, string template)
+    {
+        PerformanceOverlayEntry entry = Assert.Single(PerformanceOverlayText.GetEntries(FullSnapshot with { FrameRate = value }, PerformanceOverlayItems.FrameRate));
+        Assert.Equal((text, template, null), (entry.Value, entry.Template, entry.Maximum));
     }
 
 
@@ -387,6 +402,35 @@ public class PerformanceOverlayTests
     public void GetFitScale(double width, double height, double maxWidth, double maxHeight, double expected)
     {
         Assert.Equal(expected, PerformanceOverlayPlacement.GetFitScale(width, height, maxWidth, maxHeight));
+    }
+
+
+    [Fact]
+    public void MissingItems_AreReportedOnceAfterFiveSamples()
+    {
+        PerformanceSnapshot snapshot = FullSnapshot with { CpuPower = null, GpuMemoryUsed = null, GpuFanSpeed = null };
+        const PerformanceOverlayItems items = PerformanceOverlayItems.All & ~PerformanceOverlayItems.GpuFan;
+        var missing = new PerformanceMissingItems();
+        // 没有勾选的不算
+        Assert.Equal([0, 0, 0, 0, PerformanceOverlayItems.CpuPower | PerformanceOverlayItems.GpuMemory], Add(5, snapshot));
+        Assert.All(Add(10, snapshot), x => Assert.Equal(PerformanceOverlayItems.None, x));
+        // 后来才读不到的另外返回
+        Assert.Equal(PerformanceOverlayItems.GpuClock, Add(5, snapshot with { GpuClock = null })[^1]);
+        missing.Reset();
+        Assert.Equal(PerformanceOverlayItems.CpuPower | PerformanceOverlayItems.GpuMemory, Add(5, snapshot)[^1]);
+
+        PerformanceOverlayItems[] Add(int count, PerformanceSnapshot value) => [.. Enumerable.Range(0, count).Select(_ => missing.Add(value, items))];
+    }
+
+
+    [Fact]
+    public void MissingItems_IgnoreOccasionalGaps()
+    {
+        var missing = new PerformanceMissingItems();
+        for (int i = 0; i < 50; i++)
+        {
+            Assert.Equal(PerformanceOverlayItems.None, missing.Add(i % 5 == 4 ? FullSnapshot : FullSnapshot with { GpuPower = null, CpuClock = null }, PerformanceOverlayItems.All));
+        }
     }
 
 }

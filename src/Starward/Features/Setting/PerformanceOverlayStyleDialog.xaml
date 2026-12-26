@@ -8,11 +8,6 @@
                xmlns:overlay="using:Starward.Features.PerformanceOverlay"
                Title="{x:Bind lang:Lang.PerformanceOverlay_StyleEditTitle}"
                x:DefaultBindMode="OneWay"
-               CloseButtonText="{x:Bind lang:Lang.Common_Cancel}"
-               DefaultButton="Primary"
-               PrimaryButtonClick="ContentDialog_PrimaryButtonClick"
-               PrimaryButtonText="{x:Bind lang:Lang.Common_Save}"
-               SecondaryButtonClick="ContentDialog_SecondaryButtonClick"
                Style="{ThemeResource DefaultContentDialogStyle}"
                mc:Ignorable="d">
 
@@ -37,7 +32,7 @@
     </ContentDialog.Resources>
 
     <!--
-      自上而下：名称 → 预览 → 可以滚动的各项设置。预览固定在上面，调整时一直看得到。
+      自上而下：名称 → 预览 → 可以滚动的各项设置 → 按钮。预览固定在上面，调整时一直看得到。
       各项设置由代码生成，每行两项；与当前排列方式无关的不显示。
     -->
     <Grid Width="760" RowSpacing="12">
@@ -46,9 +41,11 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <TextBox x:Name="TextBox_Name"
                  AutomationProperties.Name="{x:Bind lang:Lang.CustomGame_Name}"
+                 KeyDown="TextBox_Name_KeyDown"
                  PlaceholderText="{x:Bind lang:Lang.CustomGame_Name}"
                  TextChanged="TextBox_Name_TextChanged" />
         <overlay:PerformanceOverlayPreview x:Name="Preview_Style"
@@ -64,6 +61,42 @@
                       Padding="0,0,24,0">
             <StackPanel x:Name="StackPanel_Options" Spacing="8" />
         </ScrollViewer>
+        <!--  不用对话框自带的按钮：它们会平分整行宽度，拉得很长。大小与其他对话框的底栏一致  -->
+        <Border Grid.Row="4"
+                Margin="0,-4,0,0"
+                Padding="0,12,0,0"
+                BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                BorderThickness="0,1,0,0">
+            <StackPanel HorizontalAlignment="Right"
+                        Orientation="Horizontal"
+                        Spacing="8">
+                <Button MinWidth="96"
+                        Height="36"
+                        Click="Button_Cancel_Click"
+                        Content="{x:Bind lang:Lang.Common_Cancel}"
+                        CornerRadius="8" />
+                <Button x:Name="Button_SaveAsNew"
+                        MinWidth="96"
+                        Height="36"
+                        Click="Button_SaveAsNew_Click"
+                        Content="{x:Bind lang:Lang.PerformanceOverlay_StyleSaveAsNew}"
+                        CornerRadius="8" />
+                <!--  内容是图标 + 文字，读屏软件取不到名称，单独给出  -->
+                <Button x:Name="Button_Save"
+                        MinWidth="96"
+                        Height="36"
+                        AutomationProperties.Name="{x:Bind lang:Lang.Common_Save}"
+                        BorderThickness="0"
+                        Click="Button_Save_Click"
+                        CornerRadius="8"
+                        Style="{ThemeResource AccentButtonStyle}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon FontSize="16" Glyph="&#xE74E;" />
+                        <TextBlock Text="{x:Bind lang:Lang.Common_Save}" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Border>
     </Grid>
 
 </ContentDialog>

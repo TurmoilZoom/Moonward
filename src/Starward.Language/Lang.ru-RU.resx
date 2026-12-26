@@ -5692,6 +5692,51 @@ You are welcome to submit exported data to:</value>
   <data name="PerformanceOverlay_StyleTerminal" xml:space="preserve">
     <value>Терминал</value>
   </data>
+  <data name="PerformanceOverlay_StyleMinimal" xml:space="preserve">
+    <value>Минимализм</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCompact" xml:space="preserve">
+    <value>Компактный</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCapsule" xml:space="preserve">
+    <value>Капсула</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBigNumbers" xml:space="preserve">
+    <value>Крупные цифры</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDashboard" xml:space="preserve">
+    <value>Приборная панель</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHighContrast" xml:space="preserve">
+    <value>Высокая контрастность</value>
+  </data>
+  <data name="PerformanceOverlay_StyleNeon" xml:space="preserve">
+    <value>Неон</value>
+  </data>
+  <data name="PerformanceOverlay_StyleAmber" xml:space="preserve">
+    <value>Янтарь</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSunset" xml:space="preserve">
+    <value>Закат</value>
+  </data>
+  <data name="PerformanceOverlay_StyleOcean" xml:space="preserve">
+    <value>Морская глубина</value>
+  </data>
+  <data name="PerformanceOverlay_StyleForest" xml:space="preserve">
+    <value>Лес</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCarbon" xml:space="preserve">
+    <value>Карбон</value>
+  </data>
+  <data name="PerformanceOverlay_StyleMint" xml:space="preserve">
+    <value>Мята</value>
+  </data>
+  <data name="PerformanceOverlay_StyleLavender" xml:space="preserve">
+    <value>Лаванда</value>
+  </data>
+  <data name="PerformanceOverlay_StylePaper" xml:space="preserve">
+    <value>Бумага</value>
+  </data>
   <data name="PerformanceOverlay_StyleSakura" xml:space="preserve">
     <value>Сакура</value>
   </data>
@@ -5975,7 +6020,8 @@ You are welcome to submit exported data to:</value>
 • Вывод панели поверх игры может немного увеличить задержку изображения.
 • При приближении к пределу видеокарты температура ГП становится жёлтой, а затем красной.
 • Надпись «лимит температуры» после частоты ГП означает, что видеокарта перегрелась и снижает частоту: проверьте охлаждение. «лимит мощности» при полной нагрузке — обычное явление и не говорит о неисправности.
-• Если самое загруженное ядро постоянно занято почти на 100 %, игру, скорее всего, ограничивает процессор.</value>
+• Если самое загруженное ядро постоянно занято почти на 100 %, игру, скорее всего, ограничивает процессор.
+• «1% Low» — средняя частота самого медленного 1 % кадров за последние 30 секунд. Если она намного ниже частоты кадров, игра идёт рывками.</value>
   </data>
   <data name="PerformanceOverlay_Preview" xml:space="preserve">
     <value>Предпросмотр</value>
@@ -6024,6 +6070,30 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
     <value>• {0}: показывает или скрывает панель. Сначала включите его на странице «{0}».</value>
+  </data>
+  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
+    <value>Панель скрыта сочетанием клавиш или кнопкой геймпада и не будет отображаться в играх</value>
+  </data>
+  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
+    <value>Показать снова</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
+    <value>Частота кадров</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccess" xml:space="preserve">
+    <value>Для показа частоты кадров нужно разрешение</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessDescription" xml:space="preserve">
+    <value>Частота кадров берётся из трассировки событий Windows, которую обычные учётные записи по умолчанию читать не могут. После разрешения ваша учётная запись добавляется в группу Windows «{0}»; это подействует, когда вы выйдете из системы и войдёте снова</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessButton" xml:space="preserve">
+    <value>Разрешить</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateSignOut" xml:space="preserve">
+    <value>Разрешение получено. Выйдите из Windows и войдите снова, чтобы видеть частоту кадров</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessFailed" xml:space="preserve">
+    <value>Не удалось выдать разрешение</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
     <value>Нажмите во время игры, чтобы сделать снимок игрового экрана</value>

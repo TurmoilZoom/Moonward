@@ -2,6 +2,8 @@
 
 「设置 > 性能监控 > 样式」里可以选用内置样式，也可以点「自定义」调整后另存。游戏正在运行时，游戏画面上的面板会跟着调整变化，取消则恢复原样。自己的样式可以导出成文件分享，别人导入后就能使用。
 
+打开这个设置页时，软件会从 [Moonward-Assets](https://github.com/TurmoilZoom/Moonward-Assets) 获取新增的样式，不需要更新软件；没有网络时使用内置的和上次获取的样式。
+
 各种性能监控软件的样式文件都只有自己能用，没有通用的标准。Moonward 使用本文介绍的 JSON 文件，导入时也可以选择 CapFrameX、PresentMon 和 MangoHud 的文件，会自动转换。
 
 
@@ -64,7 +66,7 @@
 | `valueColor` | 颜色 | 所属硬件的颜色 | 数值的颜色 |
 | `indicatorColor` | 颜色 | 所属硬件的颜色 | 进度条和曲线的颜色 |
 | `trackColor` | 颜色 | `#30FFFFFF` | 进度条和曲线的底色 |
-| `gpuColor` | 颜色 | `#FFFFFF` | 显卡的颜色 |
+| `gpuColor` | 颜色 | `#FFFFFF` | 显卡和帧率的颜色 |
 | `videoMemoryColor` | 颜色 | 与显卡相同 | 显存的颜色 |
 | `cpuColor` | 颜色 | `#FFFFFF` | 处理器的颜色 |
 | `memoryColor` | 颜色 | `#FFFFFF` | 内存的颜色 |

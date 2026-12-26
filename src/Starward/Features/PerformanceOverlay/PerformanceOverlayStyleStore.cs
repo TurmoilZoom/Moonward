@@ -1,8 +1,12 @@
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Net.Http;
+using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Starward.Features.PerformanceOverlay;
@@ -16,7 +20,8 @@ internal sealed record PerformanceOverlayStyleItem(string Id, string Name, Perfo
 
 
 /// <summary>
-/// 内置样式和用户自己的样式。用户的样式每个一份文件，放在数据目录下的 PerformanceOverlayStyles 文件夹。
+/// 内置样式、在线样式和用户自己的样式。用户的样式每个一份文件，放在数据目录下的 PerformanceOverlayStyles 文件夹。
+/// 在线样式的列表存在数据目录里，打开设置页时更新，平时不联网。
 /// 除 <see cref="ReadFileAsync"/> 外都在 UI 线程调用。
 /// </summary>
 internal sealed class PerformanceOverlayStyleStore
@@ -29,7 +34,27 @@ internal sealed class PerformanceOverlayStyleStore
 
     private static readonly ILogger<PerformanceOverlayStyleStore> _logger = AppConfig.GetLogger<PerformanceOverlayStyleStore>();
 
+    /// <summary>在线样式列表的地址，按顺序尝试：两个站点内容相同，前一个连不上时用后一个。</summary>
+    private static readonly string[] OnlineUrls =
+    [
+        "https://moonward-assets.pages.dev/app/performance-overlay/styles.json",
+        "https://turmoilzoom.github.io/Moonward-Assets/app/performance-overlay/styles.json",
+    ];
+
+    /// <summary>单个地址的超时。</summary>
+    private static readonly TimeSpan OnlineTimeout = TimeSpan.FromSeconds(15);
+
+    /// <summary>更新成功后隔多久才再检查（毫秒），免得来回切换页面时反复下载。</summary>
+    private const int OnlineRefreshInterval = 3_600_000;
+
     private static PerformanceOverlayStyleItem? _current;
+
+    /// <summary>在线样式，还没读过本地的列表时为 null。</summary>
+    private static List<PerformanceOverlayOnlineStyle>? _onlineStyles;
+
+    private static bool _isRefreshing;
+
+    private static long _nextRefreshTime;
 
 
     private PerformanceOverlayStyleStore() { }
@@ -39,14 +64,19 @@ internal sealed class PerformanceOverlayStyleStore
     public static string Folder => Path.Join(AppConfig.UserDataFolder, "PerformanceOverlayStyles");
 
 
+    /// <summary>上次下载的在线样式列表，不一定存在。不放在 <see cref="Folder"/> 里，那里的每个文件都当作用户的样式。</summary>
+    private static string OnlineFile => Path.Join(AppConfig.UserDataFolder, "PerformanceOverlayOnlineStyles.json");
+
+
     /// <summary>正在使用的样式。选用的样式文件不见了或读不懂时，用默认样式。</summary>
     public static PerformanceOverlayStyleItem Current => _current ??= Find(AppConfig.PerformanceOverlayStyle) ?? CreateBuiltInItem(PerformanceOverlayBuiltInStyles.All[0]);
 
 
-    /// <summary>全部样式，内置的在前，用户的按名称排列。每次都重新读文件，用户可能直接改了文件夹里的内容。</summary>
+    /// <summary>全部样式，依次为内置的、在线的、用户的（按名称排列）。每次都重新读文件，用户可能直接改了文件夹里的内容。</summary>
     public static List<PerformanceOverlayStyleItem> GetAll()
     {
-        List<PerformanceOverlayStyleItem> items = [.. PerformanceOverlayBuiltInStyles.All.Select(CreateBuiltInItem)];
+        List<PerformanceOverlayStyleItem> items = [.. PerformanceOverlayBuiltInStyles.All.Select(x => Find(x.Id)!)];
+        items.AddRange(GetOnlineStyles().Where(x => PerformanceOverlayBuiltInStyles.Find(x.Id) is null).Select(CreateOnlineItem));
         if (Directory.Exists(Folder))
         {
             items.AddRange(Directory.EnumerateFiles(Folder, "*" + Extension)
@@ -154,7 +184,12 @@ internal sealed class PerformanceOverlayStyleStore
     {
         if (!id.StartsWith(CustomPrefix, StringComparison.OrdinalIgnoreCase))
         {
-            return PerformanceOverlayBuiltInStyles.Find(id) is PerformanceOverlayStyle builtIn ? CreateBuiltInItem((id, builtIn)) : null;
+            PerformanceOverlayOnlineStyle? online = GetOnlineStyles().Find(x => string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase));
+            if (PerformanceOverlayBuiltInStyles.Find(id) is PerformanceOverlayStyle builtIn)
+            {
+                return CreateBuiltInItem((id, online?.Style ?? builtIn));
+            }
+            return online is null ? null : CreateOnlineItem(online);
         }
         try
         {
@@ -173,7 +208,107 @@ internal sealed class PerformanceOverlayStyleStore
     }
 
 
+    /// <summary>
+    /// 下载最新的在线样式列表，存到本地。一直连不上时继续用上次的。
+    /// </summary>
+    /// <returns>内容有变化、需要重新列出样式时为 true。</returns>
+    public static async Task<bool> RefreshOnlineAsync()
+    {
+        if (_isRefreshing || Environment.TickCount64 < _nextRefreshTime)
+        {
+            return false;
+        }
+        _isRefreshing = true;
+        try
+        {
+            foreach (string url in OnlineUrls)
+            {
+                try
+                {
+                    byte[] content = await DownloadAsync(url);
+                    // 先确认读得懂再覆盖上次的列表
+                    List<PerformanceOverlayOnlineStyle> styles = ParseOnlineStyles(content);
+                    _nextRefreshTime = Environment.TickCount64 + OnlineRefreshInterval;
+                    byte[] previous = File.Exists(OnlineFile) ? await File.ReadAllBytesAsync(OnlineFile) : [];
+                    if (content.AsSpan().SequenceEqual(previous))
+                    {
+                        return false;
+                    }
+                    string temp = OnlineFile + ".tmp";
+                    await File.WriteAllBytesAsync(temp, content);
+                    File.Move(temp, OnlineFile, true);
+                    _onlineStyles = styles;
+                    _current = null;
+                    _logger.LogInformation("Performance overlay online styles updated from {url}, {count} styles", url, styles.Count);
+                    return true;
+                }
+                catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or JsonException)
+                {
+                    _logger.LogWarning("Download performance overlay online styles from {url}: {error}", url, ex.Message);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Refresh performance overlay online styles");
+        }
+        finally
+        {
+            _isRefreshing = false;
+        }
+        return false;
+    }
+
+
+    private static async Task<byte[]> DownloadAsync(string url)
+    {
+        using var cts = new CancellationTokenSource(OnlineTimeout);
+        using HttpResponseMessage response = await AppConfig.GetService<HttpClient>().GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cts.Token);
+        response.EnsureSuccessStatusCode();
+        await response.Content.LoadIntoBufferAsync(PerformanceOverlayOnlineStyles.MaxFileSize, cts.Token);
+        return await response.Content.ReadAsByteArrayAsync(cts.Token);
+    }
+
+
+    private static List<PerformanceOverlayOnlineStyle> GetOnlineStyles()
+    {
+        if (_onlineStyles is null)
+        {
+            _onlineStyles = [];
+            try
+            {
+                if (File.Exists(OnlineFile))
+                {
+                    _onlineStyles = ParseOnlineStyles(File.ReadAllBytes(OnlineFile));
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Read performance overlay online styles");
+            }
+        }
+        return _onlineStyles;
+    }
+
+
+    private static List<PerformanceOverlayOnlineStyle> ParseOnlineStyles(byte[] content)
+    {
+        List<PerformanceOverlayOnlineStyle> styles = PerformanceOverlayOnlineStyles.Parse(content, out List<string> skipped);
+        if (skipped.Count > 0)
+        {
+            _logger.LogWarning("Performance overlay online styles skipped: {skipped}", string.Join(", ", skipped));
+        }
+        return styles;
+    }
+
+
     private static string GetPath(string id) => Path.Join(Folder, Path.GetFileName(id[CustomPrefix.Length..]) + Extension);
+
+
+    private static PerformanceOverlayStyleItem CreateOnlineItem(PerformanceOverlayOnlineStyle online)
+    {
+        return new PerformanceOverlayStyleItem(online.Id, online.GetName(CultureInfo.CurrentUICulture.Name), online.Style, false);
+    }
 
 
     private static PerformanceOverlayStyleItem CreateBuiltInItem((string Id, PerformanceOverlayStyle Style) builtIn)
@@ -189,6 +324,21 @@ internal sealed class PerformanceOverlayStyleStore
             "Outline" => Lang.PerformanceOverlay_StyleOutline,
             "Light" => Lang.PerformanceOverlay_StyleLight,
             "Terminal" => Lang.PerformanceOverlay_StyleTerminal,
+            "Minimal" => Lang.PerformanceOverlay_StyleMinimal,
+            "Compact" => Lang.PerformanceOverlay_StyleCompact,
+            "Capsule" => Lang.PerformanceOverlay_StyleCapsule,
+            "BigNumbers" => Lang.PerformanceOverlay_StyleBigNumbers,
+            "Dashboard" => Lang.PerformanceOverlay_StyleDashboard,
+            "HighContrast" => Lang.PerformanceOverlay_StyleHighContrast,
+            "Neon" => Lang.PerformanceOverlay_StyleNeon,
+            "Amber" => Lang.PerformanceOverlay_StyleAmber,
+            "Sunset" => Lang.PerformanceOverlay_StyleSunset,
+            "Ocean" => Lang.PerformanceOverlay_StyleOcean,
+            "Forest" => Lang.PerformanceOverlay_StyleForest,
+            "Carbon" => Lang.PerformanceOverlay_StyleCarbon,
+            "Mint" => Lang.PerformanceOverlay_StyleMint,
+            "Lavender" => Lang.PerformanceOverlay_StyleLavender,
+            "Paper" => Lang.PerformanceOverlay_StylePaper,
             "Sakura" => Lang.PerformanceOverlay_StyleSakura,
             "Aurora" => Lang.PerformanceOverlay_StyleAurora,
             "Crimson" => Lang.PerformanceOverlay_StyleCrimson,

@@ -292,6 +292,10 @@ public sealed class PerformanceOverlayStyle
     public byte[] ToJson() => JsonSerializer.SerializeToUtf8Bytes(this, JsonContext.PerformanceOverlayStyle);
 
 
+    /// <summary>可以用作名称：不是空的、不太长、没有换行这类字符。</summary>
+    public static bool IsValidName(string? name) => !string.IsNullOrWhiteSpace(name) && name.Trim().Length <= MaxNameLength && !name.Any(char.IsControl);
+
+
     /// <summary>检查各项的取值，超出范围会让面板撑满屏幕或完全看不见。</summary>
     private void Validate()
     {
@@ -303,7 +307,7 @@ public sealed class PerformanceOverlayStyle
         Author = string.IsNullOrWhiteSpace(Author) ? null : Author.Trim();
         FontFamily = string.IsNullOrWhiteSpace(FontFamily) ? null : FontFamily.Trim();
         Check(Version == CurrentVersion, nameof(Version));
-        Check(Name.Length is > 0 and <= MaxNameLength && !Name.Any(char.IsControl), nameof(Name));
+        Check(IsValidName(Name), nameof(Name));
         Check(Author is null || Author.Length <= MaxNameLength && !Author.Any(char.IsControl), nameof(Author));
         // 字体名里带路径时，系统会去读那个文件，网络路径还会连到别人的电脑
         Check(FontFamily is null || FontFamily.Length <= 200 && FontFamily.IndexOfAny(['/', '\\', ':', '#']) < 0 && !FontFamily.Any(char.IsControl), nameof(FontFamily));

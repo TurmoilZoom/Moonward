@@ -10,6 +10,7 @@ using Starward.Frameworks;
 using Starward.Helpers;
 using Starward.Setup.Core;
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -47,6 +48,9 @@ public sealed partial class PerformanceOverlaySetting : PageBase
                 IsPreviewing = false;
             }
         });
+        // 本页开着时也可能在游戏里按快捷键
+        WeakReferenceMessenger.Default.Register<PerformanceOverlayStateChangedMessage>(this, (_, _) => IsPanelHidden = PerformanceOverlayService.IsHidden);
+        RefreshOnlineStyles();
     }
 
 
@@ -135,6 +139,16 @@ public sealed partial class PerformanceOverlaySetting : PageBase
             }
         }
     } = HotkeyManager.IsEnabled(HotkeyManager.PerformanceOverlay.Id);
+
+
+    /// <summary>面板是否被快捷键或手柄按键隐藏了。开关仍是开着的，不提示的话会以为功能坏了。</summary>
+    public bool IsPanelHidden { get; private set => SetProperty(ref field, value); } = PerformanceOverlayService.IsHidden;
+
+
+    private void Button_ShowPanel_Click(object sender, RoutedEventArgs e)
+    {
+        PerformanceOverlayService.Show();
+    }
 
 
     /// <summary>是否正在把面板预览在本窗口上，离开本页时结束，不保存。</summary>
@@ -237,9 +251,17 @@ public sealed partial class PerformanceOverlaySetting : PageBase
     /// <summary>每行几个缩略图，与页面里列表的 MaximumRowsOrColumns 一致。</summary>
     private const int ThumbnailColumns = 3;
 
+    /// <summary>每页几行缩略图，与上面的预览一起放得进默认大小的窗口。</summary>
+    private const int ThumbnailRows = 2;
+
+    private const int StylesPerPage = ThumbnailColumns * ThumbnailRows;
+
     private const double ThumbnailHeight = 106;
 
-    /// <summary>正在按当前样式设置列表的选中项，不是用户点的。</summary>
+    /// <summary>全部样式，列表里只有其中一页。</summary>
+    private List<PerformanceOverlayStyleItem> _styles = [];
+
+    /// <summary>正在由代码设置列表的内容、选中项和页码，不是用户点的。</summary>
     private bool _isLoadingStyles;
 
 
@@ -251,14 +273,40 @@ public sealed partial class PerformanceOverlaySetting : PageBase
     public string EditStyleText => IsCustomStyle ? Lang.Common_Edit : Lang.PerformanceOverlay_StyleCustomize;
 
 
-    /// <summary>重新读取全部样式并列出来，选中正在使用的。</summary>
-    private void LoadStyles()
+    /// <summary>重新读取全部样式，翻到正在使用的那一页。</summary>
+    /// <param name="keepPage">留在现在这一页，不要翻走。</param>
+    private void LoadStyles(bool keepPage = false)
+    {
+        try
+        {
+            _styles = PerformanceOverlayStyleStore.GetAll();
+            int pageCount = (_styles.Count + StylesPerPage - 1) / StylesPerPage;
+            int page = keepPage ? PipsPager_Styles.SelectedPageIndex : _styles.FindIndex(x => x.Id == PerformanceOverlayStyleStore.Current.Id) / StylesPerPage;
+            _isLoadingStyles = true;
+            PipsPager_Styles.NumberOfPages = pageCount;
+            PipsPager_Styles.SelectedPageIndex = Math.Clamp(page, 0, pageCount - 1);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Load performance overlay styles");
+        }
+        finally
+        {
+            _isLoadingStyles = false;
+        }
+        ShowStylePage();
+        OnStyleChanged();
+    }
+
+
+    /// <summary>列出当前这一页的样式，正在使用的在这一页时选中它。</summary>
+    private void ShowStylePage()
     {
         _isLoadingStyles = true;
         try
         {
             GridView_Styles.Items.Clear();
-            foreach (PerformanceOverlayStyleItem item in PerformanceOverlayStyleStore.GetAll())
+            foreach (PerformanceOverlayStyleItem item in _styles.Skip(PipsPager_Styles.SelectedPageIndex * StylesPerPage).Take(StylesPerPage))
             {
                 var thumbnail = new PerformanceOverlayPreview { Height = ThumbnailHeight };
                 // 项目少才看得清，各样式也好比较
@@ -280,13 +328,32 @@ public sealed partial class PerformanceOverlaySetting : PageBase
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Load performance overlay styles");
+            _logger.LogError(ex, "Show performance overlay styles");
         }
         finally
         {
             _isLoadingStyles = false;
         }
-        OnStyleChanged();
+    }
+
+
+    private void PipsPager_Styles_SelectedIndexChanged(PipsPager sender, PipsPagerSelectedIndexChangedEventArgs args)
+    {
+        if (!_isLoadingStyles)
+        {
+            ShowStylePage();
+        }
+    }
+
+
+    /// <summary>更新在线样式，有变化时重新列出来。</summary>
+    private async void RefreshOnlineStyles()
+    {
+        // 不会抛出异常
+        if (await PerformanceOverlayStyleStore.RefreshOnlineAsync() && IsLoaded)
+        {
+            LoadStyles(keepPage: true);
+        }
     }
 
 
@@ -296,6 +363,20 @@ public sealed partial class PerformanceOverlaySetting : PageBase
         {
             // 布局回调里不能同步改布局
             DispatcherQueue.TryEnqueue(UpdateThumbnailWidth);
+        }
+        if (e.NewSize.Height != e.PreviousSize.Height)
+        {
+            DispatcherQueue.TryEnqueue(UpdateStylesHeight);
+        }
+    }
+
+
+    /// <summary>最后一页不满时也留出整页的高度，翻页时下面的内容不会上下跳。</summary>
+    private void UpdateStylesHeight()
+    {
+        if (GridView_Styles.Items.FirstOrDefault() is GridViewItem { ActualHeight: > 0 } item)
+        {
+            GridView_Styles.MinHeight = (item.ActualHeight + item.Margin.Top + item.Margin.Bottom) * ThumbnailRows + GridView_Styles.Padding.Top + GridView_Styles.Padding.Bottom;
         }
     }
 
@@ -526,10 +607,65 @@ public sealed partial class PerformanceOverlaySetting : PageBase
             }
         }
         AppConfig.PerformanceOverlayItems = items;
+        OnPropertyChanged(nameof(IsFrameRateUnavailable));
         _presetIndex = PerformanceOverlayPresets.IndexOf(items);
         OnPropertyChanged(nameof(PresetIndex));
         UpdatePreview();
     }
+
+
+    #region Frame Rate
+
+
+    private FrameRateAccessState _frameRateAccess = FrameRateAccess.GetState();
+
+
+    /// <summary>勾选了帧率，但现在读不到。</summary>
+    public bool IsFrameRateUnavailable => _frameRateAccess is not FrameRateAccessState.Granted && (AppConfig.PerformanceOverlayItems & PerformanceOverlayPresets.FrameRates) != 0;
+
+
+    /// <summary>还没有授权；为 false 时可能已经授权，只是还没重新登录。</summary>
+    public bool IsFrameRateNotGranted => _frameRateAccess is FrameRateAccessState.NotGranted;
+
+
+    public string FrameRateAccessTitle => IsFrameRateNotGranted ? Lang.PerformanceOverlay_FrameRateAccess : Lang.PerformanceOverlay_FrameRateSignOut;
+
+
+    /// <summary>写明会把账户加入哪个组，以后想撤销时也知道去哪里找。</summary>
+    public string? FrameRateAccessDescription => IsFrameRateNotGranted ? string.Format(Lang.PerformanceOverlay_FrameRateAccessDescription, FrameRateAccess.GroupName) : null;
+
+
+    /// <summary>正在等用户处理 UAC。</summary>
+    public bool IsRequestingFrameRateAccess { get; private set => SetProperty(ref field, value); }
+
+
+    private async void Button_FrameRateAccess_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            IsRequestingFrameRateAccess = true;
+            if (await FrameRateAccess.RequestAsync())
+            {
+                _frameRateAccess = FrameRateAccess.GetState();
+                OnPropertyChanged(nameof(IsFrameRateUnavailable));
+                OnPropertyChanged(nameof(IsFrameRateNotGranted));
+                OnPropertyChanged(nameof(FrameRateAccessTitle));
+                OnPropertyChanged(nameof(FrameRateAccessDescription));
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Request frame rate access");
+            InAppToast.MainWindow?.Error(ex, Lang.PerformanceOverlay_FrameRateAccessFailed);
+        }
+        finally
+        {
+            IsRequestingFrameRateAccess = false;
+        }
+    }
+
+
+    #endregion
 
 
     private int _presetIndex = PerformanceOverlayPresets.IndexOf(AppConfig.PerformanceOverlayItems);
@@ -545,6 +681,7 @@ public sealed partial class PerformanceOverlaySetting : PageBase
             {
                 PerformanceOverlayItems items = PerformanceOverlayPresets.All[value];
                 AppConfig.PerformanceOverlayItems = items;
+                OnPropertyChanged(nameof(IsFrameRateUnavailable));
                 foreach (CheckBox checkBox in Grid_Items.Children.OfType<CheckBox>())
                 {
                     checkBox.IsChecked = items.HasFlag((PerformanceOverlayItems)checkBox.Tag);

@@ -5686,6 +5686,51 @@ You are welcome to submit exported data to:</value>
   <data name="PerformanceOverlay_StyleTerminal" xml:space="preserve">
     <value>เทอร์มินัล</value>
   </data>
+  <data name="PerformanceOverlay_StyleMinimal" xml:space="preserve">
+    <value>มินิมอล</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCompact" xml:space="preserve">
+    <value>กะทัดรัด</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCapsule" xml:space="preserve">
+    <value>แคปซูล</value>
+  </data>
+  <data name="PerformanceOverlay_StyleBigNumbers" xml:space="preserve">
+    <value>ตัวเลขใหญ่</value>
+  </data>
+  <data name="PerformanceOverlay_StyleDashboard" xml:space="preserve">
+    <value>แดชบอร์ด</value>
+  </data>
+  <data name="PerformanceOverlay_StyleHighContrast" xml:space="preserve">
+    <value>คอนทราสต์สูง</value>
+  </data>
+  <data name="PerformanceOverlay_StyleNeon" xml:space="preserve">
+    <value>นีออน</value>
+  </data>
+  <data name="PerformanceOverlay_StyleAmber" xml:space="preserve">
+    <value>อำพัน</value>
+  </data>
+  <data name="PerformanceOverlay_StyleSunset" xml:space="preserve">
+    <value>ยามเย็น</value>
+  </data>
+  <data name="PerformanceOverlay_StyleOcean" xml:space="preserve">
+    <value>ทะเลลึก</value>
+  </data>
+  <data name="PerformanceOverlay_StyleForest" xml:space="preserve">
+    <value>ป่า</value>
+  </data>
+  <data name="PerformanceOverlay_StyleCarbon" xml:space="preserve">
+    <value>คาร์บอน</value>
+  </data>
+  <data name="PerformanceOverlay_StyleMint" xml:space="preserve">
+    <value>มินต์</value>
+  </data>
+  <data name="PerformanceOverlay_StyleLavender" xml:space="preserve">
+    <value>ลาเวนเดอร์</value>
+  </data>
+  <data name="PerformanceOverlay_StylePaper" xml:space="preserve">
+    <value>กระดาษ</value>
+  </data>
   <data name="PerformanceOverlay_StyleSakura" xml:space="preserve">
     <value>ซากุระ</value>
   </data>
@@ -5969,7 +6014,8 @@ You are welcome to submit exported data to:</value>
 • การแสดงแผงทับบนเกมอาจเพิ่มความหน่วงของภาพเล็กน้อย
 • อุณหภูมิ GPU จะเปลี่ยนเป็นสีเหลืองแล้วเป็นสีแดงเมื่อใกล้ถึงขีดจำกัดของการ์ดจอ
 • หากมี “จำกัดอุณหภูมิ” ต่อท้ายความเร็ว GPU แสดงว่าการ์ดจอร้อนเกินไปและกำลังลดความเร็วลง โปรดตรวจสอบระบบระบายความร้อน ส่วน “จำกัดกำลังไฟ” พบได้ทั่วไปเมื่อทำงานเต็มที่และไม่ได้หมายความว่ามีปัญหา
-• หากคอร์ที่ใช้มากสุดอยู่ใกล้ 100% ตลอด แสดงว่าโปรเซสเซอร์น่าจะเป็นตัวจำกัดเกม</value>
+• หากคอร์ที่ใช้มากสุดอยู่ใกล้ 100% ตลอด แสดงว่าโปรเซสเซอร์น่าจะเป็นตัวจำกัดเกม
+• “1% Low” คืออัตราเฟรมเฉลี่ยของเฟรมที่ช้าที่สุด 1% ในช่วง 30 วินาทีล่าสุด หากต่ำกว่าอัตราเฟรมมาก แสดงว่าภาพกระตุก</value>
   </data>
   <data name="PerformanceOverlay_Preview" xml:space="preserve">
     <value>ดูตัวอย่าง</value>
@@ -6018,6 +6064,30 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
     <value>• {0}: แสดงหรือซ่อนแผง ต้องเปิดใช้งานในหน้า “{0}” ก่อน</value>
+  </data>
+  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
+    <value>แผงถูกซ่อนด้วยแป้นพิมพ์ลัดหรือปุ่มเกมแพด จึงจะไม่แสดงในเกม</value>
+  </data>
+  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
+    <value>แสดงอีกครั้ง</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
+    <value>อัตราเฟรม</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccess" xml:space="preserve">
+    <value>ต้องอนุญาตก่อนจึงจะแสดงอัตราเฟรมได้</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessDescription" xml:space="preserve">
+    <value>อัตราเฟรมมาจากการติดตามเหตุการณ์ของ Windows ซึ่งบัญชีทั่วไปไม่มีสิทธิ์อ่านโดยค่าเริ่มต้น เมื่ออนุญาต บัญชีของคุณจะถูกเพิ่มเข้ากลุ่ม “{0}” ของ Windows และมีผลหลังจากออกจากระบบแล้วเข้าสู่ระบบใหม่</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessButton" xml:space="preserve">
+    <value>อนุญาต</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateSignOut" xml:space="preserve">
+    <value>อนุญาตแล้ว ออกจากระบบ Windows แล้วเข้าสู่ระบบใหม่เพื่อแสดงอัตราเฟรม</value>
+  </data>
+  <data name="PerformanceOverlay_FrameRateAccessFailed" xml:space="preserve">
+    <value>ไม่สามารถอนุญาตได้</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotShortcutDescription" xml:space="preserve">
     <value>กดขณะเกมกำลังทำงานเพื่อจับภาพหน้าจอเกม</value>
