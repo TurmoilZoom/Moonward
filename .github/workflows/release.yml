@@ -44,7 +44,12 @@ jobs:
         global-json-file: global.json
 
     - name: Install Velopack CLI
-      run: dotnet tool install -g vpk
+      shell: pwsh
+      run: |
+        # vpk 须与项目引用的 Velopack 库同版本，不一致时打包会警告可能不兼容。版本号只在 Starward.csproj 里改。
+        $vpkVersion = ([xml](Get-Content src/Starward/Starward.csproj -Raw)).SelectSingleNode("//PackageReference[@Include='Velopack']").Version
+        if ([string]::IsNullOrWhiteSpace($vpkVersion)) { throw "Velopack version not found in Starward.csproj" }
+        dotnet tool install -g vpk --version $vpkVersion
 
     - name: Build and pack (x64, arm64)
       shell: pwsh

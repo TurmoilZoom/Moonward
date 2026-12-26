@@ -40,14 +40,19 @@ if ([string]::IsNullOrWhiteSpace($Version)) {
 }
 
 function Ensure-Vpk {
-    if (Get-Command vpk -ErrorAction SilentlyContinue) {
+    # vpk 须与项目引用的 Velopack 库同版本，不一致时打包会报兼容问题。版本号只在 Starward.csproj 里改。
+    $vpkVersion = ([xml](Get-Content src/Starward/Starward.csproj -Raw)).SelectSingleNode("//PackageReference[@Include='Velopack']").Version
+    if ([string]::IsNullOrWhiteSpace($vpkVersion)) { throw "未在 Starward.csproj 中找到 Velopack 版本号" }
+
+    if (dotnet tool list -g | Select-String "^vpk\s+$([regex]::Escape($vpkVersion))\s") {
         return
     }
 
-    Write-Host "未找到 vpk，正在安装 Velopack CLI..." -ForegroundColor Yellow
-    dotnet tool install -g vpk
+    Write-Host "正在安装 Velopack CLI $vpkVersion..." -ForegroundColor Yellow
+    # 未安装时 update 等同于安装
+    dotnet tool update -g vpk --version $vpkVersion --allow-downgrade
     if ($LASTEXITCODE -ne 0) {
-        throw "安装 vpk 失败。请手动执行: dotnet tool install -g vpk"
+        throw "安装 vpk 失败。请手动执行: dotnet tool update -g vpk --version $vpkVersion --allow-downgrade"
     }
 
     $env:Path = [System.Environment]::GetEnvironmentVariable("Path", "User") + ";" + [System.Environment]::GetEnvironmentVariable("Path", "Machine")
