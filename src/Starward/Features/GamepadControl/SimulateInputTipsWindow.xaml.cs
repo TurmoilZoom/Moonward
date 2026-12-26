@@ -46,7 +46,7 @@ public sealed partial class SimulateInputTipsWindow : WindowEx
     {
         SystemBackdrop = new TransparentBackdrop();
         AppWindow.TitleBar.ExtendsContentIntoTitleBar = true;
-        AppWindow.IsShownInSwitchers = false;
+        HideFromSwitchers();
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {
             presenter.IsMaximizable = false;

@@ -60,6 +60,17 @@ public partial class App : Application
     /// <param name="e">未处理异常事件参数，包含 <see cref="Microsoft.UI.Xaml.UnhandledExceptionEventArgs.Exception"/>。</param>
     private void App_UnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)
     {
+        WriteCrashLog("App Crash", e.Exception);
+    }
+
+
+    /// <summary>
+    /// 将未处理的异常及附加数据写入日志文件，日志服务还没建好时也能用。
+    /// </summary>
+    /// <param name="title">这条记录的标题，用来区分异常来源。</param>
+    /// <param name="exception">未处理的异常。</param>
+    internal static void WriteCrashLog(string title, Exception exception)
+    {
         // 优先使用 AppConfig 中已配置的日志路径，否则回退到 LocalAppData\Moonward\log
         string logFile = AppConfig.LogFile;
         if (string.IsNullOrWhiteSpace(logFile))
@@ -71,11 +82,11 @@ public partial class App : Application
 
         // 组装崩溃日志：时间戳、异常堆栈、Exception.Data 中的键值对
         var sb = new StringBuilder();
-        sb.AppendLine($"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] App Crash:");
-        sb.AppendLine(e.Exception.ToString());
-        if (e.Exception.Data.Count > 0)
+        sb.AppendLine($"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {title}:");
+        sb.AppendLine(exception.ToString());
+        if (exception.Data.Count > 0)
         {
-            foreach (DictionaryEntry item in e.Exception.Data)
+            foreach (DictionaryEntry item in exception.Data)
             {
                 sb.AppendLine($"{item.Key}: {item.Value}");
             }
@@ -89,10 +100,29 @@ public partial class App : Application
 
 
     /// <summary>
-    /// 应用启动入口。解析命令行参数，处理测试/特殊启动模式，并确保单实例运行。
+    /// 应用启动入口。启动途中出错时写日志并退出。
     /// </summary>
     /// <param name="launchArgs">启动激活事件参数（WinUI 框架传入，本方法未使用）。</param>
     protected override async void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs launchArgs)
+    {
+        try
+        {
+            await LaunchAsync();
+        }
+        catch (Exception ex)
+        {
+            // 不能留给 UIThreadSynchronizationContext：它写完日志会让程序继续运行，
+            // 而这时窗口和托盘可能都没建成，会剩下一个看不见、又占着单实例的进程
+            WriteCrashLog("App Crash", ex);
+            Environment.Exit(1);
+        }
+    }
+
+
+    /// <summary>
+    /// 解析命令行参数，处理测试/特殊启动模式，并确保单实例运行。
+    /// </summary>
+    private async Task LaunchAsync()
     {
         // 去掉可执行文件路径，仅保留用户传入的参数，那么args[0]为第一个参数
         string[] args = Environment.GetCommandLineArgs().Skip(1).ToArray();

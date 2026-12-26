@@ -81,7 +81,7 @@ public sealed partial class SystemTrayWindow : WindowEx
             Border_SolidBackground.Visibility = Visibility.Visible;
         }
 
-        AppWindow.IsShownInSwitchers = false;
+        HideFromSwitchers();
         AppWindow.Closing += (s, e) => e.Cancel = true;
         this.Activated += SystemTrayWindow_Activated;
         if (AppWindow.Presenter is OverlappedPresenter presenter)

@@ -63,7 +63,7 @@ public sealed partial class HotkeyInfoWindow : WindowEx
     private void InitializeWindow()
     {
         AppWindow.TitleBar.ExtendsContentIntoTitleBar = true;
-        AppWindow.IsShownInSwitchers = false;
+        HideFromSwitchers();
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {
             presenter.IsMaximizable = false;

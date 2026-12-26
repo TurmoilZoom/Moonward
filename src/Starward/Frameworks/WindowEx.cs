@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
@@ -93,6 +94,29 @@ public abstract partial class WindowEx : Window
     public virtual void Minimize()
     {
         User32.ShowWindow(WindowHandle, ShowWindowCommand.SW_MINIMIZE);
+    }
+
+
+
+    /// <summary>
+    /// 让窗口不出现在任务栏和 Alt+Tab 里，在显示之前调用。不会抛出异常。
+    /// </summary>
+    public void HideFromSwitchers()
+    {
+        try
+        {
+            AppWindow.IsShownInSwitchers = false;
+        }
+        catch (Exception ex)
+        {
+            // 这个属性要调用系统任务栏的接口，任务栏没准备好或出问题时会失败。托盘窗口在启动时就走到这里，不能因此打不开程序，
+            // 改用不依赖任务栏的工具窗口样式
+            AppConfig.GetLogger<WindowEx>().LogWarning(ex, "Set IsShownInSwitchers failed, use tool window style instead: {window}", GetType().Name);
+            User32.WindowStylesEx styleEx = (User32.WindowStylesEx)User32.GetWindowLong(WindowHandle, User32.WindowLongFlags.GWL_EXSTYLE);
+            styleEx |= User32.WindowStylesEx.WS_EX_TOOLWINDOW;
+            styleEx &= ~User32.WindowStylesEx.WS_EX_APPWINDOW;
+            User32.SetWindowLong(WindowHandle, User32.WindowLongFlags.GWL_EXSTYLE, (nint)styleEx);
+        }
     }
 
 

@@ -2,7 +2,7 @@
 
 感谢你愿意帮助改进 Moonward。无论是一行代码、一份翻译、一条 Bug 反馈，还是功能建议，都对项目很有价值。
 
-Moonward 是 Windows 平台的米哈游游戏启动器（WinUI 3 / .NET 10），支持原神、星穹铁道、绝区零、崩坏 3 等 PC 端游戏。
+Moonward 是 Windows 平台的米哈游游戏启动器（WinUI 3 / .NET 11），支持原神、星穹铁道、绝区零、崩坏 3 等 PC 端游戏。
 
 参与本项目即表示你同意遵守 [行为准则](CODE_OF_CONDUCT.md)。发现安全漏洞请按 [安全策略](SECURITY.md) 私下报告，不要公开提 Issue。
 
@@ -63,13 +63,13 @@ Moonward 是 Windows 平台的米哈游游戏启动器（WinUI 3 / .NET 10），
 
 ### 工具链
 
-安装 [Visual Studio 2022](https://visualstudio.microsoft.com/) 并勾选以下工作负载：
+安装 [Visual Studio 2026](https://visualstudio.microsoft.com/)（18.12 或更高版本）并勾选以下工作负载：
 
 - .NET 桌面开发
 - 使用 C++ 的桌面开发
 - 通用 Windows 平台开发
 
-.NET SDK 版本由仓库根目录 [`global.json`](global.json) 锁定（当前 `10.0.301`）。**请勿擅自升级 SDK 或 NuGet 包版本。**
+.NET SDK 版本由仓库根目录 [`global.json`](global.json) 指定（基准版本 `11.0.101`，按 `latestMajor` 规则选择已安装的 SDK）。**请勿擅自升级 SDK 或 NuGet 包版本。**
 
 也可仅安装 [.NET SDK](https://dotnet.microsoft.com/download) 后通过命令行构建。
 

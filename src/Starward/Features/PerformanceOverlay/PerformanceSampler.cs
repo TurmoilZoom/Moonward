@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Threading;
 using Vanara.PInvoke;
 
@@ -38,8 +39,9 @@ internal sealed class PerformanceSampler(int maxInterval = 2500) : IDisposable
             _system ??= new SystemPerformanceReader();
             GpuReading gpu = _gpu.Read();
             _system.Collect();
-            long now = Environment.TickCount64;
-            long interval = now - _lastSampleTime;
+            // 不能用 Environment.TickCount64：.NET 11 起它不计入电脑睡眠的时间，睡眠前后两次采样会被当成连续的
+            long now = Stopwatch.GetTimestamp();
+            double interval = Stopwatch.GetElapsedTime(_lastSampleTime, now).TotalMilliseconds;
             bool isBaseline = _lastSampleTime == 0 || interval > maxInterval;
             _lastSampleTime = now;
             if (isBaseline)

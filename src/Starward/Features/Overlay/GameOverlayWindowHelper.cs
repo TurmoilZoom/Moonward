@@ -20,7 +20,7 @@ internal static partial class GameOverlayWindowHelper
     {
         AppWindow appWindow = window.AppWindow;
         appWindow.TitleBar.ExtendsContentIntoTitleBar = true;
-        appWindow.IsShownInSwitchers = false;
+        window.HideFromSwitchers();
         if (appWindow.Presenter is OverlappedPresenter presenter)
         {
             presenter.IsMaximizable = false;

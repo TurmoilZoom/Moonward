@@ -14,7 +14,7 @@ description: >
 ## 1. 构建与启动
 
 - 编译：`dotnet build src/Starward/Starward.csproj -c Debug -p:Platform=x64`。
-- 程序：`src\Starward\bin\x64\Debug\net10.0-windows10.0.26100.0\win-x64\Moonward.exe`。
+- 程序：`src\Starward\bin\x64\Debug\net11.0-windows10.0.26100.0\win-x64\Moonward.exe`。
 - 启动前先看有没有正在运行的 Debug 实例（进程路径在 `bin\x64\Debug\` 下）。它占着文件时重新编译会失败：确认是自己启动的再关掉，用户开着的先问。
 - 只按 PID 结束自己启动的进程，不要按进程名批量结束：安装版的进程名也是 `Moonward.exe`。
 - 带 `--welcome` 启动会弹出引导页，用于调试数据目录迁移。
