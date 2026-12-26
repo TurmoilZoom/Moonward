@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.Windows.AppLifecycle;
 using Starward.Features.Background;
 using Starward.Features.GameLauncher;
+using Starward.Features.LanTransfer;
 using Starward.Features.Overlay;
 using Starward.Features.ScreenRecord;
 using Starward.Features.Screenshot;
@@ -436,6 +437,10 @@ public sealed partial class MainWindow : WindowEx
             }
             if (option is MainWindowCloseOption.Exit)
             {
+                if (!await LanTransferWindow.ConfirmExitAsync())
+                {
+                    return;
+                }
                 Close();
                 AppInstance.GetCurrent().UnregisterKey();
                 App.Current.Exit();

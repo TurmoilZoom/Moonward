@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl x:Class="Starward.Features.LanTransfer.LanTransferReceiveView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:lang="using:Starward.Language"
+             xmlns:local="using:Starward.Features.LanTransfer"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sc="using:Starward.Controls"
+             x:DefaultBindMode="OneWay"
+             mc:Ignorable="d">
+
+    <Grid>
+
+        <!--  连接：选择设备、输入验证码  -->
+        <Grid Visibility="{x:Bind IsNotConnected}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <ScrollViewer>
+                <!--  限宽要放在里层：直接放在 ScrollViewer 的内容上时不会居中  -->
+                <Grid>
+                    <StackPanel MaxWidth="800"
+                                Margin="24,0,24,16"
+                                Spacing="12">
+                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Text="{x:Bind DescriptionText}"
+                                   TextWrapping="Wrap" />
+                        <local:LanTransferNetworkPicker x:Name="NetworkPicker"
+                                                        CanChange="{x:Bind CanConnect}"
+                                                        NetworksChanged="NetworkPicker_NetworksChanged"
+                                                        SelectionChanged="NetworkPicker_SelectionChanged" />
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock VerticalAlignment="Center"
+                                       FontWeight="SemiBold"
+                                       Text="{x:Bind lang:Lang.LanSync_Devices}" />
+                            <ProgressRing Grid.Column="1"
+                                          Width="16"
+                                          Height="16"
+                                          IsActive="{x:Bind IsSearching}"
+                                          Visibility="{x:Bind IsSearching}" />
+                            <Button Grid.Column="2"
+                                    sc:InstantTooltip.Placement="Top"
+                                    sc:InstantTooltip.Text="{x:Bind lang:Lang.Common_Refresh}"
+                                    AutomationProperties.Name="{x:Bind lang:Lang.Common_Refresh}"
+                                    Click="Button_Search_Click"
+                                    IsEnabled="{x:Bind CanConnect}"
+                                    Style="{StaticResource SettingCardIconButtonStyle}">
+                                <FontIcon FontSize="14" Glyph="&#xE72C;" />
+                            </Button>
+                        </Grid>
+                        <ListView IsEnabled="{x:Bind CanConnect}"
+                                  ItemsSource="{x:Bind Peers}"
+                                  SelectedItem="{x:Bind SelectedPeer, Mode=TwoWay}"
+                                  SelectionMode="Single"
+                                  Visibility="{x:Bind HasPeers}">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="local:LanTransferPeer">
+                                    <StackPanel Padding="0,8" Spacing="2">
+                                        <TextBlock Text="{x:Bind DeviceName}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock FontSize="12"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                   Text="{x:Bind Description}"
+                                                   TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        <TextBlock Style="{StaticResource SettingCardDescriptionStyle}"
+                                   Text="{x:Bind lang:Lang.LanSync_NoDeviceFound}"
+                                   Visibility="{x:Bind ShowNoDeviceHint}" />
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="160" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="TextBox_Address"
+                                     VerticalAlignment="Bottom"
+                                     Header="{x:Bind lang:Lang.LanSync_ManualAddress}"
+                                     IsEnabled="{x:Bind CanConnect}"
+                                     PlaceholderText="{x:Bind lang:Lang.LanSync_ManualAddressPlaceholder}"
+                                     Text="{x:Bind ManualAddress, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <!--  长度放宽到 7，允许粘贴对方显示的「123 456」，提交时只取数字  -->
+                            <TextBox x:Name="TextBox_Code"
+                                     Grid.Column="1"
+                                     VerticalAlignment="Bottom"
+                                     Header="{x:Bind lang:Lang.LanSync_VerificationCode}"
+                                     InputScope="Number"
+                                     IsEnabled="{x:Bind CanConnect}"
+                                     KeyDown="TextBox_Code_KeyDown"
+                                     MaxLength="7"
+                                     PlaceholderText="{x:Bind lang:Lang.LanSync_CodePlaceholder}"
+                                     Text="{x:Bind Code, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+            <Grid Grid.Row="1"
+                  MaxWidth="800"
+                  Margin="24,12,24,16"
+                  ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center"
+                           Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                           Text="{x:Bind ErrorText}"
+                           TextWrapping="Wrap"
+                           Visibility="{x:Bind ErrorText, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                <ProgressRing Grid.Column="1"
+                              Width="20"
+                              Height="20"
+                              IsActive="{x:Bind IsConnecting}"
+                              Visibility="{x:Bind IsConnecting}" />
+                <Button x:Name="Button_Connect"
+                        Grid.Column="2"
+                        MinWidth="120"
+                        Click="Button_Connect_Click"
+                        Content="{x:Bind lang:Lang.LanTransfer_Connect}"
+                        IsEnabled="{x:Bind CanConnect}"
+                        Style="{ThemeResource AccentButtonStyle}" />
+            </Grid>
+        </Grid>
+
+
+        <!--  已连接：选择内容并接收  -->
+        <Grid Visibility="{x:Bind IsConnected}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <ScrollViewer>
+                <!--  限宽要放在里层：直接放在 ScrollViewer 的内容上时不会居中  -->
+                <Grid>
+                    <StackPanel MaxWidth="800"
+                                Margin="24,0,24,16"
+                                Spacing="8">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock FontWeight="SemiBold"
+                                           Text="{x:Bind ConnectedText}"
+                                           TextTrimming="CharacterEllipsis" />
+                                <TextBlock Style="{StaticResource SettingCardDescriptionStyle}"
+                                           Text="{x:Bind ConnectedNetworkText}"
+                                           Visibility="{x:Bind ConnectedNetworkText, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                            </StackPanel>
+                            <Button Grid.Column="1"
+                                    sc:InstantTooltip.Placement="Top"
+                                    sc:InstantTooltip.Text="{x:Bind lang:Lang.Common_Refresh}"
+                                    AutomationProperties.Name="{x:Bind lang:Lang.Common_Refresh}"
+                                    Click="Button_RefreshItems_Click"
+                                    IsEnabled="{x:Bind CanOperate}"
+                                    Style="{StaticResource SettingCardIconButtonStyle}">
+                                <FontIcon FontSize="14" Glyph="&#xE72C;" />
+                            </Button>
+                            <Button Grid.Column="2"
+                                    Click="Button_Disconnect_Click"
+                                    Content="{x:Bind lang:Lang.LanTransfer_Disconnect}"
+                                    IsEnabled="{x:Bind CanOperate}" />
+                        </Grid>
+                        <TextBlock Style="{StaticResource SettingCardDescriptionStyle}"
+                                   Text="{x:Bind lang:Lang.LanTransfer_NoSharedItem}"
+                                   Visibility="{x:Bind HasNoItem}" />
+                        <ItemsControl IsTabStop="False" ItemsSource="{x:Bind Items}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Spacing="4" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="local:LanTransferReceiveItem">
+                                    <Border Style="{StaticResource SettingCardStyle}">
+                                        <Grid ColumnSpacing="12" RowSpacing="4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="32" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <CheckBox MinWidth="0"
+                                                      AutomationProperties.Name="{x:Bind Name}"
+                                                      IsChecked="{x:Bind IsChecked, Mode=TwoWay}"
+                                                      IsEnabled="{x:Bind CanEdit}" />
+                                            <Grid Grid.Column="1"
+                                                  Width="32"
+                                                  Height="32"
+                                                  VerticalAlignment="Center"
+                                                  CornerRadius="6"
+                                                  Visibility="{x:Bind Icon, Converter={StaticResource ObjectToVisibilityConverter}}">
+                                                <sc:CachedImage Width="32"
+                                                                Height="32"
+                                                                Source="{x:Bind Icon.GameIcon, FallbackValue={x:Null}}" />
+                                                <sc:CachedImage Width="16"
+                                                                Height="16"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Bottom"
+                                                                Source="{x:Bind Icon.ServerIcon, FallbackValue={x:Null}}" />
+                                            </Grid>
+                                            <FontIcon Grid.Column="1"
+                                                      FontSize="20"
+                                                      Glyph="{x:Bind Glyph}"
+                                                      Visibility="{x:Bind Icon, Converter={StaticResource ObjectToVisibilityReversedConverter}}" />
+                                            <StackPanel Grid.Column="2"
+                                                        VerticalAlignment="Center"
+                                                        Spacing="2">
+                                                <TextBlock Text="{x:Bind Name}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind Description}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="3"
+                                                        VerticalAlignment="Center"
+                                                        Orientation="Horizontal"
+                                                        Spacing="8">
+                                                <Button Click="Button_OpenFolder_Click"
+                                                        Content="{x:Bind lang:Lang.ScreenshotPage_OpenFolder}"
+                                                        Visibility="{x:Bind CanOpen}" />
+                                                <Button Click="Button_Repair_Click"
+                                                        Content="{x:Bind lang:Lang.LauncherPage_RepairGame}"
+                                                        Visibility="{x:Bind CanRepair}" />
+                                            </StackPanel>
+
+                                            <!--  保存位置与结果  -->
+                                            <Grid Grid.Row="1"
+                                                  Grid.Column="2"
+                                                  Grid.ColumnSpan="2"
+                                                  ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                </Grid.RowDefinitions>
+                                                <sc:DiskTypeBadge VerticalAlignment="Center" FolderPath="{x:Bind TargetPath}" />
+                                                <TextBlock Grid.Column="1"
+                                                           VerticalAlignment="Center"
+                                                           sc:TrimmedTextTooltip.IsEnabled="True"
+                                                           FontSize="12"
+                                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                           Text="{x:Bind TargetPath}"
+                                                           TextTrimming="CharacterEllipsis" />
+                                                <HyperlinkButton Grid.Column="2"
+                                                                 Padding="8,4"
+                                                                 Click="Button_ChangePath_Click"
+                                                                 Content="{x:Bind lang:Lang.Common_Change}"
+                                                                 FontSize="12"
+                                                                 IsEnabled="{x:Bind CanEdit}" />
+                                                <StackPanel Grid.Row="1"
+                                                            Grid.ColumnSpan="3"
+                                                            Spacing="2">
+                                                    <TextBlock Style="{StaticResource SettingCardDescriptionStyle}"
+                                                               Text="{x:Bind Hint}"
+                                                               Visibility="{x:Bind Hint, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                                                    <TextBlock FontSize="12"
+                                                               Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                                               Text="{x:Bind ResultText}"
+                                                               TextWrapping="Wrap"
+                                                               Visibility="{x:Bind ResultText, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                                                    <TextBlock FontSize="12"
+                                                               Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                                               Text="{x:Bind ErrorText}"
+                                                               TextWrapping="Wrap"
+                                                               Visibility="{x:Bind ErrorText, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+
+            <!--  进度与操作  -->
+            <Grid Grid.Row="1"
+                  MaxWidth="800"
+                  Margin="24,12,24,16"
+                  ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center"
+                            Spacing="6"
+                            Visibility="{x:Bind IsReceiving}">
+                    <ProgressBar IsIndeterminate="{x:Bind ProgressIsIndeterminate}"
+                                 Maximum="100"
+                                 Value="{x:Bind ProgressValue}" />
+                    <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind ProgressText}" />
+                    <TextBlock FontSize="12"
+                               Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                               Text="{x:Bind CurrentFileText}"
+                               TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <TextBlock VerticalAlignment="Center"
+                           Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                           Text="{x:Bind ErrorText}"
+                           TextWrapping="Wrap"
+                           Visibility="{x:Bind ErrorText, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                <Button x:Name="Button_StartReceive"
+                        Grid.Column="1"
+                        MinWidth="120"
+                        Click="Button_StartReceive_Click"
+                        Content="{x:Bind lang:Lang.LanTransfer_StartReceive}"
+                        IsEnabled="{x:Bind CanOperate}"
+                        Style="{ThemeResource AccentButtonStyle}"
+                        Visibility="{x:Bind IsNotReceiving}" />
+                <Button Grid.Column="1"
+                        MinWidth="120"
+                        Click="Button_CancelReceive_Click"
+                        Content="{x:Bind lang:Lang.Common_Cancel}"
+                        Visibility="{x:Bind IsReceiving}" />
+            </Grid>
+        </Grid>
+
+    </Grid>
+
+</UserControl>

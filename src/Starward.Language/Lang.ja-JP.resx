@@ -6206,4 +6206,280 @@
   <data name="ScreenRecordSetting_QualityHigh" xml:space="preserve">
     <value>高</value>
   </data>
+  <data name="LanTransfer_Title" xml:space="preserve">
+    <value>LAN 転送</value>
+  </data>
+  <data name="ToolboxSetting_LanTransferDescription" xml:space="preserve">
+    <value>ローカルネットワーク内の他の PC にファイルやフォルダーを送ります。中断しても続きから再開できます</value>
+  </data>
+  <data name="LanTransfer_Send" xml:space="preserve">
+    <value>送信</value>
+  </data>
+  <data name="LanTransfer_Receive" xml:space="preserve">
+    <value>受信</value>
+  </data>
+  <data name="LanTransfer_SendDescription" xml:space="preserve">
+    <value>この PC のファイルやフォルダーを、同じネットワーク内の他の PC に直接送ります。LAN ケーブルで 2 台を直接つなぐこともできます。データは暗号化され、インターネットは経由しません。</value>
+  </data>
+  <data name="LanTransfer_ReceiveDescription" xml:space="preserve">
+    <value>もう一方の PC で「ツール &gt; LAN 転送」を開き、送る内容を選んで共有を開始してから、ここで接続してください。</value>
+  </data>
+  <data name="LanTransfer_InstalledGames" xml:space="preserve">
+    <value>インストール済みのゲーム</value>
+  </data>
+  <data name="LanTransfer_NoInstalledGame" xml:space="preserve">
+    <value>インストール済みのゲームが見つかりません。</value>
+  </data>
+  <data name="LanTransfer_GameDataExcluded" xml:space="preserve">
+    <value>ウェブキャッシュ、アカウントデータ、ログ、スクリーンショットは送信されません。</value>
+  </data>
+  <data name="LanTransfer_FilesAndFolders" xml:space="preserve">
+    <value>ファイルとフォルダー</value>
+  </data>
+  <data name="LanTransfer_AddFiles" xml:space="preserve">
+    <value>ファイルを追加</value>
+  </data>
+  <data name="LanTransfer_AddFolder" xml:space="preserve">
+    <value>フォルダーを追加</value>
+  </data>
+  <data name="LanTransfer_DropHint" xml:space="preserve">
+    <value>ファイルやフォルダーをこのウィンドウにドラッグすることもできます。</value>
+  </data>
+  <data name="LanTransfer_SelectContentToSend" xml:space="preserve">
+    <value>送る内容を選択してください。</value>
+  </data>
+  <data name="LanTransfer_SelectContentToReceive" xml:space="preserve">
+    <value>受け取る内容を選択してください。</value>
+  </data>
+  <data name="LanTransfer_TooManyAttempts" xml:space="preserve">
+    <value>認証コードの誤りが多すぎるため、新しいデバイスは接続できません。共有を停止してからもう一度開始すると、新しいコードを取得できます。</value>
+  </data>
+  <data name="LanTransfer_PeerConnected" xml:space="preserve">
+    <value>接続済み</value>
+  </data>
+  <data name="LanTransfer_PeerDisconnected" xml:space="preserve">
+    <value>切断されました</value>
+  </data>
+  <data name="LanTransfer_Connect" xml:space="preserve">
+    <value>接続</value>
+  </data>
+  <data name="LanTransfer_Disconnect" xml:space="preserve">
+    <value>切断</value>
+  </data>
+  <data name="LanTransfer_ConnectedTo" xml:space="preserve">
+    <value>{0} に接続済み</value>
+  </data>
+  <data name="LanTransfer_NoSharedItem" xml:space="preserve">
+    <value>相手のデバイスは何も共有していません。</value>
+  </data>
+  <data name="LanTransfer_GameInstalledHint" xml:space="preserve">
+    <value>すでにインストールされています。変更のあるファイルだけを転送します。</value>
+  </data>
+  <data name="LanTransfer_StartReceive" xml:space="preserve">
+    <value>受信を開始</value>
+  </data>
+  <data name="LanTransfer_ReadingList" xml:space="preserve">
+    <value>ファイル一覧を読み込んでいます…</value>
+  </data>
+  <data name="LanTransfer_Comparing" xml:space="preserve">
+    <value>ファイルの内容を比較しています…</value>
+  </data>
+  <data name="LanTransfer_ItemCompleted" xml:space="preserve">
+    <value>完了しました。{0} 個のファイルを転送、{1} 個は変更なし。</value>
+  </data>
+  <data name="LanTransfer_ItemFailed" xml:space="preserve">
+    <value>{0} 個のファイルを転送できませんでした。もう一度受信すると再試行します。</value>
+  </data>
+  <data name="LanTransfer_ItemInaccessible" xml:space="preserve">
+    <value>相手のデバイスで読み取れない {0} 個のファイルまたはフォルダーは転送されませんでした。</value>
+  </data>
+  <data name="LanTransfer_ItemLinked" xml:space="preserve">
+    <value>{0} 個のファイルを別のサーバーと共有し、{1} を節約しました。</value>
+  </data>
+  <data name="LanTransfer_ItemSkipped" xml:space="preserve">
+    <value>この PC にある {0} 個のファイルはそのまま残しました。</value>
+  </data>
+  <data name="LanTransfer_Canceled" xml:space="preserve">
+    <value>キャンセルしました。受信済みのデータは残り、次回は続きから再開します。</value>
+  </data>
+  <data name="LanTransfer_RepairHint" xml:space="preserve">
+    <value>ゲームのインストール先に設定しました。「ゲームを修復する」で公式の一覧とファイルを照合することをおすすめします。</value>
+  </data>
+  <data name="LanTransfer_GameKeptPath" xml:space="preserve">
+    <value>既存のインストール先は変更していません：{0}</value>
+  </data>
+  <data name="LanTransfer_RepairStarted" xml:space="preserve">
+    <value>修復を開始しました。進行状況はホームに表示されます。</value>
+  </data>
+  <data name="LanTransfer_OverwriteTitle" xml:space="preserve">
+    <value>既存のファイルを上書きしますか？</value>
+  </data>
+  <data name="LanTransfer_OverwriteContent" xml:space="preserve">
+    <value>保存先に、同じ名前で内容の異なるファイルが {0} 個あります。</value>
+  </data>
+  <data name="LanTransfer_KeepExistingFiles" xml:space="preserve">
+    <value>既存を残す</value>
+  </data>
+  <data name="LanTransfer_CloseConfirmTitle" xml:space="preserve">
+    <value>転送中です</value>
+  </data>
+  <data name="LanTransfer_CloseConfirmContent" xml:space="preserve">
+    <value>ウィンドウを閉じると転送が中断されます。受信済みのデータは残り、次回は続きから再開します。</value>
+  </data>
+  <data name="LanTransfer_Error_DiskFull" xml:space="preserve">
+    <value>ディスクの空き容量が不足しています（必要 {0}、空き {1}）。</value>
+  </data>
+  <data name="LanTransfer_Error_Disconnected" xml:space="preserve">
+    <value>相手のデバイスとの接続が切れました。受信済みのデータは残っているので、もう一度受信すると続きから再開します。</value>
+  </data>
+  <data name="LanTransfer_Error_Locked" xml:space="preserve">
+    <value>認証コードの誤りが多すぎるため、相手のデバイスはこの PC からの接続を受け付けません。相手側で共有を開始し直し、新しいコードを使用してください。</value>
+  </data>
+  <data name="LanTransfer_Error_NotFound" xml:space="preserve">
+    <value>相手のデバイスはこの項目を共有していません。一覧を更新してからもう一度お試しください。</value>
+  </data>
+  <data name="LanTransfer_Error_OtherServer" xml:space="preserve">
+    <value>このフォルダーには別のサーバーのゲームが入っています。別のフォルダーを選択してください。</value>
+  </data>
+  <data name="LanTransfer_Error_Failed" xml:space="preserve">
+    <value>転送に失敗しました：{0}</value>
+  </data>
+  <data name="LanTransfer_SendGameDescription" xml:space="preserve">
+    <value>この PC にインストール済みのゲームを、同じネットワーク内の他の PC に直接送ります。LAN ケーブルで 2 台を直接つなぐこともでき、ダウンロードし直す必要はありません。データは暗号化され、インターネットは経由しません。</value>
+  </data>
+  <data name="LanTransfer_ReceiveGameDescription" xml:space="preserve">
+    <value>もう一方の PC で「{0} &gt; {1}」を開き、「{2}」の「{3}」をクリックします。ゲームを選んで共有を開始してから、ここで接続してください。</value>
+  </data>
+  <data name="LanTransfer_GameTitle" xml:space="preserve">
+    <value>LAN 経由でゲームを転送</value>
+  </data>
+  <data name="LanTransfer_GameDescription" xml:space="preserve">
+    <value>インストール済みのゲームを同じネットワーク内の他の PC に送ったり、他の PC から受け取ったりできます。ダウンロードし直す必要はありません</value>
+  </data>
+  <data name="LanTransfer_Network" xml:space="preserve">
+    <value>使用するネットワーク</value>
+  </data>
+  <data name="LanTransfer_NetworkDescription" xml:space="preserve">
+    <value>既定ではすべてのネットワークを使用し、有線を優先します。複数のネットワークに接続している場合は、使用するものを指定できます。</value>
+  </data>
+  <data name="LanTransfer_NetworkAuto" xml:space="preserve">
+    <value>自動（すべてのネットワーク）</value>
+  </data>
+  <data name="LanTransfer_NetworkLost" xml:space="preserve">
+    <value>「{0}」が切断されたため、他の PC からこの PC に接続できません。再接続すると共有が再開されます。</value>
+  </data>
+  <data name="LanTransfer_NetworkUnavailable" xml:space="preserve">
+    <value>「{0}」は接続されていません。別のネットワークを選択してください。</value>
+  </data>
+  <data name="InstallGameDialog_ReceiveFromLan" xml:space="preserve">
+    <value>LAN から受信</value>
+  </data>
+  <data name="InstallGameDialog_ReceiveFromLanDescription" xml:space="preserve">
+    <value>同じネットワーク内の別の PC にこのゲームがインストールされていれば、ダウンロードし直さずに直接コピーできます</value>
+  </data>
+  <data name="LanTransfer_FirewallHint" xml:space="preserve">
+    <value>もう一方の PC からこの PC が見つからない場合は、両方が同じネットワークにあり、Windows ファイアウォールで Moonward の通信が許可されていることを確認してください。LAN ケーブルで直接つなぐと通常はパブリック ネットワークとして扱われるため、「パブリック」も許可する必要があります。</value>
+  </data>
+  <data name="LanTransfer_GameIsReceiving" xml:space="preserve">
+    <value>このゲームは LAN から受信中です。完了するまでお待ちください。</value>
+  </data>
+  <data name="LanTransfer_GameIncomplete" xml:space="preserve">
+    <value>受信が完了しておらず、新旧のファイルが混在しています。もう一度受信するか「ゲームを修復する」を使用し、それまではゲームを起動しないでください。</value>
+  </data>
+  <data name="LanTransfer_GameIncompleteTitle" xml:space="preserve">
+    <value>ゲームファイルが不完全です</value>
+  </data>
+  <data name="LanTransfer_LaunchIncompleteGame" xml:space="preserve">
+    <value>前回 LAN からこのゲームを受信したときに完了しなかったため、新旧のファイルが混在しており、正しく動作しない可能性があります。先に Moonward の「ゲームを修復する」を使用するか、もう一度受信してください。</value>
+  </data>
+  <data name="LanTransfer_LaunchAnyway" xml:space="preserve">
+    <value>このまま起動</value>
+  </data>
+  <data name="LanTransfer_OlderVersionHint" xml:space="preserve">
+    <value>ここにあるのは {0} で、相手の {1} より新しいバージョンです。受信すると古いバージョンに戻ります。</value>
+  </data>
+  <data name="LanTransfer_OlderVersionTitle" xml:space="preserve">
+    <value>相手のバージョンのほうが古いです</value>
+  </data>
+  <data name="LanTransfer_OlderVersionContent" xml:space="preserve">
+    <value>受信すると古いバージョンに戻り、プレイするには再度アップデートが必要になります。</value>
+  </data>
+  <data name="LanTransfer_ReceiveAnyway" xml:space="preserve">
+    <value>このまま受信</value>
+  </data>
+  <data name="LanTransfer_ExitConfirmContent" xml:space="preserve">
+    <value>Moonward を終了すると転送が中断されます。受信済みのデータは残り、次回は続きから再開します。</value>
+  </data>
+  <data name="LanTransfer_SpeedLimit" xml:space="preserve">
+    <value>送信速度制限</value>
+  </data>
+  <data name="LanTransfer_SpeedLimitDescription" xml:space="preserve">
+    <value>受信するすべてのデバイスの合計速度です。0 は無制限で、共有中も変更できます</value>
+  </data>
+  <data name="LanTransfer_DisconnectPeerTitle" xml:space="preserve">
+    <value>「{0}」を切断しますか？</value>
+  </data>
+  <data name="LanTransfer_DisconnectPeerContent" xml:space="preserve">
+    <value>相手の受信は中断されますが、受信済みの部分は残ります。認証コードが変わるため、再接続には新しいコードが必要です。ほかのデバイスには影響しません。</value>
+  </data>
+  <data name="LanTransfer_Error_Removed" xml:space="preserve">
+    <value>「{0}」がこの PC の接続を切断しました。続けるには、新しい認証コードを教えてもらって接続し直してください。受信済みの部分は再送されません。</value>
+  </data>
+  <data name="LanTransfer_StopSendingTitle" xml:space="preserve">
+    <value>このゲームを送信中です</value>
+  </data>
+  <data name="LanTransfer_StopSendingContent" xml:space="preserve">
+    <value>続行すると送信が中断されます。相手は、こちらの処理が終わってからもう一度受信する必要があります。変更のないファイルは再送されません。</value>
+  </data>
+  <data name="LanTransfer_StopSendingAndContinue" xml:space="preserve">
+    <value>送信を中断して続行</value>
+  </data>
+  <data name="LanTransfer_Error_GameBusy" xml:space="preserve">
+    <value>相手がこのゲームを更新、修復、またはアンインストールしているため、送信が停止されました。相手の処理が終わったら一覧を更新して、もう一度受信してください。変更のないファイルは再送されません。</value>
+  </data>
+  <data name="LanTransfer_GameUpdateIncomplete" xml:space="preserve">
+    <value>前回の更新または修復が完了しておらず、新旧のファイルが混在しています。更新または修復を完了してから送信してください。</value>
+  </data>
+  <data name="LanTransfer_NotFoundHint" xml:space="preserve">
+    <value>相手の PC からこの PC が見つからない場合は、両方が同じネットワークにあり、他のセキュリティソフトが Moonward をブロックしていないか確認してください。</value>
+  </data>
+  <data name="LanTransfer_FirewallBlocked" xml:space="preserve">
+    <value>Windows ファイアウォールが「{0}」での接続をブロックします</value>
+  </data>
+  <data name="LanTransfer_FirewallBlockedDescription" xml:space="preserve">
+    <value>他の PC からこの PC を検索することも、接続することもできません。許可するには管理者権限が必要です。許可後はローカルネットワーク内からの接続だけを受け付けます。</value>
+  </data>
+  <data name="LanTransfer_FirewallAllow" xml:space="preserve">
+    <value>許可</value>
+  </data>
+  <data name="LanTransfer_FirewallAllBlocked" xml:space="preserve">
+    <value>Windows ファイアウォールが「{0}」での受信接続をすべてブロックする設定になっています</value>
+  </data>
+  <data name="LanTransfer_FirewallAllBlockedDescription" xml:space="preserve">
+    <value>他の PC からこの PC を検索することも、接続することもできません。「Windows セキュリティ」で、すべての受信接続をブロックする設定をオフにしてください。</value>
+  </data>
+  <data name="LanTransfer_FirewallOpenSettings" xml:space="preserve">
+    <value>設定を開く</value>
+  </data>
+  <data name="LanTransfer_FirewallAllowFailed" xml:space="preserve">
+    <value>Windows ファイアウォールを変更できませんでした。「Windows セキュリティ」で Moonward の通信を手動で許可できます。</value>
+  </data>
+  <data name="LanTransfer_NotifyReceived" xml:space="preserve">
+    <value>{0} からの受信が完了しました</value>
+  </data>
+  <data name="LanTransfer_NotifyReceivedPartly" xml:space="preserve">
+    <value>{0} からの受信で、完了していない項目があります</value>
+  </data>
+  <data name="LanTransfer_NotifyReceiveInterrupted" xml:space="preserve">
+    <value>{0} からの受信が中断されました</value>
+  </data>
+  <data name="LanTransfer_NotifySent" xml:space="preserve">
+    <value>{0} への送信が完了しました</value>
+  </data>
+  <data name="LanTransfer_NotifySendInterrupted" xml:space="preserve">
+    <value>{0} への送信が中断されました</value>
+  </data>
+  <data name="LanTransfer_NotifySendInterruptedContent" xml:space="preserve">
+    <value>相手との接続が切れました。受信済みの部分は保持され、相手が次に受信するときに続きから再開します。</value>
+  </data>
 </root>

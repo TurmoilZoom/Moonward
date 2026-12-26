@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<sf:WindowEx x:Class="Starward.Features.LanTransfer.LanTransferWindow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:cwc="using:CommunityToolkit.WinUI.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:lang="using:Starward.Language"
+             xmlns:local="using:Starward.Features.LanTransfer"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:mxi="using:Microsoft.Xaml.Interactivity"
+             xmlns:sf="using:Starward.Frameworks"
+             xmlns:sh="using:Starward.Helpers"
+             Title="{x:Bind TitleText}"
+             x:DefaultBindMode="OneWay"
+             mc:Ignorable="d">
+
+
+    <Grid x:Name="RootGrid"
+          AllowDrop="True"
+          Background="Transparent"
+          DragOver="RootGrid_DragOver"
+          Drop="RootGrid_Drop"
+          Loaded="RootGrid_Loaded">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="32" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  右边给系统的窗口按钮留位置  -->
+        <TextBlock Margin="16,0,160,0"
+                   VerticalAlignment="Center"
+                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                   Text="{x:Bind TitleText}"
+                   TextTrimming="CharacterEllipsis" />
+
+        <cwc:Segmented x:Name="Segmented_Mode"
+                       Grid.Row="1"
+                       Margin="24,8,24,16"
+                       HorizontalAlignment="Center"
+                       AutomationProperties.Name="{x:Bind TitleText}"
+                       SelectedIndex="{x:Bind ModeIndex, Mode=TwoWay}">
+            <cwc:SegmentedItem MinWidth="120" Content="{x:Bind lang:Lang.LanTransfer_Send}" />
+            <cwc:SegmentedItem MinWidth="120" Content="{x:Bind lang:Lang.LanTransfer_Receive}" />
+        </cwc:Segmented>
+
+        <!--  两页同时存在：一边发送时也可以切到另一边接收，切换不影响正在进行的传输  -->
+        <local:LanTransferSendView x:Name="SendView"
+                                   Grid.Row="2"
+                                   Visibility="{x:Bind IsSendMode}" />
+        <local:LanTransferReceiveView x:Name="ReceiveView"
+                                      Grid.Row="2"
+                                      MessageRequested="ReceiveView_MessageRequested"
+                                      Visibility="{x:Bind IsReceiveMode}" />
+
+        <!--  提示  -->
+        <StackPanel x:Name="StackPanel_InAppToast"
+                    Grid.Row="2"
+                    MaxWidth="600"
+                    Margin="24,24,24,72"
+                    VerticalAlignment="Bottom">
+            <StackPanel.Transitions>
+                <TransitionCollection>
+                    <AddDeleteThemeTransition />
+                </TransitionCollection>
+            </StackPanel.Transitions>
+            <mxi:Interaction.Behaviors>
+                <sh:InAppToast x:Name="Toast" />
+            </mxi:Interaction.Behaviors>
+        </StackPanel>
+
+    </Grid>
+
+</sf:WindowEx>

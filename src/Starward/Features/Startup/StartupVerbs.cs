@@ -19,6 +19,9 @@ internal static class StartupVerbs
     /// <summary>授权读取帧率（以管理员权限启动）：<c>Moonward.exe framerate-access {sid}</c>。</summary>
     public const string FrameRateAccess = "framerate-access";
 
+    /// <summary>允许局域网里的电脑连接本程序（以管理员权限启动）：<c>Moonward.exe firewall-access</c>。</summary>
+    public const string FirewallAccess = "firewall-access";
+
     // 点击系统通知的协议激活（moonward-notify://）不在此列：协议名随 Debug / 安装版不同，
     // 见 Features.Notification.SystemNotificationService.ActivationScheme
 

@@ -8,7 +8,8 @@ namespace Starward.Features.Notification;
 
 /// <summary>
 /// 系统通知点击后的协议地址：生成与解析 <c>{scheme}://open/?biz={game_biz}&amp;uid={uid}</c>（打开主窗口）
-/// 与 <c>{scheme}://copy/?text={text}</c>（通知按钮：复制文本，如兑换码）。
+/// <c>{scheme}://copy/?text={text}</c>（通知按钮：复制文本，如兑换码）
+/// 与 <c>{scheme}://transfer/?content={game|file}&amp;page={receive|send}</c>（打开局域网传输窗口）。
 /// </summary>
 /// <remarks>
 /// 系统激活时会把 <c>scheme://open?x</c> 规范化成 <c>scheme://open/?x</c>（实测），这里生成时就带上斜杠，解析时两种都认。
@@ -19,6 +20,8 @@ internal static class NotificationActivation
     private const string OpenHost = "open";
 
     private const string CopyHost = "copy";
+
+    private const string TransferHost = "transfer";
 
 
     /// <summary>
@@ -106,6 +109,42 @@ internal static class NotificationActivation
             {
                 text = value;
             }
+        }
+        return true;
+    }
+
+
+    /// <summary>
+    /// 生成「打开局域网传输窗口」的激活地址。
+    /// </summary>
+    /// <param name="isGame">传输游戏的窗口，否则为传输文件的窗口。</param>
+    /// <param name="isReceive">接收页，否则为发送页。</param>
+    /// <returns>协议激活地址。</returns>
+    public static string BuildTransferUri(bool isGame, bool isReceive)
+    {
+        return $"{SystemNotificationService.ActivationScheme}://{TransferHost}/?content={(isGame ? "game" : "file")}&page={(isReceive ? "receive" : "send")}";
+    }
+
+
+    /// <summary>
+    /// 解析「打开局域网传输窗口」激活地址。
+    /// </summary>
+    /// <param name="argument">命令行首个参数。</param>
+    /// <param name="isGame">传输游戏的窗口，否则为传输文件的窗口。</param>
+    /// <param name="isReceive">接收页，否则为发送页。</param>
+    /// <returns>是「打开局域网传输窗口」地址返回 <see langword="true"/>。</returns>
+    public static bool TryParseTransfer(string argument, out bool isGame, out bool isReceive)
+    {
+        isGame = false;
+        isReceive = false;
+        if (!TryParse(argument, TransferHost, out Uri? uri))
+        {
+            return false;
+        }
+        foreach ((string key, string value) in ParseQuery(uri))
+        {
+            isGame |= key.Equals("content", StringComparison.OrdinalIgnoreCase) && value.Equals("game", StringComparison.OrdinalIgnoreCase);
+            isReceive |= key.Equals("page", StringComparison.OrdinalIgnoreCase) && value.Equals("receive", StringComparison.OrdinalIgnoreCase);
         }
         return true;
     }

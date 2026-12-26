@@ -238,6 +238,19 @@ internal abstract class DriveHelper
         {
             return DiskMediaType.Removable;
         }
+        return TryGetSeekPenalty(hDevice, out bool incursSeekPenalty) ? (incursSeekPenalty ? DiskMediaType.HDD : DiskMediaType.SSD) : DiskMediaType.Unknown;
+    }
+
+
+
+    /// <summary>
+    /// 查询存储设备有没有寻道惩罚，机械硬盘有、固态硬盘没有。
+    /// </summary>
+    /// <param name="hDevice">以 0 访问权限打开的卷设备或物理磁盘句柄</param>
+    /// <param name="incursSeekPenalty">是否有寻道惩罚</param>
+    /// <returns>查询是否成功；很多 USB 硬盘盒不支持</returns>
+    private static unsafe bool TryGetSeekPenalty(Kernel32.SafeHFILE hDevice, out bool incursSeekPenalty)
+    {
         STORAGE_PROPERTY_QUERY query = new()
         {
             PropertyId = Kernel32.STORAGE_PROPERTY_ID.StorageDeviceSeekPenaltyProperty,
@@ -252,12 +265,38 @@ internal abstract class DriveHelper
                                                (uint)sizeof(DEVICE_SEEK_PENALTY_DESCRIPTOR),
                                                out uint bytesReturned,
                                                IntPtr.Zero);
+        incursSeekPenalty = descriptor.IncursSeekPenalty != 0;
         // 返回的数据至少要覆盖到 IncursSeekPenalty（偏移 8 的 1 字节）
-        if (!result || bytesReturned < 9)
+        return result && bytesReturned >= 9;
+    }
+
+
+
+    /// <summary>
+    /// 获取路径所在机械硬盘的标识，用来让同一块硬盘上的读写逐个进行。
+    /// </summary>
+    /// <param name="path">文件或文件夹路径，可以尚不存在</param>
+    /// <returns>同一块硬盘的各个分区相同；不在机械硬盘上时返回 null。
+    /// USB 设备没有说明自己是固态硬盘时也算机械硬盘：很多 USB 硬盘盒不支持查询，误判只是改为逐个读写，影响不大</returns>
+    public static string? GetRotationalDiskId(string path)
+    {
+        try
         {
-            return DiskMediaType.Unknown;
+            string fullPath = Path.GetFullPath(path);
+            if (GetDiskMediaType(fullPath) is not (DiskMediaType.HDD or DiskMediaType.Removable))
+            {
+                return null;
+            }
+            string device = GetVolumeDevicePath(fullPath) ?? $@"\\.\{GetPathRoot(fullPath)!.TrimEnd('\\')}";
+            using Kernel32.SafeHFILE hDevice = Kernel32.CreateFile(device, 0, FileShare.ReadWrite | FileShare.Delete, null, FileMode.Open, 0, HFILE.NULL);
+            if (hDevice.IsInvalid || (TryGetSeekPenalty(hDevice, out bool incursSeekPenalty) && !incursSeekPenalty))
+            {
+                return null;
+            }
+            return TryGetDiskNumber(hDevice, out uint diskNumber) ? $"PhysicalDrive{diskNumber}" : device;
         }
-        return descriptor.IncursSeekPenalty != 0 ? DiskMediaType.HDD : DiskMediaType.SSD;
+        catch { }
+        return null;
     }
 
 

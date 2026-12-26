@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
+using Starward.Features.LanTransfer;
 using Starward.Features.RPC;
 using Starward.Frameworks;
 using Starward.Helpers;
@@ -187,6 +188,50 @@ public sealed partial class DownloadSetting : PageBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Set rate limiter");
+        }
+    }
+
+
+    #endregion
+
+
+
+
+    #region 局域网传输
+
+
+
+    /// <summary>
+    /// 把已安装的游戏传给局域网内的其他电脑
+    /// </summary>
+    [RelayCommand]
+    private void SendGames()
+    {
+        try
+        {
+            LanTransferWindow.OpenSendGames();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Open LAN transfer window to send games");
+        }
+    }
+
+
+
+    /// <summary>
+    /// 从局域网内的其他电脑接收游戏
+    /// </summary>
+    [RelayCommand]
+    private void ReceiveGames()
+    {
+        try
+        {
+            LanTransferWindow.OpenReceiveGames();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Open LAN transfer window to receive games");
         }
     }
 

@@ -8,6 +8,7 @@ using Starward.Features.GameInstall;
 using Starward.Features.GameRecord;
 using Starward.Features.GameSetting;
 using Starward.Features.HoYoPlay;
+using Starward.Features.LanTransfer;
 using Starward.Features.PlayTime;
 using Starward.Helpers;
 using System;
@@ -856,6 +857,15 @@ internal partial class GameLauncherService
             }
             // 自定义游戏同样使用启动参数配置（命令行参数、自定义启动程序），但没有登录票据和 DX12 这些米哈游专有的部分
             CustomGameInfo? customGame = CustomGameService.Get(gameId.GameBiz);
+            if (customGame is null)
+            {
+                string? gameFolder = Directory.Exists(installPath) ? installPath : GetGameInstallPath(gameId);
+                LanTransferFolderState folderState = LanTransferMarker.GetState(gameFolder);
+                if (folderState is not LanTransferFolderState.None)
+                {
+                    throw new GameFilesIncompleteException(folderState is LanTransferFolderState.Receiving, gameFolder);
+                }
+            }
             // 「无」：不依赖启动参数配置；否则 profile 非空用其数据，null 用 config1（legacy 键）。
             bool enableThirdPartyTool;
             string? thirdPartyToolPath;

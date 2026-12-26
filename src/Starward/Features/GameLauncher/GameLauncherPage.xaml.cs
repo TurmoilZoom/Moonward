@@ -23,6 +23,7 @@ using Starward.Features.CustomGame;
 using Starward.Features.GameInstall;
 using Starward.Features.GameSelector;
 using Starward.Features.HoYoPlay;
+using Starward.Features.LanTransfer;
 using Starward.Features.Overlay;
 using Starward.Features.Setting;
 using Starward.Features.ViewHost;
@@ -1019,6 +1020,18 @@ public sealed partial class GameLauncherPage : PageBase
                 InAppToast.MainWindow?.Warning(null, Lang.LauncherPage_GameIsRunning);
             }
         }
+        catch (GameFilesIncompleteException ex)
+        {
+            _logger.LogInformation("Start game: {message}", ex.Message);
+            if (ex.IsReceiving)
+            {
+                InAppToast.MainWindow?.Warning(null, Lang.LanTransfer_GameIsReceiving);
+            }
+            else
+            {
+                await ShowGameFilesIncompleteDialogAsync();
+            }
+        }
         catch (ThirdPartyToolUrlNotRegisteredException ex)
         {
             // 可预期：自定义启动链接的程序没装（或已卸载），游戏不启动，提示去换启动程序
@@ -1035,6 +1048,54 @@ public sealed partial class GameLauncherPage : PageBase
 
 
     #endregion
+
+
+
+
+    /// <summary>
+    /// 上次从局域网接收时没有收完，让用户选择修复还是仍然启动。
+    /// </summary>
+    private async Task ShowGameFilesIncompleteDialogAsync()
+    {
+        try
+        {
+            string? installPath = GameLauncherService.GetGameInstallPath(CurrentGameId);
+            if (installPath is null)
+            {
+                return;
+            }
+            var dialog = new ContentDialog
+            {
+                Title = Lang.LanTransfer_GameIncompleteTitle,
+                Content = new TextBlock { Text = Lang.LanTransfer_LaunchIncompleteGame, TextWrapping = TextWrapping.Wrap },
+                PrimaryButtonText = Lang.LauncherPage_RepairGame,
+                SecondaryButtonText = Lang.LanTransfer_LaunchAnyway,
+                CloseButtonText = Lang.Common_Cancel,
+                DefaultButton = ContentDialogButton.Primary,
+                XamlRoot = this.XamlRoot,
+            };
+            ContentDialogResult result = await dialog.ShowAsync();
+            if (result is ContentDialogResult.Primary)
+            {
+                AudioLanguage audio = await _gamePackageService.GetAudioLanguageAsync(CurrentGameId, installPath);
+                GameInstallContext? task = await _gameInstallService.StartRepairAsync(CurrentGameId, installPath, audio);
+                if (task is not null && task.State is not GameInstallState.Stop and not GameInstallState.Error)
+                {
+                    WeakReferenceMessenger.Default.Send(new GameInstallTaskStartedMessage(task));
+                }
+            }
+            else if (result is ContentDialogResult.Secondary)
+            {
+                // 用户已经知道风险，也可能用官方启动器更新过，之后不再提示
+                LanTransferMarker.Clear(installPath);
+                await StartGameAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Handle incomplete game files {GameBiz}", CurrentGameBiz);
+        }
+    }
 
 
 
@@ -1154,6 +1215,11 @@ public sealed partial class GameLauncherPage : PageBase
         {
             if (_gameInstallTask is null)
             {
+                // 对话框会挡住提示，打开之前先检查
+                if (_gameInstallService.IsReceivingFromLan(GameInstallPath))
+                {
+                    return;
+                }
                 TrackDownloadClick("predownload");
                 await new PreDownloadDialog { CurrentGameId = this.CurrentGameId, XamlRoot = this.XamlRoot }.ShowAsync();
             }
@@ -1227,6 +1293,12 @@ public sealed partial class GameLauncherPage : PageBase
                         }
                         linkedServers = dialog.SelectedServers;
                     }
+                }
+                // 几个区服一起问，免得只更新了其中一部分
+                using IDisposable? change = await LanTransferWindow.BeginGameChangeAsync([GameInstallPath!, .. linkedServers.Select(x => x.InstallPath)]);
+                if (change is null)
+                {
+                    return;
                 }
                 // RPC 同一时间只执行一个任务，其余按提交顺序排队：本体先于当前区服提交，通过硬链接产生的区服排在当前区服之后
                 await StartLinkedServerUpdatesAsync(linkedServers.Where(x => x.IsHardLinkSource));

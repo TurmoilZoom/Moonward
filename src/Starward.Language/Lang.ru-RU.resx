@@ -6207,4 +6207,280 @@ You are welcome to submit exported data to:</value>
   <data name="ScreenRecordSetting_QualityHigh" xml:space="preserve">
     <value>Высокое</value>
   </data>
+  <data name="LanTransfer_Title" xml:space="preserve">
+    <value>Передача по локальной сети</value>
+  </data>
+  <data name="ToolboxSetting_LanTransferDescription" xml:space="preserve">
+    <value>Отправка файлов и папок на другие компьютеры локальной сети с продолжением после обрыва</value>
+  </data>
+  <data name="LanTransfer_Send" xml:space="preserve">
+    <value>Отправка</value>
+  </data>
+  <data name="LanTransfer_Receive" xml:space="preserve">
+    <value>Получение</value>
+  </data>
+  <data name="LanTransfer_SendDescription" xml:space="preserve">
+    <value>Отправляет файлы и папки с этого компьютера напрямую на другие компьютеры в той же сети или на компьютер, подключённый сетевым кабелем. Данные шифруются и не проходят через интернет.</value>
+  </data>
+  <data name="LanTransfer_ReceiveDescription" xml:space="preserve">
+    <value>На другом компьютере откройте «Панель инструментов &gt; Передача по локальной сети», выберите, что отправить, и откройте доступ. Затем подключитесь здесь.</value>
+  </data>
+  <data name="LanTransfer_InstalledGames" xml:space="preserve">
+    <value>Установленные игры</value>
+  </data>
+  <data name="LanTransfer_NoInstalledGame" xml:space="preserve">
+    <value>Установленные игры не найдены.</value>
+  </data>
+  <data name="LanTransfer_GameDataExcluded" xml:space="preserve">
+    <value>Веб-кэш, данные аккаунта, журналы и снимки экрана не отправляются.</value>
+  </data>
+  <data name="LanTransfer_FilesAndFolders" xml:space="preserve">
+    <value>Файлы и папки</value>
+  </data>
+  <data name="LanTransfer_AddFiles" xml:space="preserve">
+    <value>Добавить файлы</value>
+  </data>
+  <data name="LanTransfer_AddFolder" xml:space="preserve">
+    <value>Добавить папку</value>
+  </data>
+  <data name="LanTransfer_DropHint" xml:space="preserve">
+    <value>Файлы и папки можно также перетащить в это окно.</value>
+  </data>
+  <data name="LanTransfer_SelectContentToSend" xml:space="preserve">
+    <value>Сначала выберите, что отправить.</value>
+  </data>
+  <data name="LanTransfer_SelectContentToReceive" xml:space="preserve">
+    <value>Сначала выберите, что получить.</value>
+  </data>
+  <data name="LanTransfer_TooManyAttempts" xml:space="preserve">
+    <value>Слишком много неверных кодов, новые устройства больше не принимаются. Закройте доступ и откройте его снова, чтобы получить новый код.</value>
+  </data>
+  <data name="LanTransfer_PeerConnected" xml:space="preserve">
+    <value>Подключено</value>
+  </data>
+  <data name="LanTransfer_PeerDisconnected" xml:space="preserve">
+    <value>Отключено</value>
+  </data>
+  <data name="LanTransfer_Connect" xml:space="preserve">
+    <value>Подключиться</value>
+  </data>
+  <data name="LanTransfer_Disconnect" xml:space="preserve">
+    <value>Отключить</value>
+  </data>
+  <data name="LanTransfer_ConnectedTo" xml:space="preserve">
+    <value>Подключено к {0}</value>
+  </data>
+  <data name="LanTransfer_NoSharedItem" xml:space="preserve">
+    <value>На другом устройстве ничего не открыто для доступа.</value>
+  </data>
+  <data name="LanTransfer_GameInstalledHint" xml:space="preserve">
+    <value>Игра здесь уже установлена. Будут переданы только изменённые файлы.</value>
+  </data>
+  <data name="LanTransfer_StartReceive" xml:space="preserve">
+    <value>Начать получение</value>
+  </data>
+  <data name="LanTransfer_ReadingList" xml:space="preserve">
+    <value>Чтение списка файлов…</value>
+  </data>
+  <data name="LanTransfer_Comparing" xml:space="preserve">
+    <value>Сравнение содержимого файлов…</value>
+  </data>
+  <data name="LanTransfer_ItemCompleted" xml:space="preserve">
+    <value>Готово. Передано файлов: {0}, без изменений: {1}.</value>
+  </data>
+  <data name="LanTransfer_ItemFailed" xml:space="preserve">
+    <value>Не передано файлов: {0}. Запустите получение ещё раз, чтобы повторить.</value>
+  </data>
+  <data name="LanTransfer_ItemInaccessible" xml:space="preserve">
+    <value>Не удалось прочитать на другом устройстве и передать файлов или папок: {0}.</value>
+  </data>
+  <data name="LanTransfer_ItemLinked" xml:space="preserve">
+    <value>Общих файлов с другим сервером: {0}, сэкономлено {1}.</value>
+  </data>
+  <data name="LanTransfer_ItemSkipped" xml:space="preserve">
+    <value>Сохранено имевшихся на этом компьютере файлов: {0}.</value>
+  </data>
+  <data name="LanTransfer_Canceled" xml:space="preserve">
+    <value>Отменено. Полученные данные сохранены, в следующий раз передача продолжится.</value>
+  </data>
+  <data name="LanTransfer_RepairHint" xml:space="preserve">
+    <value>Папка назначена местом установки игры. Нажмите «Восстановить игру», чтобы сверить файлы с официальным списком.</value>
+  </data>
+  <data name="LanTransfer_GameKeptPath" xml:space="preserve">
+    <value>Прежнее место установки игры не изменено: {0}</value>
+  </data>
+  <data name="LanTransfer_RepairStarted" xml:space="preserve">
+    <value>Восстановление начато. Ход выполнения показан на главной странице.</value>
+  </data>
+  <data name="LanTransfer_OverwriteTitle" xml:space="preserve">
+    <value>Перезаписать существующие файлы?</value>
+  </data>
+  <data name="LanTransfer_OverwriteContent" xml:space="preserve">
+    <value>В папке назначения уже есть одноимённые файлы с другим содержимым: {0}.</value>
+  </data>
+  <data name="LanTransfer_KeepExistingFiles" xml:space="preserve">
+    <value>Оставить</value>
+  </data>
+  <data name="LanTransfer_CloseConfirmTitle" xml:space="preserve">
+    <value>Идёт передача</value>
+  </data>
+  <data name="LanTransfer_CloseConfirmContent" xml:space="preserve">
+    <value>Закрытие окна прервёт передачу. Полученные данные сохранятся, в следующий раз передача продолжится.</value>
+  </data>
+  <data name="LanTransfer_Error_DiskFull" xml:space="preserve">
+    <value>Недостаточно места на диске: требуется {0}, доступно {1}.</value>
+  </data>
+  <data name="LanTransfer_Error_Disconnected" xml:space="preserve">
+    <value>Соединение с другим устройством прервано. Полученные данные сохранены, запустите получение снова, чтобы продолжить.</value>
+  </data>
+  <data name="LanTransfer_Error_Locked" xml:space="preserve">
+    <value>Слишком много неверных кодов, другое устройство больше не принимает этот компьютер. Откройте доступ на нём снова и введите новый код.</value>
+  </data>
+  <data name="LanTransfer_Error_NotFound" xml:space="preserve">
+    <value>Другое устройство больше не предоставляет доступ к этому элементу. Обновите список и повторите попытку.</value>
+  </data>
+  <data name="LanTransfer_Error_OtherServer" xml:space="preserve">
+    <value>В этой папке находится игра другого сервера. Выберите другую папку.</value>
+  </data>
+  <data name="LanTransfer_Error_Failed" xml:space="preserve">
+    <value>Не удалось передать: {0}</value>
+  </data>
+  <data name="LanTransfer_SendGameDescription" xml:space="preserve">
+    <value>Отправляет установленные на этом компьютере игры напрямую на другие компьютеры в той же сети или на компьютер, подключённый сетевым кабелем. Скачивать их заново не нужно. Данные шифруются и не проходят через интернет.</value>
+  </data>
+  <data name="LanTransfer_ReceiveGameDescription" xml:space="preserve">
+    <value>На другом компьютере откройте «{0} &gt; {1}», в пункте «{2}» нажмите «{3}», выберите игры и откройте доступ. Затем подключитесь здесь.</value>
+  </data>
+  <data name="LanTransfer_GameTitle" xml:space="preserve">
+    <value>Передача игр по локальной сети</value>
+  </data>
+  <data name="LanTransfer_GameDescription" xml:space="preserve">
+    <value>Отправка установленных игр на другие компьютеры в той же сети и получение игр с них без повторной загрузки</value>
+  </data>
+  <data name="LanTransfer_Network" xml:space="preserve">
+    <value>Сеть</value>
+  </data>
+  <data name="LanTransfer_NetworkDescription" xml:space="preserve">
+    <value>По умолчанию используются все сети, в первую очередь проводные. Если компьютер подключён к нескольким сетям, можно выбрать нужную.</value>
+  </data>
+  <data name="LanTransfer_NetworkAuto" xml:space="preserve">
+    <value>Автоматически (все сети)</value>
+  </data>
+  <data name="LanTransfer_NetworkLost" xml:space="preserve">
+    <value>Сеть «{0}» отключена, другие компьютеры не могут подключиться к этому. Доступ возобновится после повторного подключения.</value>
+  </data>
+  <data name="LanTransfer_NetworkUnavailable" xml:space="preserve">
+    <value>Сеть «{0}» не подключена. Выберите другую сеть.</value>
+  </data>
+  <data name="InstallGameDialog_ReceiveFromLan" xml:space="preserve">
+    <value>Получить по локальной сети</value>
+  </data>
+  <data name="InstallGameDialog_ReceiveFromLanDescription" xml:space="preserve">
+    <value>Если игра уже установлена на другом компьютере в той же сети, её можно скопировать оттуда, не скачивая заново</value>
+  </data>
+  <data name="LanTransfer_FirewallHint" xml:space="preserve">
+    <value>Если другой компьютер не находит этот, убедитесь, что оба в одной сети, а брандмауэр Windows разрешает Moonward. Прямое подключение кабелем Windows обычно считает общедоступной сетью, поэтому Moonward нужно разрешить и для таких сетей.</value>
+  </data>
+  <data name="LanTransfer_GameIsReceiving" xml:space="preserve">
+    <value>Игра сейчас передаётся по локальной сети. Дождитесь завершения.</value>
+  </data>
+  <data name="LanTransfer_GameIncomplete" xml:space="preserve">
+    <value>Получено не полностью: старые и новые файлы смешаны. Запустите получение ещё раз или нажмите «Восстановить игру», а до этого не запускайте игру.</value>
+  </data>
+  <data name="LanTransfer_GameIncompleteTitle" xml:space="preserve">
+    <value>Файлы игры неполные</value>
+  </data>
+  <data name="LanTransfer_LaunchIncompleteGame" xml:space="preserve">
+    <value>Последняя передача этой игры по локальной сети не завершилась: старые и новые файлы смешаны, игра может работать неправильно. Сначала нажмите «Восстановить игру» в Moonward или получите её ещё раз.</value>
+  </data>
+  <data name="LanTransfer_LaunchAnyway" xml:space="preserve">
+    <value>Всё равно запустить</value>
+  </data>
+  <data name="LanTransfer_OlderVersionHint" xml:space="preserve">
+    <value>Здесь установлена версия {0}, она новее версии на другом компьютере ({1}). После получения вернётся старая версия.</value>
+  </data>
+  <data name="LanTransfer_OlderVersionTitle" xml:space="preserve">
+    <value>На другом компьютере более старая версия</value>
+  </data>
+  <data name="LanTransfer_OlderVersionContent" xml:space="preserve">
+    <value>Игра вернётся к старой версии, и перед запуском её придётся обновить заново.</value>
+  </data>
+  <data name="LanTransfer_ReceiveAnyway" xml:space="preserve">
+    <value>Всё равно получить</value>
+  </data>
+  <data name="LanTransfer_ExitConfirmContent" xml:space="preserve">
+    <value>Выход из Moonward прервёт передачу. Полученные данные сохранятся, в следующий раз передача продолжится.</value>
+  </data>
+  <data name="LanTransfer_SpeedLimit" xml:space="preserve">
+    <value>Ограничение скорости отправки</value>
+  </data>
+  <data name="LanTransfer_SpeedLimitDescription" xml:space="preserve">
+    <value>Общая скорость для всех получателей. 0 — без ограничений. Можно менять, пока открыт доступ.</value>
+  </data>
+  <data name="LanTransfer_DisconnectPeerTitle" xml:space="preserve">
+    <value>Отключить «{0}»?</value>
+  </data>
+  <data name="LanTransfer_DisconnectPeerContent" xml:space="preserve">
+    <value>Передача на него прервётся, уже полученное сохранится. Код подтверждения изменится, и подключиться снова можно будет только с новым кодом. На другие устройства это не повлияет.</value>
+  </data>
+  <data name="LanTransfer_Error_Removed" xml:space="preserve">
+    <value>«{0}» отключил этот компьютер. Чтобы продолжить, узнайте новый код подтверждения и подключитесь снова. Уже полученное не будет передаваться повторно.</value>
+  </data>
+  <data name="LanTransfer_StopSendingTitle" xml:space="preserve">
+    <value>Эта игра сейчас отправляется</value>
+  </data>
+  <data name="LanTransfer_StopSendingContent" xml:space="preserve">
+    <value>Если продолжить, отправка прервётся. После завершения операции другому устройству нужно будет получить игру ещё раз. Файлы без изменений повторно не передаются.</value>
+  </data>
+  <data name="LanTransfer_StopSendingAndContinue" xml:space="preserve">
+    <value>Прервать и продолжить</value>
+  </data>
+  <data name="LanTransfer_Error_GameBusy" xml:space="preserve">
+    <value>Другое устройство обновляет, восстанавливает или удаляет эту игру, поэтому отправка остановлена. Когда оно закончит, обновите список и получите игру ещё раз. Файлы без изменений повторно не передаются.</value>
+  </data>
+  <data name="LanTransfer_GameUpdateIncomplete" xml:space="preserve">
+    <value>Последнее обновление или восстановление не завершено: старые и новые файлы смешаны. Завершите его перед отправкой.</value>
+  </data>
+  <data name="LanTransfer_NotFoundHint" xml:space="preserve">
+    <value>Если другой компьютер не находит этот, убедитесь, что оба подключены к одной сети и другие защитные программы не блокируют Moonward.</value>
+  </data>
+  <data name="LanTransfer_FirewallBlocked" xml:space="preserve">
+    <value>Брандмауэр Windows блокирует подключения через «{0}»</value>
+  </data>
+  <data name="LanTransfer_FirewallBlockedDescription" xml:space="preserve">
+    <value>Другие компьютеры не могут найти этот и подключиться к нему. Для разрешения нужны права администратора; после этого принимаются только подключения из локальной сети.</value>
+  </data>
+  <data name="LanTransfer_FirewallAllow" xml:space="preserve">
+    <value>Разрешить</value>
+  </data>
+  <data name="LanTransfer_FirewallAllBlocked" xml:space="preserve">
+    <value>Брандмауэр Windows блокирует все входящие подключения через «{0}»</value>
+  </data>
+  <data name="LanTransfer_FirewallAllBlockedDescription" xml:space="preserve">
+    <value>Другие компьютеры не могут найти этот и подключиться к нему. Отключите блокировку всех входящих подключений в приложении «Безопасность Windows».</value>
+  </data>
+  <data name="LanTransfer_FirewallOpenSettings" xml:space="preserve">
+    <value>Открыть параметры</value>
+  </data>
+  <data name="LanTransfer_FirewallAllowFailed" xml:space="preserve">
+    <value>Не удалось изменить брандмауэр Windows. Разрешите Moonward вручную в приложении «Безопасность Windows».</value>
+  </data>
+  <data name="LanTransfer_NotifyReceived" xml:space="preserve">
+    <value>Получение с {0} завершено</value>
+  </data>
+  <data name="LanTransfer_NotifyReceivedPartly" xml:space="preserve">
+    <value>Некоторые данные с {0} получены не полностью</value>
+  </data>
+  <data name="LanTransfer_NotifyReceiveInterrupted" xml:space="preserve">
+    <value>Получение с {0} прервано</value>
+  </data>
+  <data name="LanTransfer_NotifySent" xml:space="preserve">
+    <value>Отправлено на {0}</value>
+  </data>
+  <data name="LanTransfer_NotifySendInterrupted" xml:space="preserve">
+    <value>Отправка на {0} прервана</value>
+  </data>
+  <data name="LanTransfer_NotifySendInterruptedContent" xml:space="preserve">
+    <value>Другой компьютер отключился. Уже полученное сохранится, и при следующем получении передача продолжится.</value>
+  </data>
 </root>

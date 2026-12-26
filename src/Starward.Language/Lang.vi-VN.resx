@@ -6207,4 +6207,280 @@ Chỉ tính các chu kỳ đã lưu trên máy này. Đội hình và đặc v�
   <data name="ScreenRecordSetting_QualityHigh" xml:space="preserve">
     <value>Cao</value>
   </data>
+  <data name="LanTransfer_Title" xml:space="preserve">
+    <value>Truyền qua mạng LAN</value>
+  </data>
+  <data name="ToolboxSetting_LanTransferDescription" xml:space="preserve">
+    <value>Gửi tệp và thư mục đến các máy tính khác trong mạng nội bộ, có thể tiếp tục sau khi bị gián đoạn</value>
+  </data>
+  <data name="LanTransfer_Send" xml:space="preserve">
+    <value>Gửi</value>
+  </data>
+  <data name="LanTransfer_Receive" xml:space="preserve">
+    <value>Nhận</value>
+  </data>
+  <data name="LanTransfer_SendDescription" xml:space="preserve">
+    <value>Gửi tệp và thư mục từ máy tính này trực tiếp đến các máy khác trong cùng mạng, hoặc đến máy được nối bằng cáp mạng. Dữ liệu được mã hóa và không đi qua Internet.</value>
+  </data>
+  <data name="LanTransfer_ReceiveDescription" xml:space="preserve">
+    <value>Trên máy tính kia, mở "Hộp công cụ &gt; Truyền qua mạng LAN", chọn nội dung cần gửi và bắt đầu chia sẻ, sau đó kết nối tại đây.</value>
+  </data>
+  <data name="LanTransfer_InstalledGames" xml:space="preserve">
+    <value>Trò chơi đã cài đặt</value>
+  </data>
+  <data name="LanTransfer_NoInstalledGame" xml:space="preserve">
+    <value>Không tìm thấy trò chơi đã cài đặt.</value>
+  </data>
+  <data name="LanTransfer_GameDataExcluded" xml:space="preserve">
+    <value>Bộ nhớ đệm web, dữ liệu tài khoản, nhật ký và ảnh chụp màn hình sẽ không được gửi.</value>
+  </data>
+  <data name="LanTransfer_FilesAndFolders" xml:space="preserve">
+    <value>Tệp và thư mục</value>
+  </data>
+  <data name="LanTransfer_AddFiles" xml:space="preserve">
+    <value>Thêm tệp</value>
+  </data>
+  <data name="LanTransfer_AddFolder" xml:space="preserve">
+    <value>Thêm thư mục</value>
+  </data>
+  <data name="LanTransfer_DropHint" xml:space="preserve">
+    <value>Bạn cũng có thể kéo tệp hoặc thư mục vào cửa sổ này.</value>
+  </data>
+  <data name="LanTransfer_SelectContentToSend" xml:space="preserve">
+    <value>Hãy chọn nội dung cần gửi trước.</value>
+  </data>
+  <data name="LanTransfer_SelectContentToReceive" xml:space="preserve">
+    <value>Hãy chọn nội dung cần nhận trước.</value>
+  </data>
+  <data name="LanTransfer_TooManyAttempts" xml:space="preserve">
+    <value>Nhập sai mã quá nhiều lần nên không nhận thêm thiết bị mới. Hãy dừng chia sẻ rồi bắt đầu lại để nhận mã mới.</value>
+  </data>
+  <data name="LanTransfer_PeerConnected" xml:space="preserve">
+    <value>Đã kết nối</value>
+  </data>
+  <data name="LanTransfer_PeerDisconnected" xml:space="preserve">
+    <value>Đã ngắt kết nối</value>
+  </data>
+  <data name="LanTransfer_Connect" xml:space="preserve">
+    <value>Kết nối</value>
+  </data>
+  <data name="LanTransfer_Disconnect" xml:space="preserve">
+    <value>Ngắt kết nối</value>
+  </data>
+  <data name="LanTransfer_ConnectedTo" xml:space="preserve">
+    <value>Đã kết nối với {0}</value>
+  </data>
+  <data name="LanTransfer_NoSharedItem" xml:space="preserve">
+    <value>Thiết bị kia không chia sẻ nội dung nào.</value>
+  </data>
+  <data name="LanTransfer_GameInstalledHint" xml:space="preserve">
+    <value>Đã cài đặt tại đây. Chỉ truyền các tệp có thay đổi.</value>
+  </data>
+  <data name="LanTransfer_StartReceive" xml:space="preserve">
+    <value>Bắt đầu nhận</value>
+  </data>
+  <data name="LanTransfer_ReadingList" xml:space="preserve">
+    <value>Đang đọc danh sách tệp…</value>
+  </data>
+  <data name="LanTransfer_Comparing" xml:space="preserve">
+    <value>Đang so sánh nội dung tệp…</value>
+  </data>
+  <data name="LanTransfer_ItemCompleted" xml:space="preserve">
+    <value>Đã hoàn tất. Đã truyền {0} tệp, {1} tệp không thay đổi.</value>
+  </data>
+  <data name="LanTransfer_ItemFailed" xml:space="preserve">
+    <value>Có {0} tệp chưa truyền được. Hãy nhận lại để thử lại.</value>
+  </data>
+  <data name="LanTransfer_ItemInaccessible" xml:space="preserve">
+    <value>Có {0} tệp hoặc thư mục không đọc được trên thiết bị kia nên không được truyền.</value>
+  </data>
+  <data name="LanTransfer_ItemLinked" xml:space="preserve">
+    <value>Dùng chung {0} tệp với máy chủ khác, tiết kiệm {1}.</value>
+  </data>
+  <data name="LanTransfer_ItemSkipped" xml:space="preserve">
+    <value>Đã giữ lại {0} tệp có sẵn trên máy tính này.</value>
+  </data>
+  <data name="LanTransfer_Canceled" xml:space="preserve">
+    <value>Đã hủy. Phần đã nhận được giữ lại và sẽ tiếp tục trong lần sau.</value>
+  </data>
+  <data name="LanTransfer_RepairHint" xml:space="preserve">
+    <value>Đã đặt làm vị trí cài đặt trò chơi. Nên dùng "Sửa chữa trò chơi" để kiểm tra tệp theo danh sách chính thức.</value>
+  </data>
+  <data name="LanTransfer_GameKeptPath" xml:space="preserve">
+    <value>Vị trí cài đặt trò chơi hiện có không thay đổi: {0}</value>
+  </data>
+  <data name="LanTransfer_RepairStarted" xml:space="preserve">
+    <value>Đã bắt đầu sửa chữa. Xem tiến độ ở trang chủ.</value>
+  </data>
+  <data name="LanTransfer_OverwriteTitle" xml:space="preserve">
+    <value>Ghi đè các tệp hiện có?</value>
+  </data>
+  <data name="LanTransfer_OverwriteContent" xml:space="preserve">
+    <value>Nơi lưu đã có {0} tệp trùng tên nhưng khác nội dung.</value>
+  </data>
+  <data name="LanTransfer_KeepExistingFiles" xml:space="preserve">
+    <value>Giữ tệp hiện có</value>
+  </data>
+  <data name="LanTransfer_CloseConfirmTitle" xml:space="preserve">
+    <value>Đang truyền</value>
+  </data>
+  <data name="LanTransfer_CloseConfirmContent" xml:space="preserve">
+    <value>Đóng cửa sổ sẽ làm gián đoạn việc truyền. Phần đã nhận được giữ lại và sẽ tiếp tục trong lần sau.</value>
+  </data>
+  <data name="LanTransfer_Error_DiskFull" xml:space="preserve">
+    <value>Không đủ dung lượng đĩa: cần {0}, còn {1}.</value>
+  </data>
+  <data name="LanTransfer_Error_Disconnected" xml:space="preserve">
+    <value>Mất kết nối với thiết bị kia. Phần đã nhận được giữ lại, hãy nhận lại để tiếp tục.</value>
+  </data>
+  <data name="LanTransfer_Error_Locked" xml:space="preserve">
+    <value>Nhập sai mã quá nhiều lần nên thiết bị kia không còn chấp nhận máy tính này. Hãy bắt đầu chia sẻ lại trên thiết bị đó và dùng mã mới.</value>
+  </data>
+  <data name="LanTransfer_Error_NotFound" xml:space="preserve">
+    <value>Thiết bị kia không còn chia sẻ mục này. Hãy làm mới danh sách rồi thử lại.</value>
+  </data>
+  <data name="LanTransfer_Error_OtherServer" xml:space="preserve">
+    <value>Thư mục này chứa trò chơi của máy chủ khác. Hãy chọn thư mục khác.</value>
+  </data>
+  <data name="LanTransfer_Error_Failed" xml:space="preserve">
+    <value>Truyền thất bại: {0}</value>
+  </data>
+  <data name="LanTransfer_SendGameDescription" xml:space="preserve">
+    <value>Gửi trò chơi đã cài trên máy tính này trực tiếp đến các máy khác trong cùng mạng, hoặc đến máy được nối bằng cáp mạng, không cần tải lại. Dữ liệu được mã hóa và không đi qua Internet.</value>
+  </data>
+  <data name="LanTransfer_ReceiveGameDescription" xml:space="preserve">
+    <value>Trên máy tính kia, mở "{0} &gt; {1}", nhấp "{3}" ở mục "{2}", chọn trò chơi và bắt đầu chia sẻ, sau đó kết nối tại đây.</value>
+  </data>
+  <data name="LanTransfer_GameTitle" xml:space="preserve">
+    <value>Truyền trò chơi qua mạng LAN</value>
+  </data>
+  <data name="LanTransfer_GameDescription" xml:space="preserve">
+    <value>Gửi trò chơi đã cài đến các máy tính khác trong cùng mạng hoặc nhận từ các máy đó, không cần tải lại</value>
+  </data>
+  <data name="LanTransfer_Network" xml:space="preserve">
+    <value>Mạng sử dụng</value>
+  </data>
+  <data name="LanTransfer_NetworkDescription" xml:space="preserve">
+    <value>Mặc định dùng tất cả các mạng và ưu tiên mạng có dây. Khi máy kết nối nhiều mạng cùng lúc, bạn có thể chọn mạng sẽ dùng.</value>
+  </data>
+  <data name="LanTransfer_NetworkAuto" xml:space="preserve">
+    <value>Tự động (tất cả mạng)</value>
+  </data>
+  <data name="LanTransfer_NetworkLost" xml:space="preserve">
+    <value>"{0}" đã ngắt kết nối nên các máy khác không thể kết nối đến máy này. Việc chia sẻ sẽ tiếp tục khi kết nối lại.</value>
+  </data>
+  <data name="LanTransfer_NetworkUnavailable" xml:space="preserve">
+    <value>"{0}" chưa được kết nối. Hãy chọn mạng khác.</value>
+  </data>
+  <data name="InstallGameDialog_ReceiveFromLan" xml:space="preserve">
+    <value>Nhận qua mạng LAN</value>
+  </data>
+  <data name="InstallGameDialog_ReceiveFromLanDescription" xml:space="preserve">
+    <value>Nếu một máy tính khác trong cùng mạng đã có trò chơi này, bạn có thể chép trực tiếp từ đó mà không cần tải lại</value>
+  </data>
+  <data name="LanTransfer_FirewallHint" xml:space="preserve">
+    <value>Nếu máy tính kia không tìm thấy máy này, hãy đảm bảo cả hai cùng một mạng và Tường lửa Windows cho phép Moonward. Khi nối trực tiếp bằng cáp, Windows thường coi đó là mạng công cộng, nên cũng cần cho phép Moonward trên mạng công cộng.</value>
+  </data>
+  <data name="LanTransfer_GameIsReceiving" xml:space="preserve">
+    <value>Đang nhận trò chơi này qua mạng LAN. Hãy đợi đến khi hoàn tất.</value>
+  </data>
+  <data name="LanTransfer_GameIncomplete" xml:space="preserve">
+    <value>Chưa nhận đủ, tệp cũ và mới đang lẫn lộn. Hãy nhận lại hoặc dùng "Sửa chữa trò chơi", và không khởi động trò chơi trước khi hoàn tất.</value>
+  </data>
+  <data name="LanTransfer_GameIncompleteTitle" xml:space="preserve">
+    <value>Tệp trò chơi chưa đầy đủ</value>
+  </data>
+  <data name="LanTransfer_LaunchIncompleteGame" xml:space="preserve">
+    <value>Lần nhận trò chơi này qua mạng LAN trước đó chưa hoàn tất, tệp cũ và mới đang lẫn lộn nên trò chơi có thể gặp lỗi. Trước tiên hãy dùng "Sửa chữa trò chơi" trong Moonward hoặc nhận lại.</value>
+  </data>
+  <data name="LanTransfer_LaunchAnyway" xml:space="preserve">
+    <value>Vẫn khởi động</value>
+  </data>
+  <data name="LanTransfer_OlderVersionHint" xml:space="preserve">
+    <value>Phiên bản ở đây ({0}) mới hơn phiên bản của máy kia ({1}). Nếu nhận, trò chơi sẽ quay về phiên bản cũ.</value>
+  </data>
+  <data name="LanTransfer_OlderVersionTitle" xml:space="preserve">
+    <value>Máy kia có phiên bản cũ hơn</value>
+  </data>
+  <data name="LanTransfer_OlderVersionContent" xml:space="preserve">
+    <value>Trò chơi sẽ quay về phiên bản cũ và phải cập nhật lại mới chơi được.</value>
+  </data>
+  <data name="LanTransfer_ReceiveAnyway" xml:space="preserve">
+    <value>Vẫn nhận</value>
+  </data>
+  <data name="LanTransfer_ExitConfirmContent" xml:space="preserve">
+    <value>Thoát Moonward sẽ làm gián đoạn việc truyền. Phần đã nhận được giữ lại và sẽ tiếp tục trong lần sau.</value>
+  </data>
+  <data name="LanTransfer_SpeedLimit" xml:space="preserve">
+    <value>Giới hạn tốc độ gửi</value>
+  </data>
+  <data name="LanTransfer_SpeedLimitDescription" xml:space="preserve">
+    <value>Tổng tốc độ cho mọi thiết bị đang nhận. 0 nghĩa là không giới hạn. Có thể thay đổi khi đang chia sẻ.</value>
+  </data>
+  <data name="LanTransfer_DisconnectPeerTitle" xml:space="preserve">
+    <value>Ngắt kết nối "{0}"?</value>
+  </data>
+  <data name="LanTransfer_DisconnectPeerContent" xml:space="preserve">
+    <value>Việc nhận của thiết bị này sẽ dừng lại, phần đã nhận vẫn được giữ. Mã xác minh sẽ thay đổi nên phải dùng mã mới để kết nối lại. Các thiết bị khác không bị ảnh hưởng.</value>
+  </data>
+  <data name="LanTransfer_Error_Removed" xml:space="preserve">
+    <value>"{0}" đã ngắt kết nối máy tính này. Để tiếp tục, hãy hỏi mã xác minh mới rồi kết nối lại. Phần đã nhận sẽ không phải gửi lại.</value>
+  </data>
+  <data name="LanTransfer_StopSendingTitle" xml:space="preserve">
+    <value>Trò chơi này đang được gửi</value>
+  </data>
+  <data name="LanTransfer_StopSendingContent" xml:space="preserve">
+    <value>Nếu tiếp tục, việc gửi sẽ bị ngắt. Thiết bị kia phải nhận lại trò chơi sau khi thao tác này hoàn tất. Các tệp không thay đổi sẽ không phải gửi lại.</value>
+  </data>
+  <data name="LanTransfer_StopSendingAndContinue" xml:space="preserve">
+    <value>Ngừng gửi và tiếp tục</value>
+  </data>
+  <data name="LanTransfer_Error_GameBusy" xml:space="preserve">
+    <value>Thiết bị kia đang cập nhật, sửa chữa hoặc gỡ cài đặt trò chơi này nên đã ngừng gửi. Khi thiết bị kia hoàn tất, hãy làm mới danh sách rồi nhận lại. Các tệp không thay đổi sẽ không phải gửi lại.</value>
+  </data>
+  <data name="LanTransfer_GameUpdateIncomplete" xml:space="preserve">
+    <value>Lần cập nhật hoặc sửa chữa trước chưa hoàn tất, tệp cũ và mới đang lẫn lộn. Hãy hoàn tất trước khi gửi.</value>
+  </data>
+  <data name="LanTransfer_NotFoundHint" xml:space="preserve">
+    <value>Nếu máy kia không tìm thấy máy này, hãy kiểm tra cả hai đang ở cùng một mạng và không có phần mềm bảo mật nào khác chặn Moonward.</value>
+  </data>
+  <data name="LanTransfer_FirewallBlocked" xml:space="preserve">
+    <value>Tường lửa Windows chặn kết nối qua "{0}"</value>
+  </data>
+  <data name="LanTransfer_FirewallBlockedDescription" xml:space="preserve">
+    <value>Các máy khác không tìm thấy và không kết nối được với máy này. Việc cho phép cần quyền quản trị viên, sau đó chỉ chấp nhận kết nối trong mạng nội bộ.</value>
+  </data>
+  <data name="LanTransfer_FirewallAllow" xml:space="preserve">
+    <value>Cho phép</value>
+  </data>
+  <data name="LanTransfer_FirewallAllBlocked" xml:space="preserve">
+    <value>Tường lửa Windows được đặt để chặn mọi kết nối đến qua "{0}"</value>
+  </data>
+  <data name="LanTransfer_FirewallAllBlockedDescription" xml:space="preserve">
+    <value>Các máy khác không tìm thấy và không kết nối được với máy này. Hãy tắt tùy chọn chặn mọi kết nối đến trong Bảo mật Windows.</value>
+  </data>
+  <data name="LanTransfer_FirewallOpenSettings" xml:space="preserve">
+    <value>Mở cài đặt</value>
+  </data>
+  <data name="LanTransfer_FirewallAllowFailed" xml:space="preserve">
+    <value>Không thể thay đổi tường lửa Windows. Bạn có thể cho phép Moonward thủ công trong Bảo mật Windows.</value>
+  </data>
+  <data name="LanTransfer_NotifyReceived" xml:space="preserve">
+    <value>Đã nhận xong từ {0}</value>
+  </data>
+  <data name="LanTransfer_NotifyReceivedPartly" xml:space="preserve">
+    <value>Một số mục từ {0} chưa được nhận đầy đủ</value>
+  </data>
+  <data name="LanTransfer_NotifyReceiveInterrupted" xml:space="preserve">
+    <value>Việc nhận từ {0} bị gián đoạn</value>
+  </data>
+  <data name="LanTransfer_NotifySent" xml:space="preserve">
+    <value>Đã gửi xong đến {0}</value>
+  </data>
+  <data name="LanTransfer_NotifySendInterrupted" xml:space="preserve">
+    <value>Việc gửi đến {0} bị gián đoạn</value>
+  </data>
+  <data name="LanTransfer_NotifySendInterruptedContent" xml:space="preserve">
+    <value>Máy kia đã ngắt kết nối. Phần đã nhận sẽ được giữ lại và tiếp tục khi máy đó nhận lại.</value>
+  </data>
 </root>

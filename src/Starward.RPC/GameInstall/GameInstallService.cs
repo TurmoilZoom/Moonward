@@ -264,6 +264,7 @@ internal class GameInstallService
                 HardLinkPath: {hardLinkPath}
                 """, context.Operation, context.GameId.Id, context.GameId.GameBiz, context.InstallPath, context.AudioLanguage, context.PackageType, context.HardLinkPath);
             Directory.CreateDirectory(context.InstallPath);
+            context.ResetMarked();
             GamePackageService gamePackageService = _serviceProvider.GetRequiredService<GamePackageService>();
             long prepareStart = Stopwatch.GetTimestamp();
             bool reused = context.TaskFiles is not null;
@@ -324,6 +325,11 @@ internal class GameInstallService
             }
 
             ClearDeprecatedFiles(context);
+            if (context.Operation is GameInstallOperation.Install or GameInstallOperation.Update or GameInstallOperation.Repair)
+            {
+                // 其他操作只处理一部分文件，不能说明整个游戏是完整的
+                GameInstallMarker.Clear(context.InstallPath);
+            }
 
             context.State = GameInstallState.Finish;
             _logger.LogInformation("GameInstallTask Finished, GameBiz: {game_biz}, Operation: {operation}", context.GameId.GameBiz, context.Operation);

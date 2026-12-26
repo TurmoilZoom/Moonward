@@ -10,6 +10,7 @@ using Starward.Core;
 using Starward.Core.HoYoPlay;
 using Starward.Features.GameLauncher;
 using Starward.Features.HoYoPlay;
+using Starward.Features.LanTransfer;
 using Starward.Helpers;
 using Starward.RPC;
 using Starward.RPC.GameInstall;
@@ -559,6 +560,27 @@ public sealed partial class InstallGameDialog : ContentDialog
     /// 安装已发起；之后的关闭是程序自动关，不计入用户点击
     /// </summary>
     private bool _installStarted;
+
+
+    /// <summary>
+    /// 改为从局域网内的另一台电脑接收这个游戏
+    /// </summary>
+    [RelayCommand]
+    private void ReceiveFromLan()
+    {
+        try
+        {
+            Telemetry.Track("install_dialog_click", CurrentGameId.GameBiz.ToString(), ("button", "lan_receive"));
+            this.Hide();
+            // 没有选过安装位置时不传：这里的默认位置可能在 Program Files 下，接收时没有写入权限
+            LanTransferWindow.OpenReceiveGames(CurrentGameId, _selectPath is null ? null : InstallationPath);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Receive game from LAN.");
+        }
+    }
+
 
 
     /// <summary>

@@ -6,6 +6,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 using NuGet.Versioning;
+using Starward.Features.LanTransfer;
 using Starward.Features.RPC;
 using Starward.Features.Setting;
 using Starward.Frameworks;
@@ -487,17 +488,21 @@ public sealed partial class UpdateWindow : WindowEx
         AppConfig.GetService<RpcService>().KeepRunningOnExited(false, noLongerChange: true);
         if (AutoRestartWhenUpdateFinished && !skipRestart)
         {
-            Restart();
+            _ = RestartAsync();
         }
     }
 
 
 
     [RelayCommand]
-    private void Restart()
+    private async Task RestartAsync()
     {
         try
         {
+            if (!await LanTransferWindow.ConfirmExitAsync())
+            {
+                return;
+            }
             // 确保 RPC 子进程随主进程退出，避免占用 current 目录导致 Velopack 替换文件失败。
             AppConfig.GetService<RpcService>().KeepRunningOnExited(false, noLongerChange: true);
             // 由 Velopack 的 Update.exe 在主进程退出后替换文件并重启。

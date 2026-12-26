@@ -18272,5 +18272,833 @@ namespace Starward.Language {
                 return ResourceManager.GetString("ScreenRecordSetting_QualityHigh", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   查找类似 LAN Transfer 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Title {
+            get {
+                return ResourceManager.GetString("LanTransfer_Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Send files and folders to other PCs on your local network, with resume after interruptions 的本地化字符串。
+        /// </summary>
+        public static string ToolboxSetting_LanTransferDescription {
+            get {
+                return ResourceManager.GetString("ToolboxSetting_LanTransferDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Send 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Send {
+            get {
+                return ResourceManager.GetString("LanTransfer_Send", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Receive 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Receive {
+            get {
+                return ResourceManager.GetString("LanTransfer_Receive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Send files and folders from this PC directly to other PCs on the same network, or to a PC connected with a network cable. The data is encrypted and does not go through the internet. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_SendDescription {
+            get {
+                return ResourceManager.GetString("LanTransfer_SendDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 On the other PC, open "Toolbox &gt; LAN Transfer", choose what to send and start sharing. Then connect to it here. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_ReceiveDescription {
+            get {
+                return ResourceManager.GetString("LanTransfer_ReceiveDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Installed Games 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_InstalledGames {
+            get {
+                return ResourceManager.GetString("LanTransfer_InstalledGames", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 No installed games found. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_NoInstalledGame {
+            get {
+                return ResourceManager.GetString("LanTransfer_NoInstalledGame", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Web cache, account data, logs and screenshots are not sent. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_GameDataExcluded {
+            get {
+                return ResourceManager.GetString("LanTransfer_GameDataExcluded", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Files and Folders 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_FilesAndFolders {
+            get {
+                return ResourceManager.GetString("LanTransfer_FilesAndFolders", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Add Files 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_AddFiles {
+            get {
+                return ResourceManager.GetString("LanTransfer_AddFiles", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Add Folder 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_AddFolder {
+            get {
+                return ResourceManager.GetString("LanTransfer_AddFolder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 You can also drag files and folders into this window. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_DropHint {
+            get {
+                return ResourceManager.GetString("LanTransfer_DropHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Select what to send first. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_SelectContentToSend {
+            get {
+                return ResourceManager.GetString("LanTransfer_SelectContentToSend", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Select what to receive first. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_SelectContentToReceive {
+            get {
+                return ResourceManager.GetString("LanTransfer_SelectContentToReceive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Too many incorrect codes, so new devices are no longer accepted. Stop sharing and start again to get a new code. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_TooManyAttempts {
+            get {
+                return ResourceManager.GetString("LanTransfer_TooManyAttempts", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Connected 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_PeerConnected {
+            get {
+                return ResourceManager.GetString("LanTransfer_PeerConnected", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Disconnected 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_PeerDisconnected {
+            get {
+                return ResourceManager.GetString("LanTransfer_PeerDisconnected", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Connect 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Connect {
+            get {
+                return ResourceManager.GetString("LanTransfer_Connect", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Disconnect 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Disconnect {
+            get {
+                return ResourceManager.GetString("LanTransfer_Disconnect", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Connected to {0} 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_ConnectedTo {
+            get {
+                return ResourceManager.GetString("LanTransfer_ConnectedTo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 The other device is not sharing anything. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_NoSharedItem {
+            get {
+                return ResourceManager.GetString("LanTransfer_NoSharedItem", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Already installed here. Only changed files will be transferred. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_GameInstalledHint {
+            get {
+                return ResourceManager.GetString("LanTransfer_GameInstalledHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Start Receiving 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_StartReceive {
+            get {
+                return ResourceManager.GetString("LanTransfer_StartReceive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Reading the file list… 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_ReadingList {
+            get {
+                return ResourceManager.GetString("LanTransfer_ReadingList", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Comparing file contents… 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Comparing {
+            get {
+                return ResourceManager.GetString("LanTransfer_Comparing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Completed. {0} files transferred, {1} files unchanged. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_ItemCompleted {
+            get {
+                return ResourceManager.GetString("LanTransfer_ItemCompleted", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 {0} files were not transferred. Receive again to retry. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_ItemFailed {
+            get {
+                return ResourceManager.GetString("LanTransfer_ItemFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 {0} files or folders could not be read on the other device and were not transferred. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_ItemInaccessible {
+            get {
+                return ResourceManager.GetString("LanTransfer_ItemInaccessible", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 {0} files are shared with another server, saving {1}. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_ItemLinked {
+            get {
+                return ResourceManager.GetString("LanTransfer_ItemLinked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 {0} existing files on this PC were kept. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_ItemSkipped {
+            get {
+                return ResourceManager.GetString("LanTransfer_ItemSkipped", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Canceled. The received data is kept and will be used next time. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Canceled {
+            get {
+                return ResourceManager.GetString("LanTransfer_Canceled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Set as the install location of the game. Use "Repair Game" to check the files against the official list. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_RepairHint {
+            get {
+                return ResourceManager.GetString("LanTransfer_RepairHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 The existing install location of the game was not changed: {0} 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_GameKeptPath {
+            get {
+                return ResourceManager.GetString("LanTransfer_GameKeptPath", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Repair started. See the progress on the home page. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_RepairStarted {
+            get {
+                return ResourceManager.GetString("LanTransfer_RepairStarted", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Overwrite existing files? 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_OverwriteTitle {
+            get {
+                return ResourceManager.GetString("LanTransfer_OverwriteTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 The destination already contains {0} files with the same name but different contents. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_OverwriteContent {
+            get {
+                return ResourceManager.GetString("LanTransfer_OverwriteContent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Keep Existing 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_KeepExistingFiles {
+            get {
+                return ResourceManager.GetString("LanTransfer_KeepExistingFiles", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Transfer in progress 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_CloseConfirmTitle {
+            get {
+                return ResourceManager.GetString("LanTransfer_CloseConfirmTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Closing the window interrupts the transfer. The received data is kept and will be used next time. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_CloseConfirmContent {
+            get {
+                return ResourceManager.GetString("LanTransfer_CloseConfirmContent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Not enough disk space: {0} required, {1} available. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Error_DiskFull {
+            get {
+                return ResourceManager.GetString("LanTransfer_Error_DiskFull", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 The connection to the other device was lost. The received data is kept; receive again to continue. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Error_Disconnected {
+            get {
+                return ResourceManager.GetString("LanTransfer_Error_Disconnected", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Too many incorrect codes, so the other device no longer accepts this PC. Restart sharing there and use the new code. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Error_Locked {
+            get {
+                return ResourceManager.GetString("LanTransfer_Error_Locked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 The other device is no longer sharing this item. Refresh the list and try again. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Error_NotFound {
+            get {
+                return ResourceManager.GetString("LanTransfer_Error_NotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 This folder contains the game of another server. Choose a different folder. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Error_OtherServer {
+            get {
+                return ResourceManager.GetString("LanTransfer_Error_OtherServer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Transfer failed: {0} 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Error_Failed {
+            get {
+                return ResourceManager.GetString("LanTransfer_Error_Failed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Send games installed on this PC directly to other PCs on the same network, or to a PC connected with a network cable, so they do not have to be downloaded again. The data is encrypted and does not go through the internet. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_SendGameDescription {
+            get {
+                return ResourceManager.GetString("LanTransfer_SendGameDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 On the other PC, open "{0} &gt; {1}", click "{3}" under "{2}", choose the games and start sharing. Then connect to it here. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_ReceiveGameDescription {
+            get {
+                return ResourceManager.GetString("LanTransfer_ReceiveGameDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Transfer Games over LAN 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_GameTitle {
+            get {
+                return ResourceManager.GetString("LanTransfer_GameTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Send installed games to other PCs on the same network, or receive games from them, without downloading again 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_GameDescription {
+            get {
+                return ResourceManager.GetString("LanTransfer_GameDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Network 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Network {
+            get {
+                return ResourceManager.GetString("LanTransfer_Network", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 All networks are used by default, and wired connections come first. When this PC is connected to several networks, you can choose which one to use. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_NetworkDescription {
+            get {
+                return ResourceManager.GetString("LanTransfer_NetworkDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Automatic (all networks) 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_NetworkAuto {
+            get {
+                return ResourceManager.GetString("LanTransfer_NetworkAuto", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 "{0}" is disconnected, so other PCs cannot reach this one. Sharing resumes when it is connected again. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_NetworkLost {
+            get {
+                return ResourceManager.GetString("LanTransfer_NetworkLost", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 "{0}" is not connected. Choose a different network. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_NetworkUnavailable {
+            get {
+                return ResourceManager.GetString("LanTransfer_NetworkUnavailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Receive over LAN 的本地化字符串。
+        /// </summary>
+        public static string InstallGameDialog_ReceiveFromLan {
+            get {
+                return ResourceManager.GetString("InstallGameDialog_ReceiveFromLan", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 If another PC on the same network already has this game, copy it from there instead of downloading it again 的本地化字符串。
+        /// </summary>
+        public static string InstallGameDialog_ReceiveFromLanDescription {
+            get {
+                return ResourceManager.GetString("InstallGameDialog_ReceiveFromLanDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 If the other PC can't find this one, make sure both are on the same network and Windows Firewall allows Moonward. Windows usually treats a direct cable connection as a public network, so Moonward must also be allowed on public networks. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_FirewallHint {
+            get {
+                return ResourceManager.GetString("LanTransfer_FirewallHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 This game is being received over LAN. Wait until it is finished. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_GameIsReceiving {
+            get {
+                return ResourceManager.GetString("LanTransfer_GameIsReceiving", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Not fully received, so old and new files are mixed. Receive it again or use "Repair Game", and do not launch the game until then. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_GameIncomplete {
+            get {
+                return ResourceManager.GetString("LanTransfer_GameIncomplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Game files are incomplete 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_GameIncompleteTitle {
+            get {
+                return ResourceManager.GetString("LanTransfer_GameIncompleteTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 The last transfer of this game over LAN did not finish, so old and new files are mixed and the game may not work properly. Use "Repair Game" in Moonward or receive it again first. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_LaunchIncompleteGame {
+            get {
+                return ResourceManager.GetString("LanTransfer_LaunchIncompleteGame", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Launch Anyway 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_LaunchAnyway {
+            get {
+                return ResourceManager.GetString("LanTransfer_LaunchAnyway", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 The version here ({0}) is newer than the other PC's ({1}). Receiving will go back to the older version. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_OlderVersionHint {
+            get {
+                return ResourceManager.GetString("LanTransfer_OlderVersionHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 The other PC has an older version 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_OlderVersionTitle {
+            get {
+                return ResourceManager.GetString("LanTransfer_OlderVersionTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 The game will go back to the older version and will have to be updated again before you can play. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_OlderVersionContent {
+            get {
+                return ResourceManager.GetString("LanTransfer_OlderVersionContent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Receive Anyway 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_ReceiveAnyway {
+            get {
+                return ResourceManager.GetString("LanTransfer_ReceiveAnyway", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Exiting Moonward interrupts the transfer. The received data is kept and will be used next time. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_ExitConfirmContent {
+            get {
+                return ResourceManager.GetString("LanTransfer_ExitConfirmContent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Sending speed limit 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_SpeedLimit {
+            get {
+                return ResourceManager.GetString("LanTransfer_SpeedLimit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Total for all receiving devices. 0 means no limit. Can be changed while sharing. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_SpeedLimitDescription {
+            get {
+                return ResourceManager.GetString("LanTransfer_SpeedLimitDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Disconnect "{0}"? 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_DisconnectPeerTitle {
+            get {
+                return ResourceManager.GetString("LanTransfer_DisconnectPeerTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Its transfer will stop, and what it has already received is kept. The verification code will change, so it can only reconnect with the new one. Other devices are not affected. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_DisconnectPeerContent {
+            get {
+                return ResourceManager.GetString("LanTransfer_DisconnectPeerContent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 "{0}" disconnected this PC. To continue, ask for the new verification code and connect again. What you have already received will not be sent again. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Error_Removed {
+            get {
+                return ResourceManager.GetString("LanTransfer_Error_Removed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 This game is being sent 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_StopSendingTitle {
+            get {
+                return ResourceManager.GetString("LanTransfer_StopSendingTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Continuing will stop the transfer. The other device has to receive the game again after this is finished. Unchanged files will not be sent again. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_StopSendingContent {
+            get {
+                return ResourceManager.GetString("LanTransfer_StopSendingContent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Stop sending and continue 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_StopSendingAndContinue {
+            get {
+                return ResourceManager.GetString("LanTransfer_StopSendingAndContinue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 The other device is updating, repairing or uninstalling this game, so the transfer was stopped. When it is finished, refresh the list and receive again. Unchanged files will not be sent again. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Error_GameBusy {
+            get {
+                return ResourceManager.GetString("LanTransfer_Error_GameBusy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 The last update or repair was not finished, so old and new files are mixed. Finish the update or repair before sending. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_GameUpdateIncomplete {
+            get {
+                return ResourceManager.GetString("LanTransfer_GameUpdateIncomplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 If the other PC can't find this one, make sure both are on the same network and no other security software is blocking Moonward. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_NotFoundHint {
+            get {
+                return ResourceManager.GetString("LanTransfer_NotFoundHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Windows Firewall blocks connections on "{0}" 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_FirewallBlocked {
+            get {
+                return ResourceManager.GetString("LanTransfer_FirewallBlocked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Other PCs can't find or connect to this one. Allowing requires administrator rights and only accepts connections from the local network. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_FirewallBlockedDescription {
+            get {
+                return ResourceManager.GetString("LanTransfer_FirewallBlockedDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Allow 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_FirewallAllow {
+            get {
+                return ResourceManager.GetString("LanTransfer_FirewallAllow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Windows Firewall is set to block all incoming connections on "{0}" 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_FirewallAllBlocked {
+            get {
+                return ResourceManager.GetString("LanTransfer_FirewallAllBlocked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Other PCs can't find or connect to this one. Turn off the option that blocks all incoming connections in Windows Security. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_FirewallAllBlockedDescription {
+            get {
+                return ResourceManager.GetString("LanTransfer_FirewallAllBlockedDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Open settings 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_FirewallOpenSettings {
+            get {
+                return ResourceManager.GetString("LanTransfer_FirewallOpenSettings", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Couldn't change Windows Firewall. You can allow Moonward manually in Windows Security. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_FirewallAllowFailed {
+            get {
+                return ResourceManager.GetString("LanTransfer_FirewallAllowFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Finished receiving from {0} 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_NotifyReceived {
+            get {
+                return ResourceManager.GetString("LanTransfer_NotifyReceived", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Some items from {0} were not fully received 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_NotifyReceivedPartly {
+            get {
+                return ResourceManager.GetString("LanTransfer_NotifyReceivedPartly", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Receiving from {0} was interrupted 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_NotifyReceiveInterrupted {
+            get {
+                return ResourceManager.GetString("LanTransfer_NotifyReceiveInterrupted", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Sent to {0} 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_NotifySent {
+            get {
+                return ResourceManager.GetString("LanTransfer_NotifySent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Sending to {0} was interrupted 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_NotifySendInterrupted {
+            get {
+                return ResourceManager.GetString("LanTransfer_NotifySendInterrupted", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 The other PC disconnected. What it already received is kept, and it continues from there the next time it receives. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_NotifySendInterruptedContent {
+            get {
+                return ResourceManager.GetString("LanTransfer_NotifySendInterruptedContent", resourceCulture);
+            }
+        }
     }
 }

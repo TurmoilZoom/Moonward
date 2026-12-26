@@ -466,6 +466,15 @@ public static partial class AppConfig
     }
 
     /// <summary>
+    /// 局域网传输的发送限速（MB/s），0 表示不限速
+    /// </summary>
+    public static int LanTransferSpeedLimit
+    {
+        get => GetValue(0);
+        set => SetValue(value);
+    }
+
+    /// <summary>
     /// 缓存的游戏信息 <see cref="Starward.Core.HoYoPlay.GameInfo"/>
     /// </summary>
     public static string? CachedGameInfo

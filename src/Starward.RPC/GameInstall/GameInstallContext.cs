@@ -125,6 +125,38 @@ public class GameInstallContext
     internal ConcurrentDictionary<string, bool> SharedInstallRoots { get; } = new(StringComparer.OrdinalIgnoreCase);
 
 
+    private readonly Lock _markerLock = new();
+
+    private bool _marked;
+
+    /// <summary>
+    /// 即将替换游戏文件，第一次时留下 <see cref="GameInstallMarker"/>。必须在替换之前调用，可以多线程同时调用。
+    /// </summary>
+    /// <exception cref="System.IO.IOException">标记写入失败，此时不能继续替换</exception>
+    internal void OnReplacingGameFile()
+    {
+        lock (_markerLock)
+        {
+            if (!_marked)
+            {
+                GameInstallMarker.Set(InstallPath);
+                _marked = true;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 开始或继续执行。停下期间标记可能已被清除（例如从局域网接收了完整的游戏），要重新检查
+    /// </summary>
+    internal void ResetMarked()
+    {
+        lock (_markerLock)
+        {
+            _marked = false;
+        }
+    }
+
+
 
     internal string? LocalGameVersion { get; set; }
 

@@ -10,6 +10,7 @@ using Starward.Features.GameRecord.DailyNote.Notify;
 using Starward.Features.CloudGame;
 using Starward.Features.Gacha;
 using Starward.Features.Gacha.ZZZGachaToolbox;
+using Starward.Features.LanTransfer;
 using Starward.Features.Overlay;
 using Starward.Features.PerformanceOverlay;
 using Starward.Features.RedeemCode;
@@ -659,9 +660,12 @@ public sealed partial class SystemTrayWindow : WindowEx
 
 
     [RelayCommand]
-    private void Exit()
+    private async Task ExitAsync()
     {
-        App.Current.Exit();
+        if (await LanTransferWindow.ConfirmExitAsync())
+        {
+            App.Current.Exit();
+        }
     }
 
 

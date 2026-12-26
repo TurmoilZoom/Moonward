@@ -313,6 +313,10 @@ internal partial class GameInstallHelper
         if (Kernel32.CreateHardLink(temp, file.HardLinkTarget!))
         {
             List<string> shared = alreadyLinked ? [] : GetSharedInstallFiles(task, file);
+            if (!alreadyLinked)
+            {
+                task.OnReplacingGameFile();
+            }
             File.Move(temp, file.FullPath, true);
             RelinkSharedInstallFiles(task, file.FullPath, shared);
             if (!alreadyLinked)
@@ -671,6 +675,7 @@ internal partial class GameInstallHelper
         if (await CheckFileMD5Async(task, path_tmp, file.Size, file.MD5, cancellationToken))
         {
             List<string> shared = GetSharedInstallFiles(task, file);
+            task.OnReplacingGameFile();
             File.Move(path_tmp, file.FullPath, true);
             RelinkSharedInstallFiles(task, file.FullPath, shared);
         }
@@ -1090,6 +1095,11 @@ internal partial class GameInstallHelper
         if (await CheckFileMD5Async(task, path_tmp, size, md5, cancellationToken))
         {
             List<string> shared = file is null ? [] : GetSharedInstallFiles(task, file);
+            if (file is not null)
+            {
+                // 其余的是压缩包、补丁，下载到游戏目录里但不影响游戏
+                task.OnReplacingGameFile();
+            }
             File.Move(path_tmp, path, true);
             RelinkSharedInstallFiles(task, path, shared);
         }
@@ -1217,6 +1227,8 @@ internal partial class GameInstallHelper
         {
             task.Progress_Percent = lastPercent + e.FinishPercent * extractRatio;
         };
+        // 直接解压覆盖到游戏目录
+        task.OnReplacingGameFile();
         try
         {
             Task extractTask = Task.Run(() => archive.ExtractArchive(task.InstallPath), cancellationToken);
@@ -1451,6 +1463,7 @@ internal partial class GameInstallHelper
             _logger.LogWarning("Patched file MD5 not match. File: {file}", file.FullPath);
             return false;
         }
+        task.OnReplacingGameFile();
         File.Move(path_tmp, file.FullPath, true);
         return true;
     }

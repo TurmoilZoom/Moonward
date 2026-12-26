@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Starward.Features.Gacha.ZZZGachaToolbox;
+using Starward.Features.LanTransfer;
 using Starward.Features.Screenshot;
 using Starward.Features.VideoTrim;
 using Starward.Frameworks;
@@ -42,6 +43,11 @@ public sealed partial class ToolboxSetting : PageBase
                             nameof(VideoTrimWindow),
                             nameof(Lang.VideoTrimWindow_Title),
                             nameof(Lang.ToolboxSetting_VideoTrimDescription)),
+            new ToolboxItem("\xEC27",
+                            null,
+                            nameof(LanTransferWindow),
+                            nameof(Lang.LanTransfer_Title),
+                            nameof(Lang.ToolboxSetting_LanTransferDescription)),
         ];
     }
 
@@ -86,6 +92,10 @@ public sealed partial class ToolboxSetting : PageBase
                 if (item.Tag is nameof(VideoTrimWindow))
                 {
                     new VideoTrimWindow().Activate();
+                }
+                if (item.Tag is nameof(LanTransferWindow))
+                {
+                    LanTransferWindow.OpenFiles();
                 }
             }
         }

@@ -6206,4 +6206,280 @@
   <data name="ScreenRecordSetting_QualityHigh" xml:space="preserve">
     <value>高</value>
   </data>
+  <data name="LanTransfer_Title" xml:space="preserve">
+    <value>區域網絡傳輸</value>
+  </data>
+  <data name="ToolboxSetting_LanTransferDescription" xml:space="preserve">
+    <value>在區域網絡內把檔案和資料夾傳給其他電腦，中斷後可以繼續</value>
+  </data>
+  <data name="LanTransfer_Send" xml:space="preserve">
+    <value>傳送</value>
+  </data>
+  <data name="LanTransfer_Receive" xml:space="preserve">
+    <value>接收</value>
+  </data>
+  <data name="LanTransfer_SendDescription" xml:space="preserve">
+    <value>把這部電腦上的檔案和資料夾直接傳給同一網絡內的其他電腦，也可以用網線把兩部電腦直接連接。資料加密傳輸，不經過互聯網。</value>
+  </data>
+  <data name="LanTransfer_ReceiveDescription" xml:space="preserve">
+    <value>先在另一部電腦上開啟「工具箱 &gt; 區域網絡傳輸」，選好要傳送的內容並開始分享，再在這裡連接。</value>
+  </data>
+  <data name="LanTransfer_InstalledGames" xml:space="preserve">
+    <value>已安裝的遊戲</value>
+  </data>
+  <data name="LanTransfer_NoInstalledGame" xml:space="preserve">
+    <value>沒有找到已安裝的遊戲。</value>
+  </data>
+  <data name="LanTransfer_GameDataExcluded" xml:space="preserve">
+    <value>網頁快取、帳號資料、日誌和截圖不會傳送。</value>
+  </data>
+  <data name="LanTransfer_FilesAndFolders" xml:space="preserve">
+    <value>檔案和資料夾</value>
+  </data>
+  <data name="LanTransfer_AddFiles" xml:space="preserve">
+    <value>新增檔案</value>
+  </data>
+  <data name="LanTransfer_AddFolder" xml:space="preserve">
+    <value>新增資料夾</value>
+  </data>
+  <data name="LanTransfer_DropHint" xml:space="preserve">
+    <value>也可以把檔案或資料夾拖到視窗內。</value>
+  </data>
+  <data name="LanTransfer_SelectContentToSend" xml:space="preserve">
+    <value>請先選擇要傳送的內容。</value>
+  </data>
+  <data name="LanTransfer_SelectContentToReceive" xml:space="preserve">
+    <value>請先選擇要接收的內容。</value>
+  </data>
+  <data name="LanTransfer_TooManyAttempts" xml:space="preserve">
+    <value>驗證碼錯誤次數過多，不再接受新的裝置。停止分享後重新開始，可取得新的驗證碼。</value>
+  </data>
+  <data name="LanTransfer_PeerConnected" xml:space="preserve">
+    <value>已連接</value>
+  </data>
+  <data name="LanTransfer_PeerDisconnected" xml:space="preserve">
+    <value>連接已中斷</value>
+  </data>
+  <data name="LanTransfer_Connect" xml:space="preserve">
+    <value>連接</value>
+  </data>
+  <data name="LanTransfer_Disconnect" xml:space="preserve">
+    <value>中斷連接</value>
+  </data>
+  <data name="LanTransfer_ConnectedTo" xml:space="preserve">
+    <value>已連接到 {0}</value>
+  </data>
+  <data name="LanTransfer_NoSharedItem" xml:space="preserve">
+    <value>對方沒有分享任何內容。</value>
+  </data>
+  <data name="LanTransfer_GameInstalledHint" xml:space="preserve">
+    <value>這裡已經裝有遊戲，只傳輸有變化的檔案。</value>
+  </data>
+  <data name="LanTransfer_StartReceive" xml:space="preserve">
+    <value>開始接收</value>
+  </data>
+  <data name="LanTransfer_ReadingList" xml:space="preserve">
+    <value>正在讀取檔案清單…</value>
+  </data>
+  <data name="LanTransfer_Comparing" xml:space="preserve">
+    <value>正在比對檔案內容…</value>
+  </data>
+  <data name="LanTransfer_ItemCompleted" xml:space="preserve">
+    <value>已完成。傳輸了 {0} 個檔案，{1} 個檔案沒有變化。</value>
+  </data>
+  <data name="LanTransfer_ItemFailed" xml:space="preserve">
+    <value>有 {0} 個檔案沒有傳輸成功，再次接收可以重試。</value>
+  </data>
+  <data name="LanTransfer_ItemInaccessible" xml:space="preserve">
+    <value>對方有 {0} 個檔案或資料夾無法讀取，沒有傳輸。</value>
+  </data>
+  <data name="LanTransfer_ItemLinked" xml:space="preserve">
+    <value>與其他區服共用了 {0} 個檔案，節省 {1}。</value>
+  </data>
+  <data name="LanTransfer_ItemSkipped" xml:space="preserve">
+    <value>保留了本機已有的 {0} 個檔案。</value>
+  </data>
+  <data name="LanTransfer_Canceled" xml:space="preserve">
+    <value>已取消。已經收到的部分會保留，下次接收時繼續。</value>
+  </data>
+  <data name="LanTransfer_RepairHint" xml:space="preserve">
+    <value>已設為遊戲的安裝位置。建議點擊「修復游戲」，按官方清單檢查一遍檔案。</value>
+  </data>
+  <data name="LanTransfer_GameKeptPath" xml:space="preserve">
+    <value>本機原來的安裝位置沒有改動：{0}</value>
+  </data>
+  <data name="LanTransfer_RepairStarted" xml:space="preserve">
+    <value>已開始修復，進度顯示在首頁。</value>
+  </data>
+  <data name="LanTransfer_OverwriteTitle" xml:space="preserve">
+    <value>覆蓋已有的檔案？</value>
+  </data>
+  <data name="LanTransfer_OverwriteContent" xml:space="preserve">
+    <value>儲存位置已有 {0} 個同名但內容不同的檔案。</value>
+  </data>
+  <data name="LanTransfer_KeepExistingFiles" xml:space="preserve">
+    <value>保留已有檔案</value>
+  </data>
+  <data name="LanTransfer_CloseConfirmTitle" xml:space="preserve">
+    <value>正在傳輸</value>
+  </data>
+  <data name="LanTransfer_CloseConfirmContent" xml:space="preserve">
+    <value>關閉視窗會中斷傳輸。已經收到的部分會保留，下次接收時繼續。</value>
+  </data>
+  <data name="LanTransfer_Error_DiskFull" xml:space="preserve">
+    <value>磁碟空間不足：需要 {0}，可用 {1}。</value>
+  </data>
+  <data name="LanTransfer_Error_Disconnected" xml:space="preserve">
+    <value>與對方的連接已中斷。已經收到的部分會保留，再次接收即可繼續。</value>
+  </data>
+  <data name="LanTransfer_Error_Locked" xml:space="preserve">
+    <value>驗證碼錯誤次數過多，對方不再接受本機連接。請在對方電腦上重新開始分享，再使用新的驗證碼。</value>
+  </data>
+  <data name="LanTransfer_Error_NotFound" xml:space="preserve">
+    <value>對方已不再分享這項內容，請重新整理清單後再試。</value>
+  </data>
+  <data name="LanTransfer_Error_OtherServer" xml:space="preserve">
+    <value>這個資料夾內是其他伺服器的遊戲，請換一個資料夾。</value>
+  </data>
+  <data name="LanTransfer_Error_Failed" xml:space="preserve">
+    <value>傳輸失敗：{0}</value>
+  </data>
+  <data name="LanTransfer_SendGameDescription" xml:space="preserve">
+    <value>把這部電腦上已安裝的遊戲直接傳給同一網絡內的其他電腦，也可以用網線把兩部電腦直接連接，對方不用重新下載。資料加密傳輸，不經過互聯網。</value>
+  </data>
+  <data name="LanTransfer_ReceiveGameDescription" xml:space="preserve">
+    <value>先在另一部電腦上開啟「{0} &gt; {1}」，點擊「{2}」內的「{3}」，選好遊戲並開始分享，再在這裡連接。</value>
+  </data>
+  <data name="LanTransfer_GameTitle" xml:space="preserve">
+    <value>透過區域網絡傳輸遊戲</value>
+  </data>
+  <data name="LanTransfer_GameDescription" xml:space="preserve">
+    <value>把已安裝的遊戲傳給同一網絡內的其他電腦，或從其他電腦接收，不用重新下載</value>
+  </data>
+  <data name="LanTransfer_Network" xml:space="preserve">
+    <value>使用的網絡</value>
+  </data>
+  <data name="LanTransfer_NetworkDescription" xml:space="preserve">
+    <value>預設使用全部網絡，優先使用有線網絡。同時連接多個網絡時，可以指定使用哪一個。</value>
+  </data>
+  <data name="LanTransfer_NetworkAuto" xml:space="preserve">
+    <value>自動（全部網絡）</value>
+  </data>
+  <data name="LanTransfer_NetworkLost" xml:space="preserve">
+    <value>「{0}」已中斷連接，其他電腦暫時無法連接本機。重新連接後會繼續分享。</value>
+  </data>
+  <data name="LanTransfer_NetworkUnavailable" xml:space="preserve">
+    <value>「{0}」沒有連接，請換一個網絡。</value>
+  </data>
+  <data name="InstallGameDialog_ReceiveFromLan" xml:space="preserve">
+    <value>從區域網絡接收</value>
+  </data>
+  <data name="InstallGameDialog_ReceiveFromLanDescription" xml:space="preserve">
+    <value>同一網絡內的另一部電腦已安裝這個遊戲時，可以直接傳過來，不用重新下載</value>
+  </data>
+  <data name="LanTransfer_FirewallHint" xml:space="preserve">
+    <value>若另一部電腦找不到本機，請確認兩部電腦位於同一網絡，並且 Windows 防火牆允許 Moonward 通訊。用網線直接連接時，Windows 通常會視為公用網絡，防火牆的「公用」也要勾選。</value>
+  </data>
+  <data name="LanTransfer_GameIsReceiving" xml:space="preserve">
+    <value>正在從區域網絡接收這個遊戲，請等接收完成後再操作。</value>
+  </data>
+  <data name="LanTransfer_GameIncomplete" xml:space="preserve">
+    <value>沒有收完，新舊檔案混在一起。請再次接收，或使用「修復游戲」，完成之前不要啟動遊戲。</value>
+  </data>
+  <data name="LanTransfer_GameIncompleteTitle" xml:space="preserve">
+    <value>遊戲檔案不完整</value>
+  </data>
+  <data name="LanTransfer_LaunchIncompleteGame" xml:space="preserve">
+    <value>上次從區域網絡接收這個遊戲時沒有收完，新舊檔案混在一起，直接啟動可能出錯。請先在 Moonward 使用「修復游戲」，或再次接收。</value>
+  </data>
+  <data name="LanTransfer_LaunchAnyway" xml:space="preserve">
+    <value>仍然啟動</value>
+  </data>
+  <data name="LanTransfer_OlderVersionHint" xml:space="preserve">
+    <value>這裡裝的是 {0}，比對方的 {1} 新，接收後會變回舊版本。</value>
+  </data>
+  <data name="LanTransfer_OlderVersionTitle" xml:space="preserve">
+    <value>對方的版本較舊</value>
+  </data>
+  <data name="LanTransfer_OlderVersionContent" xml:space="preserve">
+    <value>接收後會變回舊版本，需要重新更新才能進入遊戲。</value>
+  </data>
+  <data name="LanTransfer_ReceiveAnyway" xml:space="preserve">
+    <value>仍然接收</value>
+  </data>
+  <data name="LanTransfer_ExitConfirmContent" xml:space="preserve">
+    <value>離開 Moonward 會中斷傳輸。已經收到的部分會保留，下次接收時繼續。</value>
+  </data>
+  <data name="LanTransfer_SpeedLimit" xml:space="preserve">
+    <value>傳送限速</value>
+  </data>
+  <data name="LanTransfer_SpeedLimitDescription" xml:space="preserve">
+    <value>所有接收裝置加起來的總速度，0 代表不限速，分享期間也可以修改</value>
+  </data>
+  <data name="LanTransfer_DisconnectPeerTitle" xml:space="preserve">
+    <value>中斷「{0}」的連線？</value>
+  </data>
+  <data name="LanTransfer_DisconnectPeerContent" xml:space="preserve">
+    <value>對方的接收會中斷，已經收到的部分會保留。驗證碼會隨之更換，對方要用新的驗證碼才能重新連接。其他裝置不受影響。</value>
+  </data>
+  <data name="LanTransfer_Error_Removed" xml:space="preserve">
+    <value>「{0}」中斷了本機的連線。要繼續接收，請向對方索取新的驗證碼再重新連接，已經收到的部分不用重傳。</value>
+  </data>
+  <data name="LanTransfer_StopSendingTitle" xml:space="preserve">
+    <value>正在傳送這個遊戲</value>
+  </data>
+  <data name="LanTransfer_StopSendingContent" xml:space="preserve">
+    <value>繼續操作會中斷傳送。對方要等這裏完成後再接收一次，沒有變化的檔案不用重傳。</value>
+  </data>
+  <data name="LanTransfer_StopSendingAndContinue" xml:space="preserve">
+    <value>中斷傳送並繼續</value>
+  </data>
+  <data name="LanTransfer_Error_GameBusy" xml:space="preserve">
+    <value>對方正在更新、修復或解除安裝這個遊戲，已停止傳送。請等對方完成後重新整理列表，再次接收，沒有變化的檔案不用重傳。</value>
+  </data>
+  <data name="LanTransfer_GameUpdateIncomplete" xml:space="preserve">
+    <value>上次更新或修復沒有完成，新舊檔案混在一起。請先完成更新或修復，再傳送。</value>
+  </data>
+  <data name="LanTransfer_NotFoundHint" xml:space="preserve">
+    <value>若另一台電腦找不到本機，請確認兩台電腦在同一網絡，並且其他保安軟件沒有攔截 Moonward。</value>
+  </data>
+  <data name="LanTransfer_FirewallBlocked" xml:space="preserve">
+    <value>Windows 防火牆會攔截「{0}」上的連線</value>
+  </data>
+  <data name="LanTransfer_FirewallBlockedDescription" xml:space="preserve">
+    <value>其他電腦搜尋不到本機，也連接不上。允許時需要管理員權限，之後只接受區域網絡內的連線。</value>
+  </data>
+  <data name="LanTransfer_FirewallAllow" xml:space="preserve">
+    <value>允許通訊</value>
+  </data>
+  <data name="LanTransfer_FirewallAllBlocked" xml:space="preserve">
+    <value>Windows 防火牆設定為封鎖「{0}」上的所有連入連線</value>
+  </data>
+  <data name="LanTransfer_FirewallAllBlockedDescription" xml:space="preserve">
+    <value>其他電腦搜尋不到本機，也連接不上。請在 Windows 安全性中關閉「封鎖所有連入連線」。</value>
+  </data>
+  <data name="LanTransfer_FirewallOpenSettings" xml:space="preserve">
+    <value>打開防火牆設定</value>
+  </data>
+  <data name="LanTransfer_FirewallAllowFailed" xml:space="preserve">
+    <value>未能修改 Windows 防火牆。可以在 Windows 安全性中手動允許 Moonward 通訊。</value>
+  </data>
+  <data name="LanTransfer_NotifyReceived" xml:space="preserve">
+    <value>已從 {0} 接收完成</value>
+  </data>
+  <data name="LanTransfer_NotifyReceivedPartly" xml:space="preserve">
+    <value>從 {0} 接收時有內容沒有收完</value>
+  </data>
+  <data name="LanTransfer_NotifyReceiveInterrupted" xml:space="preserve">
+    <value>從 {0} 接收時中斷</value>
+  </data>
+  <data name="LanTransfer_NotifySent" xml:space="preserve">
+    <value>已傳送給 {0}</value>
+  </data>
+  <data name="LanTransfer_NotifySendInterrupted" xml:space="preserve">
+    <value>傳送給 {0} 時中斷</value>
+  </data>
+  <data name="LanTransfer_NotifySendInterruptedContent" xml:space="preserve">
+    <value>對方中斷了連線。已經收到的部分會保留，對方再次接收時繼續。</value>
+  </data>
 </root>

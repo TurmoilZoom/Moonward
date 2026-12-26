@@ -8,6 +8,7 @@ using Starward.Core;
 using Starward.Core.HoYoPlay;
 using Starward.Features.GameLauncher;
 using Starward.Features.GameSelector;
+using Starward.Features.LanTransfer;
 using Starward.Helpers;
 using Starward.RPC;
 using Starward.RPC.GameInstall;
@@ -245,6 +246,11 @@ public sealed partial class UninstallGameDialog : ContentDialog
                 Telemetry.Track("uninstall_blocked", CurrentGameId.GameBiz, ("reason", "game_running"));
                 return;
             }
+            using IDisposable? change = await LanTransferWindow.BeginGameChangeAsync([.. targets.Select(x => x.InstallPath)]);
+            if (change is null)
+            {
+                return;
+            }
             // 一个区服的目录在另一个区服的目录里时先卸载里面的，否则外层删完后里层区服的截图没机会备份
             foreach (UninstallServerItem item in targets.OrderBy(x => targets.Any(o => o != x && IsSubFolder(x.InstallPath, o.InstallPath)) ? 0 : 1))
             {
@@ -280,7 +286,7 @@ public sealed partial class UninstallGameDialog : ContentDialog
     /// 卸载一个区服：停止它的安装任务，通过 RPC 删除目录，再清除保存的安装路径
     /// </summary>
     /// <param name="item">要卸载的区服</param>
-    /// <returns>卸载成功；RPC 服务没有启动时为 <see langword="false"/>，并显示错误</returns>
+    /// <returns>卸载成功；RPC 服务没有启动，或正在从局域网接收这个游戏时为 <see langword="false"/>，并显示错误</returns>
     /// <exception cref="Exception">RPC 删除失败</exception>
     private async Task<bool> UninstallServerAsync(UninstallServerItem item)
     {
@@ -292,6 +298,12 @@ public sealed partial class UninstallGameDialog : ContentDialog
             // 与当前区服同一目录的区服，目录已经随前面的区服删掉，只需清除安装路径
             if (Directory.Exists(item.InstallPath))
             {
+                if (LanTransferMarker.GetState(item.InstallPath) is LanTransferFolderState.Receiving)
+                {
+                    item.IsFailed = true;
+                    ErrorMessage = Lang.LanTransfer_GameIsReceiving;
+                    return false;
+                }
                 if (_gameInstallService.GetGameInstallTask(item.GameId) is GameInstallContext task)
                 {
                     // 先停止并移除安装任务（含已暂停的），否则首页仍显示暂停进度，点继续会在已删除的目录上复用旧的文件清单

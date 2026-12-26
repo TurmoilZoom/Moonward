@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using Starward.Core;
 using Starward.Core.HoYoPlay;
 using Starward.Features.GameLauncher;
+using Starward.Features.LanTransfer;
 using Starward.Features.RPC;
 using Starward.Helpers;
 using Starward.RPC;
@@ -216,6 +217,12 @@ internal class GameInstallService
         if (task.State is GameInstallState.Stop or GameInstallState.Finish)
         {
             _tasks.TryRemove(gameId, out _);
+        }
+        if (task.State is GameInstallState.Finish && task.Operation is GameInstallOperation.Install or GameInstallOperation.Update or GameInstallOperation.Repair)
+        {
+            // 已经按官方清单补全了文件，之前从局域网接收到一半的不再需要
+            string installPath = task.InstallPath;
+            _ = Task.Run(() => LanTransferMarker.ClearIncomplete(installPath));
         }
         // 已结束的任务 RPC 还会再推送一次，那时任务已不在表里，previousState 为 null，不会重复提示
         if (previousState is not null && previousState != task.State)
@@ -619,9 +626,18 @@ internal class GameInstallService
     /// <param name="packageType">完整或基础资源</param>
     /// <param name="enableHardLink">是否硬链接到其他区服，<see langword="null"/> 时按该区服记录的选择</param>
     /// <param name="hardLinkPath">指定硬链接目标目录，给了就不再查找、也不看 <paramref name="enableHardLink"/></param>
-    /// <returns>RPC 服务没运行时为 <see langword="null"/></returns>
+    /// <returns>RPC 服务没运行，正在从局域网接收这个游戏，或正在发送给其他电脑而用户不想中断时为 <see langword="null"/></returns>
     private async Task<GameInstallContext?> StartOrContinueTaskAsync(GameInstallOperation operation, GameId gameId, string installPath, AudioLanguage audioLanguage, GameScenarioPackageType packageType = GameScenarioPackageType.Unknown, bool? enableHardLink = null, string? hardLinkPath = null)
     {
+        if (IsReceivingFromLan(installPath))
+        {
+            return null;
+        }
+        using IDisposable? change = await LanTransferWindow.BeginGameChangeAsync(installPath);
+        if (change is null)
+        {
+            return null;
+        }
         var request = new GameInstallRequest
         {
             GameBiz = gameId.GameBiz,
@@ -666,6 +682,24 @@ internal class GameInstallService
 
 
 
+    /// <summary>
+    /// 正在从局域网接收到这个目录时给出提示。此时不能开始任务，否则两边会同时改写同一批文件。
+    /// </summary>
+    /// <param name="installPath">安装目录</param>
+    /// <returns>是否正在接收</returns>
+    public bool IsReceivingFromLan(string? installPath)
+    {
+        if (LanTransferMarker.GetState(installPath) is not LanTransferFolderState.Receiving)
+        {
+            return false;
+        }
+        _logger.LogInformation("Game install task is not started, receiving from LAN: {installPath}", installPath);
+        InAppToast.MainWindow?.Warning(null, Lang.LanTransfer_GameIsReceiving);
+        return true;
+    }
+
+
+
     public async Task<GameInstallContext> PauseTaskAsync(GameInstallContext task)
     {
         if (RpcService.CheckRpcServerRunning())
@@ -699,6 +733,16 @@ internal class GameInstallService
 
     public async Task<GameInstallContext> ContinueTaskAsync(GameInstallContext task)
     {
+        if (IsReceivingFromLan(task.InstallPath))
+        {
+            return task;
+        }
+        // 出错停下的任务不影响发送，继续之前也要先问
+        using IDisposable? change = await LanTransferWindow.BeginGameChangeAsync(task.InstallPath);
+        if (change is null)
+        {
+            return task;
+        }
         var request = GameInstallRequest.FromTask(task);
         if (await _rpcService.EnsureRpcServerRunningAsync())
         {

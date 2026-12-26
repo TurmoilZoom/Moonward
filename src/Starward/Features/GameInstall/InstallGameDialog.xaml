@@ -404,17 +404,36 @@
         </StackPanel>
 
 
-        <!--  Start Install  -->
-        <Button x:Name="Button_StartInstallation"
-                MinWidth="120"
-                Margin="0,4,0,0"
-                HorizontalAlignment="Right"
-                Command="{x:Bind StartInstallationCommand}"
-                Content="{x:Bind lang:Lang.InstallGameDialog_StartInstallation}"
-                FontSize="14"
-                IsEnabled="False"
-                IsTextScaleFactorEnabled="False"
-                Style="{ThemeResource AccentButtonStyle}" />
+        <Grid Margin="0,4,0,0" ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <!--  从局域网接收：没有安装包、无法下载时也可以用  -->
+            <Button HorizontalAlignment="Left"
+                    sc:InstantTooltip.Placement="Top"
+                    sc:InstantTooltip.Text="{x:Bind lang:Lang.InstallGameDialog_ReceiveFromLanDescription}"
+                    Command="{x:Bind ReceiveFromLanCommand}"
+                    FontSize="14"
+                    IsTextScaleFactorEnabled="False">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon FontSize="16"
+                              Glyph="&#xEC27;"
+                              IsTextScaleFactorEnabled="False" />
+                    <TextBlock IsTextScaleFactorEnabled="False" Text="{x:Bind lang:Lang.InstallGameDialog_ReceiveFromLan}" />
+                </StackPanel>
+            </Button>
+            <!--  Start Install  -->
+            <Button x:Name="Button_StartInstallation"
+                    Grid.Column="1"
+                    MinWidth="120"
+                    Command="{x:Bind StartInstallationCommand}"
+                    Content="{x:Bind lang:Lang.InstallGameDialog_StartInstallation}"
+                    FontSize="14"
+                    IsEnabled="False"
+                    IsTextScaleFactorEnabled="False"
+                    Style="{ThemeResource AccentButtonStyle}" />
+        </Grid>
 
 
     </StackPanel>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl x:Class="Starward.Features.LanTransfer.LanTransferNetworkPicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:lang="using:Starward.Language"
+             xmlns:local="using:Starward.Features.LanTransfer"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sc="using:Starward.Controls"
+             x:DefaultBindMode="OneWay"
+             mc:Ignorable="d">
+
+    <sc:SettingCard Description="{x:Bind lang:Lang.LanTransfer_NetworkDescription}"
+                    Glyph="&#xE968;"
+                    Header="{x:Bind lang:Lang.LanTransfer_Network}">
+        <ComboBox x:Name="ComboBox_Network"
+                  Width="280"
+                  AutomationProperties.Name="{x:Bind lang:Lang.LanTransfer_Network}"
+                  IsEnabled="{x:Bind CanChange}"
+                  SelectionChanged="ComboBox_Network_SelectionChanged">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="local:LanTransferNetworkItem">
+                    <TextBlock sc:TrimmedTextTooltip.IsEnabled="True"
+                               Text="{x:Bind Text}"
+                               TextTrimming="CharacterEllipsis" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+    </sc:SettingCard>
+
+</UserControl>

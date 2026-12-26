@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.Messaging;
 using Serilog;
 using Starward.Core;
 using Starward.Features.GameLauncher;
+using Starward.Features.LanTransfer;
 using Starward.Features.Overlay;
 using System;
 using System.Diagnostics;
@@ -47,6 +48,9 @@ internal static partial class ResidentInstanceMessenger
 
     /// <summary><c>COPYDATASTRUCT.dwData</c> 取值：打开主窗口（点击了系统通知），负载为 <c>{game_biz}|{uid}</c>，两段都可为空 / 0。</summary>
     private const nint MSG_OPEN_MAIN_WINDOW = 2;
+
+    /// <summary><c>COPYDATASTRUCT.dwData</c> 取值：打开局域网传输窗口（点击了系统通知），负载为 <c>{game|file}|{receive|send}</c>。</summary>
+    private const nint MSG_OPEN_LAN_TRANSFER = 3;
 
     private const uint MSGFLT_ALLOW = 1;
 
@@ -151,6 +155,27 @@ internal static partial class ResidentInstanceMessenger
     /// <returns>已成功投递返回 <see langword="true"/>；未找到常驻实例或投递失败返回 <see langword="false"/>。</returns>
     public static bool NotifyOpenMainWindow(GameBiz? biz, long uid)
     {
+        return NotifyActivation(MSG_OPEN_MAIN_WINDOW, $"{biz}|{uid.ToString(CultureInfo.InvariantCulture)}");
+    }
+
+
+    /// <summary>
+    /// 通知常驻实例：用户点了系统通知，请打开局域网传输窗口。
+    /// </summary>
+    /// <param name="isGame">传输游戏的窗口，否则为传输文件的窗口。</param>
+    /// <param name="isReceive">接收页，否则为发送页。</param>
+    /// <returns>已成功投递返回 <see langword="true"/>；未找到常驻实例或投递失败返回 <see langword="false"/>。</returns>
+    public static bool NotifyOpenLanTransfer(bool isGame, bool isReceive)
+    {
+        return NotifyActivation(MSG_OPEN_LAN_TRANSFER, $"{(isGame ? "game" : "file")}|{(isReceive ? "receive" : "send")}");
+    }
+
+
+    /// <summary>
+    /// 把系统通知的点击转给常驻实例，由它打开窗口。
+    /// </summary>
+    private static bool NotifyActivation(nint kind, string payload)
+    {
         nint target = FindResidentWindow();
         if (target == 0)
         {
@@ -158,17 +183,17 @@ internal static partial class ResidentInstanceMessenger
         }
         try
         {
-            // 本进程由用户点击通知拉起，持有前台权；转给常驻实例，否则它激活的主窗口只会在任务栏闪烁
+            // 本进程由用户点击通知拉起，持有前台权；转给常驻实例，否则它激活的窗口只会在任务栏闪烁
             if (GetWindowThreadProcessId(target, out uint residentPid) != 0 && residentPid != 0)
             {
                 AllowSetForegroundWindow(residentPid);
             }
-            SendCopyData(target, MSG_OPEN_MAIN_WINDOW, $"{biz}|{uid.ToString(CultureInfo.InvariantCulture)}");
+            SendCopyData(target, kind, payload);
             return true;
         }
         catch (Exception ex)
         {
-            Log.Warning(ex, "Notify resident instance to open main window ({biz}, {uid})", biz, uid);
+            Log.Warning(ex, "Notify resident instance of notification activation ({kind}, {payload})", kind, payload);
             return false;
         }
     }
@@ -233,6 +258,10 @@ internal static partial class ResidentInstanceMessenger
                     {
                         OnOpenMainWindowMessageReceived(payload);
                     }
+                    else if (data.dwData == MSG_OPEN_LAN_TRANSFER)
+                    {
+                        OnOpenLanTransferMessageReceived(payload);
+                    }
                 }
             }
             catch (Exception ex)
@@ -284,6 +313,18 @@ internal static partial class ResidentInstanceMessenger
         Log.Information("Resident IPC: open main window requested by notification ({biz})", biz);
         // 子类化过程跑在托盘窗口的 UI 线程上
         Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread()?.TryEnqueue(() => App.Current.EnsureMainWindow(biz));
+    }
+
+
+    /// <summary>
+    /// 处理「打开局域网传输窗口」通知，同样排到 UI 队列里再做。
+    /// </summary>
+    /// <param name="payload">负载，格式 <c>{game|file}|{receive|send}</c>。</param>
+    private static void OnOpenLanTransferMessageReceived(string payload)
+    {
+        string[] parts = payload.Split('|');
+        Log.Information("Resident IPC: open LAN transfer requested by notification ({payload})", payload);
+        Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread()?.TryEnqueue(() => LanTransferWindow.Open(parts[0] == "game", parts[^1] == "receive"));
     }
 
 

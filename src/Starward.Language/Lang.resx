@@ -6296,4 +6296,280 @@ Only periods saved on this computer are counted. Frequent teams and agents only 
   <data name="ScreenRecordSetting_QualityHigh" xml:space="preserve">
     <value>High</value>
   </data>
+  <data name="LanTransfer_Title" xml:space="preserve">
+    <value>LAN Transfer</value>
+  </data>
+  <data name="ToolboxSetting_LanTransferDescription" xml:space="preserve">
+    <value>Send files and folders to other PCs on your local network, with resume after interruptions</value>
+  </data>
+  <data name="LanTransfer_Send" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="LanTransfer_Receive" xml:space="preserve">
+    <value>Receive</value>
+  </data>
+  <data name="LanTransfer_SendDescription" xml:space="preserve">
+    <value>Send files and folders from this PC directly to other PCs on the same network, or to a PC connected with a network cable. The data is encrypted and does not go through the internet.</value>
+  </data>
+  <data name="LanTransfer_ReceiveDescription" xml:space="preserve">
+    <value>On the other PC, open "Toolbox &gt; LAN Transfer", choose what to send and start sharing. Then connect to it here.</value>
+  </data>
+  <data name="LanTransfer_InstalledGames" xml:space="preserve">
+    <value>Installed Games</value>
+  </data>
+  <data name="LanTransfer_NoInstalledGame" xml:space="preserve">
+    <value>No installed games found.</value>
+  </data>
+  <data name="LanTransfer_GameDataExcluded" xml:space="preserve">
+    <value>Web cache, account data, logs and screenshots are not sent.</value>
+  </data>
+  <data name="LanTransfer_FilesAndFolders" xml:space="preserve">
+    <value>Files and Folders</value>
+  </data>
+  <data name="LanTransfer_AddFiles" xml:space="preserve">
+    <value>Add Files</value>
+  </data>
+  <data name="LanTransfer_AddFolder" xml:space="preserve">
+    <value>Add Folder</value>
+  </data>
+  <data name="LanTransfer_DropHint" xml:space="preserve">
+    <value>You can also drag files and folders into this window.</value>
+  </data>
+  <data name="LanTransfer_SelectContentToSend" xml:space="preserve">
+    <value>Select what to send first.</value>
+  </data>
+  <data name="LanTransfer_SelectContentToReceive" xml:space="preserve">
+    <value>Select what to receive first.</value>
+  </data>
+  <data name="LanTransfer_TooManyAttempts" xml:space="preserve">
+    <value>Too many incorrect codes, so new devices are no longer accepted. Stop sharing and start again to get a new code.</value>
+  </data>
+  <data name="LanTransfer_PeerConnected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="LanTransfer_PeerDisconnected" xml:space="preserve">
+    <value>Disconnected</value>
+  </data>
+  <data name="LanTransfer_Connect" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="LanTransfer_Disconnect" xml:space="preserve">
+    <value>Disconnect</value>
+  </data>
+  <data name="LanTransfer_ConnectedTo" xml:space="preserve">
+    <value>Connected to {0}</value>
+  </data>
+  <data name="LanTransfer_NoSharedItem" xml:space="preserve">
+    <value>The other device is not sharing anything.</value>
+  </data>
+  <data name="LanTransfer_GameInstalledHint" xml:space="preserve">
+    <value>Already installed here. Only changed files will be transferred.</value>
+  </data>
+  <data name="LanTransfer_StartReceive" xml:space="preserve">
+    <value>Start Receiving</value>
+  </data>
+  <data name="LanTransfer_ReadingList" xml:space="preserve">
+    <value>Reading the file list…</value>
+  </data>
+  <data name="LanTransfer_Comparing" xml:space="preserve">
+    <value>Comparing file contents…</value>
+  </data>
+  <data name="LanTransfer_ItemCompleted" xml:space="preserve">
+    <value>Completed. {0} files transferred, {1} files unchanged.</value>
+  </data>
+  <data name="LanTransfer_ItemFailed" xml:space="preserve">
+    <value>{0} files were not transferred. Receive again to retry.</value>
+  </data>
+  <data name="LanTransfer_ItemInaccessible" xml:space="preserve">
+    <value>{0} files or folders could not be read on the other device and were not transferred.</value>
+  </data>
+  <data name="LanTransfer_ItemLinked" xml:space="preserve">
+    <value>{0} files are shared with another server, saving {1}.</value>
+  </data>
+  <data name="LanTransfer_ItemSkipped" xml:space="preserve">
+    <value>{0} existing files on this PC were kept.</value>
+  </data>
+  <data name="LanTransfer_Canceled" xml:space="preserve">
+    <value>Canceled. The received data is kept and will be used next time.</value>
+  </data>
+  <data name="LanTransfer_RepairHint" xml:space="preserve">
+    <value>Set as the install location of the game. Use "Repair Game" to check the files against the official list.</value>
+  </data>
+  <data name="LanTransfer_GameKeptPath" xml:space="preserve">
+    <value>The existing install location of the game was not changed: {0}</value>
+  </data>
+  <data name="LanTransfer_RepairStarted" xml:space="preserve">
+    <value>Repair started. See the progress on the home page.</value>
+  </data>
+  <data name="LanTransfer_OverwriteTitle" xml:space="preserve">
+    <value>Overwrite existing files?</value>
+  </data>
+  <data name="LanTransfer_OverwriteContent" xml:space="preserve">
+    <value>The destination already contains {0} files with the same name but different contents.</value>
+  </data>
+  <data name="LanTransfer_KeepExistingFiles" xml:space="preserve">
+    <value>Keep Existing</value>
+  </data>
+  <data name="LanTransfer_CloseConfirmTitle" xml:space="preserve">
+    <value>Transfer in progress</value>
+  </data>
+  <data name="LanTransfer_CloseConfirmContent" xml:space="preserve">
+    <value>Closing the window interrupts the transfer. The received data is kept and will be used next time.</value>
+  </data>
+  <data name="LanTransfer_Error_DiskFull" xml:space="preserve">
+    <value>Not enough disk space: {0} required, {1} available.</value>
+  </data>
+  <data name="LanTransfer_Error_Disconnected" xml:space="preserve">
+    <value>The connection to the other device was lost. The received data is kept; receive again to continue.</value>
+  </data>
+  <data name="LanTransfer_Error_Locked" xml:space="preserve">
+    <value>Too many incorrect codes, so the other device no longer accepts this PC. Restart sharing there and use the new code.</value>
+  </data>
+  <data name="LanTransfer_Error_NotFound" xml:space="preserve">
+    <value>The other device is no longer sharing this item. Refresh the list and try again.</value>
+  </data>
+  <data name="LanTransfer_Error_OtherServer" xml:space="preserve">
+    <value>This folder contains the game of another server. Choose a different folder.</value>
+  </data>
+  <data name="LanTransfer_Error_Failed" xml:space="preserve">
+    <value>Transfer failed: {0}</value>
+  </data>
+  <data name="LanTransfer_SendGameDescription" xml:space="preserve">
+    <value>Send games installed on this PC directly to other PCs on the same network, or to a PC connected with a network cable, so they do not have to be downloaded again. The data is encrypted and does not go through the internet.</value>
+  </data>
+  <data name="LanTransfer_ReceiveGameDescription" xml:space="preserve">
+    <value>On the other PC, open "{0} &gt; {1}", click "{3}" under "{2}", choose the games and start sharing. Then connect to it here.</value>
+  </data>
+  <data name="LanTransfer_GameTitle" xml:space="preserve">
+    <value>Transfer Games over LAN</value>
+  </data>
+  <data name="LanTransfer_GameDescription" xml:space="preserve">
+    <value>Send installed games to other PCs on the same network, or receive games from them, without downloading again</value>
+  </data>
+  <data name="LanTransfer_Network" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="LanTransfer_NetworkDescription" xml:space="preserve">
+    <value>All networks are used by default, and wired connections come first. When this PC is connected to several networks, you can choose which one to use.</value>
+  </data>
+  <data name="LanTransfer_NetworkAuto" xml:space="preserve">
+    <value>Automatic (all networks)</value>
+  </data>
+  <data name="LanTransfer_NetworkLost" xml:space="preserve">
+    <value>"{0}" is disconnected, so other PCs cannot reach this one. Sharing resumes when it is connected again.</value>
+  </data>
+  <data name="LanTransfer_NetworkUnavailable" xml:space="preserve">
+    <value>"{0}" is not connected. Choose a different network.</value>
+  </data>
+  <data name="InstallGameDialog_ReceiveFromLan" xml:space="preserve">
+    <value>Receive over LAN</value>
+  </data>
+  <data name="InstallGameDialog_ReceiveFromLanDescription" xml:space="preserve">
+    <value>If another PC on the same network already has this game, copy it from there instead of downloading it again</value>
+  </data>
+  <data name="LanTransfer_FirewallHint" xml:space="preserve">
+    <value>If the other PC can't find this one, make sure both are on the same network and Windows Firewall allows Moonward. Windows usually treats a direct cable connection as a public network, so Moonward must also be allowed on public networks.</value>
+  </data>
+  <data name="LanTransfer_GameIsReceiving" xml:space="preserve">
+    <value>This game is being received over LAN. Wait until it is finished.</value>
+  </data>
+  <data name="LanTransfer_GameIncomplete" xml:space="preserve">
+    <value>Not fully received, so old and new files are mixed. Receive it again or use "Repair Game", and do not launch the game until then.</value>
+  </data>
+  <data name="LanTransfer_GameIncompleteTitle" xml:space="preserve">
+    <value>Game files are incomplete</value>
+  </data>
+  <data name="LanTransfer_LaunchIncompleteGame" xml:space="preserve">
+    <value>The last transfer of this game over LAN did not finish, so old and new files are mixed and the game may not work properly. Use "Repair Game" in Moonward or receive it again first.</value>
+  </data>
+  <data name="LanTransfer_LaunchAnyway" xml:space="preserve">
+    <value>Launch Anyway</value>
+  </data>
+  <data name="LanTransfer_OlderVersionHint" xml:space="preserve">
+    <value>The version here ({0}) is newer than the other PC's ({1}). Receiving will go back to the older version.</value>
+  </data>
+  <data name="LanTransfer_OlderVersionTitle" xml:space="preserve">
+    <value>The other PC has an older version</value>
+  </data>
+  <data name="LanTransfer_OlderVersionContent" xml:space="preserve">
+    <value>The game will go back to the older version and will have to be updated again before you can play.</value>
+  </data>
+  <data name="LanTransfer_ReceiveAnyway" xml:space="preserve">
+    <value>Receive Anyway</value>
+  </data>
+  <data name="LanTransfer_ExitConfirmContent" xml:space="preserve">
+    <value>Exiting Moonward interrupts the transfer. The received data is kept and will be used next time.</value>
+  </data>
+  <data name="LanTransfer_SpeedLimit" xml:space="preserve">
+    <value>Sending speed limit</value>
+  </data>
+  <data name="LanTransfer_SpeedLimitDescription" xml:space="preserve">
+    <value>Total for all receiving devices. 0 means no limit. Can be changed while sharing.</value>
+  </data>
+  <data name="LanTransfer_DisconnectPeerTitle" xml:space="preserve">
+    <value>Disconnect "{0}"?</value>
+  </data>
+  <data name="LanTransfer_DisconnectPeerContent" xml:space="preserve">
+    <value>Its transfer will stop, and what it has already received is kept. The verification code will change, so it can only reconnect with the new one. Other devices are not affected.</value>
+  </data>
+  <data name="LanTransfer_Error_Removed" xml:space="preserve">
+    <value>"{0}" disconnected this PC. To continue, ask for the new verification code and connect again. What you have already received will not be sent again.</value>
+  </data>
+  <data name="LanTransfer_StopSendingTitle" xml:space="preserve">
+    <value>This game is being sent</value>
+  </data>
+  <data name="LanTransfer_StopSendingContent" xml:space="preserve">
+    <value>Continuing will stop the transfer. The other device has to receive the game again after this is finished. Unchanged files will not be sent again.</value>
+  </data>
+  <data name="LanTransfer_StopSendingAndContinue" xml:space="preserve">
+    <value>Stop sending and continue</value>
+  </data>
+  <data name="LanTransfer_Error_GameBusy" xml:space="preserve">
+    <value>The other device is updating, repairing or uninstalling this game, so the transfer was stopped. When it is finished, refresh the list and receive again. Unchanged files will not be sent again.</value>
+  </data>
+  <data name="LanTransfer_GameUpdateIncomplete" xml:space="preserve">
+    <value>The last update or repair was not finished, so old and new files are mixed. Finish the update or repair before sending.</value>
+  </data>
+  <data name="LanTransfer_NotFoundHint" xml:space="preserve">
+    <value>If the other PC can't find this one, make sure both are on the same network and no other security software is blocking Moonward.</value>
+  </data>
+  <data name="LanTransfer_FirewallBlocked" xml:space="preserve">
+    <value>Windows Firewall blocks connections on "{0}"</value>
+  </data>
+  <data name="LanTransfer_FirewallBlockedDescription" xml:space="preserve">
+    <value>Other PCs can't find or connect to this one. Allowing requires administrator rights and only accepts connections from the local network.</value>
+  </data>
+  <data name="LanTransfer_FirewallAllow" xml:space="preserve">
+    <value>Allow</value>
+  </data>
+  <data name="LanTransfer_FirewallAllBlocked" xml:space="preserve">
+    <value>Windows Firewall is set to block all incoming connections on "{0}"</value>
+  </data>
+  <data name="LanTransfer_FirewallAllBlockedDescription" xml:space="preserve">
+    <value>Other PCs can't find or connect to this one. Turn off the option that blocks all incoming connections in Windows Security.</value>
+  </data>
+  <data name="LanTransfer_FirewallOpenSettings" xml:space="preserve">
+    <value>Open settings</value>
+  </data>
+  <data name="LanTransfer_FirewallAllowFailed" xml:space="preserve">
+    <value>Couldn't change Windows Firewall. You can allow Moonward manually in Windows Security.</value>
+  </data>
+  <data name="LanTransfer_NotifyReceived" xml:space="preserve">
+    <value>Finished receiving from {0}</value>
+  </data>
+  <data name="LanTransfer_NotifyReceivedPartly" xml:space="preserve">
+    <value>Some items from {0} were not fully received</value>
+  </data>
+  <data name="LanTransfer_NotifyReceiveInterrupted" xml:space="preserve">
+    <value>Receiving from {0} was interrupted</value>
+  </data>
+  <data name="LanTransfer_NotifySent" xml:space="preserve">
+    <value>Sent to {0}</value>
+  </data>
+  <data name="LanTransfer_NotifySendInterrupted" xml:space="preserve">
+    <value>Sending to {0} was interrupted</value>
+  </data>
+  <data name="LanTransfer_NotifySendInterruptedContent" xml:space="preserve">
+    <value>The other PC disconnected. What it already received is kept, and it continues from there the next time it receives.</value>
+  </data>
 </root>

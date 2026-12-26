@@ -95,6 +95,35 @@
 		<Compile Include="..\..\src\Starward\Features\ScreenRecord\ReplayTrack.cs" Link="Linked\ScreenRecord\ReplayTrack.cs" />
 		<Compile Include="..\..\src\Starward\Features\ScreenRecord\ReplayFileWriter.cs" Link="Linked\ScreenRecord\ReplayFileWriter.cs" />
 		<Compile Include="..\..\src\Starward\Features\ScreenRecord\Mp4MovieWriter.cs" Link="Linked\ScreenRecord\Mp4MovieWriter.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanSync\LanSyncNetwork.cs" Link="Linked\LanSync\LanSyncNetwork.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanSync\LanSyncProtocol.cs" Link="Linked\LanSync\LanSyncProtocol.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferChannel.cs" Link="Linked\LanTransfer\LanTransferChannel.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferDiscovery.cs" Link="Linked\LanTransfer\LanTransferDiscovery.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferFormat.cs" Link="Linked\LanTransfer\LanTransferFormat.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferMarker.cs" Link="Linked\LanTransfer\LanTransferMarker.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferNetwork.cs" Link="Linked\LanTransfer\LanTransferNetwork.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferPeer.cs" Link="Linked\LanTransfer\LanTransferPeer.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferRoute.cs" Link="Linked\LanTransfer\LanTransferRoute.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferConnection.cs" Link="Linked\LanTransfer\LanTransferConnection.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferCrypto.cs" Link="Linked\LanTransfer\LanTransferCrypto.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferPath.cs" Link="Linked\LanTransfer\LanTransferPath.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferPeerStatus.cs" Link="Linked\LanTransfer\LanTransferPeerStatus.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferPlan.cs" Link="Linked\LanTransfer\LanTransferPlan.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferProgress.cs" Link="Linked\LanTransfer\LanTransferProgress.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferProtocol.cs" Link="Linked\LanTransfer\LanTransferProtocol.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferReceiver.cs" Link="Linked\LanTransfer\LanTransferReceiver.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferScanner.cs" Link="Linked\LanTransfer\LanTransferScanner.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferServer.cs" Link="Linked\LanTransfer\LanTransferServer.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferSession.cs" Link="Linked\LanTransfer\LanTransferSession.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferShareItem.cs" Link="Linked\LanTransfer\LanTransferShareItem.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferStallTimer.cs" Link="Linked\LanTransfer\LanTransferStallTimer.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferFileReader.cs" Link="Linked\LanTransfer\LanTransferFileReader.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferHashCache.cs" Link="Linked\LanTransfer\LanTransferHashCache.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferHardLink.cs" Link="Linked\LanTransfer\LanTransferHardLink.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferSpace.cs" Link="Linked\LanTransfer\LanTransferSpace.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferSpeedLimiter.cs" Link="Linked\LanTransfer\LanTransferSpeedLimiter.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\FirewallInterop.cs" Link="Linked\LanTransfer\FirewallInterop.cs" />
+		<Compile Include="..\..\src\Starward\Features\LanTransfer\LanTransferFirewall.cs" Link="Linked\LanTransfer\LanTransferFirewall.cs" />
 		<Compile Include="..\..\src\Starward\Features\VideoTrim\Mp4File.cs" Link="Linked\VideoTrim\Mp4File.cs" />
 		<Compile Include="..\..\src\Starward\Features\VideoTrim\Mp4Trimmer.cs" Link="Linked\VideoTrim\Mp4Trimmer.cs" />
 	</ItemGroup>

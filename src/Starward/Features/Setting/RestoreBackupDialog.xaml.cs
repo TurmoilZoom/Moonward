@@ -6,6 +6,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.AppLifecycle;
 using Starward.Features.Database;
 using Starward.Features.LanSync;
+using Starward.Features.LanTransfer;
 using Starward.Features.PlayTime;
 using Starward.Helpers;
 using System;
@@ -298,6 +299,10 @@ public sealed partial class RestoreBackupDialog : ContentDialog
             if (PlayTimeRecordService.IsAnyRecorderRunning())
             {
                 ErrorText = Lang.RestoreBackupDialog_Error_RecorderRunning;
+                return;
+            }
+            if (!await LanTransferWindow.ConfirmExitAsync())
+            {
                 return;
             }
             try

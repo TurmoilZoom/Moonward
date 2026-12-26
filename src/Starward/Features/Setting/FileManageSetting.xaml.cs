@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.AppLifecycle;
 using Starward.Features.Database;
 using Starward.Features.LanSync;
+using Starward.Features.LanTransfer;
 using Starward.Frameworks;
 using Starward.Helpers;
 using System;
@@ -87,7 +88,7 @@ public sealed partial class FileManageSetting : PageBase
                 XamlRoot = this.XamlRoot,
             };
             var result = await dialog.ShowAsync();
-            if (result is ContentDialogResult.Primary)
+            if (result is ContentDialogResult.Primary && await LanTransferWindow.ConfirmExitAsync())
             {
                 // 通过 --migrate-to 重启：由启动流程在数据库打开前完成迁移（与升级迁移同一套搬运服务，按需提权）。
                 var info = new ProcessStartInfo { FileName = AppConfig.MoonwardExecutePath };
@@ -148,7 +149,7 @@ public sealed partial class FileManageSetting : PageBase
                 XamlRoot = this.XamlRoot,
             };
             var result = await dialog.ShowAsync();
-            if (result == ContentDialogResult.Primary)
+            if (result == ContentDialogResult.Primary && await LanTransferWindow.ConfirmExitAsync())
             {
                 AppConfig.DeleteAllSettings();
                 AppInstance.GetCurrent().UnregisterKey();
