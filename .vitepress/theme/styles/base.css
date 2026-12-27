@@ -1,0 +1,320 @@
+/* 颜色取自 Logo：月亮 #F0FFFF、兔子 #142341，琥珀色来自软件里的月亮图标 */
+:root {
+  --mw-moon: #ffffff;
+  --mw-rabbit: #142341;
+  --mw-night: #142341;
+  --mw-amber: #f5b04c;
+
+  --mw-bg: #f7fbfc;
+  --mw-surface: #ffffff;
+  --mw-sunken: #e4eef2;
+  --mw-ink: #142341;
+  --mw-ink-2: #46587a;
+  --mw-line: rgb(20 35 65 / 0.13);
+  --mw-line-strong: rgb(20 35 65 / 0.24);
+  --mw-shadow: 0 18px 44px -16px rgb(20 35 65 / 0.34);
+
+  --mw-font-display: 'Jost Variable', 'Segoe UI Variable Display', 'Microsoft YaHei UI', sans-serif;
+  --vp-font-family-base: 'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei',
+    'PingFang SC', 'Noto Sans CJK SC', system-ui, sans-serif;
+  --vp-font-family-mono: 'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace;
+
+  --vp-layout-max-width: 1312px;
+  --vp-c-bg: var(--mw-bg);
+  --vp-c-bg-alt: #eef5f7;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #e9f2f5;
+  --vp-c-text-1: var(--mw-ink);
+  --vp-c-text-2: var(--mw-ink-2);
+  --vp-c-text-3: #6d7d99;
+  --vp-c-divider: var(--mw-line);
+  --vp-c-gutter: var(--mw-line);
+  --vp-c-brand-1: #1f55a5;
+  --vp-c-brand-2: #2b66bd;
+  --vp-c-brand-3: #1f55a5;
+  --vp-c-brand-soft: rgb(43 102 189 / 0.13);
+  --vp-nav-logo-height: 30px;
+}
+
+.dark {
+  --mw-moon: #f0ffff;
+  --mw-bg: #0b1428;
+  --mw-surface: #182a4d;
+  --mw-sunken: #0f1d3a;
+  --mw-ink: #ebf7fa;
+  --mw-ink-2: #a3b5cf;
+  --mw-line: rgb(240 255 255 / 0.14);
+  --mw-line-strong: rgb(240 255 255 / 0.26);
+  --mw-shadow: 0 22px 50px -18px rgb(0 0 0 / 0.7);
+
+  --vp-c-bg-alt: #0e1930;
+  --vp-c-bg-elv: #15254a;
+  --vp-c-bg-soft: #132243;
+  --vp-c-text-3: #8296b4;
+  --vp-c-brand-1: #a5d8ec;
+  --vp-c-brand-2: #c4e8f5;
+  --vp-c-brand-3: #a5d8ec;
+  --vp-c-brand-soft: rgb(165 216 236 / 0.15);
+}
+
+.wrap {
+  width: min(1240px, 100% - 48px);
+  margin-inline: auto;
+}
+
+/* 版本号、时间、键帽用 Jost：Futura 一系的字形，月球上那块铭牌用的就是 Futura */
+.num,
+.VPNavBarTitle .title {
+  font-family: var(--mw-font-display);
+  font-variant-numeric: tabular-nums;
+}
+.VPNavBarTitle .title {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Logo 的月亮颜色很浅，浅色背景上要描一圈才看得出是圆的 */
+.VPNavBarTitle .logo {
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--mw-line-strong);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mw-ink);
+  box-shadow: inset 0 0 0 1px var(--mw-line-strong);
+  transition: background-color 0.15s;
+}
+.btn:hover {
+  background: var(--mw-line);
+}
+.btn.primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(rgb(255 255 255 / 0.13), transparent 60%), var(--mw-rabbit);
+  color: #f0ffff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.24), 0 12px 24px -10px rgb(12 28 60 / 0.6);
+}
+/* 悬停时扫过一道光，和软件里的开始按钮一样 */
+.btn.primary::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.4), transparent);
+  translate: -120% 0;
+}
+.btn.primary:hover::after {
+  translate: 340% 0;
+  transition: translate 0.75s ease-out;
+}
+.btn.primary:hover {
+  background: linear-gradient(rgb(255 255 255 / 0.13), transparent 60%), #1d3160;
+}
+.dark .btn.primary {
+  background: linear-gradient(#ffffff, #dcebf4);
+  color: #142341;
+}
+.dark .btn.primary::after {
+  background: linear-gradient(100deg, transparent, rgb(255 200 110 / 0.55), transparent);
+}
+.dark .btn.primary:hover {
+  background: linear-gradient(#ffffff, #cfe3ee);
+}
+.btn .num {
+  font-weight: 400;
+  opacity: 0.82;
+}
+
+.tag {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--mw-amber);
+  color: #142341;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: 0.15em;
+  white-space: nowrap;
+}
+
+:where(a, button, select, input, summary):focus-visible {
+  outline: 3px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+/*
+ * 大标题按被月光照亮来上色：靠近光源处亮，越远越沉到天色里。
+ * 光源位置由 --lx / --ly 给出，首页会让它跟着鼠标走。
+ */
+@property --lx {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+@property --ly {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+.lit {
+  /* 宽度收到文字本身，光源的百分比才是相对文字的 */
+  width: fit-content;
+  max-width: 100%;
+  background: radial-gradient(circle 860px at var(--lx) var(--ly), #1c63c4, #1b4c96 32%, #142341 82%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: --lx 0.45s ease-out, --ly 0.45s ease-out;
+  /* 字的下沿和斜体部分会超出行框，不垫一点会被裁掉 */
+  padding-bottom: 0.08em;
+}
+.dark .lit,
+.tray .lit,
+.closing .lit {
+  background-image: radial-gradient(circle 900px at var(--lx) var(--ly), #fffaf0, #f7e3b9 20%, #b3d2ee 52%, #7fa2cf 92%);
+}
+/* 滚进画面时浮现，逻辑在 lib/reveal.js */
+[data-reveal='pre'] {
+  opacity: 0;
+  translate: 0 56px;
+}
+[data-reveal='in'] {
+  transition: opacity 0.7s, translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--order, 0) * 0.12s);
+}
+/* 强制颜色模式下没有背景裁切，恢复普通文字 */
+@media (forced-colors: active) {
+  .lit { -webkit-text-fill-color: currentColor; }
+}
+
+/*
+ * 顶栏是一块毛玻璃。整宽页面上它是悬浮的胶囊，往下滚会收窄；文档页要和侧栏对齐，保持通栏。
+ */
+.VPNavBar {
+  --glass: rgb(255 255 255 / 0.62);
+  --glass-edge: rgb(255 255 255 / 0.85);
+  background: var(--glass) !important;
+  backdrop-filter: blur(22px) saturate(1.45);
+}
+.dark .VPNavBar,
+.nav-night .VPNavBar {
+  --glass: rgb(22 34 62 / 0.56);
+  --glass-edge: rgb(255 255 255 / 0.22);
+}
+.nav-night .VPNavBar {
+  --mw-ink: #ebf7fa;
+  --vp-c-text-1: #ebf7fa;
+  --vp-c-text-2: #b6c6dd;
+  --vp-c-bg-alt: rgb(255 255 255 / 0.1);
+  --vp-c-divider: rgb(240 255 255 / 0.2);
+  --vp-c-brand-1: #a5d8ec;
+  --vp-input-border-color: transparent;
+}
+.VPNavBar .content-body {
+  background: transparent !important;
+}
+.VPNavBar:not(.has-sidebar) {
+  position: relative;
+  width: min(1240px, 100% - 32px);
+  height: 58px;
+  margin: 12px auto 0;
+  padding: 0 10px 0 20px !important;
+  border-radius: 29px;
+  box-shadow: 0 0 0 1px rgb(20 35 65 / 0.09), 0 14px 34px -14px rgb(12 28 60 / 0.34);
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.35s;
+}
+.dark .VPNavBar:not(.has-sidebar) {
+  box-shadow: 0 0 0 1px rgb(3 8 20 / 0.5), 0 16px 36px -14px rgb(0 0 0 / 0.8);
+}
+/* 玻璃边缘的高光：上沿最亮，另有一小段跟着鼠标 */
+.VPNavBar:not(.has-sidebar)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(90px 60px at var(--nav-x, -200px) var(--nav-y, 0), #ffe3a8, transparent),
+    linear-gradient(var(--glass-edge), rgb(255 255 255 / 0.06) 60%, rgb(255 255 255 / 0.22));
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.VPNavBar:not(.has-sidebar) > .wrapper {
+  padding: 0 !important;
+}
+.VPNavBar:not(.has-sidebar) > .wrapper > .container {
+  max-width: none !important;
+  height: 58px !important;
+}
+.VPNavBar:not(.has-sidebar) .VPNavBarTitle .title,
+.VPNavBar:not(.has-sidebar) .content-body {
+  height: 58px !important;
+}
+.VPNavBar:not(.has-sidebar) .divider {
+  display: none;
+}
+/* 窄屏上顶栏随页面滚动，外边距加高度要正好等于 --vp-nav-height，首屏背景才能顶到最上面 */
+@media (max-width: 959px) {
+  .VPNavBar:not(.has-sidebar) {
+    margin-top: 6px;
+  }
+}
+@media (min-width: 960px) {
+  .VPNavBar:not(.has-sidebar):not(.top) {
+    width: min(1010px, 100% - 32px);
+  }
+}
+/* 导航文字下面的高亮块，在各项之间滑动；不支持锚点定位的浏览器只变文字颜色 */
+@supports (anchor-name: --a) {
+  .VPNavBarMenu {
+    position: relative;
+  }
+  .VPNavBarMenu::before {
+    content: '';
+    position: absolute;
+    position-anchor: --nav-hover;
+    left: calc(anchor(left, 50%) + 2px);
+    right: calc(anchor(right, 50%) + 2px);
+    top: 50%;
+    height: 36px;
+    margin-top: -18px;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--mw-ink) 9%, transparent);
+    opacity: 0;
+    transition: left 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), right 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s;
+    pointer-events: none;
+  }
+  .VPNavBarMenu:has(.VPNavBarMenuLink.active)::before,
+  .VPNavBarMenu:has(.VPNavBarMenuLink:hover)::before {
+    opacity: 1;
+  }
+  .VPNavBarMenuLink.active,
+  .VPNavBarMenu .VPNavBarMenuLink:hover {
+    anchor-name: --nav-hover;
+  }
+  .VPNavBarMenu:has(.VPNavBarMenuLink:hover) .VPNavBarMenuLink.active:not(:hover) {
+    anchor-name: none;
+  }
+}
+.VPNavBarMenuLink.active {
+  color: var(--mw-ink) !important;
+}
+
+/* 窄屏的「目录 / 回到顶部」条只对有侧栏的文档页有用，整宽页面上会挡住内容 */
+.VPLocalNav:not(.has-sidebar) {
+  display: none;
+}
+
+/* wiki 习惯在二级标题前写 ---，标题自己已经带一条分隔线，叠在一起会成两条 */
+.vp-doc hr:has(+ h2) {
+  display: none;
+}

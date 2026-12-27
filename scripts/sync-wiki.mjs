@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 把 GitHub Wiki 的文档同步到 `src/wiki/`，供「相关文档」页面在构建时打包。
+ * 把 GitHub Wiki 的文档同步到 `pages/docs/`，构建时生成文档页。
  *
  * 为什么不在运行时抓 wiki：
  * - GitHub Pages 站点直接请求 raw.githubusercontent.com 在部分网络下不可达；
@@ -9,8 +9,8 @@
  *
  *     node scripts/sync-wiki.mjs
  *
- * 收录哪些页面、页面标题与摘要写在 `src/data/docs.js`；本脚本只负责
- * 拉取正文、清洗 wiki 编辑器留下的痕迹，并生成 `src/wiki/manifest.json`
+ * 收录哪些页面、页面标题与摘要写在 `.vitepress/theme/content/docs.js`；本脚本只负责
+ * 拉取正文、清洗 wiki 编辑器留下的痕迹，并生成 `data/docs-manifest.json`
  * （记录每篇最后修改日期）。
  */
 
@@ -21,10 +21,10 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const OUT_DIR = join(ROOT, 'src', 'wiki')
+const OUT_DIR = join(ROOT, 'pages', 'docs')
 const WIKI_REMOTE = 'https://github.com/TurmoilZoom/Moonward.wiki.git'
 
-/** 页面名（wiki 文件名去掉 .md）→ 站内 slug。顺序与分组见 src/data/docs.js。 */
+/** 页面名（wiki 文件名去掉 .md）→ 站内 slug。顺序与分组见 .vitepress/theme/content/docs.js。 */
 const PAGES = {
   'HOWTO-LAUNCH': 'howto-launch',
   'AUTO-CHECKIN': 'auto-checkin',
@@ -93,16 +93,16 @@ function main() {
       writeFileSync(join(OUT_DIR, `${slug}.md`), md)
       const updated = git(['log', '-1', '--format=%ad', '--date=short', '--', `${page}.md`], work).trim()
       manifest[slug] = { page, updated, chars: md.length }
-      console.log(`  ✓ ${page} → src/wiki/${slug}.md（${updated}，${md.length} 字符）`)
+      console.log(`  ✓ ${page} → pages/docs/${slug}.md（${updated}，${md.length} 字符）`)
     }
 
     for (const page of present) {
       if (page.startsWith('_') || page === 'Home' || PAGES[page]) continue
-      console.log(`  · wiki 页面 ${page} 未收录（如需上站，加进本脚本的 PAGES 和 src/data/docs.js）`)
+      console.log(`  · wiki 页面 ${page} 未收录（如需上站，加进本脚本的 PAGES 和 .vitepress/theme/content/docs.js）`)
     }
 
-    writeFileSync(join(OUT_DIR, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
-    console.log(`\n写入 src/wiki/manifest.json（${Object.keys(manifest).length} 篇）`)
+    writeFileSync(join(ROOT, 'data', 'docs-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
+    console.log(`\n写入 data/docs-manifest.json（${Object.keys(manifest).length} 篇）`)
   } finally {
     rmSync(work, { recursive: true, force: true })
   }

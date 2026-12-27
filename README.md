@@ -1,61 +1,64 @@
-# Moonward 展示页
+# Moonward 官网
 
-本分支（`gh-pages`）**只存展示页源码**（Vue 3 + Vite）。构建产物不再提交——由 GitHub Actions 在 CI 里构建并直接发布到 GitHub Pages。
+本分支（`gh-pages`）只存官网源码，用 [VitePress](https://vitepress.dev/) 构建。推送后由 GitHub Actions 构建并发布到 <https://turmoilzoom.github.io/Moonward/>，构建产物不提交。
 
-## 本地预览（推荐）
+## 本地预览
 
 ```powershell
-cd D:\fork\starward\Starward.worktrees\gh-pages
 npm start
 ```
 
-缺依赖会自动 `npm install`，然后启动开发服并打开浏览器。
-地址：`http://localhost:5173/Moonward/`
+缺依赖会自动安装，然后打开 `http://localhost:5173/Moonward/`。
 
-安装区展示 **Setup / Portable × x64 / ARM64** 直链，并支持 **GitHub / CNB** 下载渠道切换（默认 CNB，与应用内更新源一致；选择会记入 `localStorage`）。
+| 命令 | 作用 |
+|---|---|
+| `npm run build` | 拉取版本列表并构建到 `.vitepress/dist`，CI 用同一条命令。站内死链会让构建失败 |
+| `npm run preview` | 预览构建产物 |
+| `npm run releases` | 只更新 `data/releases.json` |
+| `node scripts/sync-wiki.mjs` | 从 wiki 同步文档正文 |
 
-- 清单优先 `api.github.com`（浏览器 CORS 可用）；CNB 列表无 CORS 时用同 tag/文件名改写为 `cnb.cool/.../releases/download/...` 直链
-- 失败时可换渠道，或打开对应 Releases 页
+本机要走代理才能访问 GitHub 时，先设 `$env:NODE_USE_ENV_PROXY = 1`，否则 Node 不会读 `HTTPS_PROXY`，构建会沿用上次的版本列表。
 
-## 相关文档页
+## 改内容去哪里
 
-顶栏、安装区与页脚的「相关文档」进 `#/docs`：项目 wiki 里已经写好的文档，按使用指南 / 实现原理 / 接口与凭证 / 参与开发分成四组，点开是单篇阅读页（纸面排版、侧边目录、阅读进度、上一篇下一篇）。
+| 要改的 | 文件 |
+|---|---|
+| 首页文案、功能卡片、快捷键、托盘时间线 | `.vitepress/theme/content/home.js` |
+| 功能列表（功能页与首页「还有这些」共用） | `.vitepress/theme/content/features.js` |
+| 文档的标题、摘要、分组 | `.vitepress/theme/content/docs.js` |
+| 文档正文 | 改 wiki，再跑 `sync-wiki.mjs`；不要直接改 `pages/docs/` |
+| 更新日志、下载链接 | 不用改，构建时从 GitHub Releases 生成 |
+| 顶栏、侧栏、搜索、页面元信息 | `.vitepress/config.mjs` |
+| 颜色、字体、按钮 | `.vitepress/theme/styles/base.css` |
+| 首页的功能卡片 | `.vitepress/theme/components/FeatureCards.vue`。每张一句话配一个醒目的元素，不放软件界面的截图、仿制图和照片；数字都是示例 |
+| 滚动动效 | 首屏和结尾在 `HomePage.vue`：滚动位置经 `lib/follow.js` 变平滑后写进 `--p`、`--q`，CSS 动画按它们定格，所以滚轮一格一格地滚也是连贯的。卡片浮现在 `lib/reveal.js`。屏幕太矮或系统关了动画时是静态布局，改动时两种都要看 |
+| 首页的月亮 | `.vitepress/theme/components/MoonCanvas.vue`（打光）、`lib/moon.js`（月相），贴图由 `scripts/moon-texture.py` 生成 |
 
-- 路由用 hash：`#/docs`、`#/docs/<slug>`、`#/docs/<slug>/<标题锚点>`。带前导斜杠，与首页的页内锚点（`#install`、`#screens/<id>`）互不干扰，GitHub Pages 也不需要 SPA 回退
-- 正文提交在 `src/wiki/*.md`，构建时按篇拆成独立 chunk，点开哪篇加载哪篇，首页不背这些体积
-- 展示用的标题、摘要、分组写在 `src/data/docs.js`；更新日期与篇幅由同步脚本写进 `src/wiki/manifest.json`
-- 渲染用 `src/utils/markdown.js` 里的 `renderDocMarkdown`：标题锚点按 GitHub 规则生成，支持表格、代码块、引用、嵌套列表；原始 HTML 只放行 `<img>`，其余按文本转义
+中英文写在同一个 `{ zh, en }` 里，改一处时对照另一处。
 
-### wiki 更新后同步
+整宽页面里深色的区块要加 `data-night`，顶栏经过时会换成深色玻璃。
 
-```powershell
-node scripts/sync-wiki.mjs
-```
+## 图片和图标来源
 
-克隆 `Moonward.wiki.git`，把 `PAGES` 里列出的页面写进 `src/wiki/`，顺带清掉 wiki 编辑器留下的痕迹（正文前的 HTML 粘贴块、目录里的嵌套 `_edit` 链接）。跑完检查 `git diff` 再提交。**不在构建期联网抓 wiki**：CI 只跑 `npm ci && npm run build`，而且 `raw.githubusercontent.com` 在部分网络下不可达。
+| 素材 | 来源 |
+|---|---|
+| 月面贴图 | NASA SVS 的 [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720) |
+| 游戏图标（`assets/game/`） | 软件仓库的 `src/Starward/static`，权利归各游戏所有 |
 
-新增一篇：脚本的 `PAGES` 里加「wiki 页面名 → slug」，`src/data/docs.js` 的 `entries` 里加标题、摘要与分组，再跑一次脚本。
+## 新增一篇文档
 
-文档里的插图仍指向 `github.com/user-attachments`，加载不出来时会就地换成一条去 wiki 看原图的链接。
+1. 在 `scripts/sync-wiki.mjs` 的 `PAGES` 里加「wiki 页面名 → slug」。
+2. 在 `content/docs.js` 的 `entries` 里加标题、摘要与分组。
+3. 跑一次 `node scripts/sync-wiki.mjs`，检查 `git diff` 后提交。
 
-## 其他命令
+同步会用线上 wiki 的内容整篇覆盖 `pages/docs/`。wiki 还没推送的修改会被旧内容盖掉，同步前先把 wiki 推上去。
 
-```powershell
-npm run dev       # 仅开发服（不自动装依赖、不自动开浏览器）
-npm run build     # 构建到 dist/（CI 用同一命令）
-npm run preview   # 预览构建产物
-node scripts/sync-wiki.mjs   # 从 wiki 同步「相关文档」正文
-```
+## 版本信息怎么更新
 
-## 部署（自动）
+下载按钮和更新日志在构建时写进网页。构建之后又发了正式版时，页面打开后会查一次 GitHub，把下载按钮换成最新版；更新日志要等下次构建。
 
-推送源码到 `gh-pages` 分支即触发 `.github/workflows/deploy-pages.yml`：`npm ci` → `npm run build` → 上传 `dist/` 为 Pages artifact → 发布。**产物只作为 artifact 提供，不回写任何分支。**
+在 Actions 页手动运行 **Deploy site**（选 `gh-pages` 分支）可以立即重新构建。
 
-一次性设置（在 GitHub 仓库）：
+## 旧链接
 
-1. **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**（原为 Branch `gh-pages` `/docs`）。
-2. 若首次运行报 *"Branch 'gh-pages' is not allowed to deploy to github-pages"*，到 **Settings → Environments → `github-pages` → Deployment branches** 把 `gh-pages` 加入允许列表。
-
-也可在 Actions 页对本工作流手动 **Run workflow**（选 `gh-pages` 分支）。
-
-站点：`https://turmoilzoom.github.io/Moonward/`
+旧官网的 `#/docs/<slug>`、`#install`、`#screens` 等地址会跳到新页面，规则在 `config.mjs` 的 `legacyRedirect`。

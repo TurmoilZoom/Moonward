@@ -29,10 +29,13 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # 构建时拉取版本列表写进网页；带上令牌避免匿名请求被限流
       - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: .vitepress/dist
 
   deploy:
     needs: build
