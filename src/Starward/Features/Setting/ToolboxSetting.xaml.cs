@@ -26,43 +26,28 @@ public sealed partial class ToolboxSetting : PageBase
 
 
 
-    protected override void OnLoaded()
-    {
-        ToolboxItems =
-         [
-            new ToolboxItem(null,
-                            "ms-appx:///Assets/Image/GachaTicket2Big.png",
-                            nameof(ZZZGachaInfoWindow),
-                            nameof(Lang.ToolboxSetting_ZZZGachaItemImages),
-                            nameof(Lang.ToolboxSetting_DisplayItemImagesInZZZGachaRecordPage)),
-            new ToolboxItem("\xE91B",
-                            null,
-                            nameof(ImageViewWindow2),
-                            nameof(Lang.ToolboxSetting_ImageViewer),
-                            nameof(Lang.ToolboxSetting_ViewOrEditImage)),
-            new ToolboxItem("\xE8C6",
-                            null,
-                            nameof(VideoTrimWindow),
-                            nameof(Lang.VideoTrimWindow_Title),
-                            nameof(Lang.ToolboxSetting_VideoTrimDescription)),
-            new ToolboxItem("\xEC27",
-                            null,
-                            nameof(LanTransferWindow),
-                            nameof(Lang.LanTransfer_Title),
-                            nameof(Lang.ToolboxSetting_LanTransferDescription)),
-        ];
-    }
-
-
-
-    protected override void OnUnloaded()
-    {
-        ToolboxItems = null!;
-    }
-
-
-
-    public List<ToolboxItem> ToolboxItems { get; set => SetProperty(ref field, value); }
+    /// <summary>
+    /// 工具入口，按显示顺序排列。构造时就准备好：入场动画在页面 Loaded 时逐张播放，那时卡片必须已经生成。
+    /// </summary>
+    public List<ToolboxItem> ToolboxItems { get; } =
+    [
+        new ToolboxItem("\xE734",
+                        nameof(ZZZGachaInfoWindow),
+                        nameof(Lang.ToolboxSetting_ZZZGachaItemImages),
+                        nameof(Lang.ToolboxSetting_DisplayItemImagesInZZZGachaRecordPage)),
+        new ToolboxItem("\xE91B",
+                        nameof(ImageViewWindow2),
+                        nameof(Lang.ToolboxSetting_ImageViewer),
+                        nameof(Lang.ToolboxSetting_ViewOrEditImage)),
+        new ToolboxItem("\xE8C6",
+                        nameof(VideoTrimWindow),
+                        nameof(Lang.VideoTrimWindow_Title),
+                        nameof(Lang.ToolboxSetting_VideoTrimDescription)),
+        new ToolboxItem("\xE975",
+                        nameof(LanTransferWindow),
+                        nameof(Lang.LanTransfer_Title),
+                        nameof(Lang.ToolboxSetting_LanTransferDescription)),
+    ];
 
 
 

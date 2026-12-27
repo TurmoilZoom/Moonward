@@ -7,10 +7,8 @@ public class ToolboxItem : ObservableObject
 {
 
 
-    public string? Icon { get; set; }
-
-
-    public string? Image { get; set; }
+    /// <summary>图标字形。统一用线条样式的，不要混用实心图标或彩色图片。</summary>
+    public string Icon { get; set; }
 
 
     public string Name { get; set => SetProperty(ref field, value); }
@@ -37,10 +35,9 @@ public class ToolboxItem : ObservableObject
 
 
 
-    public ToolboxItem(string? icon, string? image, string tag, string nameResourceKey, string descriptionResourceKey)
+    public ToolboxItem(string icon, string tag, string nameResourceKey, string descriptionResourceKey)
     {
         Icon = icon;
-        Image = image;
         Tag = tag;
         NameResourceKey = nameResourceKey;
         DescriptionResourceKey = descriptionResourceKey;

@@ -2,64 +2,85 @@
 <sf:PageBase x:Class="Starward.Features.Setting.ToolboxSetting"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:cc="using:Starward.Controls"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:lang="using:Starward.Language"
              xmlns:local="using:Starward.Features.Setting"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sc="using:Starward.Controls"
              xmlns:sf="using:Starward.Frameworks"
              x:DefaultBindMode="OneWay"
              mc:Ignorable="d">
 
+    <ScrollViewer>
+        <StackPanel Padding="{StaticResource SettingPageContentPadding}">
 
-    <!--  GridView 的 Padding 加在滚动区内的 ItemsPresenter 上，与其他子页的滚动内容边距一致  -->
-    <GridView Padding="{StaticResource SettingPageContentPadding}"
-              ItemsSource="{x:Bind ToolboxItems}"
-              SelectionMode="None">
-        <GridView.ItemTemplate>
-            <DataTemplate x:DataType="local:ToolboxItem">
+            <!--  工具箱  -->
+            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.SettingPage_Toolbox}" />
 
-                <Button Width="180"
-                        Height="220"
-                        HorizontalContentAlignment="Stretch"
-                        VerticalContentAlignment="Stretch"
-                        Click="Button_Click">
-                    <Grid RowSpacing="8">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="100" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition />
-                        </Grid.RowDefinitions>
+            <!--  工具入口：两列等宽，每张卡片打开一个独立窗口；同一行的卡片等高，译文再长也不截断  -->
+            <ItemsControl Margin="0,12,0,0"
+                          sc:EntranceAnimation.CascadeItems="True"
+                          IsTabStop="False"
+                          ItemsSource="{x:Bind ToolboxItems, Mode=OneTime}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <local:ComputerInfoPanel ColumnSpacing="8" RowSpacing="8" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:ToolboxItem">
+                        <!--  底色、描边和圆角与 SettingCardStyle 相同，悬停和按下沿用按钮自带的状态  -->
+                        <Button MinHeight="88"
+                                Padding="16,14"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch"
+                                AutomationProperties.Name="{x:Bind Name}"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                Click="Button_Click"
+                                CornerRadius="8">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
 
-                        <FontIcon HorizontalAlignment="Center"
-                                  VerticalAlignment="Center"
-                                  FontSize="40"
-                                  Glyph="{x:Bind Icon}"
-                                  Visibility="{x:Bind Icon, Converter={StaticResource ObjectToVisibilityConverter}}" />
-
-                        <cc:CachedImage Width="48"
+                                <!--  图标，放在同样大小的底板上  -->
+                                <Border Width="48"
                                         Height="48"
-                                        HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
-                                        Source="{x:Bind Image}"
-                                        Visibility="{x:Bind Image, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                                        Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                        CornerRadius="8">
+                                    <FontIcon FontSize="22"
+                                              Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                              Glyph="{x:Bind Icon}" />
+                                </Border>
 
-                        <TextBlock Grid.Row="1"
-                                   FontWeight="Bold"
-                                   Text="{x:Bind Name}"
-                                   TextWrapping="Wrap" />
+                                <StackPanel Grid.Column="1"
+                                            VerticalAlignment="Center"
+                                            Spacing="2">
+                                    <TextBlock FontWeight="SemiBold"
+                                               Text="{x:Bind Name}"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind Description}" />
+                                </StackPanel>
 
-                        <TextBlock Grid.Row="2"
-                                   FontSize="12"
-                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind Description}"
-                                   TextTrimming="CharacterEllipsis"
-                                   TextWrapping="Wrap" />
-                    </Grid>
-                </Button>
+                                <!--  在新窗口中打开  -->
+                                <FontIcon Grid.Column="2"
+                                          VerticalAlignment="Center"
+                                          FontSize="14"
+                                          Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                          Glyph="&#xE8A7;" />
+                            </Grid>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
 
-            </DataTemplate>
-        </GridView.ItemTemplate>
-    </GridView>
+        </StackPanel>
+    </ScrollViewer>
 
 
 </sf:PageBase>

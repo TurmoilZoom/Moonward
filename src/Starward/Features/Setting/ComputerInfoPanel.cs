@@ -8,6 +8,7 @@ namespace Starward.Features.Setting;
 
 /// <summary>
 /// 「我的配置」卡片里各项硬件的排列：只有一项时占满整行，多项时分两列等宽排列，免得硬盘多的电脑把卡片拉得很长。
+/// 工具箱的入口卡片也用它排列。
 /// </summary>
 /// <remarks>
 /// 不用工具包的 <c>UniformGrid</c>：它先用更窄的宽度测量子元素，较长的型号会按折成两行计算高度，下面的说明文字被挤出格子裁掉。
@@ -15,9 +16,11 @@ namespace Starward.Features.Setting;
 public sealed partial class ComputerInfoPanel : Panel
 {
 
-    private const double ColumnSpacing = 16;
+    /// <summary>两列之间的间距。</summary>
+    public double ColumnSpacing { get; set; } = 16;
 
-    private const double RowSpacing = 10;
+    /// <summary>行与行之间的间距。</summary>
+    public double RowSpacing { get; set; } = 10;
 
 
     private int ColumnCount => Children.Count > 1 ? 2 : 1;
