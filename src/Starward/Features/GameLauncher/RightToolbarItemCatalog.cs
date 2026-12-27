@@ -1,6 +1,5 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Media.Imaging;
 using Starward.AnimatedVisuals;
 using Starward.Controls;
 using Starward.Core;
@@ -103,25 +102,10 @@ internal static class RightToolbarItemCatalog
     /// 为自定义功能栏创建缩小的预览，保持与首页相同的图标和悬停行为。
     /// </summary>
     /// <param name="item">功能项。</param>
-    /// <param name="game">所属游戏，星布谷地签到使用专属图片。</param>
     /// <param name="hoverTarget">接收指针事件的整行。</param>
     /// <returns>放入 32×32 预览格的图标。</returns>
-    public static FrameworkElement CreateIcon(RightToolbarItem item, string game, UIElement hoverTarget)
+    public static FrameworkElement CreateIcon(RightToolbarItem item, UIElement hoverTarget)
     {
-        if (item == RightToolbarItem.SignIn && game == GameBiz.hyg)
-        {
-            return new Image
-            {
-                Width = 22,
-                Height = 22,
-                Source = new BitmapImage
-                {
-                    DecodePixelHeight = 22,
-                    DecodePixelType = DecodePixelType.Logical,
-                    UriSource = new Uri("ms-appx:///static/hyg_signin.png"),
-                },
-            };
-        }
         var player = new AnimatedVisualPlayer { Width = 26, Height = 26 };
         InitializePlayer(player, item, hoverTarget);
         return player;
@@ -154,8 +138,7 @@ internal static class RightToolbarItemCatalog
         player.Unloaded += static (sender, _) => ((AnimatedVisualPlayer)sender).Stop();
         hoverTarget.PointerEntered += (_, _) =>
         {
-            // 星布谷地签到隐藏了播放器，此时只显示专属图片。
-            if (player.Visibility == Visibility.Visible && !player.IsPlaying && EntranceAnimation.AnimationsEnabled())
+            if (!player.IsPlaying && EntranceAnimation.AnimationsEnabled())
             {
                 _ = player.PlayAsync(fromProgress: 0, toProgress: 1, looped: false);
             }

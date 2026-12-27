@@ -85,7 +85,7 @@ public sealed partial class SignInButton : UserControl
 
 
     /// <summary>
-    /// 当前启动页所选游戏，变更时切换图标并重新解析角色。
+    /// 当前启动页所选游戏，变更时重新解析角色。
     /// </summary>
     public GameId? CurrentGameId
     {
@@ -93,8 +93,6 @@ public sealed partial class SignInButton : UserControl
         {
             if (SetProperty(ref field, value))
             {
-                OnPropertyChanged(nameof(IsHygSignInIcon));
-                OnPropertyChanged(nameof(IsLottieIconVisible));
                 if (IsLoaded)
                 {
                     InitializeForCurrentGame();
@@ -102,13 +100,6 @@ public sealed partial class SignInButton : UserControl
             }
         }
     }
-
-
-    /// <summary>是否用星布谷地自己的签到图标（米游社星布谷地页「签到」入口）；其余游戏用统一的 Lottie 勾选图标。</summary>
-    public bool IsHygSignInIcon => CurrentGameId?.GameBiz.Game is GameBiz.hyg;
-
-    /// <summary>是否显示统一的 Lottie 勾选图标。</summary>
-    public bool IsLottieIconVisible => !IsHygSignInIcon;
 
 
     /// <summary>当前用于签到的游戏角色（最近选中或首个）。</summary>

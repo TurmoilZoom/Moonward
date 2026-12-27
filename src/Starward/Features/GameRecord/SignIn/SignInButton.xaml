@@ -28,18 +28,10 @@
             Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
             Unloaded="SignInButton_Unloaded">
 
-        <Grid>
-            <AnimatedVisualPlayer x:Name="Lottie_SignIn"
-                                  Width="32"
-                                  Height="32"
-                                  Margin="4"
-                                  Visibility="{x:Bind IsLottieIconVisible}" />
-            <!--  星布谷地用米游社星布谷地页「签到」入口的图标  -->
-            <Image Width="28"
-                   Height="28"
-                   Source="ms-appx:///static/hyg_signin.png"
-                   Visibility="{x:Bind IsHygSignInIcon}" />
-        </Grid>
+        <AnimatedVisualPlayer x:Name="Lottie_SignIn"
+                              Width="32"
+                              Height="32"
+                              Margin="4" />
 
         <Button.Flyout>
             <!--  签到详情卡片，左侧对齐展开  -->
