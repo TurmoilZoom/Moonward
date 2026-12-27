@@ -22,6 +22,10 @@ internal static class DatabaseService
     private static Lock _lock = new();
 
 
+    /// <summary>等待其他进程升级数据库的上限。持锁的进程要先备份整个库，库大时需要几十秒。</summary>
+    private static readonly TimeSpan UpgradeLockTimeout = TimeSpan.FromMinutes(2);
+
+
     static DatabaseService()
     {
         SqlMapper.AddTypeHandler(new DapperSqlMapper.DateTimeOffsetHandler());
@@ -72,18 +76,65 @@ internal static class DatabaseService
         lock (_lock)
         {
             using var con = CreateConnection();
-            int version = con.QueryFirstOrDefault<int>("PRAGMA USER_VERSION;");
-            if (version == 0)
+            // 已是最新版本时不碰锁文件，正常启动没有额外开销
+            if (con.QueryFirstOrDefault<int>("PRAGMA USER_VERSION;") < DatabaseSqls.Count)
             {
-                con.Execute("PRAGMA JOURNAL_MODE = WAL;");
+                UpgradeDatabase(con);
             }
-            else if (version < DatabaseSqls.Count)
-            {
-                BackupBeforeUpgrade();
-            }
-            MigrateSchema(con);
             // 从 Starward 导入曾只把 Cookie 置空而留下账号行；无凭据的角色不能当已登录。
             PurgeGameRecordAccountsWithoutCookie(con);
+        }
+    }
+
+
+    /// <summary>
+    /// 建库或升级主库，同一时刻只有一个进程执行。
+    /// 主程序、游戏时长与 RPC 子进程可能同时启动；脚本各自提交并写死版本号，落后的进程会把 USER_VERSION 改小，之后每次启动都会重复执行脚本而报错。
+    /// </summary>
+    /// <param name="con">主库的连接。</param>
+    private static void UpgradeDatabase(SqliteConnection con)
+    {
+        using FileStream upgradeLock = AcquireUpgradeLock();
+        // 等锁期间别的进程可能已经升级完，版本号必须在持锁后重新读
+        int version = con.QueryFirstOrDefault<int>("PRAGMA USER_VERSION;");
+        if (version == 0)
+        {
+            con.Execute("PRAGMA JOURNAL_MODE = WAL;");
+        }
+        else if (version < DatabaseSqls.Count)
+        {
+            BackupBeforeUpgrade();
+        }
+        MigrateSchema(con);
+    }
+
+
+    /// <summary>
+    /// 独占打开数据库旁边的锁文件，被别的进程占用时等待。关闭即释放并删除；持锁进程被结束时由系统关闭，不会留下死锁。
+    /// </summary>
+    /// <remarks>不用命名 Mutex：以管理员身份运行的 RPC 子进程建的 Mutex，普通权限的进程可能无权打开；锁文件的权限随数据目录继承。</remarks>
+    /// <returns>锁文件的流，释放即解锁。</returns>
+    /// <exception cref="IOException">等待超过 <see cref="UpgradeLockTimeout"/>，或无法创建锁文件。</exception>
+    /// <exception cref="UnauthorizedAccessException">没有数据目录的写入权限。</exception>
+    private static FileStream AcquireUpgradeLock()
+    {
+        const int ERROR_SHARING_VIOLATION = unchecked((int)0x80070020);
+        string path = $"{_databasePath}-upgrade.lock";
+        long start = Stopwatch.GetTimestamp();
+        long lastHeld = start;
+        while (true)
+        {
+            try
+            {
+                return new FileStream(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None, 1, FileOptions.DeleteOnClose);
+            }
+            catch (IOException ex) when (ex.HResult == ERROR_SHARING_VIOLATION && Stopwatch.GetElapsedTime(start) < UpgradeLockTimeout)
+            {
+                lastHeld = Stopwatch.GetTimestamp();
+            }
+            // 上一个进程解锁的瞬间文件正在删除，这时打开报的是拒绝访问；真的没有权限时不久等
+            catch (UnauthorizedAccessException) when (Stopwatch.GetElapsedTime(lastHeld) < TimeSpan.FromSeconds(5)) { }
+            Thread.Sleep(50);
         }
     }
 
