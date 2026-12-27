@@ -65,7 +65,7 @@ internal sealed class WindowRecorderOptions
 /// <param name="FramesArrived">系统送来的帧数。</param>
 /// <param name="FramesWritten">写入编码器的帧数。</param>
 /// <param name="FramesDropped">编码器来不及处理而丢弃的帧数。</param>
-/// <param name="AverageProcessMs">每个写入帧在回调线程上的平均耗时。</param>
+/// <param name="AverageProcessMs">每个写入帧在处理线程上的平均耗时。</param>
 /// <param name="MaxProcessMs">单帧最大耗时。</param>
 /// <param name="MaxFrameGapMs">相邻两个写入帧的最大间隔。</param>
 internal readonly record struct WindowRecorderStatistics(int FramesArrived, int FramesWritten, int FramesDropped, double AverageProcessMs, double MaxProcessMs, double MaxFrameGapMs, TimeSpan Duration);
@@ -111,6 +111,12 @@ internal sealed unsafe class WindowRecorder : IDisposable
     private IDirect3DDevice? _winrtDevice;
     private Direct3D11CaptureFramePool? _framePool;
     private GraphicsCaptureSession? _session;
+
+    /// <summary>取帧、转换和写入都在这个线程上，原因见 <see cref="OnFrameArrived"/>。</summary>
+    private Thread? _frameThread;
+
+    /// <summary>有新帧，或要求 <see cref="_frameThread"/> 退出。不主动释放：注销事件后，已经在途的回调仍可能用到它。</summary>
+    private readonly AutoResetEvent _frameSignal = new(false);
 
     /// <summary>
     /// 已转换好、还没交给编码器的最新一帧，等下一帧到达、知道它的真实时长后才写入。
@@ -250,6 +256,8 @@ internal sealed unsafe class WindowRecorder : IDisposable
             }
             _running = true;
             StartCapture();
+            _frameThread = new Thread(ProcessFrames) { IsBackground = true, Name = "Screen Recorder" };
+            _frameThread.Start();
         }
         catch
         {
@@ -274,7 +282,7 @@ internal sealed unsafe class WindowRecorder : IDisposable
             // Stopwatch 与 SystemRelativeTime 同为 QPC 时间
             end = Stopwatch.GetElapsedTime(0);
         }
-        // 不能持锁释放：释放时系统可能在等回调返回，而回调正在等这把锁。
+        // 不能持锁停止：处理线程要拿到这把锁才能退出
         StopCapture();
         _gameAudio?.Stop();
         _microphone?.Stop();
@@ -324,7 +332,7 @@ internal sealed unsafe class WindowRecorder : IDisposable
         Interop.ThrowIfFailed(Interop.D3D11CreateDevice(0, D3D_DRIVER_TYPE_HARDWARE, 0,
             D3D11_CREATE_DEVICE_BGRA_SUPPORT | D3D11_CREATE_DEVICE_VIDEO_SUPPORT, 0, 0, D3D11_SDK_VERSION, out _device, out _, out _context));
 
-        // 捕获回调与编码器在不同线程上使用同一个设备
+        // 系统的捕获线程、处理线程与编码器在不同线程上使用同一个设备
         _multithread = Interop.QueryInterface(_context, in Interop.IID_ID3D11Multithread);
         Interop.SetMultithreadProtected(_multithread);
 
@@ -354,7 +362,7 @@ internal sealed unsafe class WindowRecorder : IDisposable
 
         Interop.ThrowIfFailed(MediaFoundation.MFCreateAttributes(out IMFAttributes attributes, 4));
         attributes.SetUINT32(ref MediaFoundation.MF_READWRITE_ENABLE_HARDWARE_TRANSFORMS, 1);
-        // 关掉限流，WriteSample 才不会阻塞捕获回调；积压由样本池的上限控制
+        // 关掉限流，WriteSample 才不会阻塞处理线程；积压由样本池的上限控制
         attributes.SetUINT32(ref MediaFoundation.MF_SINK_WRITER_DISABLE_THROTTLING, 1);
         attributes.SetGUID(ref Interop.MF_TRANSCODE_CONTAINERTYPE, ref Interop.MFTranscodeContainerType_FMPEG4);
 
@@ -663,66 +671,106 @@ internal sealed unsafe class WindowRecorder : IDisposable
     #region Frame
 
 
-    private void OnFrameArrived(Direct3D11CaptureFramePool sender, object args)
+    /// <summary>
+    /// 只通知处理线程，不能在这里取帧或写入，也不能等任何锁。
+    /// <para/>
+    /// Windows 10 触发这个事件时占着 D3D 设备的多线程锁，返回后才放开（Windows 11 先放开再触发）。
+    /// WriteSample 要等写入器的锁，而写入器送帧给编码器时拿着那把锁等设备锁，在这里写入会互相等待，录制再也停不下来。
+    /// </summary>
+    private void OnFrameArrived(Direct3D11CaptureFramePool sender, object args) => _frameSignal.Set();
+
+
+    /// <summary>处理线程：收到通知后把已经到达的帧全部处理完，停止录制或出错后退出。</summary>
+    private void ProcessFrames()
     {
-        lock (_lock)
+        while (true)
         {
-            if (!_running)
+            _frameSignal.WaitOne();
+            // 连着到达的几帧可能只通知一次，要一直取到没有为止；每帧之间放开锁，让声音有机会写入
+            bool hasFrame;
+            do
             {
-                return;
-            }
-            SizeInt32 newSize = default;
-            try
-            {
-                DirectXPixelFormat format = GetCaptureFormat();
-                using (Direct3D11CaptureFrame? frame = sender.TryGetNextFrame())
+                lock (_lock)
                 {
-                    if (frame is null)
+                    if (!_running)
                     {
                         return;
                     }
-                    _arrived++;
-                    if (frame.ContentSize != _captureSize || format != _captureFormat)
+                    try
                     {
-                        newSize = frame.ContentSize;
+                        hasFrame = ProcessNextFrame(_framePool!);
                     }
-                    // 切换捕获格式后还会送来旧格式的帧，跳过它们，否则按错误的格式处理会出错
-                    else if (frame.Surface.Description.Format == _captureFormat && _limiter!.ShouldAccept(frame.SystemRelativeTime))
+                    catch (Exception ex)
                     {
-                        long start = Stopwatch.GetTimestamp();
-                        if (_options.CaptureOnly || EncodeFrame(frame))
-                        {
-                            long elapsed = Stopwatch.GetTimestamp() - start;
-                            _processTicks += elapsed;
-                            _maxProcessTicks = Math.Max(_maxProcessTicks, elapsed);
-                            if (_written++ > 0)
-                            {
-                                _maxFrameGap = TimeSpan.FromTicks(Math.Max(_maxFrameGap.Ticks, (frame.SystemRelativeTime - _lastFrameTime).Ticks));
-                            }
-                            _firstFrameTime ??= frame.SystemRelativeTime;
-                            _lastFrameTime = frame.SystemRelativeTime;
-                        }
-                        else
-                        {
-                            _dropped++;
-                        }
+                        // 异常逃出线程会直接终止进程，录到一半出错时保留已写入的内容
+                        Error ??= ex;
+                        _running = false;
+                        return;
                     }
                 }
-                // 必须先释放旧的帧再重建缓冲。最小化时尺寸会变成 0，留着旧缓冲等窗口恢复。
-                if (newSize is { Width: > 0, Height: > 0 })
-                {
-                    _captureSize = newSize;
-                    _captureFormat = format;
-                    sender.Recreate(_winrtDevice, format, 2, newSize);
-                }
-            }
-            catch (Exception ex)
+            } while (hasFrame);
+        }
+    }
+
+
+    /// <summary>取出一帧并编码，调用时须持有 <see cref="_lock"/>。</summary>
+    /// <param name="framePool">捕获帧池。</param>
+    /// <returns>没有等待处理的帧时返回 false。</returns>
+    private bool ProcessNextFrame(Direct3D11CaptureFramePool framePool)
+    {
+        SizeInt32 newSize = default;
+        DirectXPixelFormat format = GetCaptureFormat();
+        using (Direct3D11CaptureFrame? frame = framePool.TryGetNextFrame())
+        {
+            if (frame is null)
             {
-                // 异常逃出系统回调会直接终止进程，录到一半出错时保留已写入的内容
-                Error ??= ex;
-                _running = false;
+                return false;
+            }
+            _arrived++;
+            if (frame.ContentSize != _captureSize || format != _captureFormat)
+            {
+                newSize = frame.ContentSize;
+            }
+            else if (IsCurrentFrame(frame) && _limiter!.ShouldAccept(frame.SystemRelativeTime))
+            {
+                long start = Stopwatch.GetTimestamp();
+                if (_options.CaptureOnly || EncodeFrame(frame))
+                {
+                    long elapsed = Stopwatch.GetTimestamp() - start;
+                    _processTicks += elapsed;
+                    _maxProcessTicks = Math.Max(_maxProcessTicks, elapsed);
+                    if (_written++ > 0)
+                    {
+                        _maxFrameGap = TimeSpan.FromTicks(Math.Max(_maxFrameGap.Ticks, (frame.SystemRelativeTime - _lastFrameTime).Ticks));
+                    }
+                    _firstFrameTime ??= frame.SystemRelativeTime;
+                    _lastFrameTime = frame.SystemRelativeTime;
+                }
+                else
+                {
+                    _dropped++;
+                }
             }
         }
+        // 必须先释放旧的帧再重建缓冲。最小化时尺寸会变成 0，留着旧缓冲等窗口恢复。
+        if (newSize is { Width: > 0, Height: > 0 })
+        {
+            _captureSize = newSize;
+            _captureFormat = format;
+            framePool.Recreate(_winrtDevice, format, 2, newSize);
+        }
+        return true;
+    }
+
+
+    /// <summary>
+    /// 重建缓冲后，之前已经排队的帧仍会送来：格式是旧的，画面也还是旧缓冲的大小，但 <see cref="Direct3D11CaptureFrame.ContentSize"/> 已经是新的。
+    /// 窗口变大时按新大小去取会超出画面，视频处理器报参数错误，录制就此中断，所以要跳过。
+    /// </summary>
+    private bool IsCurrentFrame(Direct3D11CaptureFrame frame)
+    {
+        Direct3DSurfaceDescription surface = frame.Surface.Description;
+        return surface.Format == _captureFormat && surface.Width >= frame.ContentSize.Width && surface.Height >= frame.ContentSize.Height;
     }
 
 
@@ -1022,8 +1070,13 @@ internal sealed unsafe class WindowRecorder : IDisposable
     #region Cleanup
 
 
+    /// <summary>停止捕获并等处理线程退出。调用前须把 <see cref="_running"/> 设为 false，且不能持有 <see cref="_lock"/>。</summary>
     private void StopCapture()
     {
+        // 先等线程退出再关闭帧池，它可能正在取帧
+        _frameSignal.Set();
+        _frameThread?.Join();
+        _frameThread = null;
         _session?.Dispose();
         _session = null;
         if (_framePool is not null)

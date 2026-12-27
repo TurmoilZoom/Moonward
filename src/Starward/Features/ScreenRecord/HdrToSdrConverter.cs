@@ -235,7 +235,7 @@ internal sealed unsafe class HdrToSdrConverter : IDisposable
 
     /// <summary>
     /// 读回之前统计的像素数，显卡还没算完就等下一帧再读。
-    /// 不能在这里等：捕获回调被卡住会丢帧，游戏占满显卡时尤其明显。
+    /// 不能在这里等：处理线程被卡住会丢帧，游戏占满显卡时尤其明显。
     /// </summary>
     /// <param name="totalPixels">画面的总像素数。</param>
     private void ReadHdrPixels(long totalPixels)

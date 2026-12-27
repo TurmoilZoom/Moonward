@@ -121,6 +121,7 @@
 - 独立窗口要带自己的 `InAppToast`：`InAppToast.MainWindow` 只认 `Tag="MainWindow"` 的那个，托盘常驻时主窗口可能从未创建。
 - 指针还停在标题栏按钮上时 `Hide()` 窗口，系统不会发 `WM_NCMOUSELEAVE`，再显示时按钮残留悬停色；隐藏前主动发一次 `WM_NCMOUSELEAVE`。
 - 传给 Win32 的回调委托（如 `SUBCLASSPROC`）要用静态字段持有，否则被 GC 回收后成了野指针（`ResidentInstanceMessenger`）。
+- `CreateFreeThreaded` 帧池的 `FrameArrived` 里只发信号，不要取帧、写视频或等锁：Windows 10 触发时占着 D3D 设备的多线程锁，返回后才放开，`SinkWriter.WriteSample` 会和编码器互相等待、录制再也停不下来；Windows 11 先放开锁，本机测不出来（`WindowRecorder.OnFrameArrived`）。帧改在自己的线程取之后会排队，`Recreate` 不清掉已排队的旧帧，要按画面大小跳过（`IsCurrentFrame`）。
 
 ### 诊断
 
