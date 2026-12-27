@@ -129,6 +129,9 @@ public sealed partial class RestoreBackupDialog : ContentDialog
 
     public bool CanRestore { get; set => SetProperty(ref field, value); }
 
+    /// <summary>合并期间不能关闭：关闭会删掉正在读取的副本，也看不到结果。</summary>
+    public bool CanClose { get; set => SetProperty(ref field, value); } = true;
+
     public bool IsBusy { get; set => SetProperty(ref field, value); }
 
     public string? ProgressText { get; set => SetProperty(ref field, value); }
@@ -440,6 +443,10 @@ public sealed partial class RestoreBackupDialog : ContentDialog
         ResultText = null;
         if (ModeIndex == 0)
         {
+            if (!await WaitForUploadAsync())
+            {
+                return;
+            }
             // 记录进程还在往时长表里写，整表替换会和它打架
             if (PlayTimeRecordService.IsAnyRecorderRunning())
             {
@@ -468,6 +475,7 @@ public sealed partial class RestoreBackupDialog : ContentDialog
 
         CanOperate = false;
         CanRestore = false;
+        CanClose = false;
         IsBusy = true;
         ProgressText = Lang.RestoreBackupDialog_Merging;
         try
@@ -482,6 +490,40 @@ public sealed partial class RestoreBackupDialog : ContentDialog
         {
             _logger.LogError(ex, "Merge records from backup");
             ErrorText = string.Format(Lang.RestoreBackupDialog_Error_Failed, ex.Message);
+        }
+        finally
+        {
+            IsBusy = false;
+            CanOperate = true;
+            CanClose = true;
+            CanRestore = _prepared is not null;
+        }
+    }
+
+
+    /// <summary>
+    /// 覆盖还原要重启，会中断正在上传的备份，先等它结束。等待时可以关掉对话框，放弃这次还原。
+    /// </summary>
+    /// <returns>可以继续为 true；等待时关掉了对话框为 false。</returns>
+    private async Task<bool> WaitForUploadAsync()
+    {
+        if (!_cloudBackupService.IsUploading)
+        {
+            return true;
+        }
+        CanOperate = false;
+        CanRestore = false;
+        IsBusy = true;
+        ProgressText = Lang.CloudBackup_Uploading;
+        try
+        {
+            await _cloudBackupService.WaitForUploadAsync(_closeCts.Token);
+            // 上传结束的同时关掉了对话框，副本已经删除
+            return !_closeCts.IsCancellationRequested;
+        }
+        catch (OperationCanceledException)
+        {
+            return false;
         }
         finally
         {
@@ -527,6 +569,15 @@ public sealed partial class RestoreBackupDialog : ContentDialog
     private void Button_Close_Click(object sender, RoutedEventArgs e)
     {
         this.Hide();
+    }
+
+
+    /// <summary>
+    /// 按 Esc 也会关闭对话框，合并期间一并拦下。
+    /// </summary>
+    private void ContentDialog_Closing(ContentDialog sender, ContentDialogClosingEventArgs args)
+    {
+        args.Cancel = !CanClose;
     }
 
 

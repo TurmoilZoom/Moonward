@@ -63,6 +63,19 @@ internal static class DatabaseBackupService
     private const string LastBackupFingerprintKey = "LastBackupFingerprint";
 
 
+    /// <summary>
+    /// 记在设置表里、描述业务数据状态的标记，不是用户的设置。覆盖还原换掉数据后它们说的是旧数据，要一并清掉，
+    /// 否则程序以为物品名称已是当前语言、千星奇域图鉴已是最新，不会再更新。清掉后启动时会重新处理。
+    /// </summary>
+    private static readonly string[] ReplacedDataStateKeys =
+    [
+        nameof(AppConfig.LastGachaNameLanguage),
+        nameof(AppConfig.GenshinBeyondGachaInfoSource),
+        nameof(AppConfig.GenshinBeyondGachaInfoETag),
+        nameof(AppConfig.GenshinBeyondGachaInfoLastCheckTime),
+    ];
+
+
     private static string TempFolder => Path.Combine(Path.GetTempPath(), "Moonward", "Backup");
 
     private static string RestoreFolder => Path.Combine(Path.GetTempPath(), "Moonward", "Restore");
@@ -679,6 +692,7 @@ internal static class DatabaseBackupService
             }
         }
         RemapCustomGames(con, transaction, backupTables);
+        con.Execute("DELETE FROM main.Setting WHERE Key IN @keys;", new { keys = ReplacedDataStateKeys }, transaction);
         // 时长总计是 KVT 里的缓存，删掉后首页按钮会按还原后的记录重算
         con.Execute(@"DELETE FROM main.KVT WHERE Key LIKE 'playtime\_total\_%' ESCAPE '\';", transaction: transaction);
         transaction.Commit();

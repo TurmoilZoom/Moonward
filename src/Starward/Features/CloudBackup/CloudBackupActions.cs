@@ -2,9 +2,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using Starward.Core;
 using Starward.Features.Database;
-using Starward.Features.Gacha;
 using Starward.Features.Setting;
 using Starward.Helpers;
 using System;
@@ -96,10 +94,6 @@ internal static class CloudBackupActions
             // 默认选合并：从「下载」点进来的人多半是想补回记录，覆盖会换掉全部数据
             var dialog = new RestoreBackupDialog { XamlRoot = xamlRoot, CloudOnly = true, ModeIndex = 1 };
             await dialog.ShowAsync();
-            if (dialog.Merged)
-            {
-                _ = ApplyGachaItemNamesAsync();
-            }
             return dialog.Merged;
         }
         catch (Exception ex)
@@ -107,19 +101,6 @@ internal static class CloudBackupActions
             AppConfig.GetLogger<CloudBackupService>().LogError(ex, "Restore from cloud backup");
             InAppToast.MainWindow?.Error(ex);
             return false;
-        }
-    }
-
-
-    /// <summary>
-    /// 备份可能来自用其他语言的电脑，把补回的抽卡记录的物品名称换成当前语言，完成后抽卡页会自己刷新。
-    /// </summary>
-    private static async Task ApplyGachaItemNamesAsync()
-    {
-        var service = AppConfig.GetService<GachaItemNameService>();
-        foreach (string game in new[] { GameBiz.hk4e, GameBiz.hkrpg, GameBiz.nap })
-        {
-            await service.ApplyForGameAsync(new GameBiz(game));
         }
     }
 

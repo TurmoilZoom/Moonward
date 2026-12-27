@@ -53,6 +53,7 @@ public readonly record struct LanSyncCounts(int Gacha, int GameRecord, int PlayT
 /// 只拷白名单里的表，快照不含 Setting / KVT / 米游社账号表，Cookie 与设备指纹不会离开本机；
 /// 设置里只有自定义游戏列表（id、名称、exe 路径）随元数据带过去，供对方把时长对应到它那边的同一个游戏。
 /// 合并只做 INSERT，不 UPDATE、不 DELETE：本机已有的同一条记录保持原样，对方的数据也不受影响（改写时长归属改的是快照里的副本）。
+/// 只有游戏时长例外：同一次游戏对方记得更完整时，把本机那条延长到对方的结束时间（见 <see cref="ReconcileSessions"/>）。
 /// </remarks>
 internal static class LanSyncSnapshot
 {
@@ -213,12 +214,21 @@ internal static class LanSyncSnapshot
     /// </summary>
     private static List<PlayTimeStats> GetUnarchivedSessions(SqliteConnection con, SqliteTransaction? transaction)
     {
+        return PlayTimeStatsService.GetFinishedStats(GetHeartbeats(con, transaction));
+    }
+
+
+
+    /// <summary>
+    /// 读取 main 库里还没归档的心跳，按时间升序。
+    /// </summary>
+    private static List<PlayTimeItemStruct> GetHeartbeats(SqliteConnection con, SqliteTransaction? transaction)
+    {
         if (!TableExists(con, "main", "PlayTimeItem", transaction))
         {
             return [];
         }
-        List<PlayTimeItemStruct> items = con.Query<PlayTimeItemStruct>("SELECT TimeStamp, GameBiz, Pid, State FROM main.PlayTimeItem ORDER BY TimeStamp;", transaction: transaction).ToList();
-        return PlayTimeStatsService.GetFinishedStats(items);
+        return con.Query<PlayTimeItemStruct>("SELECT TimeStamp, GameBiz, Pid, State FROM main.PlayTimeItem ORDER BY TimeStamp;", transaction: transaction).ToList();
     }
 
 
@@ -266,7 +276,7 @@ internal static class LanSyncSnapshot
     /// <param name="localRemovedCustomGames">本机的 <c>RemovedCustomGames</c>。</param>
     /// <param name="playTimeBizs">快照里出现过的时长 GameBiz（已换成本机的自定义游戏 id），调用方据此重算缓存的总时长。</param>
     /// <param name="removedCustomGames">需要改写时为新的 <c>RemovedCustomGames</c>，由调用方保存；不用改时为 null。</param>
-    /// <returns>各类别新增的行数。</returns>
+    /// <returns>各类别新增的行数，游戏时长还包括按快照延长的会话。</returns>
     /// <exception cref="LanSyncException">文件不是 Moonward 快照。</exception>
     public static LanSyncCounts Merge(string file, LanSyncCategories categories, string? localCustomGames, string? localRemovedCustomGames, out List<string> playTimeBizs, out string? removedCustomGames)
     {
@@ -298,6 +308,8 @@ internal static class LanSyncSnapshot
                 }
             }
             removedCustomGames = plan.RemovedCustomGames;
+            // 要在时长归属改好之后：本机的自定义游戏用的是本机的 id
+            playTime += ReconcileSessions(con, transaction);
         }
         foreach (SyncTable table in Tables)
         {
@@ -329,6 +341,31 @@ internal static class LanSyncSnapshot
         }
         transaction.Commit();
         return new LanSyncCounts(gacha, gameRecord, playTime);
+    }
+
+
+
+    /// <summary>
+    /// 合并时长之前，处理两边都有的同一次游戏。总时长是会话表与心跳表相加，本机还是心跳的那次再插一条会话就会算两遍；
+    /// 而做备份时游戏还在运行的话，备份里只有前半段。
+    /// </summary>
+    /// <param name="con">已附加快照的连接。</param>
+    /// <param name="transaction">合并所在事务。</param>
+    /// <returns>按快照延长的本机会话数。</returns>
+    private static int ReconcileSessions(SqliteConnection con, SqliteTransaction transaction)
+    {
+        // 已经定型的心跳先归档，之后靠唯一索引去重
+        PlayTimeStatsService.ArchiveSessions(con, transaction, PlayTimeStatsService.GetFinishedStats(GetHeartbeats(con, transaction)));
+        // 剩下的是近一天内的，可能还在记录，不能归档；快照里同一次游戏的结束时间只会更早，以本机的为准
+        con.Execute($"DELETE FROM {SnapshotSchema}.PlayTimeStats WHERE GameBiz = @GameBiz AND StartTime = @StartTime AND Pid = @Pid;",
+            PlayTimeStatsService.GetPlayTimeStats(GetHeartbeats(con, transaction)), transaction);
+        // 延长后不能盖到同一进程的下一段（中间是睡眠空档），否则又会重复计时
+        return con.Execute($"""
+            UPDATE main.PlayTimeStats AS m SET EndTime = s.EndTime, Interruption = s.Interruption
+            FROM {SnapshotSchema}.PlayTimeStats AS s
+            WHERE m.GameBiz = s.GameBiz AND m.StartTime = s.StartTime AND m.Pid = s.Pid AND m.EndTime < s.EndTime
+              AND NOT EXISTS (SELECT 1 FROM main.PlayTimeStats AS x WHERE x.GameBiz = m.GameBiz AND x.Pid = m.Pid AND x.StartTime > m.StartTime AND x.StartTime <= s.EndTime);
+            """, transaction: transaction);
     }
 
 
@@ -414,8 +451,13 @@ internal static class LanSyncSnapshot
     /// <summary>
     /// 打开指定库文件的非池化连接。不能只读打开：ATTACH 的快照沿用主连接的打开方式，只读就建不了表。
     /// </summary>
+    /// <exception cref="FileNotFoundException">文件不存在。连接会新建一个空库，不先检查就会当成「没有可合并的记录」。</exception>
     private static SqliteConnection OpenUnpooled(string file)
     {
+        if (!File.Exists(file))
+        {
+            throw new FileNotFoundException($"Database copy not found: {file}", file);
+        }
         var con = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = file, Pooling = false }.ToString());
         con.Open();
         return con;

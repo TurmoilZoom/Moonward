@@ -470,7 +470,17 @@ public sealed partial class FileManageSetting : PageBase
     {
         try
         {
-            await new LanSyncPullDialog { XamlRoot = this.XamlRoot }.ShowAsync();
+            var dialog = new LanSyncPullDialog { XamlRoot = this.XamlRoot };
+            await dialog.ShowAsync();
+            // 合并开始后关掉对话框不会中断，等它做完再看
+            if (dialog.SyncCommand.ExecutionTask is Task syncing)
+            {
+                await syncing;
+            }
+            if (dialog.Synced)
+            {
+                await RefreshBackupStatusAsync();
+            }
         }
         catch (Exception ex)
         {

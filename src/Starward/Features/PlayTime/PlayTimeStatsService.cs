@@ -5,6 +5,7 @@ using Starward.Features.CustomGame;
 using Starward.Features.Database;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 
 namespace Starward.Features.PlayTime;
@@ -28,29 +29,48 @@ internal sealed partial class PlayTimeStatsService
 
 
 
+    /// <summary>
+    /// 把已定型的心跳记录归档成会话，打开时长统计时调用。
+    /// </summary>
+    /// <returns>归档的会话数。</returns>
     public int ConvertItemToStats()
     {
         try
         {
-            long ago = DateTimeOffset.Now.Subtract(ArchiveDelay).ToUnixTimeMilliseconds();
             using var dapper = DatabaseService.CreateConnection();
             List<PlayTimeItemStruct> items = dapper.Query<PlayTimeItemStruct>("SELECT * FROM PlayTimeItem ORDER BY TimeStamp;").ToList();
-            List<PlayTimeStats> stats = GetPlayTimeStats(items);
-            List<PlayTimeStats> filteredStats = stats.Where(x => x.EndTime < ago).ToList();
-            if (filteredStats.Count > 0)
+            List<PlayTimeStats> finished = GetFinishedStats(items);
+            if (finished.Count > 0)
             {
                 using var t = dapper.BeginTransaction();
-                dapper.Execute("INSERT OR IGNORE INTO PlayTimeStats (GameBiz, Pid, StartTime, EndTime, Interruption, Type) VALUES (@GameBiz, @Pid, @StartTime, @EndTime, @Interruption, @Type);", filteredStats, t);
-                dapper.Execute("DELETE FROM PlayTimeItem WHERE GameBiz = @GameBiz AND Pid = @Pid AND TimeStamp >= @StartTime AND TimeStamp <= @EndTime;", filteredStats, t);
+                ArchiveSessions(dapper, t, finished);
                 t.Commit();
             }
-            return stats.Count;
+            return finished.Count;
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Convert playtime items to stats");
             return 0;
         }
+    }
+
+
+
+    /// <summary>
+    /// 把会话写进 PlayTimeStats 并删掉对应的心跳。同一次游戏已有会话时留下更长的那条：
+    /// 从备份合并来的可能是游戏还在运行时记下的半段，直接忽略会丢掉后半段。
+    /// </summary>
+    /// <param name="con">数据库连接，可以附加了别的库。</param>
+    /// <param name="transaction">所在事务。</param>
+    /// <param name="sessions">由本机心跳切出的会话。</param>
+    public static void ArchiveSessions(IDbConnection con, IDbTransaction transaction, List<PlayTimeStats> sessions)
+    {
+        con.Execute("""
+            INSERT INTO main.PlayTimeStats (GameBiz, Pid, StartTime, EndTime, Interruption, Type) VALUES (@GameBiz, @Pid, @StartTime, @EndTime, @Interruption, @Type)
+            ON CONFLICT (GameBiz, StartTime, Pid) DO UPDATE SET EndTime = excluded.EndTime, Interruption = excluded.Interruption WHERE excluded.EndTime > PlayTimeStats.EndTime;
+            """, sessions, transaction);
+        con.Execute("DELETE FROM main.PlayTimeItem WHERE GameBiz = @GameBiz AND Pid = @Pid AND TimeStamp >= @StartTime AND TimeStamp <= @EndTime;", sessions, transaction);
     }
 
 

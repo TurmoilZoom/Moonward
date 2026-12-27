@@ -11,6 +11,7 @@
                Background="{ThemeResource CustomAcrylicBrush}"
                BorderThickness="0"
                Closed="ContentDialog_Closed"
+               Closing="ContentDialog_Closing"
                Loaded="ContentDialog_Loaded"
                Style="{ThemeResource DefaultContentDialogStyle}"
                mc:Ignorable="d">
@@ -156,7 +157,8 @@
                     Style="{ThemeResource AccentButtonStyle}" />
             <Button MinWidth="100"
                     Click="Button_Close_Click"
-                    Content="{x:Bind lang:Lang.Common_Close}" />
+                    Content="{x:Bind lang:Lang.Common_Close}"
+                    IsEnabled="{x:Bind CanClose}" />
         </StackPanel>
     </StackPanel>
 

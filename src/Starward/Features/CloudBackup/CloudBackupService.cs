@@ -209,6 +209,23 @@ internal sealed class CloudBackupService
 
 
     /// <summary>
+    /// 是否正在上传。
+    /// </summary>
+    public bool IsUploading => _uploadLock.CurrentCount == 0;
+
+
+    /// <summary>
+    /// 等正在进行的上传结束，不论成功还是失败。退出程序会中断上传，重启前调用。
+    /// </summary>
+    /// <param name="cancellationToken">不再等待，不影响上传。</param>
+    public async Task WaitForUploadAsync(CancellationToken cancellationToken = default)
+    {
+        await _uploadLock.WaitAsync(cancellationToken).ConfigureAwait(false);
+        _uploadLock.Release();
+    }
+
+
+    /// <summary>
     /// 清理本机以前上传的旧备份。失败不影响这次上传，下次再清。
     /// </summary>
     private async Task PruneAsync(WebDavClient client, List<WebDavFile> files, CancellationToken cancellationToken)
