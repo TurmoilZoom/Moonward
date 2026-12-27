@@ -294,3 +294,28 @@ jobs:
         Write-Host "Manual fix: on CNB, run web_trigger_mirror with RELEASE_TAG=$version, IS_PRERELEASE=$(if ($pre) { 'true' } else { 'false' }), GITHUB_REPOSITORY=${{ github.repository }}"
         # 非零退出 + continue-on-error：步骤标黄，job 仍成功；日志里能看到失败原因。
         exit 1
+
+  # 官网的更新日志在构建时从 GitHub Releases 生成，发版后要重新部署一次才会出现新版本。
+  # GITHUB_TOKEN 创建的 Release 不会触发其他工作流，只能在这里主动触发（workflow_dispatch 是例外）。
+  deploy-site:
+    needs: release
+    runs-on: ubuntu-latest
+    # 官网部署失败不影响发版结果
+    continue-on-error: true
+    permissions:
+      actions: write
+    steps:
+    - name: Trigger site deployment
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+      run: |
+        for attempt in 1 2 3; do
+          if gh workflow run deploy-pages.yml --ref gh-pages; then
+            exit 0
+          fi
+          echo "::warning::Site deployment trigger attempt $attempt failed"
+          sleep 10
+        done
+        echo "Manual fix: run the \"Deploy site\" workflow on the gh-pages branch from the Actions page."
+        exit 1

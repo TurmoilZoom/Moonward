@@ -24,6 +24,7 @@ description: >
   → release.yml：Velopack 打包 + gh release create
        ├── 从 tag 注释读取 notes，填入 GitHub Release body
        └── 末尾自动追加「### 下载」表格（GitHub 直链，按实际产物生成）
+  → release.yml 打包成功后触发 gh-pages 的 Deploy site：官网更新日志加上新版本
 ```
 
 | 组件 | 职责 |
