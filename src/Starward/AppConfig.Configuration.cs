@@ -2,6 +2,7 @@ using Microsoft.Win32;
 using Starward.Features.Database;
 using Starward.Features.ViewHost;
 using Starward.Helpers;
+using Starward.RPC;
 using System;
 using System.Globalization;
 using System.IO;
@@ -115,7 +116,7 @@ public static partial class AppConfig
             if (IsPortable && !HaveWritePermission(rootFolder!))
             {
                 await new NoPermissionWindow(rootFolder!).WaitAsync();
-                Environment.Exit(0);
+                ProcessExitHelper.ExitImmediately(0);
             }
 
             // 计算 ConfigPath（marker 存放位置）与 LegacyCacheFolder（旧版缓存根，仅用于升级迁移时探测旧数据来源）。
@@ -160,7 +161,7 @@ public static partial class AppConfig
                 }
                 else
                 {
-                    Environment.Exit(0);
+                    ProcessExitHelper.ExitImmediately(0);
                 }
             }
             else
@@ -186,7 +187,7 @@ public static partial class AppConfig
                 else
                 {
                     await new NoPermissionWindow(dataFolder!).WaitAsync();
-                    Environment.Exit(0);
+                    ProcessExitHelper.ExitImmediately(0);
                 }
             }
             else
@@ -198,7 +199,7 @@ public static partial class AppConfig
                 }
                 else
                 {
-                    Environment.Exit(0);
+                    ProcessExitHelper.ExitImmediately(0);
                 }
             }
 #endif
@@ -207,7 +208,7 @@ public static partial class AppConfig
         catch (Exception ex)
         {
             User32.MessageBox(HWND.NULL, $"{Lang.AppConfig_AnUnknownIssueOccurredDuringInitialization}\n{ex.Message}", "Moonward", User32.MB_FLAGS.MB_OK);
-            Environment.Exit(0);
+            ProcessExitHelper.ExitImmediately(0);
         }
     }
 

@@ -75,7 +75,7 @@ internal static class LifecycleManager
             }
             if (!_keepRunning)
             {
-                Environment.Exit(0);
+                ProcessExitHelper.ExitImmediately(0);
             }
             await Task.Delay(1000);
             GC.Collect();

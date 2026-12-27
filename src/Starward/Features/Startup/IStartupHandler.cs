@@ -4,7 +4,7 @@ namespace Starward.Features.Startup;
 
 /// <summary>
 /// 启动处理器对一次启动的处置结果。由宿主（<see cref="App"/>）据此决定进程后续走向，
-/// 处理器自身不再直接调用 <see cref="System.Environment.Exit(int)"/>，将进程生命周期集中收口到宿主。
+/// 处理器自身不直接结束进程，将进程生命周期集中收口到宿主。
 /// </summary>
 internal enum StartupOutcome
 {

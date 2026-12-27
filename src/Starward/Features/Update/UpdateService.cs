@@ -4,6 +4,7 @@ using Starward.Features.PerformanceOverlay;
 using Starward.Features.PlayTime;
 using Starward.Features.RPC;
 using Starward.Features.ScreenRecord;
+using Starward.RPC;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -584,11 +585,26 @@ internal class UpdateService
         AppConfig.PendingSilentUpdateContent = showUpdateContentAfterRestart;
         // _downloadedUpdate 为 null 时（如重开更新窗口）传 null，Velopack 会应用已下载/暂存的最新包。
         _logger.LogInformation("Apply update and restart: {version}", _downloadedUpdate?.TargetFullRelease?.Version);
-        // Velopack 直接结束进程，不经过 App.Exit，正在录制的录像要在这里写完，帧率的事件跟踪也要停掉
+        // 接下来直接结束进程，不经过 App.Exit，正在录制的录像要在这里写完，帧率的事件跟踪也要停掉
         ScreenRecordService.StopOnExit();
         InstantReplayService.StopOnExit();
         PerformanceOverlayService.StopOnExit();
-        manager.ApplyUpdatesAndRestart(_downloadedUpdate?.TargetFullRelease);
+        ApplyUpdatesAndRestart(manager, _downloadedUpdate?.TargetFullRelease);
+    }
+
+
+    /// <summary>
+    /// 启动 Update.exe 安装更新，然后立即结束本进程，不返回；装完后重启应用。
+    /// 与 <see cref="UpdateManager.ApplyUpdatesAndRestart"/> 只差结束进程的方式：它用 Environment.Exit，
+    /// 在 Windows 10 上会崩溃弹窗，见 <see cref="ProcessExitHelper.ExitImmediately"/>。
+    /// </summary>
+    /// <param name="manager">更新管理器。</param>
+    /// <param name="asset">要安装的版本，为 <see langword="null"/> 时安装已下载的最新版本。</param>
+    /// <param name="args">重启时传给应用的参数。</param>
+    private static void ApplyUpdatesAndRestart(UpdateManager manager, VelopackAsset? asset, string[]? args = null)
+    {
+        manager.WaitExitThenApplyUpdates(asset, silent: false, restart: true, restartArgs: args);
+        ProcessExitHelper.ExitImmediately(0);
     }
 
 
@@ -670,7 +686,7 @@ internal class UpdateService
                 return;
             }
             _logger.LogInformation("Apply pending update on startup: {version}", pending.Version);
-            manager.ApplyUpdatesAndRestart(pending, args);
+            ApplyUpdatesAndRestart(manager, pending, args);
         }
         catch (Exception ex)
         {

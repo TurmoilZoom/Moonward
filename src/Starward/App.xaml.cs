@@ -14,6 +14,7 @@ using Starward.Features.Startup;
 using Starward.Features.Update;
 using Starward.Features.UrlProtocol;
 using Starward.Features.ViewHost;
+using Starward.RPC;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -117,7 +118,7 @@ public partial class App : Application
             // 不能留给 UIThreadSynchronizationContext：它写完日志会让程序继续运行，
             // 而这时窗口和托盘可能都没建成，会剩下一个看不见、又占着单实例的进程
             WriteCrashLog("App Crash", ex);
-            Environment.Exit(1);
+            ProcessExitHelper.ExitImmediately(1);
         }
     }
 
@@ -164,10 +165,10 @@ public partial class App : Application
             if (context.LaunchedGame is { } lost)
             {
                 ResidentInstanceMessenger.NotifyGameStarted(lost.Biz, lost.Process.Id);
-                Environment.Exit(0);
+                ProcessExitHelper.ExitImmediately(0);
             }
             await main.RedirectActivationToAsync(instance.GetActivatedEventArgs());
-            Environment.Exit(0);
+            ProcessExitHelper.ExitImmediately(0);
         }
 
         // 安装之前下载好、还没装上的更新（装时会按原参数重启）。启动游戏时不装：刚拉起的时长记录进程可能还没注册，
@@ -212,8 +213,8 @@ public partial class App : Application
             }
             if (await handler.HandleAsync(context) is StartupOutcome.Exit)
             {
-                Environment.Exit(0);
-                return true; // 不可达：Environment.Exit 已终止进程
+                ProcessExitHelper.ExitImmediately(0);
+                return true; // 不可达：进程已经结束
             }
             // Continue：已识别但放行（例如未注册的 moonward:// 主机名），继续询问后续处理器
         }

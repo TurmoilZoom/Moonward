@@ -68,7 +68,7 @@ internal class EnviromentController : Env.EnvBase
     private static async void StopProcess()
     {
         await Task.Delay(200);
-        Environment.Exit(0);
+        ProcessExitHelper.ExitImmediately(0);
     }
 
 

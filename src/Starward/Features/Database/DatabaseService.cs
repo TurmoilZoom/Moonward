@@ -1,5 +1,6 @@
 using Dapper;
 using Microsoft.Data.Sqlite;
+using Starward.RPC;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -33,6 +34,9 @@ internal static class DatabaseService
         SqlMapper.AddTypeHandler(new DapperSqlMapper.TrailblazeCalendarMonthDataGroupByListHandler());
         SqlMapper.AddTypeHandler(new DapperSqlMapper.StringListHandler());
         SqlMapper.AddTypeHandler(new DapperSqlMapper.GameBizHandler());
+        // 连接池只在 AppDomain.ProcessExit 时自己关闭，ExitImmediately 不触发它。
+        // 不关的话 WAL 合并不回主库，旁边留下 -wal 文件，用户只拷走 .db 时会缺少最近的记录
+        ProcessExitHelper.Exiting += SqliteConnection.ClearAllPools;
     }
 
 
