@@ -166,8 +166,8 @@ export const featureGroups = [
         id: 'play-time',
         name: { zh: '游戏时长', en: 'Play time' },
         desc: {
-          zh: '按天、按游戏统计，电脑睡眠的时间会自动扣除。',
-          en: 'Counted per day and per game, with time asleep left out.',
+          zh: '按天、按游戏统计，电脑睡眠的时间会自动扣除。还可以记录每次游戏的显卡温度、占用和功耗，默认关闭。',
+          en: 'Counted per day and per game, with time asleep left out. It can also log GPU temperature, load, and power for each session; this is off by default.',
         },
       },
     ],
@@ -207,8 +207,8 @@ export const featureGroups = [
         id: 'gamepad',
         name: { zh: '手柄按键', en: 'Gamepad buttons' },
         desc: {
-          zh: '用导航键和分享键截图，或触发指定的键盘按键。',
-          en: 'Use the guide and share buttons to take screenshots or trigger a key.',
+          zh: '用导航键和分享键截图、录屏、保存即时回放，或触发指定的键盘按键。导航键的单击、双击和长按可以分别设置。',
+          en: 'Use the guide and share buttons to take screenshots, record, save a replay, or trigger a key. Press, double-press, and hold on the guide button can each do something different.',
         },
       },
     ],
@@ -221,8 +221,8 @@ export const featureGroups = [
         id: 'background',
         name: { zh: '自定义背景', en: 'Custom backgrounds' },
         desc: {
-          zh: '使用自己的图片或视频。绝区零还可以选好感壁纸和满影画，并随机更换。',
-          en: 'Use your own image or video. For Zenless, pick Trust wallpapers and Mindscape art, shuffled if you like.',
+          zh: '使用自己的图片或视频。绝区零还可以选好感壁纸和满影画，并随机更换。图库里的图片可以右键设为桌面壁纸。',
+          en: 'Use your own image or video. For Zenless, pick Trust wallpapers and Mindscape art, shuffled if you like. Right-click an image in the gallery to set it as your desktop wallpaper.',
         },
       },
       {
@@ -247,6 +247,14 @@ export const featureGroups = [
         desc: {
           zh: '随时备份数据库，还原时可以选择合并或覆盖，不会改动本机设置。',
           en: 'Back up the database at any time and restore by merging or replacing. Your settings are left alone.',
+        },
+      },
+      {
+        id: 'cloud-backup',
+        name: { zh: '云备份（WebDAV）', en: 'Cloud backup (WebDAV)' },
+        desc: {
+          zh: '填好自己的网盘或 NAS，点「立即备份」时会同时传一份上去，换电脑后可以直接从云端还原。支持坚果云、123 云盘、Nextcloud、群晖等 WebDAV 服务，每台电脑保留最近 10 份。备份里没有账号登录信息。',
+          en: 'Add your own cloud storage or NAS, and “Back Up Now” uploads a copy there too, ready to restore on another PC. Works with WebDAV services such as Nutstore, 123Pan, Nextcloud, and Synology, and keeps the latest 10 backups per PC. Backups never contain account logins.',
         },
       },
       {

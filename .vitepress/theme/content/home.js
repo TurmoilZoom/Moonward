@@ -195,8 +195,8 @@ export const more = {
 export const closing = {
   title: { zh: '开源免费，数据留在你的电脑上', en: 'Open source, free, and your data stays local' },
   lead: {
-    zh: 'Moonward 以 MIT 许可证开源。账号、抽卡和游戏时长只保存在本机；软件只上报匿名的使用统计。',
-    en: 'Moonward is released under the MIT license. Accounts, gacha history, and play time are stored only on your PC; the app reports anonymous usage statistics.',
+    zh: 'Moonward 以 MIT 许可证开源。账号、抽卡和游戏时长都保存在本机，软件不收集使用统计。要不要备份到自己的网盘，由你决定。',
+    en: 'Moonward is released under the MIT license. Accounts, gacha history, and play time are stored on your PC, and the app collects no usage statistics. Backing up to your own cloud storage is up to you.',
   },
   source: { zh: '查看源码', en: 'View source' },
 }
