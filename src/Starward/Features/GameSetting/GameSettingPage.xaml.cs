@@ -67,12 +67,8 @@ public sealed partial class GameSettingPage : PageBase
 
     protected override void OnUnloaded()
     {
-        if (_displayInformation is not null)
-        {
-            _displayInformation.AdvancedColorInfoChanged -= _displayInformation_AdvancedColorInfoChanged;
-            _displayInformation.Dispose();
-            _displayInformation = null!;
-        }
+        _displayInformation.UnsubscribeAndDispose(_displayInformation_AdvancedColorInfoChanged);
+        _displayInformation = null!;
     }
 
 
@@ -160,7 +156,7 @@ public sealed partial class GameSettingPage : PageBase
                 StackPanel_GenshinHDR.Visibility = Visibility.Visible;
                 EnableGenshinHDR = AppConfig.EnableGenshinHDR;
                 _displayInformation = DisplayInformation.CreateForWindowId(this.XamlRoot.GetAppWindow().Id);
-                _displayInformation.AdvancedColorInfoChanged += _displayInformation_AdvancedColorInfoChanged;
+                _displayInformation.TrySubscribeAdvancedColorInfoChanged(_displayInformation_AdvancedColorInfoChanged);
                 UpdateHdrState(_displayInformation);
             }
         }

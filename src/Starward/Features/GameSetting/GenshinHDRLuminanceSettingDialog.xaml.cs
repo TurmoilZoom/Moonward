@@ -44,7 +44,7 @@ public sealed partial class GenshinHDRLuminanceSettingDialog : ContentDialog
             this.XamlRoot.Changed += XamlRoot_Changed;
             this.XamlRoot.SetWindowDragRectangles([new Rect(0, 0, 10000, 48)]);
             _displayInformation = DisplayInformation.CreateForWindowId(this.XamlRoot.GetAppWindow().Id);
-            _displayInformation.AdvancedColorInfoChanged += _displayInformation_AdvancedColorInfoChanged;
+            _displayInformation.TrySubscribeAdvancedColorInfoChanged(_displayInformation_AdvancedColorInfoChanged);
             UpdateDisplayInfomation(_displayInformation);
             sceneBitmap = await CanvasBitmap.LoadAsync(CanvasDevice.GetSharedDevice(), Path.Combine(AppContext.BaseDirectory, @"Assets\Image\Scene.jxr"));
             moraBitmap = await CanvasBitmap.LoadAsync(CanvasDevice.GetSharedDevice(), Path.Combine(AppContext.BaseDirectory, @"Assets\Image\Sign.png"));
@@ -77,8 +77,7 @@ public sealed partial class GenshinHDRLuminanceSettingDialog : ContentDialog
             sceneBitmap?.Dispose();
             moraBitmap?.Dispose();
             uiBitmap?.Dispose();
-            _displayInformation?.AdvancedColorInfoChanged -= _displayInformation_AdvancedColorInfoChanged;
-            _displayInformation?.Dispose();
+            _displayInformation.UnsubscribeAndDispose(_displayInformation_AdvancedColorInfoChanged);
             CanvasSwapChainPanel_Mora.SwapChain?.Dispose();
             CanvasSwapChainPanel_Scene.SwapChain?.Dispose();
             this.XamlRoot?.Changed -= XamlRoot_Changed;

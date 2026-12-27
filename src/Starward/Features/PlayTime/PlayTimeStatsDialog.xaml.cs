@@ -1170,7 +1170,8 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
             // 强调色只能在 UI 线程读，Win2D 绘制放后台
             Color accentColor = GameRecordShareHelper.GetAccentColor();
             string file = await Task.Run(async () => await PlayTimeShareRenderer.RenderAndSaveAsync(data, backgroundFile, accentColor));
-            await new ImageViewWindow2().ShowWindowAsync(this.XamlRoot.ContentIslandEnvironment.AppWindowId, file, false);
+            var windowId = this.XamlRoot.ContentIslandEnvironment.AppWindowId;
+            await new ImageViewWindow2().ShowWindowAsync(windowId, file, false);
         }
         catch (Exception ex)
         {

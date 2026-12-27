@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.Messaging;
+using Microsoft.Extensions.Logging;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
@@ -16,9 +17,11 @@ using Starward.Features.ViewHost;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 
@@ -345,7 +348,30 @@ public partial class App : Application
         }
         m_MainWindow?.Close();
         m_SystemTrayWindow?.Close();
+        EnsureProcessExited();
         Application.Current.Exit();
+    }
+
+
+    /// <summary>
+    /// 退出后进程迟迟没有结束时强制结束。托盘图标这时已经没了，用户只能去任务管理器里关；
+    /// 进程不结束，单实例和等待安装的更新也会一直被占着。
+    /// </summary>
+    private static void EnsureProcessExited()
+    {
+        // 后台线程不会拖住正常退出：进程按时结束时它跟着消失
+        new Thread(static () =>
+        {
+            Thread.Sleep(TimeSpan.FromSeconds(10));
+            try
+            {
+                AppConfig.GetLogger<App>().LogWarning("Process is still running 10 seconds after exit, kill it.");
+            }
+            catch { }
+            // 不用 Environment.Exit：它要等各模块清理完，卡住的可能正是这一步
+            Process.GetCurrentProcess().Kill();
+        })
+        { IsBackground = true }.Start();
     }
 
 

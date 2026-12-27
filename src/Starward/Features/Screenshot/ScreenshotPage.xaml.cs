@@ -612,7 +612,10 @@ public sealed partial class ScreenshotPage : PageBase
                 }
             }
         }
-        catch { }
+        catch (Exception ex)
+        {
+            OnOpenItemFailed(ex);
+        }
     }
 
 
@@ -625,8 +628,19 @@ public sealed partial class ScreenshotPage : PageBase
         }
         else
         {
-            _ = new ImageViewWindow2().ShowWindowAsync(this.XamlRoot.ContentIslandEnvironment.AppWindowId, item, _screenshotItems);
+            // 先取窗口 ID 再建窗口：反过来的话，取 ID 失败会留下一个看不见的窗口
+            var windowId = this.XamlRoot.ContentIslandEnvironment.AppWindowId;
+            _ = new ImageViewWindow2().ShowWindowAsync(windowId, item, _screenshotItems);
         }
+    }
+
+
+    /// <summary>打开截图或录像失败时写日志并提示，不能让点击看起来毫无反应。</summary>
+    /// <param name="ex">失败原因。</param>
+    private void OnOpenItemFailed(Exception ex)
+    {
+        _logger.LogError(ex, "Open screenshot item");
+        InAppToast.MainWindow?.Error(ex);
     }
 
 
@@ -832,7 +846,10 @@ public sealed partial class ScreenshotPage : PageBase
                 OpenItem(item);
             }
         }
-        catch { }
+        catch (Exception ex)
+        {
+            OnOpenItemFailed(ex);
+        }
     }
 
 

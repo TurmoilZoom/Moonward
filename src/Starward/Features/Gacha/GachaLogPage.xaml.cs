@@ -899,7 +899,8 @@ public sealed partial class GachaLogPage : PageBase
             GachaRecordViewMode viewMode = _recordViewMode;
             string file = await Task.Run(async () =>
                 await GachaShareImageRenderer.RenderAndSaveAsync(stats, CurrentGameBiz, backgroundFile, uid, accentColor, viewMode));
-            await new ImageViewWindow2().ShowWindowAsync(this.XamlRoot.ContentIslandEnvironment.AppWindowId, file, false);
+            var windowId = this.XamlRoot.ContentIslandEnvironment.AppWindowId;
+            await new ImageViewWindow2().ShowWindowAsync(windowId, file, false);
         }
         catch (Exception ex)
         {

@@ -55,24 +55,84 @@ public sealed partial class ImageViewWindow2 : Window
 
     public ImageViewWindow2()
     {
-        InitializeComponent();
-        SystemBackdrop = new MicaBackdrop();
-        WindowHandle = (IntPtr)AppWindow.Id.Value;
-        InitializeWindow();
-        InitializeResource();
-        WeakReferenceMessenger.Default.Register<LanguageChangedMessage>(this, (_, _) => this.Bindings.Update());
+        try
+        {
+            InitializeComponent();
+            WindowHandle = (IntPtr)AppWindow.Id.Value;
+            InitializeWindow();
+            InitializeResource();
+            WeakReferenceMessenger.Default.Register<LanguageChangedMessage>(this, (_, _) => this.Bindings.Update());
+        }
+        catch
+        {
+            // 系统窗口在基类构造时就建好了，从这里抛出后调用方拿不到引用、没法关闭，
+            // 会留下一个看不见的窗口：占着内存，退出程序时进程也结束不了
+            CloseUnshownWindow();
+            throw;
+        }
     }
 
 
 
     private void InitializeWindow()
     {
-        AppWindow.TitleBar.ExtendsContentIntoTitleBar = true;
-        AppWindow.TitleBar.IconShowOptions = IconShowOptions.ShowIconAndSystemMenu;
-        AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
-        AdaptTitleBarButtonColorToActuallTheme();
-        SetIcon();
-        ScrollViewer_Image.SetArePointerWheelEventsIgnored(true);
+        RunOptionalStep("backdrop", () => SystemBackdrop = new MicaBackdrop());
+        RunOptionalStep("title bar", () =>
+        {
+            AppWindow.TitleBar.ExtendsContentIntoTitleBar = true;
+            AppWindow.TitleBar.IconShowOptions = IconShowOptions.ShowIconAndSystemMenu;
+            AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
+            AdaptTitleBarButtonColorToActuallTheme();
+        });
+        RunOptionalStep("icon", () => SetIcon());
+        RunOptionalStep("pointer wheel", () => ScrollViewer_Image.SetArePointerWheelEventsIgnored(true));
+    }
+
+
+    /// <summary>
+    /// 执行一个不影响看图的初始化步骤，失败时只写日志。
+    /// 这些接口在不同 Windows 版本上的支持情况不一样，不能因为其中一个失败就打不开图片。
+    /// </summary>
+    /// <param name="name">步骤名称，写进日志用来定位是哪一步失败。</param>
+    /// <param name="action">要执行的步骤。</param>
+    private void RunOptionalStep(string name, Action action)
+    {
+        try
+        {
+            action();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Image view window: optional step failed ({step})", name);
+        }
+    }
+
+
+    /// <summary>
+    /// 关闭还没显示出来的窗口并释放资源。没显示过的窗口不会触发 <see cref="RootGrid_Unloaded"/>，要在这里释放。不会抛出异常。
+    /// </summary>
+    private void CloseUnshownWindow()
+    {
+        try
+        {
+            WeakReferenceMessenger.Default.UnregisterAll(this);
+            _displayInformation.UnsubscribeAndDispose(DisplayInformation_AdvancedColorInfoChanged);
+            _displayInformation = null;
+            _canvasSwapChain?.Dispose();
+            _canvasSwapChain = null!;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Release resources of unshown image view window");
+        }
+        try
+        {
+            Close();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Close unshown image view window");
+        }
     }
 
 
@@ -129,9 +189,8 @@ public sealed partial class ImageViewWindow2 : Window
             _canvasSwapChain = null!;
             _sourceBitmap?.Dispose();
             _sourceBitmap = null!;
-            _displayInformation?.AdvancedColorInfoChanged -= DisplayInformation_AdvancedColorInfoChanged;
-            _displayInformation?.Dispose();
-            _displayInformation = null!;
+            _displayInformation.UnsubscribeAndDispose(DisplayInformation_AdvancedColorInfoChanged);
+            _displayInformation = null;
             ScreenshotCollection = null;
             CurrentScreenshot = null;
 
@@ -309,7 +368,10 @@ public sealed partial class ImageViewWindow2 : Window
                 {Lang.GenshinHDRLuminanceSettingDialog_SDRWhiteLuminance}: {info.SdrWhiteLevelInNits} nits
                 """;
         }
-        catch { }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Get monitor color information");
+        }
     }
 
 
@@ -597,7 +659,8 @@ public sealed partial class ImageViewWindow2 : Window
     #region Image
 
 
-    private DisplayInformation _displayInformation;
+    /// <summary>取不到显示器信息时为 <see langword="null"/>，此时按普通 SDR 显示器显示。</summary>
+    private DisplayInformation? _displayInformation;
 
     private CanvasSwapChain _canvasSwapChain;
 
@@ -612,10 +675,13 @@ public sealed partial class ImageViewWindow2 : Window
 
     private void InitializeResource()
     {
-        _displayInformation = DisplayInformation.CreateForWindowId(AppWindow.Id);
-        _displayInformation.AdvancedColorInfoChanged += DisplayInformation_AdvancedColorInfoChanged;
-        UpdateMonitorInformation(_displayInformation);
-        UpdateMonitorColorPrimaries(_displayInformation);
+        RunOptionalStep("display information", () =>
+        {
+            _displayInformation = DisplayInformation.CreateForWindowId(AppWindow.Id);
+            UpdateMonitorInformation(_displayInformation);
+            UpdateMonitorColorPrimaries(_displayInformation);
+            _displayInformation.TrySubscribeAdvancedColorInfoChanged(DisplayInformation_AdvancedColorInfoChanged);
+        });
         _canvasSwapChain = new CanvasSwapChain(CanvasDevice.GetSharedDevice(), 1, 1, 96, DirectXPixelFormat.R16G16B16A16Float, 6, CanvasAlphaMode.Premultiplied);
         CanvasSwapChainPanel_Image.SwapChain = _canvasSwapChain;
     }
@@ -879,13 +945,30 @@ public sealed partial class ImageViewWindow2 : Window
 
 
 
+    /// <summary>
+    /// 获取显示器当前是否开启 HDR 以及 SDR 白色亮度。取不到时按普通 SDR 显示器处理，保证图片能显示。
+    /// </summary>
+    /// <returns>是否为 HDR 模式；SDR 白色亮度，单位尼特。</returns>
+    private (bool IsHDR, float SdrWhiteLevel) GetMonitorColorState()
+    {
+        try
+        {
+            if (_displayInformation?.GetAdvancedColorInfo() is { } colorInfo)
+            {
+                return (colorInfo.CurrentAdvancedColorKind is DisplayAdvancedColorKind.HighDynamicRange, (float)colorInfo.SdrWhiteLevelInNits);
+            }
+        }
+        catch { }
+        // scRGB 的 1.0 对应 80 尼特，SDR 显示器的白色就是这个值
+        return (false, 80);
+    }
+
+
     public ICanvasImage GetDrawOutput(out int displayMode)
     {
         displayMode = 0;
         ICanvasImage output = _sourceBitmap;
-        var colorInfo = _displayInformation.GetAdvancedColorInfo();
-        bool monitorIsHDR = colorInfo.CurrentAdvancedColorKind is DisplayAdvancedColorKind.HighDynamicRange;
-        float sdrWhiteLevel = (float)colorInfo.SdrWhiteLevelInNits;
+        (bool monitorIsHDR, float sdrWhiteLevel) = GetMonitorColorState();
         if (_sourceBitmap.Format is DirectXPixelFormat.B8G8R8A8UIntNormalized or DirectXPixelFormat.R8G8B8A8UIntNormalized)
         {
             // SDR 图像
@@ -967,6 +1050,10 @@ public sealed partial class ImageViewWindow2 : Window
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to show image view window");
+            if (!AppWindow.IsVisible)
+            {
+                CloseUnshownWindow();
+            }
         }
     }
 
@@ -1007,6 +1094,10 @@ public sealed partial class ImageViewWindow2 : Window
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to show image view window");
+            if (!AppWindow.IsVisible)
+            {
+                CloseUnshownWindow();
+            }
         }
     }
 
@@ -1025,6 +1116,10 @@ public sealed partial class ImageViewWindow2 : Window
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to show image view window");
+            if (!AppWindow.IsVisible)
+            {
+                CloseUnshownWindow();
+            }
         }
     }
 

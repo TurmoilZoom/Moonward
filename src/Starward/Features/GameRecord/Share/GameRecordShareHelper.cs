@@ -75,7 +75,8 @@ internal static class GameRecordShareHelper
             string? backgroundFile = await PrepareBackgroundFileAsync(role.GameBiz);
             Color accentColor = GetAccentColor();
             string file = await Task.Run(async () => await render(backgroundFile, accentColor));
-            await new ImageViewWindow2().ShowWindowAsync(host.XamlRoot.ContentIslandEnvironment.AppWindowId, file, false);
+            var windowId = host.XamlRoot.ContentIslandEnvironment.AppWindowId;
+            await new ImageViewWindow2().ShowWindowAsync(windowId, file, false);
         }
         catch (Exception ex)
         {

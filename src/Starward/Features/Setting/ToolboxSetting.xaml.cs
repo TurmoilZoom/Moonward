@@ -5,6 +5,8 @@ using Starward.Features.LanTransfer;
 using Starward.Features.Screenshot;
 using Starward.Features.VideoTrim;
 using Starward.Frameworks;
+using Starward.Helpers;
+using System;
 using System.Collections.Generic;
 
 
@@ -87,7 +89,8 @@ public sealed partial class ToolboxSetting : PageBase
                 }
                 if (item.Tag is nameof(ImageViewWindow2))
                 {
-                    new ImageViewWindow2().ShowWindow(XamlRoot.ContentIslandEnvironment.AppWindowId);
+                    var windowId = XamlRoot.ContentIslandEnvironment.AppWindowId;
+                    new ImageViewWindow2().ShowWindow(windowId);
                 }
                 if (item.Tag is nameof(VideoTrimWindow))
                 {
@@ -99,7 +102,11 @@ public sealed partial class ToolboxSetting : PageBase
                 }
             }
         }
-        catch { }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Open toolbox item");
+            InAppToast.MainWindow?.Error(ex);
+        }
     }
 
 
