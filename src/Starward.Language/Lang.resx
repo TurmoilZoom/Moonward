@@ -6572,4 +6572,16 @@ Only periods saved on this computer are counted. Frequent teams and agents only 
   <data name="LanTransfer_NotifySendInterruptedContent" xml:space="preserve">
     <value>The other PC disconnected. What it already received is kept, and it continues from there the next time it receives.</value>
   </data>
+  <data name="LanTransfer_RequireCode" xml:space="preserve">
+    <value>Require a verification code</value>
+  </data>
+  <data name="LanTransfer_RequireCodeDescription" xml:space="preserve">
+    <value>When off, PCs on the same network can connect and receive what you share without a code. Turn it on when using a public network.</value>
+  </data>
+  <data name="LanTransfer_CodeHint" xml:space="preserve">
+    <value>If the other PC asks for a verification code, enter {0}</value>
+  </data>
+  <data name="LanTransfer_Error_Restarted" xml:space="preserve">
+    <value>"{0}" restarted sharing. Please connect again. What you have already received will not be sent again.</value>
+  </data>
 </root>

@@ -97,15 +97,17 @@ internal sealed class LanTransferSession
     /// 连接发送端并验证验证码。
     /// </summary>
     /// <param name="route">发送端地址和使用的网络。</param>
-    /// <param name="code">对方显示的验证码。</param>
+    /// <param name="code">对方显示的验证码，用户还没有输入时为 <see langword="null"/>。</param>
     /// <param name="cancellationToken">取消令牌。</param>
-    /// <exception cref="LanTransferException">连接失败、验证码错误或版本不兼容。</exception>
-    public static async Task<LanTransferSession> ConnectAsync(LanTransferRoute route, string code, CancellationToken cancellationToken)
+    /// <exception cref="LanTransferException">连接失败、需要输入验证码、验证码错误或版本不兼容。</exception>
+    public static async Task<LanTransferSession> ConnectAsync(LanTransferRoute route, string? code, CancellationToken cancellationToken)
     {
         string clientId = Guid.NewGuid().ToString("N");
         using LanTransferConnection connection = await LanTransferConnection.ConnectAsync(route, cancellationToken).ConfigureAwait(false);
         byte[] clientNonce = RandomNumberGenerator.GetBytes(LanTransferProtocol.NonceLength);
         LanTransferResponse hello = await SayHelloAsync(connection, clientId, clientNonce).ConfigureAwait(false);
+        // 对方直接给出时以它为准，用户输入的可能是之前的
+        code = hello.Code ?? code ?? throw new LanTransferException(LanTransferErrorKind.CodeRequired);
         byte[] key = LanTransferCrypto.DeriveKey(code, hello.Salt!, connection.CertificateHash);
         LanTransferResponse auth = await AuthenticateAsync(connection, key, hello.Nonce!, clientNonce).ConfigureAwait(false);
         string deviceName = string.IsNullOrWhiteSpace(hello.DeviceName) ? route.EndPoint.Address.ToString() : hello.DeviceName;
@@ -125,8 +127,8 @@ internal sealed class LanTransferSession
         {
             if (!CryptographicOperations.FixedTimeEquals(connection.CertificateHash, _certificateHash))
             {
-                // 对方重新开始了共享，验证码已经变了
-                throw new LanTransferException(LanTransferErrorKind.InvalidCode);
+                // 每次共享都换新的证书
+                throw new LanTransferException(LanTransferErrorKind.Restarted);
             }
             byte[] clientNonce = RandomNumberGenerator.GetBytes(LanTransferProtocol.NonceLength);
             LanTransferResponse hello = await SayHelloAsync(connection, _clientId, clientNonce).ConfigureAwait(false);

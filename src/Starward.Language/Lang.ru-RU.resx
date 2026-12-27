@@ -6483,4 +6483,16 @@ You are welcome to submit exported data to:</value>
   <data name="LanTransfer_NotifySendInterruptedContent" xml:space="preserve">
     <value>Другой компьютер отключился. Уже полученное сохранится, и при следующем получении передача продолжится.</value>
   </data>
+  <data name="LanTransfer_RequireCode" xml:space="preserve">
+    <value>Запрашивать код подтверждения</value>
+  </data>
+  <data name="LanTransfer_RequireCodeDescription" xml:space="preserve">
+    <value>Если выключено, компьютеры в той же сети могут подключаться и получать открытые вами файлы без кода. Включайте в общественных сетях.</value>
+  </data>
+  <data name="LanTransfer_CodeHint" xml:space="preserve">
+    <value>Если другой компьютер запросит код подтверждения, введите {0}</value>
+  </data>
+  <data name="LanTransfer_Error_Restarted" xml:space="preserve">
+    <value>«{0}» заново открыл доступ. Подключитесь ещё раз. Уже полученное не будет передаваться повторно.</value>
+  </data>
 </root>

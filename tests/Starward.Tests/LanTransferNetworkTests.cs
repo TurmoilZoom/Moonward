@@ -26,7 +26,7 @@ public class LanTransferNetworkTests
 
     private static LanTransferPeer CreatePeer(string? shareId, string name, string address, LanTransferNetwork network)
     {
-        return new LanTransferPeer(shareId, name, new IPEndPoint(IPAddress.Parse(address), 47653), null, network);
+        return new LanTransferPeer(shareId, name, new IPEndPoint(IPAddress.Parse(address), 47653), null, true, network);
     }
 
 
@@ -194,6 +194,7 @@ public class LanTransferNetworkTests
         int port = server.Port;
         var route = new LanTransferRoute(new IPEndPoint(IPAddress.Loopback, port), null, false);
         LanTransferSession session = await LanTransferSession.ConnectAsync(route, code, CancellationToken.None);
+        LanTransferPeerStatus known = server.Peers.Single();
         for (int i = 0; i < 3; i++)
         {
             server.Rebind(IPAddress.Loopback);
@@ -202,7 +203,7 @@ public class LanTransferNetworkTests
         Assert.Equal(code, server.Code);
         Assert.Empty(await session.GetItemsAsync(CancellationToken.None));
         await LanTransferSession.ConnectAsync(route, code, CancellationToken.None);
-        Assert.Equal(2, server.Peers.Count);
+        Assert.Contains(server.Peers, x => x != known);
     }
 
 
@@ -261,8 +262,41 @@ public class LanTransferNetworkTests
         LanTransferPeer peer = Assert.Single(await games, x => x.EndPoint.Address.Equals(network.Address));
         Assert.Equal(server.Port, peer.EndPoint.Port);
         Assert.Equal("1.2.3", peer.AppVersion);
+        Assert.False(peer.IsOpen);
         Assert.Same(network, peer.Network);
         Assert.DoesNotContain(await files, x => x.ShareId == peer.ShareId);
+    }
+
+
+    [Fact]
+    public async Task Search_TellsWhetherACodeIsNeeded()
+    {
+        if (GetRealNetwork() is not LanTransferNetwork network)
+        {
+            return;
+        }
+        using LanTransferServer server = LanTransferServer.Start(NullLogger.Instance, null, LanTransferChannel.Games, network.Address, requiresCode: false);
+        if (!server.IsDiscoveryAvailable)
+        {
+            return;
+        }
+        async Task<bool> IsOpenAsync()
+        {
+            List<LanTransferPeer> peers = await LanTransferDiscovery.SearchAsync(LanTransferChannel.Games, network, TimeSpan.FromSeconds(1), CancellationToken.None);
+            return Assert.Single(peers, x => x.EndPoint.Address.Equals(network.Address)).IsOpen;
+        }
+        Assert.True(await IsOpenAsync());
+
+        // 单独断开后，只有这台设备要输入
+        LanTransferRoute route = new(new IPEndPoint(network.Address, server.Port), network, true);
+        await LanTransferSession.ConnectAsync(route, null, CancellationToken.None);
+        server.Disconnect(server.Peers.Single());
+        Assert.False(await IsOpenAsync());
+        await LanTransferSession.ConnectAsync(route, server.Code, CancellationToken.None);
+        Assert.True(await IsOpenAsync());
+
+        server.RequiresCode = true;
+        Assert.False(await IsOpenAsync());
     }
 
 

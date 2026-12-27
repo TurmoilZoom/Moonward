@@ -12,12 +12,13 @@ namespace Starward.Features.LanTransfer;
 public sealed class LanTransferPeer
 {
 
-    internal LanTransferPeer(string? shareId, string deviceName, IPEndPoint endPoint, string? appVersion, LanTransferNetwork network)
+    internal LanTransferPeer(string? shareId, string deviceName, IPEndPoint endPoint, string? appVersion, bool isOpen, LanTransferNetwork network)
     {
         ShareId = shareId;
         DeviceName = deviceName;
         EndPoint = endPoint;
         AppVersion = appVersion;
+        IsOpen = isOpen;
         Network = network;
     }
 
@@ -30,6 +31,9 @@ public sealed class LanTransferPeer
     public IPEndPoint EndPoint { get; }
 
     public string? AppVersion { get; }
+
+    /// <summary>不用输入验证码就能连接。</summary>
+    internal bool IsOpen { get; }
 
     /// <summary>从本机的哪个网络搜到的。</summary>
     internal LanTransferNetwork Network { get; }

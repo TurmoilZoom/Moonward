@@ -38,6 +38,8 @@ public sealed partial class LanTransferSendView : UserControl
 
     private static event Action? SpeedLimitChanged;
 
+    private static event Action? RequireCodeChanged;
+
     private readonly ILogger<LanTransferSendView> _logger = AppConfig.GetLogger<LanTransferSendView>();
 
     private readonly DispatcherQueueTimer _timer;
@@ -136,6 +138,9 @@ public sealed partial class LanTransferSendView : UserControl
 
     public string CodeText { get; set => SetProperty(ref field, value); } = "";
 
+    /// <summary>不要求验证码时，告诉用户旧版本和被单独断开的设备要输入什么；要求验证码时为 <see langword="null"/>。</summary>
+    public string? CodeHint { get; set => SetProperty(ref field, value); }
+
     public string DeviceText { get; set => SetProperty(ref field, value); } = "";
 
     /// <summary>共享期间一直有效的提醒。</summary>
@@ -166,6 +171,20 @@ public sealed partial class LanTransferSendView : UserControl
         }
     }
 
+    /// <summary>接收端要输入验证码才能连接，共享期间修改对之后连接的设备生效。</summary>
+    public bool RequireCode
+    {
+        get => AppConfig.LanTransferRequireCode;
+        set
+        {
+            if (value != AppConfig.LanTransferRequireCode)
+            {
+                AppConfig.LanTransferRequireCode = value;
+                RequireCodeChanged?.Invoke();
+            }
+        }
+    }
+
     /// <summary>有设备正在接收。</summary>
     public bool IsTransferring { get; private set; }
 
@@ -181,6 +200,7 @@ public sealed partial class LanTransferSendView : UserControl
         _closed = true;
         _cts.Cancel();
         SpeedLimitChanged -= OnSpeedLimitChanged;
+        RequireCodeChanged -= OnRequireCodeChanged;
         NetworkPicker.Close();
         StopSharing();
     }
@@ -198,6 +218,7 @@ public sealed partial class LanTransferSendView : UserControl
         }
         _loaded = true;
         SpeedLimitChanged += OnSpeedLimitChanged;
+        RequireCodeChanged += OnRequireCodeChanged;
         if (IsFileMode)
         {
             HasNoFile = Files.Count == 0;
@@ -228,6 +249,35 @@ public sealed partial class LanTransferSendView : UserControl
 
 
     private void OnSpeedLimitChanged() => OnPropertyChanged(nameof(SpeedLimit));
+
+
+    private async void OnRequireCodeChanged()
+    {
+        OnPropertyChanged(nameof(RequireCode));
+        if (_server is not LanTransferServer server)
+        {
+            return;
+        }
+        try
+        {
+            server.RequiresCode = RequireCode;
+            if (server.RequiresCode)
+            {
+                // 之前的验证码可能已经自动交给了接收端
+                await Task.Run(server.RenewCode);
+            }
+        }
+        catch (Exception ex)
+        {
+            // 计算期间停止了共享
+            _logger.LogWarning(ex, "Renew LAN transfer code");
+        }
+        if (_server == server)
+        {
+            UpdateCodeText();
+            UpdateWarning();
+        }
+    }
 
 
     private void AddItem(ObservableCollection<LanTransferSendItem> collection, LanTransferSendItem item)
@@ -442,13 +492,15 @@ public sealed partial class LanTransferSendView : UserControl
             _sharedNetwork = NetworkPicker.SelectedNetwork;
             _isNetworkLost = false;
             IPAddress? address = _sharedNetwork?.Address;
-            LanTransferServer server = await Task.Run(() => LanTransferServer.Start(_logger, AppConfig.AppVersion, Channel, address, _speedLimiter));
+            LanTransferServer server = await Task.Run(() => LanTransferServer.Start(_logger, AppConfig.AppVersion, Channel, address, _speedLimiter, AppConfig.LanTransferRequireCode));
             if (_closed)
             {
                 server.Dispose();
                 return;
             }
             _server = server;
+            // 启动期间可能在另一个窗口改过
+            server.RequiresCode = RequireCode;
             UpdateSharedItems();
             UpdateCodeText();
             UpdateDeviceText();
@@ -479,6 +531,7 @@ public sealed partial class LanTransferSendView : UserControl
         if (_server?.Code is string code)
         {
             CodeText = $"{code[..3]} {code[3..]}";
+            CodeHint = RequireCode ? null : string.Format(Lang.LanTransfer_CodeHint, CodeText);
         }
     }
 
@@ -502,7 +555,7 @@ public sealed partial class LanTransferSendView : UserControl
         WarningText = _server switch
         {
             null => null,
-            { IsLocked: true } => Lang.LanTransfer_TooManyAttempts,
+            { IsLocked: true, RequiresCode: true } => Lang.LanTransfer_TooManyAttempts,
             _ when _isNetworkLost => string.Format(Lang.LanTransfer_NetworkLost, _sharedNetwork?.Name),
             { IsDiscoveryAvailable: false } => Lang.LanSync_DiscoveryUnavailable,
             _ => null,
@@ -623,7 +676,13 @@ public sealed partial class LanTransferSendView : UserControl
         {
             return;
         }
-        foreach (LanTransferPeerStatus status in _server.Peers)
+        IReadOnlyCollection<LanTransferPeerStatus> statuses = _server.Peers;
+        // 断开后又重新连接的设备只留最近一次
+        foreach (LanTransferPeerItem peer in Peers.Where(x => !statuses.Contains(x.Status)).ToList())
+        {
+            Peers.Remove(peer);
+        }
+        foreach (LanTransferPeerStatus status in statuses)
         {
             if (!Peers.Any(x => x.Status == status))
             {

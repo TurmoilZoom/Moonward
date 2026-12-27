@@ -126,7 +126,7 @@ internal static class LanTransferDiscovery
                     if (!peers.Any(x => x.EndPoint.Equals(endPoint)))
                     {
                         string deviceName = string.IsNullOrWhiteSpace(reply.DeviceName) ? endPoint.Address.ToString() : reply.DeviceName;
-                        peers.Add(new LanTransferPeer(reply.ShareId, deviceName, endPoint, reply.AppVersion, network));
+                        peers.Add(new LanTransferPeer(reply.ShareId, deviceName, endPoint, reply.AppVersion, reply.IsOpen, network));
                     }
                 }
             }

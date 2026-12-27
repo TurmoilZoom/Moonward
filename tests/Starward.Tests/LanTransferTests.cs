@@ -445,7 +445,7 @@ public sealed class LanTransferTests : IDisposable
 
 
     [Fact]
-    public async Task RestartedServer_RequiresTheNewCode()
+    public async Task RestartedServer_RequiresANewConnection()
     {
         LanTransferServer first = StartServer();
         LanTransferSession session = await ConnectAsync(first);
@@ -453,7 +453,7 @@ public sealed class LanTransferTests : IDisposable
         using LanTransferServer second = StartServer();
         // 默认端口已被占用时两次的端口不同，连不上也算符合预期
         var ex = await Assert.ThrowsAsync<LanTransferException>(() => session.GetItemsAsync(CancellationToken.None));
-        Assert.True(ex.Kind is LanTransferErrorKind.InvalidCode or LanTransferErrorKind.ConnectFailed);
+        Assert.True(ex.Kind is LanTransferErrorKind.Restarted or LanTransferErrorKind.ConnectFailed);
     }
 
 

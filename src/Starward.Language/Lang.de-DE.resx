@@ -6481,4 +6481,16 @@ Gezählt werden nur auf diesem Computer gespeicherte Zeiträume. Häufige Teams 
   <data name="LanTransfer_NotifySendInterruptedContent" xml:space="preserve">
     <value>Der andere PC hat die Verbindung getrennt. Bereits Empfangenes bleibt erhalten und wird beim nächsten Empfang fortgesetzt.</value>
   </data>
+  <data name="LanTransfer_RequireCode" xml:space="preserve">
+    <value>Bestätigungscode verlangen</value>
+  </data>
+  <data name="LanTransfer_RequireCodeDescription" xml:space="preserve">
+    <value>Wenn deaktiviert, können PCs im selben Netzwerk ohne Code eine Verbindung herstellen und freigegebene Inhalte empfangen. In öffentlichen Netzwerken sollten Sie dies aktivieren.</value>
+  </data>
+  <data name="LanTransfer_CodeHint" xml:space="preserve">
+    <value>Falls der andere PC nach einem Bestätigungscode fragt, geben Sie {0} ein</value>
+  </data>
+  <data name="LanTransfer_Error_Restarted" xml:space="preserve">
+    <value>„{0}“ hat die Freigabe neu gestartet. Bitte stellen Sie die Verbindung erneut her. Bereits Empfangenes wird nicht noch einmal übertragen.</value>
+  </data>
 </root>

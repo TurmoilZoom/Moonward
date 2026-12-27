@@ -6483,4 +6483,16 @@ Solo se cuentan los períodos guardados en este equipo. Los equipos y agentes fr
   <data name="LanTransfer_NotifySendInterruptedContent" xml:space="preserve">
     <value>El otro equipo se desconectó. Lo ya recibido se conserva y continuará la próxima vez que reciba.</value>
   </data>
+  <data name="LanTransfer_RequireCode" xml:space="preserve">
+    <value>Pedir código de verificación</value>
+  </data>
+  <data name="LanTransfer_RequireCodeDescription" xml:space="preserve">
+    <value>Si está desactivado, los equipos de la misma red pueden conectarse y recibir lo que comparta sin código. Actívelo cuando use una red pública.</value>
+  </data>
+  <data name="LanTransfer_CodeHint" xml:space="preserve">
+    <value>Si el otro equipo pide un código de verificación, introduzca {0}</value>
+  </data>
+  <data name="LanTransfer_Error_Restarted" xml:space="preserve">
+    <value>«{0}» ha vuelto a empezar a compartir. Conéctese de nuevo. Lo que ya ha recibido no se enviará de nuevo.</value>
+  </data>
 </root>

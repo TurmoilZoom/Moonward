@@ -55,6 +55,12 @@ public sealed partial class LanTransferReceiveView : UserControl
     /// <summary>改选网络后取消还没结束的搜索。</summary>
     private CancellationTokenSource? _searchCancellation;
 
+    /// <summary>现在填写的验证码是给哪个目标的，见 <see cref="TargetKey"/>。</summary>
+    private string? _codeTarget;
+
+    /// <summary>尝试连接后得知需要验证码的目标，见 <see cref="TargetKey"/>。</summary>
+    private string? _codeRequiredTarget;
+
     /// <summary>从安装游戏页面打开时要接收的游戏。</summary>
     private GameId? _targetGameId;
 
@@ -90,7 +96,7 @@ public sealed partial class LanTransferReceiveView : UserControl
 
     public ObservableCollection<LanTransferReceiveItem> Items { get; } = [];
 
-    public LanTransferPeer? SelectedPeer { get; set => SetProperty(ref field, value); }
+    public LanTransferPeer? SelectedPeer { get; set { if (SetProperty(ref field, value)) { OnTargetChanged(); } } }
 
     public bool HasPeers { get; set => SetProperty(ref field, value); }
 
@@ -98,9 +104,15 @@ public sealed partial class LanTransferReceiveView : UserControl
 
     public bool HasNoItem { get; set => SetProperty(ref field, value); }
 
-    public string ManualAddress { get; set => SetProperty(ref field, value); } = "";
+    public string ManualAddress { get; set { if (SetProperty(ref field, value)) { OnTargetChanged(); } } } = "";
 
     public string Code { get; set => SetProperty(ref field, value); } = "";
+
+    /// <summary>要连接的目标需要用户输入验证码。手动填写的地址要连过一次才知道。</summary>
+    public bool IsCodeNeeded => TargetKey is string key && (key == _codeRequiredTarget || (ManualAddress.Trim().Length == 0 && SelectedPeer is { IsOpen: false }));
+
+    /// <summary>要连接的目标，没有选择时为 <see langword="null"/>。对方重新开始共享后会改变。</summary>
+    private string? TargetKey => ManualAddress.Trim() is { Length: > 0 } address ? address : SelectedPeer?.ShareId ?? SelectedPeer?.EndPoint.ToString();
 
     public bool IsSearching { get; set => SetProperty(ref field, value); }
 
@@ -136,6 +148,21 @@ public sealed partial class LanTransferReceiveView : UserControl
     public string? CurrentFileText { get; set => SetProperty(ref field, value); }
 
     public string? ErrorText { get; set => SetProperty(ref field, value); }
+
+
+    /// <summary>
+    /// 换了目标后，原来填写的验证码不再有用。断开后重新连接同一次共享时保留，不用再输入。
+    /// </summary>
+    private void OnTargetChanged()
+    {
+        // 更换设备列表时会短暂没有选中的设备
+        if (TargetKey is string key && key != _codeTarget)
+        {
+            _codeTarget = key;
+            Code = "";
+        }
+        OnPropertyChanged(nameof(IsCodeNeeded));
+    }
 
 
     private void OnStateChanged()
@@ -250,12 +277,12 @@ public sealed partial class LanTransferReceiveView : UserControl
             Peers.Add(peer);
         }
         HasPeers = Peers.Count > 0;
-        // 只有一台时直接选中，用户只要输验证码
+        // 只有一台时直接选中，点「连接」就能连上
         SelectedPeer = Peers.FirstOrDefault(x => selected is not null && (x.EndPoint.Equals(selected.EndPoint) || (x.ShareId is not null && x.ShareId == selected.ShareId))) ?? (Peers.Count == 1 ? Peers[0] : null);
     }
 
 
-    private void TextBox_Code_KeyDown(object sender, KeyRoutedEventArgs e)
+    private void TextBox_KeyDown(object sender, KeyRoutedEventArgs e)
     {
         if (e.Key is VirtualKey.Enter && CanConnect)
         {
@@ -268,6 +295,45 @@ public sealed partial class LanTransferReceiveView : UserControl
     private void Button_Connect_Click(object sender, RoutedEventArgs e) => _ = ConnectAsync();
 
 
+    /// <summary>
+    /// 点击设备直接连接，需要验证码时先等用户输入。
+    /// </summary>
+    private void ListView_Peers_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        if (e.ClickedItem is not LanTransferPeer peer || !CanConnect)
+        {
+            return;
+        }
+        // 填写的地址优先于选中的设备，点了设备就是不用那个地址了
+        ManualAddress = "";
+        SelectedPeer = peer;
+        if (!peer.IsOpen && GetCode() is null)
+        {
+            ErrorText = null;
+            FocusCode();
+            return;
+        }
+        _ = ConnectAsync();
+    }
+
+
+    /// <summary>
+    /// 输入框刚刚显示，要等布局完成才能取得焦点。
+    /// </summary>
+    private void FocusCode() => DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => TextBox_Code.Focus(FocusState.Programmatic));
+
+
+    /// <summary>
+    /// 用户输入的验证码。
+    /// </summary>
+    /// <returns>没有输入完整时为 <see langword="null"/>。</returns>
+    private string? GetCode()
+    {
+        string code = new(Code.Where(char.IsAsciiDigit).ToArray());
+        return code.Length == LanTransferProtocol.CodeLength ? code : null;
+    }
+
+
     private async Task ConnectAsync()
     {
         ErrorText = null;
@@ -277,12 +343,9 @@ public sealed partial class LanTransferReceiveView : UserControl
             ErrorText = Lang.LanSync_SelectDeviceFirst;
             return;
         }
-        string code = new(Code.Where(char.IsAsciiDigit).ToArray());
-        if (code.Length != LanTransferProtocol.CodeLength)
-        {
-            ErrorText = Lang.LanSync_EnterCodeFirst;
-            return;
-        }
+        // 没有输入也先连接：对方可能刚改成不要求验证码，仍要求的话会得到 CodeRequired
+        string? code = IsCodeNeeded ? GetCode() : null;
+        string? target = TargetKey;
         // 正在进行的搜索结束时会更换列表，先记下选中的设备
         LanTransferPeer? peer = SelectedPeer;
         string displayName = address.Length > 0 ? address : peer!.DeviceName;
@@ -308,10 +371,23 @@ public sealed partial class LanTransferReceiveView : UserControl
             UpdateItems(items);
             ConnectedText = string.Format(Lang.LanTransfer_ConnectedTo, session.DeviceName);
             ConnectedNetworkText = NetworkPicker.Networks.FirstOrDefault(x => x.Address.Equals(session.LocalAddress)) is LanTransferNetwork used ? LanTransferFormat.Network(used) : null;
-            Code = "";
             IsConnected = true;
+            if (code is null)
+            {
+                // 对方之前要求验证码，现在不要求了
+                _codeRequiredTarget = null;
+                OnPropertyChanged(nameof(IsCodeNeeded));
+            }
         }
         catch (OperationCanceledException) { }
+        catch (LanTransferException ex) when (ex.Kind is LanTransferErrorKind.CodeRequired)
+        {
+            // 手动填写的地址，或搜索之后对方才要求验证码
+            _codeRequiredTarget = target;
+            OnPropertyChanged(nameof(IsCodeNeeded));
+            ErrorText = Lang.LanSync_EnterCodeFirst;
+            FocusCode();
+        }
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "Connect to LAN transfer device {name}", displayName);
@@ -344,15 +420,17 @@ public sealed partial class LanTransferReceiveView : UserControl
 
 
     /// <summary>
-    /// 显示失败原因。对方重新开始共享，或单独断开了本机，验证码已经换了，回到连接页重新输入。
+    /// 显示失败原因。对方重新开始共享，或单独断开了本机时，回到连接页重新连接。
     /// </summary>
     /// <param name="ex">失败原因。</param>
     /// <param name="deviceName">对方的名字。</param>
     /// <param name="stay">留在当前页，不回到连接页。</param>
     private void ShowError(Exception ex, string deviceName, bool stay = false)
     {
-        if (!stay && ex is LanTransferException { Kind: LanTransferErrorKind.InvalidCode or LanTransferErrorKind.Locked or LanTransferErrorKind.Removed })
+        if (!stay && ex is LanTransferException { Kind: LanTransferErrorKind.InvalidCode or LanTransferErrorKind.Restarted or LanTransferErrorKind.Locked or LanTransferErrorKind.Removed })
         {
+            // 对方已经换了验证码
+            Code = "";
             Disconnect();
         }
         ErrorText = GetErrorText(ex, deviceName);
@@ -943,6 +1021,7 @@ public sealed partial class LanTransferReceiveView : UserControl
             LanTransferErrorKind.InvalidAddress => Lang.LanSync_Error_InvalidAddress,
             LanTransferErrorKind.ConnectFailed => string.Format(Lang.LanSync_Error_ConnectFailed, deviceName),
             LanTransferErrorKind.InvalidCode => Lang.LanSync_Error_InvalidCode,
+            LanTransferErrorKind.Restarted => string.Format(Lang.LanTransfer_Error_Restarted, deviceName),
             LanTransferErrorKind.Locked => Lang.LanTransfer_Error_Locked,
             LanTransferErrorKind.Removed => string.Format(Lang.LanTransfer_Error_Removed, deviceName),
             LanTransferErrorKind.ProtocolMismatch => Lang.LanSync_Error_ProtocolMismatch,

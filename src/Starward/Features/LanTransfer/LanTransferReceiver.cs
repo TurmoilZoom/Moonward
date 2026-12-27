@@ -854,7 +854,7 @@ internal sealed class LanTransferReceiver : IDisposable
     /// </summary>
     private static bool IsFatal(Exception ex)
     {
-        return ex is LanTransferException { Kind: LanTransferErrorKind.InvalidCode or LanTransferErrorKind.Locked or LanTransferErrorKind.Removed or LanTransferErrorKind.ProtocolMismatch }
+        return ex is LanTransferException { Kind: LanTransferErrorKind.InvalidCode or LanTransferErrorKind.Restarted or LanTransferErrorKind.Locked or LanTransferErrorKind.Removed or LanTransferErrorKind.ProtocolMismatch }
             || ex is not (IOException or UnauthorizedAccessException or LanTransferException)
             || IsDiskFull(ex);
     }

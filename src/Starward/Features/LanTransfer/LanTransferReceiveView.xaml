@@ -12,7 +12,7 @@
 
     <Grid>
 
-        <!--  连接：选择设备、输入验证码  -->
+        <!--  连接：点击设备，或输入地址  -->
         <Grid Visibility="{x:Bind IsNotConnected}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="*" />
@@ -56,6 +56,8 @@
                             </Button>
                         </Grid>
                         <ListView IsEnabled="{x:Bind CanConnect}"
+                                  IsItemClickEnabled="True"
+                                  ItemClick="ListView_Peers_ItemClick"
                                   ItemsSource="{x:Bind Peers}"
                                   SelectedItem="{x:Bind SelectedPeer, Mode=TwoWay}"
                                   SelectionMode="Single"
@@ -75,28 +77,32 @@
                         <TextBlock Style="{StaticResource SettingCardDescriptionStyle}"
                                    Text="{x:Bind lang:Lang.LanSync_NoDeviceFound}"
                                    Visibility="{x:Bind ShowNoDeviceHint}" />
-                        <Grid ColumnSpacing="12">
+                        <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="160" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <TextBox x:Name="TextBox_Address"
                                      VerticalAlignment="Bottom"
                                      Header="{x:Bind lang:Lang.LanSync_ManualAddress}"
                                      IsEnabled="{x:Bind CanConnect}"
+                                     KeyDown="TextBox_KeyDown"
                                      PlaceholderText="{x:Bind lang:Lang.LanSync_ManualAddressPlaceholder}"
                                      Text="{x:Bind ManualAddress, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                            <!--  长度放宽到 7，允许粘贴对方显示的「123 456」，提交时只取数字  -->
+                            <!--  对方要求验证码时才显示。长度放宽到 7，允许粘贴对方显示的「123 456」，提交时只取数字  -->
                             <TextBox x:Name="TextBox_Code"
                                      Grid.Column="1"
+                                     Width="160"
+                                     Margin="12,0,0,0"
                                      VerticalAlignment="Bottom"
                                      Header="{x:Bind lang:Lang.LanSync_VerificationCode}"
                                      InputScope="Number"
                                      IsEnabled="{x:Bind CanConnect}"
-                                     KeyDown="TextBox_Code_KeyDown"
+                                     KeyDown="TextBox_KeyDown"
                                      MaxLength="7"
                                      PlaceholderText="{x:Bind lang:Lang.LanSync_CodePlaceholder}"
-                                     Text="{x:Bind Code, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                     Text="{x:Bind Code, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     Visibility="{x:Bind IsCodeNeeded}" />
                         </Grid>
                     </StackPanel>
                 </Grid>

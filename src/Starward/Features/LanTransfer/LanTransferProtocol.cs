@@ -17,6 +17,10 @@ namespace Starward.Features.LanTransfer;
 /// 一条连接：接收端 <see cref="OperationHello"/> → 发送端回复盐和随机数 → 接收端 <see cref="OperationAuth"/> 证明自己知道验证码
 /// → 发送端也回一份证明 → 之后可以重复发送其余操作。每条连接同一时间只处理一个请求，并行靠多条连接。
 /// </para>
+/// <para>
+/// 发送端没有要求输入验证码时，在 <see cref="OperationHello"/> 的回复里直接给出（<see cref="LanTransferResponse.Code"/>），其余步骤不变。
+/// 旧版本不认识这个字段，仍由用户输入，同样能连接。
+/// </para>
 /// </remarks>
 internal static class LanTransferProtocol
 {
@@ -138,6 +142,9 @@ internal sealed class LanTransferDiscoveryMessage
 
     public string? AppVersion { get; set; }
 
+    /// <summary>不用输入验证码就能连接。旧版本没有这个字段，都要输入。</summary>
+    public bool IsOpen { get; set; }
+
 }
 
 
@@ -213,6 +220,9 @@ internal sealed class LanTransferResponse
     public string? AppVersion { get; set; }
 
     public byte[]? Salt { get; set; }
+
+    /// <summary>验证码，只在回复 <see cref="LanTransferProtocol.OperationHello"/> 时填写；要由用户输入时为 <see langword="null"/>。</summary>
+    public string? Code { get; set; }
 
     public byte[]? Nonce { get; set; }
 
@@ -370,7 +380,13 @@ internal enum LanTransferErrorKind
     /// <summary>连不上对方，或连接超时。</summary>
     ConnectFailed,
 
+    /// <summary>对方要求输入验证码。</summary>
+    CodeRequired,
+
     InvalidCode,
+
+    /// <summary>对方停止后又重新开始了共享，要重新连接。</summary>
+    Restarted,
 
     /// <summary>对方因验证码错误次数过多，不再接受本机。</summary>
     Locked,

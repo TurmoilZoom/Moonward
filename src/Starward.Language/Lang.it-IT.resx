@@ -6483,4 +6483,16 @@ Vengono contati solo i periodi salvati su questo computer. Squadre e agenti freq
   <data name="LanTransfer_NotifySendInterruptedContent" xml:space="preserve">
     <value>L'altro PC si è disconnesso. Quanto già ricevuto viene conservato e la ricezione riprenderà da lì.</value>
   </data>
+  <data name="LanTransfer_RequireCode" xml:space="preserve">
+    <value>Richiedi codice di verifica</value>
+  </data>
+  <data name="LanTransfer_RequireCodeDescription" xml:space="preserve">
+    <value>Se disattivato, i PC sulla stessa rete possono connettersi e ricevere ciò che condividi senza codice. Attivalo quando usi una rete pubblica.</value>
+  </data>
+  <data name="LanTransfer_CodeHint" xml:space="preserve">
+    <value>Se l'altro PC chiede un codice di verifica, inserisci {0}</value>
+  </data>
+  <data name="LanTransfer_Error_Restarted" xml:space="preserve">
+    <value>"{0}" ha riavviato la condivisione. Connettiti di nuovo. Ciò che hai già ricevuto non verrà inviato di nuovo.</value>
+  </data>
 </root>

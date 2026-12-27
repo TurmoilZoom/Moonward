@@ -6482,4 +6482,16 @@
   <data name="LanTransfer_NotifySendInterruptedContent" xml:space="preserve">
     <value>對方中斷了連線。已經收到的部分會保留，對方再次接收時繼續。</value>
   </data>
+  <data name="LanTransfer_RequireCode" xml:space="preserve">
+    <value>需要驗證碼</value>
+  </data>
+  <data name="LanTransfer_RequireCodeDescription" xml:space="preserve">
+    <value>關閉時，同一網絡裡的電腦不用驗證碼就能連接並接收分享的內容；使用公共網絡時建議開啟</value>
+  </data>
+  <data name="LanTransfer_CodeHint" xml:space="preserve">
+    <value>如果對方要求輸入驗證碼，請填 {0}</value>
+  </data>
+  <data name="LanTransfer_Error_Restarted" xml:space="preserve">
+    <value>「{0}」重新開始了分享，請重新連接，已經收到的部分不用重傳。</value>
+  </data>
 </root>

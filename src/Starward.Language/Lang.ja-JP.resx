@@ -6482,4 +6482,16 @@
   <data name="LanTransfer_NotifySendInterruptedContent" xml:space="preserve">
     <value>相手との接続が切れました。受信済みの部分は保持され、相手が次に受信するときに続きから再開します。</value>
   </data>
+  <data name="LanTransfer_RequireCode" xml:space="preserve">
+    <value>認証コードを必須にする</value>
+  </data>
+  <data name="LanTransfer_RequireCodeDescription" xml:space="preserve">
+    <value>オフの場合、同じネットワーク上の PC は認証コードなしで接続し、共有中の内容を受信できます。公共のネットワークではオンにすることをおすすめします</value>
+  </data>
+  <data name="LanTransfer_CodeHint" xml:space="preserve">
+    <value>相手の PC で認証コードを求められたら {0} を入力してください</value>
+  </data>
+  <data name="LanTransfer_Error_Restarted" xml:space="preserve">
+    <value>「{0}」が共有を開始し直しました。もう一度接続してください。受信済みの部分は再送されません。</value>
+  </data>
 </root>

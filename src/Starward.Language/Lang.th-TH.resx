@@ -6477,4 +6477,16 @@ You are welcome to submit exported data to:</value>
   <data name="LanTransfer_NotifySendInterruptedContent" xml:space="preserve">
     <value>พีซีอีกเครื่องตัดการเชื่อมต่อ ส่วนที่ได้รับแล้วจะยังคงอยู่ และจะดำเนินการต่อเมื่อรับอีกครั้ง</value>
   </data>
+  <data name="LanTransfer_RequireCode" xml:space="preserve">
+    <value>ต้องใช้รหัสยืนยัน</value>
+  </data>
+  <data name="LanTransfer_RequireCodeDescription" xml:space="preserve">
+    <value>เมื่อปิด พีซีในเครือข่ายเดียวกันจะเชื่อมต่อและรับสิ่งที่แชร์ได้โดยไม่ต้องใช้รหัส แนะนำให้เปิดเมื่อใช้เครือข่ายสาธารณะ</value>
+  </data>
+  <data name="LanTransfer_CodeHint" xml:space="preserve">
+    <value>หากพีซีอีกเครื่องขอรหัสยืนยัน ให้ป้อน {0}</value>
+  </data>
+  <data name="LanTransfer_Error_Restarted" xml:space="preserve">
+    <value>"{0}" เริ่มแชร์ใหม่แล้ว โปรดเชื่อมต่ออีกครั้ง ส่วนที่ได้รับแล้วจะไม่ถูกส่งซ้ำ</value>
+  </data>
 </root>

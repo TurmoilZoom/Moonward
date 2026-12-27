@@ -19,7 +19,7 @@ using System.Threading.Tasks;
 namespace Starward.Features.LanTransfer;
 
 /// <summary>
-/// 发送端：监听期间，知道验证码的设备可以列出并取走 <see cref="Items"/> 里的内容。只读，不接受对方写入。
+/// 发送端：监听期间，其他设备可以列出并取走 <see cref="Items"/> 里的内容，<see cref="RequiresCode"/> 时要先输入验证码。只读，不接受对方写入。
 /// </summary>
 internal sealed class LanTransferServer : IDisposable
 {
@@ -76,6 +76,14 @@ internal sealed class LanTransferServer : IDisposable
 
     private int _totalFailedAttempts;
 
+    /// <summary>被单独断开的地址。不要求验证码时，它们也要输入新的验证码才能再连接，否则断开没有意义。</summary>
+    private readonly ConcurrentDictionary<IPAddress, bool> _removedAddresses = new();
+
+    private volatile bool _requiresCode;
+
+    /// <summary>已经连接过的设备数，用来分辨先后。</summary>
+    private int _clientCount;
+
     private int _connections;
 
     private int _disposed;
@@ -92,7 +100,10 @@ internal sealed class LanTransferServer : IDisposable
     /// <summary>
     /// 一台通过验证的设备。断线重连时仍用当初的验证码，之后更换验证码不影响它。
     /// </summary>
-    private sealed record Client(LanTransferPeerStatus Status, Credential Credential)
+    /// <param name="Status">对方的状态。</param>
+    /// <param name="Credential">通过验证时使用的验证码。</param>
+    /// <param name="Order">第几个通过验证的。</param>
+    private sealed record Client(LanTransferPeerStatus Status, Credential Credential, int Order)
     {
         /// <summary>单独断开这台设备时取消，中断它的全部连接。</summary>
         public CancellationTokenSource Removal { get; } = new();
@@ -104,8 +115,18 @@ internal sealed class LanTransferServer : IDisposable
     /// <summary>读磁盘算校验值时，每隔这么久告诉对方一次还在进行。</summary>
     public TimeSpan PendingInterval { get; set; } = TimeSpan.FromSeconds(10);
 
-    /// <summary>现在的验证码。</summary>
+    /// <summary>现在的验证码。不要求输入时也有效：旧版本和被单独断开的设备仍要输入。</summary>
     public string Code => _credential.Code;
+
+    /// <summary>
+    /// 新设备要由用户输入验证码。为 <see langword="false"/> 时连接时自动交给对方。
+    /// 共享期间可以修改，改为需要时还要调用 <see cref="RenewCode"/>：原来的可能已经交出去了。
+    /// </summary>
+    public bool RequiresCode
+    {
+        get => _requiresCode;
+        set => _requiresCode = value;
+    }
 
     /// <summary>实际监听的 TCP 端口。</summary>
     public int Port => ((IPEndPoint)_tcpListener.LocalEndpoint).Port;
@@ -125,12 +146,31 @@ internal sealed class LanTransferServer : IDisposable
         set => _items = value;
     }
 
-    /// <summary>连接过本机的设备，不含被单独断开的。</summary>
-    public IReadOnlyCollection<LanTransferPeerStatus> Peers => [.. _clients.Values.Where(x => !x.IsRemoved).Select(x => x.Status)];
+    /// <summary>
+    /// 连接过本机的设备，按连接的先后排列，不含被单独断开的。
+    /// 同一台设备断开后重新连接会换一个标识，没有收完的旧记录不再列出。
+    /// </summary>
+    public IReadOnlyCollection<LanTransferPeerStatus> Peers
+    {
+        get
+        {
+            List<Client> clients = _clients.Values.Where(x => !x.IsRemoved).OrderBy(x => x.Order).ToList();
+            return [.. clients.Where(x => x.Status.IsConnected || x.Status.IsCompleted || !clients.Any(y => IsReconnection(x, y))).Select(x => x.Status)];
+        }
+    }
+
+
+    /// <summary>
+    /// <paramref name="newer"/> 是同一台设备之后重新建立的会话。
+    /// </summary>
+    private static bool IsReconnection(Client older, Client newer)
+    {
+        return newer.Order > older.Order && newer.Status.Address == older.Status.Address && newer.Status.DeviceName == older.Status.DeviceName;
+    }
 
 
 
-    private LanTransferServer(ILogger logger, string? appVersion, LanTransferChannel channel, TcpListener tcpListener, UdpClient? discoveryClient, X509Certificate2 certificate, LanTransferSpeedLimiter? speedLimiter)
+    private LanTransferServer(ILogger logger, string? appVersion, LanTransferChannel channel, TcpListener tcpListener, UdpClient? discoveryClient, X509Certificate2 certificate, LanTransferSpeedLimiter? speedLimiter, bool requiresCode)
     {
         _logger = logger;
         _appVersion = appVersion;
@@ -141,6 +181,7 @@ internal sealed class LanTransferServer : IDisposable
         // offline：不去联网补全证书链
         _certificateContext = SslStreamCertificateContext.Create(certificate, null, offline: true);
         _speedLimiter = speedLimiter;
+        _requiresCode = requiresCode;
         _credential = CreateCredential();
     }
 
@@ -162,10 +203,11 @@ internal sealed class LanTransferServer : IDisposable
     /// <param name="channel">传输的用途。</param>
     /// <param name="address">只在本机的这个地址上共享，<see langword="null"/> 时在全部网络上共享。</param>
     /// <param name="speedLimiter">限制发送速度，可以由几个发送端共用；<see langword="null"/> 时不限速。</param>
+    /// <param name="requiresCode">新设备要由用户输入验证码，见 <see cref="RequiresCode"/>。</param>
     /// <returns>运行中的发送端，停止共享时 Dispose。</returns>
     /// <exception cref="SocketException">TCP 监听失败。</exception>
     /// <exception cref="CryptographicException">生成证书失败。</exception>
-    public static LanTransferServer Start(ILogger logger, string? appVersion, LanTransferChannel channel, IPAddress? address, LanTransferSpeedLimiter? speedLimiter = null)
+    public static LanTransferServer Start(ILogger logger, string? appVersion, LanTransferChannel channel, IPAddress? address, LanTransferSpeedLimiter? speedLimiter = null, bool requiresCode = true)
     {
         X509Certificate2 certificate = LanTransferCrypto.CreateCertificate();
         TcpListener? tcpListener = null;
@@ -174,7 +216,7 @@ internal sealed class LanTransferServer : IDisposable
         {
             tcpListener = StartTcpListener(address ?? IPAddress.Any, channel.ServicePort);
             discoveryClient = TryStartDiscoveryListener(address ?? IPAddress.Any, channel.DiscoveryPort, logger);
-            var server = new LanTransferServer(logger, appVersion, channel, tcpListener, discoveryClient, certificate, speedLimiter);
+            var server = new LanTransferServer(logger, appVersion, channel, tcpListener, discoveryClient, certificate, speedLimiter, requiresCode);
             server.StartLoops();
             return server;
         }
@@ -208,7 +250,13 @@ internal sealed class LanTransferServer : IDisposable
 
 
     /// <summary>
-    /// 断开一台设备，并更换验证码：否则对方用原来的验证码马上就能连回来。其他设备不受影响。
+    /// 更换验证码，已经连接的设备不受影响。要计算密钥，不要在界面线程调用。
+    /// </summary>
+    public void RenewCode() => _credential = CreateCredential();
+
+
+    /// <summary>
+    /// 断开一台设备，并更换验证码：否则对方用原来的验证码马上就能连回来。不要求验证码时，这台设备再连接也要输入。其他设备不受影响。
     /// 要计算密钥，不要在界面线程调用。
     /// </summary>
     /// <param name="peer"><see cref="Peers"/> 里的一台设备。</param>
@@ -217,7 +265,8 @@ internal sealed class LanTransferServer : IDisposable
         if (_clients.TryGetValue(peer.ClientId, out Client? client))
         {
             // 先换验证码，断开后对方会立即重新连接
-            _credential = CreateCredential();
+            _removedAddresses[IPAddress.Parse(peer.Address)] = true;
+            RenewCode();
             client.Removal.Cancel();
             _logger.LogInformation("LAN transfer to {device} ({address}) was disconnected by the user.", peer.DeviceName, peer.Address);
         }
@@ -304,7 +353,6 @@ internal sealed class LanTransferServer : IDisposable
             Port = Port,
             AppVersion = _appVersion,
         };
-        byte[] reply = JsonSerializer.SerializeToUtf8Bytes(message, LanTransferJsonContext.Default.LanTransferDiscoveryMessage);
         while (!cancellationToken.IsCancellationRequested)
         {
             try
@@ -312,6 +360,8 @@ internal sealed class LanTransferServer : IDisposable
                 UdpReceiveResult result = await udp.ReceiveAsync(cancellationToken).ConfigureAwait(false);
                 if (LanTransferDiscovery.Parse(result.Buffer) is not null)
                 {
+                    message.IsOpen = IsOpenTo(result.RemoteEndPoint.Address);
+                    byte[] reply = JsonSerializer.SerializeToUtf8Bytes(message, LanTransferJsonContext.Default.LanTransferDiscoveryMessage);
                     await udp.SendAsync(reply, result.RemoteEndPoint, cancellationToken).ConfigureAwait(false);
                 }
             }
@@ -411,6 +461,12 @@ internal sealed class LanTransferServer : IDisposable
 
 
     /// <summary>
+    /// 这个地址的新设备不用输入验证码。
+    /// </summary>
+    private bool IsOpenTo(IPAddress address) => !_requiresCode && !_removedAddresses.ContainsKey(address);
+
+
+    /// <summary>
     /// 验证对方知道验证码。
     /// </summary>
     /// <returns>对应的设备；验证失败时已经回复原因，返回 <see langword="null"/>。</returns>
@@ -441,6 +497,7 @@ internal sealed class LanTransferServer : IDisposable
         response.DeviceName = DeviceName;
         response.AppVersion = _appVersion;
         response.Salt = credential.Salt;
+        response.Code = known is null && IsOpenTo(address) ? credential.Code : null;
         response.Nonce = nonce;
         await WriteResponseAsync(stream, response, cancellationToken).ConfigureAwait(false);
 
@@ -449,7 +506,8 @@ internal sealed class LanTransferServer : IDisposable
         {
             return null;
         }
-        if (known is null && (IsLocked || _failedAttempts.GetValueOrDefault(address) >= LanTransferProtocol.MaxFailedAttemptsPerAddress))
+        // 已经把验证码交给对方时，限制错误次数没有意义
+        if (known is null && response.Code is null && (IsLocked || _failedAttempts.GetValueOrDefault(address) >= LanTransferProtocol.MaxFailedAttemptsPerAddress))
         {
             await WriteErrorAsync(stream, LanTransferErrorCodes.Locked, cancellationToken).ConfigureAwait(false);
             return null;
@@ -469,11 +527,16 @@ internal sealed class LanTransferServer : IDisposable
             return null;
         }
         _failedAttempts.TryRemove(address, out _);
+        if (known is null && response.Code is null)
+        {
+            // 输入了新的验证码，说明用户又允许这台设备连接
+            _removedAddresses.TryRemove(address, out _);
+        }
         response = CreateResponse();
         response.Proof = LanTransferCrypto.CreateProof(credential.Key, true, nonce, hello.Nonce);
         response.IsRotational = Items.Any(x => x.DiskId is not null);
         await WriteResponseAsync(stream, response, cancellationToken).ConfigureAwait(false);
-        return _clients.GetOrAdd(hello.ClientId!, id => new Client(new LanTransferPeerStatus(id, CleanDeviceName(hello.DeviceName, address), address.ToString()), credential));
+        return _clients.GetOrAdd(hello.ClientId!, id => new Client(new LanTransferPeerStatus(id, CleanDeviceName(hello.DeviceName, address), address.ToString()), credential, Interlocked.Increment(ref _clientCount)));
     }
 
 

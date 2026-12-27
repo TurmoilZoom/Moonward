@@ -6483,4 +6483,16 @@ Chỉ tính các chu kỳ đã lưu trên máy này. Đội hình và đặc v�
   <data name="LanTransfer_NotifySendInterruptedContent" xml:space="preserve">
     <value>Máy kia đã ngắt kết nối. Phần đã nhận sẽ được giữ lại và tiếp tục khi máy đó nhận lại.</value>
   </data>
+  <data name="LanTransfer_RequireCode" xml:space="preserve">
+    <value>Yêu cầu mã xác minh</value>
+  </data>
+  <data name="LanTransfer_RequireCodeDescription" xml:space="preserve">
+    <value>Khi tắt, các máy tính trong cùng mạng có thể kết nối và nhận nội dung bạn chia sẻ mà không cần mã. Nên bật khi dùng mạng công cộng.</value>
+  </data>
+  <data name="LanTransfer_CodeHint" xml:space="preserve">
+    <value>Nếu máy tính kia yêu cầu mã xác minh, hãy nhập {0}</value>
+  </data>
+  <data name="LanTransfer_Error_Restarted" xml:space="preserve">
+    <value>"{0}" đã bắt đầu chia sẻ lại. Hãy kết nối lại. Phần đã nhận sẽ không phải gửi lại.</value>
+  </data>
 </root>

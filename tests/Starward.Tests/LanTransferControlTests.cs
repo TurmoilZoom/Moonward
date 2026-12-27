@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
@@ -14,7 +15,7 @@ using Xunit;
 namespace Starward.Tests;
 
 /// <summary>
-/// 局域网传输同时发给几台设备时的校验值缓存、机械硬盘排队、限速和单独断开。
+/// 局域网传输同时发给几台设备时的校验值缓存、机械硬盘排队、限速、单独断开和免验证码连接。
 /// </summary>
 public sealed class LanTransferControlTests : IDisposable
 {
@@ -23,6 +24,8 @@ public sealed class LanTransferControlTests : IDisposable
 
     private readonly string _root = Path.Join(Path.GetTempPath(), $"lan_transfer_control_{Guid.NewGuid():N}");
 
+    private readonly List<TcpListener> _relays = [];
+
 
     public LanTransferControlTests()
     {
@@ -30,7 +33,11 @@ public sealed class LanTransferControlTests : IDisposable
     }
 
 
-    public void Dispose() => Directory.Delete(_root, true);
+    public void Dispose()
+    {
+        _relays.ForEach(x => x.Dispose());
+        Directory.Delete(_root, true);
+    }
 
 
     private static LanTransferServer StartServer(LanTransferSpeedLimiter? limiter, params LanTransferShareItem[] items)
@@ -498,6 +505,166 @@ public sealed class LanTransferControlTests : IDisposable
         Assert.False(second.IsCompleted);
         await holder.DisposeAsync();
         Assert.Empty((await second).Files);
+    }
+
+
+    #endregion
+
+
+
+    #region 免验证码
+
+
+    /// <summary>
+    /// 不带验证码连接。
+    /// </summary>
+    /// <param name="server">发送端。</param>
+    /// <param name="localAddress">从本机的哪个地址连接，用来模拟不同的设备。</param>
+    /// <param name="code">用户输入的验证码。</param>
+    private Task<LanTransferSession> ConnectFromAsync(LanTransferServer server, string localAddress = "127.0.0.1", string? code = null)
+    {
+        int port = localAddress == "127.0.0.1" ? server.Port : StartRelay(server.Port, IPAddress.Parse(localAddress));
+        return LanTransferSession.ConnectAsync(new LanTransferRoute(new IPEndPoint(IPAddress.Loopback, port), null, false), code, CancellationToken.None);
+    }
+
+
+    /// <summary>
+    /// 把连接从指定的本机地址转发给发送端。
+    /// </summary>
+    /// <returns>转发监听的端口。</returns>
+    private int StartRelay(int serverPort, IPAddress localAddress)
+    {
+        var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        _relays.Add(listener);
+        _ = Task.Run(async () =>
+        {
+            while (true)
+            {
+                TcpClient client = await listener.AcceptTcpClientAsync();
+                var target = new TcpClient(new IPEndPoint(localAddress, 0));
+                await target.ConnectAsync(IPAddress.Loopback, serverPort);
+                // 任何一边断开，另一边也断开
+                _ = Task.WhenAny(client.GetStream().CopyToAsync(target.GetStream()), target.GetStream().CopyToAsync(client.GetStream())).ContinueWith(_ =>
+                {
+                    client.Dispose();
+                    target.Dispose();
+                });
+            }
+        });
+        return ((IPEndPoint)listener.LocalEndpoint).Port;
+    }
+
+
+    private async Task<LanTransferErrorKind> GetConnectErrorAsync(LanTransferServer server, string localAddress = "127.0.0.1", string? code = null)
+    {
+        return (await Assert.ThrowsAsync<LanTransferException>(() => ConnectFromAsync(server, localAddress, code))).Kind;
+    }
+
+
+    [Fact]
+    public async Task OpenServer_NeedsNoCode()
+    {
+        byte[] content = RandomNumberGenerator.GetBytes(100_000);
+        string source = Path.GetDirectoryName(WriteFile("source/a.bin", content))!;
+        using LanTransferServer server = StartServer(null, CreateFolderItem(source));
+        // 不带验证码的尝试不算输错，之后仍可以输入
+        for (int i = 0; i < LanTransferProtocol.MaxFailedAttemptsPerAddress + 1; i++)
+        {
+            Assert.Equal(LanTransferErrorKind.CodeRequired, await GetConnectErrorAsync(server));
+        }
+        await ConnectAsync(server);
+
+        server.RequiresCode = false;
+        LanTransferSession session = await ConnectFromAsync(server);
+        Assert.True((await ReceiveAsync(session, Path.Join(_root, "target"))).Targets.Single().IsCompleted);
+        Assert.Equal(content, File.ReadAllBytes(Path.Join(_root, "target", "a.bin")));
+        // 用户留着之前输入的验证码也能连接
+        await ConnectAsync(server, server.Code == "000000" ? "000001" : "000000");
+    }
+
+
+    [Fact]
+    public async Task OpenServer_RemovedDeviceNeedsTheCode()
+    {
+        using LanTransferServer server = StartServer(null);
+        server.RequiresCode = false;
+        LanTransferSession removed = await ConnectFromAsync(server);
+        LanTransferSession kept = await ConnectFromAsync(server, "127.0.0.2");
+        string oldCode = server.Code;
+        server.Disconnect(server.Peers.Single(x => x.Address == "127.0.0.1"));
+
+        Assert.Equal(LanTransferErrorKind.Removed, (await Assert.ThrowsAsync<LanTransferException>(() => removed.GetItemsAsync(default))).Kind);
+        Assert.Equal(LanTransferErrorKind.CodeRequired, await GetConnectErrorAsync(server));
+        Assert.Equal(LanTransferErrorKind.InvalidCode, await GetConnectErrorAsync(server, code: oldCode));
+        // 其他设备不受影响，新的设备也不用输入
+        Assert.Empty(await kept.GetItemsAsync(default));
+        await ConnectFromAsync(server, "127.0.0.3");
+
+        // 输入过一次之后恢复原样
+        await ConnectFromAsync(server, code: server.Code);
+        await ConnectFromAsync(server);
+    }
+
+
+    [Fact]
+    public async Task RequiringTheCodeWhileSharing_InvalidatesTheOneGivenOut()
+    {
+        using LanTransferServer server = StartServer(null);
+        server.RequiresCode = false;
+        string oldCode = server.Code;
+        LanTransferSession kept = await ConnectFromAsync(server);
+        server.RequiresCode = true;
+        server.RenewCode();
+        Assert.Equal(LanTransferErrorKind.CodeRequired, await GetConnectErrorAsync(server));
+        Assert.Equal(LanTransferErrorKind.InvalidCode, await GetConnectErrorAsync(server, code: oldCode));
+        await ConnectFromAsync(server, code: server.Code);
+        Assert.Empty(await kept.GetItemsAsync(default));
+    }
+
+
+    [Fact]
+    public async Task OpenServer_IsNotLockedByWrongCodes()
+    {
+        using LanTransferServer server = StartServer(null);
+        string wrong = server.Code == "000000" ? "000001" : "000000";
+        for (int i = 0; i < LanTransferProtocol.MaxFailedAttempts; i++)
+        {
+            await GetConnectErrorAsync(server, $"127.0.1.{(i / 4) + 1}", wrong);
+        }
+        Assert.True(server.IsLocked);
+        Assert.Equal(LanTransferErrorKind.Locked, await GetConnectErrorAsync(server, code: server.Code));
+        server.RequiresCode = false;
+        await ConnectFromAsync(server);
+    }
+
+
+    [Fact]
+    public async Task ReconnectedDevice_IsListedOnce()
+    {
+        string source = Path.GetDirectoryName(WriteFile("source/a.bin", RandomNumberGenerator.GetBytes(1000)))!;
+        using LanTransferServer server = StartServer(null, CreateFolderItem(source));
+        server.RequiresCode = false;
+        LanTransferSession first = await ConnectFromAsync(server);
+        LanTransferPeerStatus firstPeer = server.Peers.Single();
+        await ConnectFromAsync(server, "127.0.0.2");
+        Assert.Equal(["127.0.0.1", "127.0.0.2"], server.Peers.Select(x => x.Address));
+
+        LanTransferSession second = await ConnectFromAsync(server);
+        await WaitUntilAsync(() => !firstPeer.IsConnected);
+        Assert.Equal(["127.0.0.2", "127.0.0.1"], server.Peers.Select(x => x.Address));
+        Assert.DoesNotContain(firstPeer, server.Peers);
+        // 旧的会话仍在使用时照常列出
+        using (LanTransferConnection connection = await first.OpenAsync(default))
+        {
+            await WaitUntilAsync(() => server.Peers.Contains(firstPeer));
+        }
+        await WaitUntilAsync(() => !server.Peers.Contains(firstPeer));
+
+        // 收完的留着给用户看结果
+        await ReceiveAsync(second, Path.Join(_root, "target"));
+        await ConnectFromAsync(server);
+        Assert.Equal(["127.0.0.2", "127.0.0.1", "127.0.0.1"], server.Peers.Select(x => x.Address));
     }
 
 

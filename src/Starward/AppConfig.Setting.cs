@@ -475,6 +475,15 @@ public static partial class AppConfig
     }
 
     /// <summary>
+    /// 局域网传输发送时，接收端要输入验证码才能连接
+    /// </summary>
+    public static bool LanTransferRequireCode
+    {
+        get => GetValue(false);
+        set => SetValue(value);
+    }
+
+    /// <summary>
     /// 缓存的游戏信息 <see cref="Starward.Core.HoYoPlay.GameInfo"/>
     /// </summary>
     public static string? CachedGameInfo

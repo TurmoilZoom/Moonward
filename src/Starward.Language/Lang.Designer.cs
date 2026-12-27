@@ -19100,5 +19100,41 @@ namespace Starward.Language {
                 return ResourceManager.GetString("LanTransfer_NotifySendInterruptedContent", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   查找类似 Require a verification code 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_RequireCode {
+            get {
+                return ResourceManager.GetString("LanTransfer_RequireCode", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 When off, PCs on the same network can connect and receive what you share without a code. Turn it on when using a public network. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_RequireCodeDescription {
+            get {
+                return ResourceManager.GetString("LanTransfer_RequireCodeDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 If the other PC asks for a verification code, enter {0} 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_CodeHint {
+            get {
+                return ResourceManager.GetString("LanTransfer_CodeHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 "{0}" restarted sharing. Please connect again. What you have already received will not be sent again. 的本地化字符串。
+        /// </summary>
+        public static string LanTransfer_Error_Restarted {
+            get {
+                return ResourceManager.GetString("LanTransfer_Error_Restarted", resourceCulture);
+            }
+        }
     }
 }

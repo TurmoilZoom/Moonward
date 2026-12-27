@@ -6571,4 +6571,16 @@
   <data name="LanTransfer_NotifySendInterruptedContent" xml:space="preserve">
     <value>对方断开了连接。已经收到的部分会保留，对方再次接收时继续。</value>
   </data>
+  <data name="LanTransfer_RequireCode" xml:space="preserve">
+    <value>需要验证码</value>
+  </data>
+  <data name="LanTransfer_RequireCodeDescription" xml:space="preserve">
+    <value>关闭时，同一网络里的电脑不用验证码就能连接并接收共享的内容；使用公共网络时建议开启</value>
+  </data>
+  <data name="LanTransfer_CodeHint" xml:space="preserve">
+    <value>如果对方要求输入验证码，请填 {0}</value>
+  </data>
+  <data name="LanTransfer_Error_Restarted" xml:space="preserve">
+    <value>「{0}」重新开始了共享，请重新连接，已经收到的部分不用重传。</value>
+  </data>
 </root>

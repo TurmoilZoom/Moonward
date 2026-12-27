@@ -32,16 +32,18 @@
                                                     NetworksChanged="NetworkPicker_NetworksChanged"
                                                     Visibility="{x:Bind IsNotSharing}" />
 
-                    <!--  共享中：验证码与本机地址  -->
+                    <!--  共享中：本机地址，需要时还有验证码  -->
                     <Border Padding="16,12"
                             Style="{StaticResource SettingCardStyle}"
                             Visibility="{x:Bind IsSharing}">
-                        <Grid ColumnSpacing="32">
+                        <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <StackPanel Spacing="2">
+                            <StackPanel Margin="0,0,32,0"
+                                        Spacing="2"
+                                        Visibility="{x:Bind RequireCode}">
                                 <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.LanSync_VerificationCode}" />
                                 <TextBlock x:Name="TextBlock_Code"
                                            CharacterSpacing="120"
@@ -55,9 +57,24 @@
                                 <TextBlock IsTextSelectionEnabled="True"
                                            Text="{x:Bind DeviceText}"
                                            TextWrapping="Wrap" />
+                                <TextBlock Margin="0,2,0,0"
+                                           IsTextSelectionEnabled="True"
+                                           Style="{StaticResource SettingCardDescriptionStyle}"
+                                           Text="{x:Bind CodeHint}"
+                                           Visibility="{x:Bind CodeHint, Converter={StaticResource ObjectToVisibilityConverter}}" />
                             </StackPanel>
                         </Grid>
                     </Border>
+
+                    <!--  是否要求验证码：共享中也可以改  -->
+                    <sc:SettingCard Description="{x:Bind lang:Lang.LanTransfer_RequireCodeDescription}"
+                                    Glyph="&#xE72E;"
+                                    Header="{x:Bind lang:Lang.LanTransfer_RequireCode}">
+                        <ToggleSwitch x:Name="ToggleSwitch_RequireCode"
+                                      AutomationProperties.Name="{x:Bind lang:Lang.LanTransfer_RequireCode}"
+                                      IsOn="{x:Bind RequireCode, Mode=TwoWay}"
+                                      Style="{StaticResource SettingCardToggleSwitchStyle}" />
+                    </sc:SettingCard>
 
                     <!--  发送限速：共享中也可以改  -->
                     <sc:SettingCard Description="{x:Bind lang:Lang.LanTransfer_SpeedLimitDescription}"

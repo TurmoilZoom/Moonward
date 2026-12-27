@@ -6483,4 +6483,16 @@
   <data name="LanTransfer_NotifySendInterruptedContent" xml:space="preserve">
     <value>상대 PC의 연결이 끊겼습니다. 이미 받은 부분은 유지되며 다시 받을 때 이어집니다.</value>
   </data>
+  <data name="LanTransfer_RequireCode" xml:space="preserve">
+    <value>인증 코드 요구</value>
+  </data>
+  <data name="LanTransfer_RequireCodeDescription" xml:space="preserve">
+    <value>끄면 같은 네트워크의 PC가 인증 코드 없이 연결해 공유 중인 내용을 받을 수 있습니다. 공용 네트워크에서는 켜는 것이 좋습니다</value>
+  </data>
+  <data name="LanTransfer_CodeHint" xml:space="preserve">
+    <value>상대방 PC에서 인증 코드를 요구하면 {0}을(를) 입력하세요</value>
+  </data>
+  <data name="LanTransfer_Error_Restarted" xml:space="preserve">
+    <value>"{0}"에서 공유를 다시 시작했습니다. 다시 연결하세요. 이미 받은 부분은 다시 전송하지 않습니다.</value>
+  </data>
 </root>
