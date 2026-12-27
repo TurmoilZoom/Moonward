@@ -60,6 +60,14 @@
 		<PackageReference Include="Microsoft.Graphics.Win2D" Version="1.3.2" ExcludeAssets="all" />
 		<PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.2.0" />
 		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+		<!--  没用到的 Windows App SDK 组件，不打进安装包（压缩后约 7 MB）。社区工具包等依赖完整的 Microsoft.WindowsAppSDK，
+		      去不掉，只能在这里逐个排除；升级 SDK 时版本号跟着改，低于它要求的版本会还原失败  -->
+		<PackageReference Include="Microsoft.WindowsAppSDK.AI" Version="2.7.2" ExcludeAssets="all" />
+		<PackageReference Include="Microsoft.WindowsAppSDK.ML" Version="2.7.2" ExcludeAssets="all" />
+		<PackageReference Include="Microsoft.WindowsAppSDK.Search" Version="2.7.2" ExcludeAssets="all" />
+		<PackageReference Include="Microsoft.WindowsAppSDK.Widgets" Version="2.7.2" ExcludeAssets="all" />
+		<!--  ML 的依赖，不会随它一起排除；只留下它构建会报错  -->
+		<PackageReference Include="Microsoft.Windows.AI.MachineLearning" Version="2.5.103" ExcludeAssets="all" />
 		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.8249" />
 		<PackageReference Include="MiniExcel" Version="1.45.0" />
 		<PackageReference Include="NuGet.Versioning" Version="7.6.0" />
@@ -96,6 +104,18 @@
 		<Content Include="static\**">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<!--  提权安装进程只用 Kestrel 命名管道 + gRPC，但 ASP.NET Core 是整个框架一起带进来的，下面这些没有标记可裁剪，
+		      TrimMode=partial 会原样保留。在这里标记后，没有被引用的会整个去掉（压缩后约 6 MB）  -->
+		<TrimmableAssembly Include="Microsoft.AspNetCore.Antiforgery" />
+		<TrimmableAssembly Include="Microsoft.AspNetCore.Components;Microsoft.AspNetCore.Components.Authorization;Microsoft.AspNetCore.Components.Endpoints;Microsoft.AspNetCore.Components.Forms;Microsoft.AspNetCore.Components.Server;Microsoft.AspNetCore.Components.Web" />
+		<TrimmableAssembly Include="Microsoft.AspNetCore.DataProtection;Microsoft.AspNetCore.DataProtection.Abstractions;Microsoft.AspNetCore.DataProtection.Extensions" />
+		<TrimmableAssembly Include="Microsoft.AspNetCore.Html.Abstractions" />
+		<TrimmableAssembly Include="Microsoft.AspNetCore.Mvc;Microsoft.AspNetCore.Mvc.Abstractions;Microsoft.AspNetCore.Mvc.ApiExplorer;Microsoft.AspNetCore.Mvc.Core;Microsoft.AspNetCore.Mvc.Cors;Microsoft.AspNetCore.Mvc.DataAnnotations;Microsoft.AspNetCore.Mvc.Formatters.Json;Microsoft.AspNetCore.Mvc.Formatters.Xml;Microsoft.AspNetCore.Mvc.Localization;Microsoft.AspNetCore.Mvc.Razor;Microsoft.AspNetCore.Mvc.RazorPages;Microsoft.AspNetCore.Mvc.TagHelpers;Microsoft.AspNetCore.Mvc.ViewFeatures" />
+		<TrimmableAssembly Include="Microsoft.AspNetCore.Razor;Microsoft.AspNetCore.Razor.Runtime" />
+		<TrimmableAssembly Include="Microsoft.AspNetCore.SignalR;Microsoft.AspNetCore.SignalR.Common;Microsoft.AspNetCore.SignalR.Core;Microsoft.AspNetCore.SignalR.Protocols.Json" />
 	</ItemGroup>
 
 	<Target Name="RemoveDlls" AfterTargets="Publish">
