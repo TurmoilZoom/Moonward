@@ -384,7 +384,7 @@ public sealed partial class ImageViewWindow2 : Window
             {
                 byte[] bytes = new byte[stream.Size];
                 stream.AsStream().ReadExactly(bytes);
-                MonitorColorPrimaries = ICCHelper.GetColorPrimariesFromIccData(bytes);
+                MonitorColorPrimaries = ScreenCaptureService.UseIfPlausible(ICCHelper.GetColorPrimariesFromIccData(bytes), "display color profile");
             }
             else
             {
@@ -393,13 +393,13 @@ public sealed partial class ImageViewWindow2 : Window
                 {
                     DisplayAdvancedColorKind.WideColorGamut => ColorPrimaries.BT709,
                     DisplayAdvancedColorKind.HighDynamicRange => ColorPrimaries.BT709,
-                    DisplayAdvancedColorKind.StandardDynamicRange => new ColorPrimaries
+                    DisplayAdvancedColorKind.StandardDynamicRange => ScreenCaptureService.UseIfPlausible(new ColorPrimaries
                     {
                         Red = Unsafe.BitCast<Point, Vector2>(info.RedPrimary),
                         Green = Unsafe.BitCast<Point, Vector2>(info.GreenPrimary),
                         Blue = Unsafe.BitCast<Point, Vector2>(info.BluePrimary),
                         White = Unsafe.BitCast<Point, Vector2>(info.WhitePoint),
-                    },
+                    }, "display color information"),
                     _ => null!,
                 };
             }

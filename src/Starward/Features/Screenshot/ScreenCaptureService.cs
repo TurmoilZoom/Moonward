@@ -179,14 +179,14 @@ internal class ScreenCaptureService
                     Blue = new Vector2((float)colorInfo.BluePrimary.X, (float)colorInfo.BluePrimary.Y),
                     White = new Vector2((float)colorInfo.WhitePoint.X, (float)colorInfo.WhitePoint.Y),
                 };
-                return ArePrimariesValid(p) ? p : ColorPrimaries.BT709;
+                return UseIfPlausible(p, "display color information");
             }
             else
             {
                 byte[] iccData = new byte[iccStream.Size];
                 await iccStream.AsStream().ReadExactlyAsync(iccData).ConfigureAwait(false);
                 var p = ICCHelper.GetColorPrimariesFromIccData(iccData);
-                return ArePrimariesValid(p) ? p : ColorPrimaries.BT709;
+                return UseIfPlausible(p, "display color profile");
             }
         }
         catch
@@ -196,10 +196,28 @@ internal class ScreenCaptureService
     }
 
 
-    private static bool ArePrimariesValid(ColorPrimaries p)
+    private static bool _implausiblePrimariesLogged;
+
+
+    /// <summary>
+    /// 系统给的显示器色域不合理时改用 sRGB，否则看图会缺少颜色，保存截图时会崩溃，见 <see cref="MonitorPrimariesValidator"/>。
+    /// </summary>
+    /// <param name="primaries">从系统读到的显示器色域。</param>
+    /// <param name="source">数据来源，只写进日志。</param>
+    /// <returns>原样返回，或 sRGB。</returns>
+    internal static ColorPrimaries UseIfPlausible(ColorPrimaries primaries, string source)
     {
-        return Valid(p.Red) && Valid(p.Green) && Valid(p.Blue) && Valid(p.White);
-        static bool Valid(Vector2 v) => float.IsFinite(v.X) && float.IsFinite(v.Y) && v.X > 0f && v.X < 1f && v.Y > 0f && v.Y < 1f && v.X + v.Y <= 1f;
+        if (MonitorPrimariesValidator.IsUsable(primaries.Red, primaries.Green, primaries.Blue, primaries.White))
+        {
+            return primaries;
+        }
+        if (!_implausiblePrimariesLogged)
+        {
+            _implausiblePrimariesLogged = true;
+            AppConfig.GetLogger<ScreenCaptureService>().LogWarning("Monitor primaries from {Source} are implausible, use sRGB instead: R {Red}, G {Green}, B {Blue}, W {White}",
+                source, primaries.Red, primaries.Green, primaries.Blue, primaries.White);
+        }
+        return ColorPrimaries.BT709;
     }
 
 

@@ -85,6 +85,7 @@
 		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\GpuPowerCalculator.cs" Link="Linked\PerformanceOverlay\GpuPowerCalculator.cs" />
 		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\GpuThrottle.cs" Link="Linked\PerformanceOverlay\GpuThrottle.cs" />
 		<Compile Include="..\..\src\Starward\Features\GamepadControl\ButtonGestureRecognizer.cs" Link="Linked\GamepadControl\ButtonGestureRecognizer.cs" />
+		<Compile Include="..\..\src\Starward\Features\Screenshot\MonitorPrimariesValidator.cs" Link="Linked\Screenshot\MonitorPrimariesValidator.cs" />
 		<Compile Include="..\..\src\Starward\Features\ScreenRecord\FrameRateLimiter.cs" Link="Linked\ScreenRecord\FrameRateLimiter.cs" />
 		<Compile Include="..\..\src\Starward\Features\ScreenRecord\RecordingBitrate.cs" Link="Linked\ScreenRecord\RecordingBitrate.cs" />
 		<Compile Include="..\..\src\Starward\Features\ScreenRecord\RecordingFormat.cs" Link="Linked\ScreenRecord\RecordingFormat.cs" />
