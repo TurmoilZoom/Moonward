@@ -51,6 +51,9 @@
 		<Compile Include="..\..\src\Starward\Features\Update\ReleaseNotesFormatter.cs" Link="Linked\Update\ReleaseNotesFormatter.cs" />
 		<Compile Include="..\..\src\Starward\Features\Database\BackupDataPolicy.cs" Link="Linked\Database\BackupDataPolicy.cs" />
 		<Compile Include="..\..\src\Starward\Features\Database\DatabaseBackupNaming.cs" Link="Linked\Database\DatabaseBackupNaming.cs" />
+		<Compile Include="..\..\src\Starward\Features\CloudBackup\CloudBackupNaming.cs" Link="Linked\CloudBackup\CloudBackupNaming.cs" />
+		<Compile Include="..\..\src\Starward\Features\CloudBackup\WebDavClient.cs" Link="Linked\CloudBackup\WebDavClient.cs" />
+		<Compile Include="..\..\src\Starward\Features\CloudBackup\WebDavProvider.cs" Link="Linked\CloudBackup\WebDavProvider.cs" />
 		<Compile Include="..\..\src\Starward\Features\CustomGame\CustomGameInfo.cs" Link="Linked\CustomGame\CustomGameInfo.cs" />
 		<Compile Include="..\..\src\Starward\Features\CustomGame\CustomGameJsonContext.cs" Link="Linked\CustomGame\CustomGameJsonContext.cs" />
 		<Compile Include="..\..\src\Starward\Features\CustomGame\BackgroundFolder.cs" Link="Linked\CustomGame\BackgroundFolder.cs" />

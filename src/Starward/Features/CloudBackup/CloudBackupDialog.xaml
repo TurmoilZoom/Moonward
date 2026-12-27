@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog x:Class="Starward.Features.CloudBackup.CloudBackupDialog"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+               xmlns:lang="using:Starward.Language"
+               xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+               xmlns:sh="using:Starward.Helpers"
+               x:DefaultBindMode="OneWay"
+               Background="{ThemeResource CustomAcrylicBrush}"
+               BorderThickness="0"
+               Closed="ContentDialog_Closed"
+               Closing="ContentDialog_Closing"
+               Style="{ThemeResource DefaultContentDialogStyle}"
+               mc:Ignorable="d">
+
+    <StackPanel Width="440" Spacing="12">
+        <TextBlock FontSize="20"
+                   Text="{x:Bind lang:Lang.CloudBackup_Title}"
+                   TextWrapping="Wrap" />
+        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                   Text="{x:Bind DescriptionText}"
+                   TextWrapping="Wrap" />
+
+        <!--  服务器地址，右上角可以直接选常见的网盘；下面一行平时是填写说明，填了 http 地址时换成提醒  -->
+        <StackPanel Spacing="4">
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center"
+                           Text="{x:Bind lang:Lang.CloudBackup_Server}"
+                           TextWrapping="Wrap" />
+                <DropDownButton x:Name="DropDownButton_Provider"
+                                Grid.Column="1"
+                                Padding="8,2"
+                                Content="{x:Bind lang:Lang.CloudBackup_ChooseProvider}"
+                                FontSize="12"
+                                IsEnabled="{x:Bind CanOperate}">
+                    <DropDownButton.Flyout>
+                        <MenuFlyout x:Name="MenuFlyout_Provider" Placement="BottomEdgeAlignedRight" />
+                    </DropDownButton.Flyout>
+                </DropDownButton>
+            </Grid>
+            <TextBox x:Name="TextBox_Server"
+                     AutomationProperties.Name="{x:Bind lang:Lang.CloudBackup_Server}"
+                     InputScope="Url"
+                     IsEnabled="{x:Bind CanOperate}"
+                     IsSpellCheckEnabled="False"
+                     PlaceholderText="https://"
+                     Text="{x:Bind Server, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock FontSize="12"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Text="{x:Bind ServerHintText}"
+                       TextWrapping="Wrap"
+                       Visibility="{x:Bind sh:BindConverter.BoolToVisibilityReversed(IsHttp)}" />
+            <TextBlock FontSize="12"
+                       Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                       Text="{x:Bind lang:Lang.CloudBackup_HttpWarning}"
+                       TextWrapping="Wrap"
+                       Visibility="{x:Bind sh:BindConverter.BoolToVisibility(IsHttp)}" />
+        </StackPanel>
+
+        <!--  账号 · 密码  -->
+        <StackPanel Spacing="4">
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="TextBox_UserName"
+                         VerticalAlignment="Bottom"
+                         Header="{x:Bind lang:Lang.CloudBackup_UserName}"
+                         IsEnabled="{x:Bind CanOperate}"
+                         IsSpellCheckEnabled="False"
+                         Text="{x:Bind UserName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <PasswordBox x:Name="PasswordBox_Password"
+                             Grid.Column="1"
+                             VerticalAlignment="Bottom"
+                             Header="{x:Bind lang:Lang.CloudBackup_Password}"
+                             IsEnabled="{x:Bind CanOperate}"
+                             PlaceholderText="{x:Bind PasswordPlaceholder}" />
+            </Grid>
+            <TextBlock FontSize="12"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Text="{x:Bind lang:Lang.CloudBackup_PasswordHint}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <TextBox Header="{x:Bind lang:Lang.CloudBackup_Folder}"
+                 IsEnabled="{x:Bind CanOperate}"
+                 IsSpellCheckEnabled="False"
+                 Text="{x:Bind Folder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <!--
+            进度与结果共用一格、至少占一行，免得对话框上下跳。
+            可空字符串用 Converter 转 Visibility：函数绑定在参数变为 null 时不会重新调用
+        -->
+        <Grid MinHeight="20">
+            <StackPanel Orientation="Horizontal"
+                        Spacing="8"
+                        Visibility="{x:Bind sh:BindConverter.BoolToVisibility(IsTesting)}">
+                <ProgressRing Width="16"
+                              Height="16"
+                              IsActive="{x:Bind IsTesting}" />
+                <TextBlock VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Text="{x:Bind lang:Lang.CloudBackup_Testing}" />
+            </StackPanel>
+            <TextBlock Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                       Text="{x:Bind ResultText}"
+                       TextWrapping="Wrap"
+                       Visibility="{x:Bind ResultText, Converter={StaticResource ObjectToVisibilityConverter}}" />
+            <TextBlock Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                       Text="{x:Bind ErrorText}"
+                       TextWrapping="Wrap"
+                       Visibility="{x:Bind ErrorText, Converter={StaticResource ObjectToVisibilityConverter}}" />
+        </Grid>
+
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button MinWidth="88"
+                    Command="{x:Bind TurnOffCommand}"
+                    Content="{x:Bind lang:Lang.CloudBackup_TurnOff}"
+                    IsEnabled="{x:Bind CanOperate}"
+                    Visibility="{x:Bind sh:BindConverter.BoolToVisibility(IsConfigured)}" />
+            <Button Grid.Column="1"
+                    MinWidth="88"
+                    Command="{x:Bind TestCommand}"
+                    Content="{x:Bind lang:Lang.CloudBackup_Test}"
+                    IsEnabled="{x:Bind CanOperate}" />
+            <Button Grid.Column="2"
+                    MinWidth="88"
+                    Command="{x:Bind SaveCommand}"
+                    Content="{x:Bind lang:Lang.Common_Save}"
+                    IsEnabled="{x:Bind CanOperate}"
+                    Style="{ThemeResource AccentButtonStyle}" />
+            <Button Grid.Column="3"
+                    MinWidth="88"
+                    Click="Button_Close_Click"
+                    Content="{x:Bind lang:Lang.Common_Close}" />
+        </Grid>
+    </StackPanel>
+
+</ContentDialog>

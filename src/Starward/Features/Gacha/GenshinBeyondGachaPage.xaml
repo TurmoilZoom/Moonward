@@ -201,11 +201,18 @@
                                             Text="{x:Bind lang:Lang.GachaLogPage_UpdateAll}" />
                             <!--  通过 URL 更新（预填已保存 URL，可改/粘贴后更新）  -->
                             <MenuFlyoutItem Command="{x:Bind InputUrlCommand}" Text="{x:Bind lang:Lang.GachaLogPage_InputURL}" />
+                            <MenuFlyoutSeparator />
+                            <!--  WebDAV（协议名不翻译）：上传整份备份，或选一份云端的备份还原  -->
+                            <MenuFlyoutSubItem Text="WebDAV">
+                                <MenuFlyoutItem Command="{x:Bind UploadToWebDavCommand}" Text="{x:Bind lang:Lang.GachaLogPage_WebDavUpload}" />
+                                <MenuFlyoutItem Command="{x:Bind DownloadFromWebDavCommand}" Text="{x:Bind lang:Lang.GachaLogPage_WebDavDownload}" />
+                            </MenuFlyoutSubItem>
                         </MenuFlyout>
                     </SplitButton.Flyout>
                 </SplitButton>
                 <!--  Setting：纯图标，文字放在悬停提示里  -->
-                <Button Height="32"
+                <Button x:Name="Button_GachaSetting"
+                        Height="32"
                         AutomationProperties.Name="{x:Bind lang:Lang.Common_Setting}"
                         sc:InstantTooltip.Placement="Top"
                         sc:InstantTooltip.Text="{x:Bind lang:Lang.Common_Setting}">

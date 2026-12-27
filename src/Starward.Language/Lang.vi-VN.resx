@@ -4626,7 +4626,7 @@ You are welcome to submit exported data to:</value>
     <value>Khôi phục từ bản sao lưu</value>
   </data>
   <data name="RestoreBackupDialog_Description" xml:space="preserve">
-    <value>Chỉ khôi phục bản ghi. Cài đặt, tài khoản đã đăng nhập và liên kết lịch sử gacha trên máy này được giữ nguyên. Dữ liệu hiện tại sẽ được sao lưu trước khi khôi phục.</value>
+    <value>Bản sao lưu chứa bản ghi gacha, hộp công cụ và thời gian chơi của mọi trò chơi.</value>
   </data>
   <data name="RestoreBackupDialog_Backups" xml:space="preserve">
     <value>Bản sao lưu tại vị trí sao lưu</value>
@@ -4644,10 +4644,10 @@ You are welcome to submit exported data to:</value>
     <value>Cách khôi phục</value>
   </data>
   <data name="RestoreBackupDialog_ModeOverwrite" xml:space="preserve">
-    <value>Đưa các bản ghi về trạng thái lúc sao lưu, không thay đổi cài đặt (Moonward sẽ khởi động lại)</value>
+    <value>Đưa các bản ghi về trạng thái lúc sao lưu (Moonward sẽ khởi động lại)</value>
   </data>
   <data name="RestoreBackupDialog_ModeMerge" xml:space="preserve">
-    <value>Chỉ thêm các bản ghi còn thiếu (gacha, hộp công cụ, thời gian chơi), không thay đổi cài đặt</value>
+    <value>Chỉ thêm các bản ghi còn thiếu (gacha, hộp công cụ, thời gian chơi)</value>
   </data>
   <data name="RestoreBackupDialog_RestoreAndRestart" xml:space="preserve">
     <value>Khôi phục và khởi động lại</value>
@@ -6494,5 +6494,170 @@ Chỉ tính các chu kỳ đã lưu trên máy này. Đội hình và đặc v�
   </data>
   <data name="LanTransfer_Error_Restarted" xml:space="preserve">
     <value>"{0}" đã bắt đầu chia sẻ lại. Hãy kết nối lại. Phần đã nhận sẽ không phải gửi lại.</value>
+  </data>
+  <data name="CloudBackup_Title" xml:space="preserve">
+    <value>Sao lưu đám mây</value>
+  </data>
+  <data name="CloudBackup_CardDescription" xml:space="preserve">
+    <value>Tải thêm bản sao lưu thủ công lên đám mây hoặc NAS của bạn qua WebDAV</value>
+  </data>
+  <data name="CloudBackup_CardReady" xml:space="preserve">
+    <value>Đã thiết lập {0}. Bản sao lưu sẽ được tải lên khi bạn bấm "Sao lưu ngay"</value>
+  </data>
+  <data name="CloudBackup_LastUpload" xml:space="preserve">
+    <value>Tải lên gần nhất {0}</value>
+  </data>
+  <data name="CloudBackup_Uploading" xml:space="preserve">
+    <value>Đang tải bản sao lưu lên…</value>
+  </data>
+  <data name="CloudBackup_UploadFailed" xml:space="preserve">
+    <value>Tải lên thất bại: {0}</value>
+  </data>
+  <data name="CloudBackup_DialogDescription" xml:space="preserve">
+    <value>Khi bạn bấm "Sao lưu ngay", bản sao lưu đó cũng được tải lên dịch vụ WebDAV như Nextcloud, Nutstore hoặc NAS. Mỗi PC được giữ {0} bản gần nhất.</value>
+  </data>
+  <data name="CloudBackup_Server" xml:space="preserve">
+    <value>Địa chỉ máy chủ</value>
+  </data>
+  <data name="CloudBackup_ServerHint" xml:space="preserve">
+    <value>Nếu dịch vụ không có trong danh sách, hãy xem hướng dẫn WebDAV của dịch vụ đó.</value>
+  </data>
+  <data name="CloudBackup_HttpWarning" xml:space="preserve">
+    <value>http không được mã hóa, người khác trong mạng có thể thấy mật khẩu. Chỉ nên dùng trong mạng gia đình.</value>
+  </data>
+  <data name="CloudBackup_UserName" xml:space="preserve">
+    <value>Tài khoản</value>
+  </data>
+  <data name="CloudBackup_Password" xml:space="preserve">
+    <value>Mật khẩu ứng dụng hoặc mật khẩu</value>
+  </data>
+  <data name="CloudBackup_PasswordHint" xml:space="preserve">
+    <value>Nutstore và một số dịch vụ cần mật khẩu ứng dụng tạo trên trang web của họ, không phải mật khẩu đăng nhập.</value>
+  </data>
+  <data name="CloudBackup_PasswordSaved" xml:space="preserve">
+    <value>Để trống = giữ nguyên</value>
+  </data>
+  <data name="CloudBackup_Folder" xml:space="preserve">
+    <value>Thư mục trên đám mây</value>
+  </data>
+  <data name="CloudBackup_Test" xml:space="preserve">
+    <value>Kiểm tra</value>
+  </data>
+  <data name="CloudBackup_TurnOff" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="CloudBackup_Testing" xml:space="preserve">
+    <value>Đang kết nối và kiểm tra quyền ghi…</value>
+  </data>
+  <data name="CloudBackup_TestPassed" xml:space="preserve">
+    <value>Kết nối thành công.</value>
+  </data>
+  <data name="CloudBackup_TestPassedNotSaved" xml:space="preserve">
+    <value>Kết nối thành công. Chưa lưu.</value>
+  </data>
+  <data name="CloudBackup_Saved" xml:space="preserve">
+    <value>Đã lưu.</value>
+  </data>
+  <data name="CloudBackup_TurnedOff" xml:space="preserve">
+    <value>Đã tắt. Các bản sao lưu trên đám mây không bị xóa.</value>
+  </data>
+  <data name="CloudBackup_Error_MissingFields" xml:space="preserve">
+    <value>Hãy nhập địa chỉ máy chủ, tài khoản và mật khẩu.</value>
+  </data>
+  <data name="CloudBackup_Error_PasswordNeeded" xml:space="preserve">
+    <value>Máy chủ hoặc tài khoản đã thay đổi. Hãy nhập lại mật khẩu.</value>
+  </data>
+  <data name="CloudBackup_Error_InvalidServer" xml:space="preserve">
+    <value>Địa chỉ máy chủ không hợp lệ. Hãy nhập địa chỉ WebDAV bắt đầu bằng https://.</value>
+  </data>
+  <data name="CloudBackup_Error_Unauthorized" xml:space="preserve">
+    <value>Tài khoản hoặc mật khẩu không đúng. Một số dịch vụ cần mật khẩu ứng dụng.</value>
+  </data>
+  <data name="CloudBackup_Error_Forbidden" xml:space="preserve">
+    <value>Máy chủ từ chối yêu cầu. Hãy kiểm tra tài khoản có quyền ghi vào thư mục này.</value>
+  </data>
+  <data name="CloudBackup_Error_NotFound" xml:space="preserve">
+    <value>Địa chỉ hoặc tệp này không có trên máy chủ.</value>
+  </data>
+  <data name="CloudBackup_Error_TooManyRequests" xml:space="preserve">
+    <value>Dịch vụ tạm thời không khả dụng hoặc có quá nhiều yêu cầu. Hãy thử lại sau.</value>
+  </data>
+  <data name="CloudBackup_Error_StorageFull" xml:space="preserve">
+    <value>Không đủ dung lượng đám mây hoặc tệp vượt quá giới hạn.</value>
+  </data>
+  <data name="CloudBackup_Error_NotWebDav" xml:space="preserve">
+    <value>Địa chỉ này không phải dịch vụ WebDAV. Hãy kiểm tra lại.</value>
+  </data>
+  <data name="CloudBackup_Error_Redirected" xml:space="preserve">
+    <value>Máy chủ chuyển hướng đến {0}. Hãy nhập địa chỉ đó nếu bạn tin cậy.</value>
+  </data>
+  <data name="CloudBackup_Error_SecureConnection" xml:space="preserve">
+    <value>Không thể tạo kết nối an toàn. PC này có thể không tin cậy chứng chỉ của máy chủ.</value>
+  </data>
+  <data name="CloudBackup_Error_ConnectFailed" xml:space="preserve">
+    <value>Không thể kết nối máy chủ. Hãy kiểm tra địa chỉ và mạng.</value>
+  </data>
+  <data name="CloudBackup_Error_Timeout" xml:space="preserve">
+    <value>Máy chủ phản hồi quá lâu. Hãy thử lại sau.</value>
+  </data>
+  <data name="CloudBackup_Error_Failed" xml:space="preserve">
+    <value>Thao tác thất bại ({0}).</value>
+  </data>
+  <data name="RestoreBackupDialog_Cloud" xml:space="preserve">
+    <value>Đám mây</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudLoading" xml:space="preserve">
+    <value>Đang tải danh sách sao lưu đám mây…</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudCount" xml:space="preserve">
+    <value>Bản sao lưu trên đám mây: {0}</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudLoadFailed" xml:space="preserve">
+    <value>Không tải được danh sách sao lưu đám mây: {0}</value>
+  </data>
+  <data name="RestoreBackupDialog_Downloading" xml:space="preserve">
+    <value>Đang tải xuống từ đám mây…</value>
+  </data>
+  <data name="RestoreBackupDialog_BackupsWithCloud" xml:space="preserve">
+    <value>Bản sao lưu trên PC này và đám mây</value>
+  </data>
+  <data name="RestoreBackupDialog_TitleCloud" xml:space="preserve">
+    <value>Khôi phục từ bản sao lưu đám mây</value>
+  </data>
+  <data name="RestoreBackupDialog_BackupsInCloud" xml:space="preserve">
+    <value>Bản sao lưu trên đám mây</value>
+  </data>
+  <data name="RestoreBackupDialog_NoBackupInCloud" xml:space="preserve">
+    <value>Chưa có bản sao lưu nào trên đám mây.</value>
+  </data>
+  <data name="GachaLogPage_WebDavUpload" xml:space="preserve">
+    <value>Tải lên</value>
+  </data>
+  <data name="GachaLogPage_WebDavDownload" xml:space="preserve">
+    <value>Tải về</value>
+  </data>
+  <data name="CloudBackup_Uploaded" xml:space="preserve">
+    <value>Đã tải lên đám mây</value>
+  </data>
+  <data name="CloudBackup_UploadedTip" xml:space="preserve">
+    <value>Để khôi phục, vào Cài đặt &gt; {0}.</value>
+  </data>
+  <data name="CloudBackup_ChooseProvider" xml:space="preserve">
+    <value>Chọn dịch vụ</value>
+  </data>
+  <data name="CloudBackup_ServerTemplateHint" xml:space="preserve">
+    <value>Thay các phần viết hoa bằng thông tin của bạn.</value>
+  </data>
+  <data name="CloudBackup_Provider_Nutstore" xml:space="preserve">
+    <value>Nutstore</value>
+  </data>
+  <data name="CloudBackup_Provider_123Pan" xml:space="preserve">
+    <value>123Pan</value>
+  </data>
+  <data name="CloudBackup_Provider_YandexDisk" xml:space="preserve">
+    <value>Yandex Disk</value>
+  </data>
+  <data name="CloudBackup_Provider_Synology" xml:space="preserve">
+    <value>Synology NAS</value>
   </data>
 </root>

@@ -15,6 +15,7 @@ using Starward.Core.SelfQuery;
 using Starward.Features.RedeemCode;
 using Starward.Features.TimeNode;
 using Starward.Features.Background;
+using Starward.Features.CloudBackup;
 using Starward.Features.CloudGame;
 using Starward.Features.Codec;
 using Starward.Features.Database;
@@ -84,6 +85,8 @@ public static partial class AppConfig
             sc.AddSingleton<PlayTimeStatsService>();
             // 局域网同步：共享本机快照 / 从其他设备拉取并增量合并（不含账号 Cookie）
             sc.AddSingleton<LanSyncService>();
+            // 云备份：手动备份后上传到用户自己的 WebDAV 服务，还原时可下载
+            sc.AddSingleton<CloudBackupService>();
             sc.AddSingleton<GameNoticeService>();
 
             sc.AddSingleton<GenshinGachaClient>();

@@ -17,26 +17,28 @@
 
     <StackPanel Width="440" Spacing="12">
         <TextBlock FontSize="20"
-                   Text="{x:Bind lang:Lang.RestoreBackupDialog_Title}"
+                   Text="{x:Bind TitleText}"
                    TextWrapping="Wrap" />
         <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                    Text="{x:Bind lang:Lang.RestoreBackupDialog_Description}"
                    TextWrapping="Wrap" />
 
-        <!--  备份位置里的备份；也可以选别处的文件  -->
+        <!--  备份位置里的备份；也可以选别处的文件（只列云端时没有）  -->
         <Grid Margin="0,4,0,0" ColumnSpacing="8">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.RestoreBackupDialog_Backups}" />
+            <TextBlock VerticalAlignment="Center" Text="{x:Bind BackupsHeader}" />
             <HyperlinkButton Grid.Column="1"
                              Padding="8,4"
                              Command="{x:Bind BrowseCommand}"
                              Content="{x:Bind lang:Lang.RestoreBackupDialog_Browse}"
-                             IsEnabled="{x:Bind CanOperate}" />
+                             IsEnabled="{x:Bind CanOperate}"
+                             Visibility="{x:Bind sh:BindConverter.BoolToVisibilityReversed(CloudOnly)}" />
         </Grid>
-        <ListView MaxHeight="216"
+        <ListView MinHeight="{x:Bind ListMinHeight}"
+                  MaxHeight="216"
                   IsEnabled="{x:Bind CanOperate}"
                   ItemsSource="{x:Bind Backups}"
                   SelectedItem="{x:Bind SelectedBackup, Mode=TwoWay}"
@@ -54,11 +56,22 @@
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
+        <!--  云端备份的读取状态，设置了云备份才显示  -->
         <TextBlock FontSize="12"
                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                   Text="{x:Bind lang:Lang.RestoreBackupDialog_NoBackup}"
+                   Text="{x:Bind CloudStatusText}"
+                   TextWrapping="Wrap"
+                   Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowCloudStatus)}" />
+        <TextBlock FontSize="12"
+                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                   Text="{x:Bind NoBackupText}"
                    TextWrapping="Wrap"
                    Visibility="{x:Bind sh:BindConverter.BoolToVisibility(ShowNoBackupHint)}" />
+        <!--  只列云端时，读取失败就没有可还原的备份，用醒目的颜色说明原因  -->
+        <TextBlock Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                   Text="{x:Bind CloudErrorText}"
+                   TextWrapping="Wrap"
+                   Visibility="{x:Bind CloudErrorText, Converter={StaticResource ObjectToVisibilityConverter}}" />
 
         <!--
             选中备份的检查结果。检查中隐去上一份的结果、在原位显示进度，占的高度不变，
@@ -93,7 +106,7 @@
                 <TextBlock VerticalAlignment="Center"
                            FontSize="12"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           Text="{x:Bind lang:Lang.RestoreBackupDialog_Checking}"
+                           Text="{x:Bind CheckingText}"
                            TextTrimming="CharacterEllipsis" />
             </StackPanel>
         </Grid>

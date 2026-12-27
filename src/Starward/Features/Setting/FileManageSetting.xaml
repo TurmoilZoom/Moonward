@@ -205,6 +205,38 @@
                         </StackPanel>
                     </Grid>
                 </Border>
+                <!--  云备份：手动备份后再传一份到用户自己的 WebDAV 服务；说明位显示上传状态  -->
+                <Border Style="{StaticResource SettingCardStyle}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Width="24"
+                                  VerticalAlignment="Center"
+                                  FontSize="20"
+                                  Glyph="&#xE753;" />
+                        <StackPanel Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Spacing="2">
+                            <TextBlock Text="{x:Bind lang:Lang.CloudBackup_Title}" TextWrapping="Wrap" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind CloudBackupDescription}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="8">
+                            <ProgressRing Width="20"
+                                          Height="20"
+                                          IsActive="{x:Bind IsUploadingBackup}"
+                                          Visibility="{x:Bind IsUploadingBackup}" />
+                            <Button Command="{x:Bind SetupCloudBackupCommand}"
+                                    Content="{x:Bind lang:Lang.Common_Setting}"
+                                    Style="{StaticResource SettingCardActionButtonStyle}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
                 <!--  删除个人设置：只清 Setting 表，确认后自动重启  -->
                 <Border Style="{StaticResource SettingCardStyle}">
                     <Grid ColumnSpacing="16">

@@ -4620,7 +4620,7 @@ You are welcome to submit exported data to:</value>
     <value>กู้คืนจากข้อมูลสำรอง</value>
   </data>
   <data name="RestoreBackupDialog_Description" xml:space="preserve">
-    <value>กู้คืนเฉพาะบันทึก การตั้งค่า บัญชีที่เข้าสู่ระบบ และลิงก์ประวัติการสุ่มบนพีซีเครื่องนี้จะคงไว้ ก่อนกู้คืนจะสำรองข้อมูลปัจจุบันก่อน</value>
+    <value>ข้อมูลสำรองมีบันทึกการสุ่ม กล่องเครื่องมือ และเวลาเล่นของทุกเกม</value>
   </data>
   <data name="RestoreBackupDialog_Backups" xml:space="preserve">
     <value>ข้อมูลสำรองในตำแหน่งที่เก็บ</value>
@@ -4638,10 +4638,10 @@ You are welcome to submit exported data to:</value>
     <value>วิธีกู้คืน</value>
   </data>
   <data name="RestoreBackupDialog_ModeOverwrite" xml:space="preserve">
-    <value>คืนบันทึกกลับเป็นสถานะ ณ เวลาที่สำรอง โดยไม่เปลี่ยนการตั้งค่า (Moonward จะรีสตาร์ท)</value>
+    <value>คืนบันทึกกลับเป็นสถานะ ณ เวลาที่สำรอง (Moonward จะรีสตาร์ท)</value>
   </data>
   <data name="RestoreBackupDialog_ModeMerge" xml:space="preserve">
-    <value>เพิ่มเฉพาะบันทึกที่ขาดหายไป (การสุ่ม กล่องเครื่องมือ เวลาเล่น) โดยไม่เปลี่ยนการตั้งค่า</value>
+    <value>เพิ่มเฉพาะบันทึกที่ขาดหายไป (การสุ่ม กล่องเครื่องมือ เวลาเล่น)</value>
   </data>
   <data name="RestoreBackupDialog_RestoreAndRestart" xml:space="preserve">
     <value>กู้คืนและรีสตาร์ท</value>
@@ -6488,5 +6488,170 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="LanTransfer_Error_Restarted" xml:space="preserve">
     <value>"{0}" เริ่มแชร์ใหม่แล้ว โปรดเชื่อมต่ออีกครั้ง ส่วนที่ได้รับแล้วจะไม่ถูกส่งซ้ำ</value>
+  </data>
+  <data name="CloudBackup_Title" xml:space="preserve">
+    <value>สำรองข้อมูลบนคลาวด์</value>
+  </data>
+  <data name="CloudBackup_CardDescription" xml:space="preserve">
+    <value>อัปโหลดข้อมูลที่สำรองด้วยตนเองไปยังคลาวด์หรือ NAS ของคุณผ่าน WebDAV ด้วย</value>
+  </data>
+  <data name="CloudBackup_CardReady" xml:space="preserve">
+    <value>ตั้งค่า {0} แล้ว ระบบจะอัปโหลดเมื่อกด "สำรองข้อมูลเลย"</value>
+  </data>
+  <data name="CloudBackup_LastUpload" xml:space="preserve">
+    <value>อัปโหลดล่าสุด {0}</value>
+  </data>
+  <data name="CloudBackup_Uploading" xml:space="preserve">
+    <value>กำลังอัปโหลดข้อมูลสำรอง…</value>
+  </data>
+  <data name="CloudBackup_UploadFailed" xml:space="preserve">
+    <value>อัปโหลดไม่สำเร็จ: {0}</value>
+  </data>
+  <data name="CloudBackup_DialogDescription" xml:space="preserve">
+    <value>เมื่อกด "สำรองข้อมูลเลย" ข้อมูลชุดเดียวกันจะถูกอัปโหลดไปยังบริการ WebDAV เช่น Nextcloud, Nutstore หรือ NAS ด้วย โดยเก็บ {0} ชุดล่าสุดของพีซีแต่ละเครื่อง</value>
+  </data>
+  <data name="CloudBackup_Server" xml:space="preserve">
+    <value>ที่อยู่เซิร์ฟเวอร์</value>
+  </data>
+  <data name="CloudBackup_ServerHint" xml:space="preserve">
+    <value>หากไม่มีบริการในรายการ โปรดดูคำแนะนำ WebDAV ของบริการนั้น</value>
+  </data>
+  <data name="CloudBackup_HttpWarning" xml:space="preserve">
+    <value>http ไม่ได้เข้ารหัส ผู้อื่นในเครือข่ายอาจเห็นรหัสผ่าน ควรใช้เฉพาะในเครือข่ายที่บ้าน</value>
+  </data>
+  <data name="CloudBackup_UserName" xml:space="preserve">
+    <value>บัญชี</value>
+  </data>
+  <data name="CloudBackup_Password" xml:space="preserve">
+    <value>รหัสผ่านแอปหรือรหัสผ่าน</value>
+  </data>
+  <data name="CloudBackup_PasswordHint" xml:space="preserve">
+    <value>Nutstore และบางบริการต้องใช้รหัสผ่านแอปที่สร้างบนเว็บไซต์ ไม่ใช่รหัสผ่านเข้าสู่ระบบ</value>
+  </data>
+  <data name="CloudBackup_PasswordSaved" xml:space="preserve">
+    <value>บันทึกแล้ว เว้นว่างหากไม่เปลี่ยน</value>
+  </data>
+  <data name="CloudBackup_Folder" xml:space="preserve">
+    <value>โฟลเดอร์บนคลาวด์</value>
+  </data>
+  <data name="CloudBackup_Test" xml:space="preserve">
+    <value>ทดสอบ</value>
+  </data>
+  <data name="CloudBackup_TurnOff" xml:space="preserve">
+    <value>ปิดใช้งาน</value>
+  </data>
+  <data name="CloudBackup_Testing" xml:space="preserve">
+    <value>กำลังเชื่อมต่อและทดสอบการเขียน…</value>
+  </data>
+  <data name="CloudBackup_TestPassed" xml:space="preserve">
+    <value>เชื่อมต่อสำเร็จ</value>
+  </data>
+  <data name="CloudBackup_TestPassedNotSaved" xml:space="preserve">
+    <value>เชื่อมต่อสำเร็จ ยังไม่ได้บันทึก</value>
+  </data>
+  <data name="CloudBackup_Saved" xml:space="preserve">
+    <value>บันทึกแล้ว</value>
+  </data>
+  <data name="CloudBackup_TurnedOff" xml:space="preserve">
+    <value>ปิดใช้งานแล้ว ข้อมูลสำรองบนคลาวด์ไม่ได้ถูกลบ</value>
+  </data>
+  <data name="CloudBackup_Error_MissingFields" xml:space="preserve">
+    <value>โปรดป้อนที่อยู่เซิร์ฟเวอร์ บัญชี และรหัสผ่าน</value>
+  </data>
+  <data name="CloudBackup_Error_PasswordNeeded" xml:space="preserve">
+    <value>เซิร์ฟเวอร์หรือบัญชีเปลี่ยนไป โปรดป้อนรหัสผ่านอีกครั้ง</value>
+  </data>
+  <data name="CloudBackup_Error_InvalidServer" xml:space="preserve">
+    <value>ที่อยู่เซิร์ฟเวอร์ไม่ถูกต้อง โปรดป้อนที่อยู่ WebDAV ที่ขึ้นต้นด้วย https://</value>
+  </data>
+  <data name="CloudBackup_Error_Unauthorized" xml:space="preserve">
+    <value>บัญชีหรือรหัสผ่านไม่ถูกต้อง บางบริการต้องใช้รหัสผ่านแอป</value>
+  </data>
+  <data name="CloudBackup_Error_Forbidden" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ปฏิเสธคำขอ โปรดตรวจสอบว่าบัญชีเขียนลงโฟลเดอร์นี้ได้</value>
+  </data>
+  <data name="CloudBackup_Error_NotFound" xml:space="preserve">
+    <value>ไม่มีที่อยู่หรือไฟล์นี้บนเซิร์ฟเวอร์</value>
+  </data>
+  <data name="CloudBackup_Error_TooManyRequests" xml:space="preserve">
+    <value>บริการไม่พร้อมใช้งานหรือมีคำขอมากเกินไป โปรดลองใหม่ภายหลัง</value>
+  </data>
+  <data name="CloudBackup_Error_StorageFull" xml:space="preserve">
+    <value>พื้นที่คลาวด์ไม่พอ หรือไฟล์เกินขนาดที่กำหนด</value>
+  </data>
+  <data name="CloudBackup_Error_NotWebDav" xml:space="preserve">
+    <value>ที่อยู่นี้ไม่ใช่บริการ WebDAV โปรดตรวจสอบที่อยู่</value>
+  </data>
+  <data name="CloudBackup_Error_Redirected" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ให้ไปที่ {0} หากเชื่อถือได้ โปรดป้อนที่อยู่นี้</value>
+  </data>
+  <data name="CloudBackup_Error_SecureConnection" xml:space="preserve">
+    <value>สร้างการเชื่อมต่อที่ปลอดภัยไม่ได้ พีซีเครื่องนี้อาจไม่เชื่อถือใบรับรองของเซิร์ฟเวอร์</value>
+  </data>
+  <data name="CloudBackup_Error_ConnectFailed" xml:space="preserve">
+    <value>เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ โปรดตรวจสอบที่อยู่และเครือข่าย</value>
+  </data>
+  <data name="CloudBackup_Error_Timeout" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ตอบสนองช้าเกินไป โปรดลองใหม่ภายหลัง</value>
+  </data>
+  <data name="CloudBackup_Error_Failed" xml:space="preserve">
+    <value>ดำเนินการไม่สำเร็จ ({0})</value>
+  </data>
+  <data name="RestoreBackupDialog_Cloud" xml:space="preserve">
+    <value>คลาวด์</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudLoading" xml:space="preserve">
+    <value>กำลังโหลดข้อมูลสำรองบนคลาวด์…</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudCount" xml:space="preserve">
+    <value>ข้อมูลสำรองบนคลาวด์: {0} ชุด</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudLoadFailed" xml:space="preserve">
+    <value>โหลดข้อมูลสำรองบนคลาวด์ไม่สำเร็จ: {0}</value>
+  </data>
+  <data name="RestoreBackupDialog_Downloading" xml:space="preserve">
+    <value>กำลังดาวน์โหลดจากคลาวด์…</value>
+  </data>
+  <data name="RestoreBackupDialog_BackupsWithCloud" xml:space="preserve">
+    <value>ข้อมูลสำรองในพีซีนี้และบนคลาวด์</value>
+  </data>
+  <data name="RestoreBackupDialog_TitleCloud" xml:space="preserve">
+    <value>กู้คืนจากข้อมูลสำรองบนคลาวด์</value>
+  </data>
+  <data name="RestoreBackupDialog_BackupsInCloud" xml:space="preserve">
+    <value>ข้อมูลสำรองบนคลาวด์</value>
+  </data>
+  <data name="RestoreBackupDialog_NoBackupInCloud" xml:space="preserve">
+    <value>ยังไม่มีข้อมูลสำรองบนคลาวด์</value>
+  </data>
+  <data name="GachaLogPage_WebDavUpload" xml:space="preserve">
+    <value>อัปโหลด</value>
+  </data>
+  <data name="GachaLogPage_WebDavDownload" xml:space="preserve">
+    <value>ดาวน์โหลด</value>
+  </data>
+  <data name="CloudBackup_Uploaded" xml:space="preserve">
+    <value>อัปโหลดขึ้นคลาวด์แล้ว</value>
+  </data>
+  <data name="CloudBackup_UploadedTip" xml:space="preserve">
+    <value>กู้คืนได้ที่ การตั้งค่า &gt; {0}</value>
+  </data>
+  <data name="CloudBackup_ChooseProvider" xml:space="preserve">
+    <value>เลือกบริการ</value>
+  </data>
+  <data name="CloudBackup_ServerTemplateHint" xml:space="preserve">
+    <value>แทนที่ส่วนที่เป็นตัวพิมพ์ใหญ่ด้วยข้อมูลของคุณ</value>
+  </data>
+  <data name="CloudBackup_Provider_Nutstore" xml:space="preserve">
+    <value>Nutstore</value>
+  </data>
+  <data name="CloudBackup_Provider_123Pan" xml:space="preserve">
+    <value>123Pan</value>
+  </data>
+  <data name="CloudBackup_Provider_YandexDisk" xml:space="preserve">
+    <value>Yandex Disk</value>
+  </data>
+  <data name="CloudBackup_Provider_Synology" xml:space="preserve">
+    <value>Synology NAS</value>
   </data>
 </root>

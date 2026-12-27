@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.AppLifecycle;
+using Starward.Features.CloudBackup;
 using Starward.Features.Database;
 using Starward.Features.LanSync;
 using Starward.Features.LanTransfer;
@@ -14,13 +15,15 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Starward.Features.Setting;
 
 /// <summary>
-/// 从备份还原：选备份位置里的备份或别处的文件，检查后按所选方式还原。
+/// 从备份还原：选备份位置里的备份、云端的备份或别处的文件，检查后按所选方式还原。
 /// 覆盖还原要重启，由新进程在启动时完成；合并还原直接在这里做完。
+/// 抽卡页的「下载」也用这个对话框，只列云端的备份（<see cref="CloudOnly"/>）。
 /// </summary>
 [INotifyPropertyChanged]
 public sealed partial class RestoreBackupDialog : ContentDialog
@@ -41,6 +44,14 @@ public sealed partial class RestoreBackupDialog : ContentDialog
     /// <summary>最近一次选择触发的检查。</summary>
     private Task? _prepareTask;
 
+    private readonly CloudBackupService _cloudBackupService = AppConfig.GetService<CloudBackupService>();
+
+    /// <summary>对话框关闭时取消读取云端列表。</summary>
+    private readonly CancellationTokenSource _closeCts = new();
+
+    /// <summary>换了选择或关闭对话框时，取消上一份云端备份的下载。</summary>
+    private CancellationTokenSource? _downloadCts;
+
     /// <summary>已把副本交给重启后的新进程，关闭时不能删。</summary>
     private bool _handedOver;
 
@@ -51,6 +62,10 @@ public sealed partial class RestoreBackupDialog : ContentDialog
         this.InitializeComponent();
     }
 
+
+
+    /// <summary>只列云端的备份，不列本机的、也不能选别处的文件。显示对话框前设置，调用方要先确认已经设置好云备份。</summary>
+    public bool CloudOnly { get; set; }
 
 
     /// <summary>本次打开期间是否完成过合并还原，调用方据此刷新备份状态。</summary>
@@ -67,7 +82,7 @@ public sealed partial class RestoreBackupDialog : ContentDialog
         {
             if (SetProperty(ref field, value))
             {
-                _prepareTask = PrepareAsync(value?.FilePath);
+                _prepareTask = PrepareAsync(value);
             }
         }
     }
@@ -87,11 +102,28 @@ public sealed partial class RestoreBackupDialog : ContentDialog
     }
 
 
+    public string TitleText => CloudOnly ? Lang.RestoreBackupDialog_TitleCloud : Lang.RestoreBackupDialog_Title;
+
+    public string NoBackupText => CloudOnly ? Lang.RestoreBackupDialog_NoBackupInCloud : Lang.RestoreBackupDialog_NoBackup;
+
     public string RestoreButtonText => ModeIndex == 0 ? Lang.RestoreBackupDialog_RestoreAndRestart : Lang.FileSettingPage_Restore;
 
     public bool HasBackups { get; set => SetProperty(ref field, value); }
 
     public bool ShowNoBackupHint { get; set => SetProperty(ref field, value); }
+
+    /// <summary>设置了云备份时列表固定用最大高度：云端的备份晚一步才加进来，免得对话框跟着变高。</summary>
+    public double ListMinHeight { get; set => SetProperty(ref field, value); }
+
+    /// <summary>列表的标题：设置了云备份时，里面还有云端的备份。</summary>
+    public string BackupsHeader { get; set => SetProperty(ref field, value); } = Lang.RestoreBackupDialog_Backups;
+
+    public bool ShowCloudStatus { get; set => SetProperty(ref field, value); }
+
+    public string? CloudStatusText { get; set => SetProperty(ref field, value); }
+
+    /// <summary>只列云端时读取失败的原因。</summary>
+    public string? CloudErrorText { get; set => SetProperty(ref field, value); }
 
     public bool CanOperate { get; set => SetProperty(ref field, value); } = true;
 
@@ -113,6 +145,9 @@ public sealed partial class RestoreBackupDialog : ContentDialog
             }
         }
     }
+
+    /// <summary>检查中显示的文字，云端的备份要先下载。</summary>
+    public string? CheckingText { get; set => SetProperty(ref field, value); }
 
     /// <summary>检查中隐去上一份的结果，但保留它占的高度。</summary>
     public double PrepareResultOpacity => IsChecking ? 0 : 1;
@@ -137,21 +172,89 @@ public sealed partial class RestoreBackupDialog : ContentDialog
             return;
         }
         _loaded = true;
-        try
+        bool cloud = CloudOnly || await Task.Run(() => CloudBackupService.IsConfigured);
+        if (cloud)
         {
-            List<BackupFileInfo> files = await Task.Run(DatabaseBackupService.ListBackups);
-            foreach (BackupFileInfo file in files)
+            BackupsHeader = CloudOnly ? Lang.RestoreBackupDialog_BackupsInCloud : Lang.RestoreBackupDialog_BackupsWithCloud;
+            ListMinHeight = 216;
+            ShowCloudStatus = true;
+            CloudStatusText = Lang.RestoreBackupDialog_CloudLoading;
+        }
+        if (!CloudOnly)
+        {
+            try
             {
-                Backups.Add(RestoreBackupItem.From(file));
+                List<BackupFileInfo> files = await Task.Run(DatabaseBackupService.ListBackups);
+                foreach (BackupFileInfo file in files)
+                {
+                    Backups.Add(RestoreBackupItem.From(file));
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "List database backups");
             }
         }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "List database backups");
-        }
-        HasBackups = Backups.Count > 0;
+        // 有云备份时先留出列表的位置，等读完再判断有没有备份
+        HasBackups = cloud || Backups.Count > 0;
         ShowNoBackupHint = !HasBackups;
         SelectedBackup = Backups.FirstOrDefault();
+        if (cloud)
+        {
+            await LoadCloudBackupsAsync();
+        }
+    }
+
+
+    /// <summary>
+    /// 读取云端的备份，按时间插进列表。读取失败不影响本机的备份。
+    /// </summary>
+    private async Task LoadCloudBackupsAsync()
+    {
+        try
+        {
+            List<CloudBackupFile> files = await _cloudBackupService.ListAsync(_closeCts.Token);
+            foreach (CloudBackupFile file in files)
+            {
+                var item = RestoreBackupItem.FromCloud(file);
+                // 同一时间的本机备份排在前面，不用下载
+                int index = 0;
+                while (index < Backups.Count && Backups[index].Time >= item.Time)
+                {
+                    index++;
+                }
+                Backups.Insert(index, item);
+            }
+            CloudStatusText = string.Format(Lang.RestoreBackupDialog_CloudCount, files.Count);
+            if (Backups.Count == 0)
+            {
+                HasBackups = false;
+                ShowNoBackupHint = true;
+                // 只列云端时，「云端有 0 份」和下面的提示重复
+                ShowCloudStatus = !CloudOnly;
+            }
+            // 新电脑上只有云端的备份
+            SelectedBackup ??= Backups.FirstOrDefault();
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "List cloud backups");
+            string message = string.Format(Lang.RestoreBackupDialog_CloudLoadFailed, CloudBackupService.GetErrorMessage(ex));
+            if (CloudOnly)
+            {
+                HasBackups = false;
+                ShowCloudStatus = false;
+                CloudErrorText = message;
+                return;
+            }
+            CloudStatusText = message;
+            if (Backups.Count == 0)
+            {
+                HasBackups = false;
+                ShowNoBackupHint = true;
+            }
+        }
     }
 
 
@@ -188,28 +291,33 @@ public sealed partial class RestoreBackupDialog : ContentDialog
 
 
     /// <summary>
-    /// 检查选中的备份：解压、校验、升级到当前版本。换了选择时丢掉上一份副本。
+    /// 检查选中的备份：云端的先下载，然后解压、校验、升级到当前版本。换了选择时丢掉上一份副本。
     /// </summary>
     /// <remarks>
     /// 检查期间先留着上一份的结果和按钮状态，超过 <see cref="CheckingIndicatorDelayMs"/> 才换成进度，
     /// 以免检查只要几十毫秒时界面闪一下；这段时间里点还原，由 <see cref="RestoreAsync"/> 等检查完成。
     /// </remarks>
-    /// <param name="file">备份文件；为空时只清掉状态。</param>
-    private async Task PrepareAsync(string? file)
+    /// <param name="item">选中的备份；为空时只清掉状态。</param>
+    private async Task PrepareAsync(RestoreBackupItem? item)
     {
         int version = ++_prepareVersion;
+        _downloadCts?.Cancel();
+        _downloadCts = null;
         DatabaseBackupService.DeletePrepared(_prepared?.DatabaseFile);
         _prepared = null;
         ErrorText = null;
         ResultText = null;
-        if (string.IsNullOrWhiteSpace(file))
+        if (item is null)
         {
             CanRestore = false;
             IsChecking = false;
             SetPrepareResult(null, false, null);
             return;
         }
-        Task<PreparedBackup> task = Task.Run(() => DatabaseBackupService.PrepareRestore(file));
+        CheckingText = item.CloudFile is null ? Lang.RestoreBackupDialog_Checking : Lang.RestoreBackupDialog_Downloading;
+        var cts = new CancellationTokenSource();
+        _downloadCts = cts;
+        Task<PreparedBackup> task = Task.Run(() => PrepareCoreAsync(item, cts.Token));
         if (await Task.WhenAny(task, Task.Delay(CheckingIndicatorDelayMs)) != task && version == _prepareVersion)
         {
             IsChecking = true;
@@ -228,11 +336,24 @@ public sealed partial class RestoreBackupDialog : ContentDialog
             SetPrepareResult(GetInfoText(prepared), prepared.IsLegacy, null);
             CanRestore = true;
         }
+        catch (OperationCanceledException)
+        {
+            // 下载时又换了选择，或对话框已关闭
+        }
+        catch (WebDavException ex)
+        {
+            if (version == _prepareVersion)
+            {
+                _logger.LogWarning(ex, "Download cloud backup {file}", item.Title);
+                SetPrepareResult(null, false, CloudBackupService.GetErrorMessage(ex));
+                CanRestore = false;
+            }
+        }
         catch (DatabaseBackupException ex)
         {
             if (version == _prepareVersion)
             {
-                _logger.LogWarning(ex, "Backup {file} can not be restored: {kind}", file, ex.Kind);
+                _logger.LogWarning(ex, "Backup {file} can not be restored: {kind}", item.FilePath, ex.Kind);
                 SetPrepareResult(null, false, GetErrorMessage(ex.Kind));
                 CanRestore = false;
             }
@@ -241,7 +362,7 @@ public sealed partial class RestoreBackupDialog : ContentDialog
         {
             if (version == _prepareVersion)
             {
-                _logger.LogError(ex, "Prepare backup {file}", file);
+                _logger.LogError(ex, "Prepare backup {file}", item.FilePath);
                 SetPrepareResult(null, false, string.Format(Lang.RestoreBackupDialog_Error_Failed, ex.Message));
                 CanRestore = false;
             }
@@ -252,6 +373,30 @@ public sealed partial class RestoreBackupDialog : ContentDialog
             {
                 IsChecking = false;
             }
+        }
+    }
+
+
+    /// <summary>
+    /// 取得备份文件并准备还原用的副本。在后台线程调用。
+    /// </summary>
+    /// <param name="item">选中的备份。</param>
+    /// <param name="cancellationToken">取消下载。</param>
+    /// <returns>准备好的副本。</returns>
+    private async Task<PreparedBackup> PrepareCoreAsync(RestoreBackupItem item, CancellationToken cancellationToken)
+    {
+        if (item.CloudFile is not CloudBackupFile cloudFile)
+        {
+            return DatabaseBackupService.PrepareRestore(item.FilePath);
+        }
+        string file = await _cloudBackupService.DownloadAsync(cloudFile, cancellationToken).ConfigureAwait(false);
+        try
+        {
+            return DatabaseBackupService.PrepareRestore(file);
+        }
+        finally
+        {
+            CloudBackupService.DeleteTempFile(file);
         }
     }
 
@@ -389,6 +534,8 @@ public sealed partial class RestoreBackupDialog : ContentDialog
     {
         // 让还在检查的那次结果作废，它完成后会自己删掉副本
         _prepareVersion++;
+        _downloadCts?.Cancel();
+        _closeCts.Cancel();
         if (!_handedOver)
         {
             DatabaseBackupService.DeletePrepared(_prepared?.DatabaseFile);
@@ -407,7 +554,14 @@ public sealed partial class RestoreBackupDialog : ContentDialog
 public sealed class RestoreBackupItem
 {
 
+    /// <summary>本机的备份文件，云端的备份为空。</summary>
     public string FilePath { get; set; } = string.Empty;
+
+    /// <summary>云端的备份，选中后才下载；本机的备份为 null。</summary>
+    internal CloudBackupFile? CloudFile { get; set; }
+
+    /// <summary>备份时间，用来排序；用户从别处选的、取不到时间的文件排在最前。</summary>
+    internal DateTime Time { get; set; } = DateTime.MaxValue;
 
     /// <summary>备份时间，取不到时为文件名。</summary>
     public string Title { get; set; } = string.Empty;
@@ -426,8 +580,33 @@ public sealed class RestoreBackupItem
         return new RestoreBackupItem
         {
             FilePath = file.Path,
+            Time = file.Time,
             Title = file.Time.ToString("yyyy-MM-dd HH:mm:ss"),
             Description = $"{kind} · {FormatSize(file.Size)} · {Path.GetDirectoryName(file.Path)}",
+        };
+    }
+
+
+    /// <summary>
+    /// 云端的备份：云端 · 类型 · 大小 · 来自哪台电脑。
+    /// </summary>
+    internal static RestoreBackupItem FromCloud(CloudBackupFile file)
+    {
+        var parts = new List<string> { Lang.RestoreBackupDialog_Cloud, GetKindText(file.Kind) };
+        if (file.Size is long size)
+        {
+            parts.Add(FormatSize(size));
+        }
+        if (!string.IsNullOrEmpty(file.Device))
+        {
+            parts.Add(string.Format(Lang.RestoreBackupDialog_FromMachine, file.Device));
+        }
+        return new RestoreBackupItem
+        {
+            CloudFile = file,
+            Time = file.Time,
+            Title = file.Time.ToString("yyyy-MM-dd HH:mm:ss"),
+            Description = string.Join(" · ", parts),
         };
     }
 

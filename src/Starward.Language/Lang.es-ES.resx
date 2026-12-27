@@ -4626,7 +4626,7 @@ You are welcome to submit exported data to:</value>
     <value>Restaurar desde una copia</value>
   </data>
   <data name="RestoreBackupDialog_Description" xml:space="preserve">
-    <value>Solo se restauran los registros. Se conservan los ajustes, las cuentas iniciadas y los enlaces del historial de Gacha de este PC. Antes de restaurar se hace una copia de los datos actuales.</value>
+    <value>Una copia contiene los registros de Gacha, Toolbox y tiempo de juego de todos los juegos.</value>
   </data>
   <data name="RestoreBackupDialog_Backups" xml:space="preserve">
     <value>Copias en la ubicación de copias</value>
@@ -4644,10 +4644,10 @@ You are welcome to submit exported data to:</value>
     <value>Modo de restauración</value>
   </data>
   <data name="RestoreBackupDialog_ModeOverwrite" xml:space="preserve">
-    <value>Devolver los registros al estado del momento de la copia sin cambiar los ajustes (Moonward se reiniciará)</value>
+    <value>Devolver los registros al estado del momento de la copia (Moonward se reiniciará)</value>
   </data>
   <data name="RestoreBackupDialog_ModeMerge" xml:space="preserve">
-    <value>Solo añadir los registros que faltan (Gacha, Toolbox, tiempo de juego) sin cambiar los ajustes</value>
+    <value>Solo añadir los registros que faltan (Gacha, Toolbox, tiempo de juego)</value>
   </data>
   <data name="RestoreBackupDialog_RestoreAndRestart" xml:space="preserve">
     <value>Restaurar y reiniciar</value>
@@ -6494,5 +6494,170 @@ Solo se cuentan los períodos guardados en este equipo. Los equipos y agentes fr
   </data>
   <data name="LanTransfer_Error_Restarted" xml:space="preserve">
     <value>«{0}» ha vuelto a empezar a compartir. Conéctese de nuevo. Lo que ya ha recibido no se enviará de nuevo.</value>
+  </data>
+  <data name="CloudBackup_Title" xml:space="preserve">
+    <value>Copia en la nube</value>
+  </data>
+  <data name="CloudBackup_CardDescription" xml:space="preserve">
+    <value>Sube también las copias manuales a tu propia nube o NAS mediante WebDAV</value>
+  </data>
+  <data name="CloudBackup_CardReady" xml:space="preserve">
+    <value>Configurada para {0}. Las copias se suben al pulsar «Hacer copia ahora»</value>
+  </data>
+  <data name="CloudBackup_LastUpload" xml:space="preserve">
+    <value>Última subida {0}</value>
+  </data>
+  <data name="CloudBackup_Uploading" xml:space="preserve">
+    <value>Subiendo la copia…</value>
+  </data>
+  <data name="CloudBackup_UploadFailed" xml:space="preserve">
+    <value>Error al subir: {0}</value>
+  </data>
+  <data name="CloudBackup_DialogDescription" xml:space="preserve">
+    <value>Al pulsar «Hacer copia ahora», la misma copia se sube también a un servicio WebDAV como Nextcloud, Nutstore o un NAS. Allí se conservan las últimas {0} copias de cada PC.</value>
+  </data>
+  <data name="CloudBackup_Server" xml:space="preserve">
+    <value>Dirección del servidor</value>
+  </data>
+  <data name="CloudBackup_ServerHint" xml:space="preserve">
+    <value>Si tu servicio no aparece, consulta su ayuda sobre WebDAV.</value>
+  </data>
+  <data name="CloudBackup_HttpWarning" xml:space="preserve">
+    <value>http no está cifrado y otros en la red podrían ver tu contraseña. Úsalo solo en tu red doméstica.</value>
+  </data>
+  <data name="CloudBackup_UserName" xml:space="preserve">
+    <value>Cuenta</value>
+  </data>
+  <data name="CloudBackup_Password" xml:space="preserve">
+    <value>Contraseña de aplicación o contraseña</value>
+  </data>
+  <data name="CloudBackup_PasswordHint" xml:space="preserve">
+    <value>Nutstore y otros servicios requieren una contraseña de aplicación creada en su web, no la de inicio de sesión.</value>
+  </data>
+  <data name="CloudBackup_PasswordSaved" xml:space="preserve">
+    <value>En blanco = no cambiar</value>
+  </data>
+  <data name="CloudBackup_Folder" xml:space="preserve">
+    <value>Carpeta en la nube</value>
+  </data>
+  <data name="CloudBackup_Test" xml:space="preserve">
+    <value>Probar</value>
+  </data>
+  <data name="CloudBackup_TurnOff" xml:space="preserve">
+    <value>Desactivar</value>
+  </data>
+  <data name="CloudBackup_Testing" xml:space="preserve">
+    <value>Conectando y probando la escritura…</value>
+  </data>
+  <data name="CloudBackup_TestPassed" xml:space="preserve">
+    <value>Conexión correcta.</value>
+  </data>
+  <data name="CloudBackup_TestPassedNotSaved" xml:space="preserve">
+    <value>Conexión correcta. Aún no se ha guardado.</value>
+  </data>
+  <data name="CloudBackup_Saved" xml:space="preserve">
+    <value>Guardado.</value>
+  </data>
+  <data name="CloudBackup_TurnedOff" xml:space="preserve">
+    <value>Desactivada. Las copias en la nube no se han eliminado.</value>
+  </data>
+  <data name="CloudBackup_Error_MissingFields" xml:space="preserve">
+    <value>Introduce la dirección del servidor, la cuenta y la contraseña.</value>
+  </data>
+  <data name="CloudBackup_Error_PasswordNeeded" xml:space="preserve">
+    <value>El servidor o la cuenta han cambiado. Vuelve a introducir la contraseña.</value>
+  </data>
+  <data name="CloudBackup_Error_InvalidServer" xml:space="preserve">
+    <value>La dirección del servidor no es válida. Introduce una dirección WebDAV que empiece por https://.</value>
+  </data>
+  <data name="CloudBackup_Error_Unauthorized" xml:space="preserve">
+    <value>La cuenta o la contraseña no son correctas. Algunos servicios requieren una contraseña de aplicación.</value>
+  </data>
+  <data name="CloudBackup_Error_Forbidden" xml:space="preserve">
+    <value>El servidor rechazó la solicitud. Comprueba que la cuenta puede escribir en esta carpeta.</value>
+  </data>
+  <data name="CloudBackup_Error_NotFound" xml:space="preserve">
+    <value>Esta dirección o archivo no existe en el servidor.</value>
+  </data>
+  <data name="CloudBackup_Error_TooManyRequests" xml:space="preserve">
+    <value>El servicio no está disponible o recibió demasiadas solicitudes. Inténtalo más tarde.</value>
+  </data>
+  <data name="CloudBackup_Error_StorageFull" xml:space="preserve">
+    <value>No hay espacio suficiente en la nube o el archivo supera el límite de tamaño.</value>
+  </data>
+  <data name="CloudBackup_Error_NotWebDav" xml:space="preserve">
+    <value>Esta dirección no es un servicio WebDAV. Compruébala.</value>
+  </data>
+  <data name="CloudBackup_Error_Redirected" xml:space="preserve">
+    <value>El servidor redirige a {0}. Introduce esa dirección si confías en ella.</value>
+  </data>
+  <data name="CloudBackup_Error_SecureConnection" xml:space="preserve">
+    <value>No se pudo establecer una conexión segura. Es posible que este PC no confíe en el certificado del servidor.</value>
+  </data>
+  <data name="CloudBackup_Error_ConnectFailed" xml:space="preserve">
+    <value>No se puede conectar con el servidor. Comprueba la dirección y la red.</value>
+  </data>
+  <data name="CloudBackup_Error_Timeout" xml:space="preserve">
+    <value>El servidor tardó demasiado en responder. Inténtalo más tarde.</value>
+  </data>
+  <data name="CloudBackup_Error_Failed" xml:space="preserve">
+    <value>La operación falló ({0}).</value>
+  </data>
+  <data name="RestoreBackupDialog_Cloud" xml:space="preserve">
+    <value>Nube</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudLoading" xml:space="preserve">
+    <value>Cargando las copias de la nube…</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudCount" xml:space="preserve">
+    <value>Copias en la nube: {0}</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudLoadFailed" xml:space="preserve">
+    <value>No se pudieron cargar las copias de la nube: {0}</value>
+  </data>
+  <data name="RestoreBackupDialog_Downloading" xml:space="preserve">
+    <value>Descargando de la nube…</value>
+  </data>
+  <data name="RestoreBackupDialog_BackupsWithCloud" xml:space="preserve">
+    <value>Copias en este PC y en la nube</value>
+  </data>
+  <data name="RestoreBackupDialog_TitleCloud" xml:space="preserve">
+    <value>Restaurar desde la nube</value>
+  </data>
+  <data name="RestoreBackupDialog_BackupsInCloud" xml:space="preserve">
+    <value>Copias en la nube</value>
+  </data>
+  <data name="RestoreBackupDialog_NoBackupInCloud" xml:space="preserve">
+    <value>Todavía no hay copias en la nube.</value>
+  </data>
+  <data name="GachaLogPage_WebDavUpload" xml:space="preserve">
+    <value>Subir</value>
+  </data>
+  <data name="GachaLogPage_WebDavDownload" xml:space="preserve">
+    <value>Descargar</value>
+  </data>
+  <data name="CloudBackup_Uploaded" xml:space="preserve">
+    <value>Subido a la nube</value>
+  </data>
+  <data name="CloudBackup_UploadedTip" xml:space="preserve">
+    <value>Para restaurarla, ve a Configuración &gt; {0}.</value>
+  </data>
+  <data name="CloudBackup_ChooseProvider" xml:space="preserve">
+    <value>Elegir servicio</value>
+  </data>
+  <data name="CloudBackup_ServerTemplateHint" xml:space="preserve">
+    <value>Sustituye las partes en mayúsculas por las tuyas.</value>
+  </data>
+  <data name="CloudBackup_Provider_Nutstore" xml:space="preserve">
+    <value>Nutstore</value>
+  </data>
+  <data name="CloudBackup_Provider_123Pan" xml:space="preserve">
+    <value>123Pan</value>
+  </data>
+  <data name="CloudBackup_Provider_YandexDisk" xml:space="preserve">
+    <value>Yandex Disk</value>
+  </data>
+  <data name="CloudBackup_Provider_Synology" xml:space="preserve">
+    <value>Synology NAS</value>
   </data>
 </root>

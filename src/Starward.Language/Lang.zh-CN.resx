@@ -4714,7 +4714,7 @@
     <value>从备份还原</value>
   </data>
   <data name="RestoreBackupDialog_Description" xml:space="preserve">
-    <value>只还原记录，本机的设置、账号登录和抽卡记录链接都会保留；还原前会先备份当前数据。</value>
+    <value>备份包含所有游戏的抽卡、工具箱和游戏时长记录。</value>
   </data>
   <data name="RestoreBackupDialog_Backups" xml:space="preserve">
     <value>备份位置里的备份</value>
@@ -4732,10 +4732,10 @@
     <value>还原方式</value>
   </data>
   <data name="RestoreBackupDialog_ModeOverwrite" xml:space="preserve">
-    <value>把记录恢复到备份时的状态，不改设置（Moonward 会重启）</value>
+    <value>把记录恢复到备份时的状态（Moonward 会重启）</value>
   </data>
   <data name="RestoreBackupDialog_ModeMerge" xml:space="preserve">
-    <value>只补回缺少的记录（抽卡、工具箱、游戏时长），不改设置</value>
+    <value>只补回缺少的记录（抽卡、工具箱、游戏时长）</value>
   </data>
   <data name="RestoreBackupDialog_RestoreAndRestart" xml:space="preserve">
     <value>还原并重启</value>
@@ -6582,5 +6582,170 @@
   </data>
   <data name="LanTransfer_Error_Restarted" xml:space="preserve">
     <value>「{0}」重新开始了共享，请重新连接，已经收到的部分不用重传。</value>
+  </data>
+  <data name="CloudBackup_Title" xml:space="preserve">
+    <value>云备份</value>
+  </data>
+  <data name="CloudBackup_CardDescription" xml:space="preserve">
+    <value>手动备份后，再传一份到你自己的网盘或 NAS（WebDAV）</value>
+  </data>
+  <data name="CloudBackup_CardReady" xml:space="preserve">
+    <value>已设置 {0}，点「立即备份」时会同时上传</value>
+  </data>
+  <data name="CloudBackup_LastUpload" xml:space="preserve">
+    <value>上次上传 {0}</value>
+  </data>
+  <data name="CloudBackup_Uploading" xml:space="preserve">
+    <value>正在上传备份…</value>
+  </data>
+  <data name="CloudBackup_UploadFailed" xml:space="preserve">
+    <value>上传失败：{0}</value>
+  </data>
+  <data name="CloudBackup_DialogDescription" xml:space="preserve">
+    <value>点「立即备份」时，同一份备份会再传到支持 WebDAV 的网盘或 NAS，例如坚果云、Nextcloud。云端为每台电脑保留最近 {0} 份。</value>
+  </data>
+  <data name="CloudBackup_Server" xml:space="preserve">
+    <value>服务器地址</value>
+  </data>
+  <data name="CloudBackup_ServerHint" xml:space="preserve">
+    <value>没有列出的服务，请看它的 WebDAV 说明。</value>
+  </data>
+  <data name="CloudBackup_HttpWarning" xml:space="preserve">
+    <value>http 连接不加密，密码可能被同一网络里的人看到，建议只在家里的局域网使用。</value>
+  </data>
+  <data name="CloudBackup_UserName" xml:space="preserve">
+    <value>账号</value>
+  </data>
+  <data name="CloudBackup_Password" xml:space="preserve">
+    <value>应用密码或密码</value>
+  </data>
+  <data name="CloudBackup_PasswordHint" xml:space="preserve">
+    <value>坚果云等服务要用在它网站上单独生成的应用密码，不能用登录密码。</value>
+  </data>
+  <data name="CloudBackup_PasswordSaved" xml:space="preserve">
+    <value>已保存，不改就留空</value>
+  </data>
+  <data name="CloudBackup_Folder" xml:space="preserve">
+    <value>云端文件夹</value>
+  </data>
+  <data name="CloudBackup_Test" xml:space="preserve">
+    <value>测试</value>
+  </data>
+  <data name="CloudBackup_TurnOff" xml:space="preserve">
+    <value>停用</value>
+  </data>
+  <data name="CloudBackup_Testing" xml:space="preserve">
+    <value>正在连接并测试写入…</value>
+  </data>
+  <data name="CloudBackup_TestPassed" xml:space="preserve">
+    <value>连接成功。</value>
+  </data>
+  <data name="CloudBackup_TestPassedNotSaved" xml:space="preserve">
+    <value>连接成功，还没有保存。</value>
+  </data>
+  <data name="CloudBackup_Saved" xml:space="preserve">
+    <value>已保存。</value>
+  </data>
+  <data name="CloudBackup_TurnedOff" xml:space="preserve">
+    <value>已停用，云端的备份没有删除。</value>
+  </data>
+  <data name="CloudBackup_Error_MissingFields" xml:space="preserve">
+    <value>请填写服务器地址、账号和密码。</value>
+  </data>
+  <data name="CloudBackup_Error_PasswordNeeded" xml:space="preserve">
+    <value>服务器地址或账号改了，请重新输入密码。</value>
+  </data>
+  <data name="CloudBackup_Error_InvalidServer" xml:space="preserve">
+    <value>服务器地址无效，请填写以 https:// 开头的 WebDAV 地址。</value>
+  </data>
+  <data name="CloudBackup_Error_Unauthorized" xml:space="preserve">
+    <value>账号或密码不对。有的服务要用应用密码。</value>
+  </data>
+  <data name="CloudBackup_Error_Forbidden" xml:space="preserve">
+    <value>服务器拒绝了请求，请确认这个账号可以写入该文件夹。</value>
+  </data>
+  <data name="CloudBackup_Error_NotFound" xml:space="preserve">
+    <value>服务器上没有这个地址或文件。</value>
+  </data>
+  <data name="CloudBackup_Error_TooManyRequests" xml:space="preserve">
+    <value>服务暂时不可用或请求太频繁，请稍后再试。</value>
+  </data>
+  <data name="CloudBackup_Error_StorageFull" xml:space="preserve">
+    <value>云端空间不足，或文件超出大小限制。</value>
+  </data>
+  <data name="CloudBackup_Error_NotWebDav" xml:space="preserve">
+    <value>这个地址不是 WebDAV 服务，请检查地址。</value>
+  </data>
+  <data name="CloudBackup_Error_Redirected" xml:space="preserve">
+    <value>服务器要求改用 {0}，确认可信后请直接填写这个地址。</value>
+  </data>
+  <data name="CloudBackup_Error_SecureConnection" xml:space="preserve">
+    <value>无法建立安全连接，服务器的证书可能不受这台电脑信任。</value>
+  </data>
+  <data name="CloudBackup_Error_ConnectFailed" xml:space="preserve">
+    <value>连不上服务器，请检查地址和网络。</value>
+  </data>
+  <data name="CloudBackup_Error_Timeout" xml:space="preserve">
+    <value>服务器响应超时，请稍后再试。</value>
+  </data>
+  <data name="CloudBackup_Error_Failed" xml:space="preserve">
+    <value>操作失败（{0}）。</value>
+  </data>
+  <data name="RestoreBackupDialog_Cloud" xml:space="preserve">
+    <value>云端</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudLoading" xml:space="preserve">
+    <value>正在读取云端备份…</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudCount" xml:space="preserve">
+    <value>云端有 {0} 份备份</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudLoadFailed" xml:space="preserve">
+    <value>读取云端备份失败：{0}</value>
+  </data>
+  <data name="RestoreBackupDialog_Downloading" xml:space="preserve">
+    <value>正在从云端下载…</value>
+  </data>
+  <data name="RestoreBackupDialog_BackupsWithCloud" xml:space="preserve">
+    <value>本机和云端的备份</value>
+  </data>
+  <data name="RestoreBackupDialog_TitleCloud" xml:space="preserve">
+    <value>从云端备份还原</value>
+  </data>
+  <data name="RestoreBackupDialog_BackupsInCloud" xml:space="preserve">
+    <value>云端的备份</value>
+  </data>
+  <data name="RestoreBackupDialog_NoBackupInCloud" xml:space="preserve">
+    <value>云端还没有备份。</value>
+  </data>
+  <data name="GachaLogPage_WebDavUpload" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="GachaLogPage_WebDavDownload" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="CloudBackup_Uploaded" xml:space="preserve">
+    <value>已上传到云</value>
+  </data>
+  <data name="CloudBackup_UploadedTip" xml:space="preserve">
+    <value>需要时可在「设置 → {0}」里还原。</value>
+  </data>
+  <data name="CloudBackup_ChooseProvider" xml:space="preserve">
+    <value>选择网盘</value>
+  </data>
+  <data name="CloudBackup_ServerTemplateHint" xml:space="preserve">
+    <value>把地址里大写的部分换成你自己的。</value>
+  </data>
+  <data name="CloudBackup_Provider_Nutstore" xml:space="preserve">
+    <value>坚果云</value>
+  </data>
+  <data name="CloudBackup_Provider_123Pan" xml:space="preserve">
+    <value>123 云盘</value>
+  </data>
+  <data name="CloudBackup_Provider_YandexDisk" xml:space="preserve">
+    <value>Yandex Disk</value>
+  </data>
+  <data name="CloudBackup_Provider_Synology" xml:space="preserve">
+    <value>群晖 NAS</value>
   </data>
 </root>

@@ -79,6 +79,8 @@ internal static class AppUninstallService
             {
                 Log($"Remove system notification registration failed: {ex.Message}");
             }
+            // 云备份的 WebDAV 密码（Windows 凭据）
+            CloudBackup.CloudBackupService.RemoveCredentials();
             // 删除 Moonward 自己的注册表键（含 DataFolder / 语言 / 登录票据），最后删（前面要读它）。
             TryDeleteSubKeyTree(Registry.CurrentUser, RegistryKeyPath, "config key");
             Log("Uninstall cleanup done.");

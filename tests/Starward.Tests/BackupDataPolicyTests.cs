@@ -50,6 +50,9 @@ public class BackupDataPolicyTests
     [InlineData("version_poster_hk4e_cn")]
     [InlineData("game_background_ids_hk4e_cn")]
     [InlineData("BackupFolder")]
+    [InlineData("CloudBackupServer")]
+    [InlineData("CloudBackupUserName")]
+    [InlineData("CloudBackupLastUploadTime")]
     public void LocalSetting_IsNotBackedUp(string key)
     {
         Assert.False(BackupDataPolicy.IsSettingBackedUp(key));

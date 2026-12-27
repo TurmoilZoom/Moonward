@@ -4625,7 +4625,7 @@
     <value>バックアップから復元</value>
   </data>
   <data name="RestoreBackupDialog_Description" xml:space="preserve">
-    <value>復元するのは記録だけです。この PC の設定、ログイン中のアカウント、ガチャ履歴のリンクはそのまま残ります。復元の前に現在のデータをバックアップします。</value>
+    <value>バックアップには、すべてのゲームのガチャ、ツールボックス、プレイ時間の記録が入っています。</value>
   </data>
   <data name="RestoreBackupDialog_Backups" xml:space="preserve">
     <value>保存先にあるバックアップ</value>
@@ -4643,10 +4643,10 @@
     <value>復元方法</value>
   </data>
   <data name="RestoreBackupDialog_ModeOverwrite" xml:space="preserve">
-    <value>記録をバックアップ時点の状態に戻す。設定は変更しません（Moonward が再起動します）</value>
+    <value>記録をバックアップ時点の状態に戻す（Moonward が再起動します）</value>
   </data>
   <data name="RestoreBackupDialog_ModeMerge" xml:space="preserve">
-    <value>足りない記録だけを追加する（ガチャ、ツールボックス、プレイ時間）。設定は変更しません</value>
+    <value>足りない記録だけを追加する（ガチャ、ツールボックス、プレイ時間）</value>
   </data>
   <data name="RestoreBackupDialog_RestoreAndRestart" xml:space="preserve">
     <value>復元して再起動</value>
@@ -6493,5 +6493,170 @@
   </data>
   <data name="LanTransfer_Error_Restarted" xml:space="preserve">
     <value>「{0}」が共有を開始し直しました。もう一度接続してください。受信済みの部分は再送されません。</value>
+  </data>
+  <data name="CloudBackup_Title" xml:space="preserve">
+    <value>クラウドバックアップ</value>
+  </data>
+  <data name="CloudBackup_CardDescription" xml:space="preserve">
+    <value>手動バックアップを自分のクラウドストレージや NAS（WebDAV）にもアップロードします</value>
+  </data>
+  <data name="CloudBackup_CardReady" xml:space="preserve">
+    <value>{0} に設定済み。「今すぐバックアップ」を押すとアップロードも行います</value>
+  </data>
+  <data name="CloudBackup_LastUpload" xml:space="preserve">
+    <value>前回のアップロード {0}</value>
+  </data>
+  <data name="CloudBackup_Uploading" xml:space="preserve">
+    <value>バックアップをアップロードしています…</value>
+  </data>
+  <data name="CloudBackup_UploadFailed" xml:space="preserve">
+    <value>アップロードに失敗しました：{0}</value>
+  </data>
+  <data name="CloudBackup_DialogDescription" xml:space="preserve">
+    <value>「今すぐバックアップ」を押すと、同じバックアップを Nextcloud、Nutstore、NAS などの WebDAV サービスにもアップロードします。PC ごとに最新 {0} 件を残します。</value>
+  </data>
+  <data name="CloudBackup_Server" xml:space="preserve">
+    <value>サーバーアドレス</value>
+  </data>
+  <data name="CloudBackup_ServerHint" xml:space="preserve">
+    <value>一覧にないサービスは、そのサービスの WebDAV の説明を確認してください。</value>
+  </data>
+  <data name="CloudBackup_HttpWarning" xml:space="preserve">
+    <value>http は暗号化されず、同じネットワークの人にパスワードを見られるおそれがあります。自宅のネットワークだけで使ってください。</value>
+  </data>
+  <data name="CloudBackup_UserName" xml:space="preserve">
+    <value>アカウント</value>
+  </data>
+  <data name="CloudBackup_Password" xml:space="preserve">
+    <value>アプリパスワードまたはパスワード</value>
+  </data>
+  <data name="CloudBackup_PasswordHint" xml:space="preserve">
+    <value>Nutstore などでは、ログイン用ではなく、サイトで発行したアプリパスワードが必要です。</value>
+  </data>
+  <data name="CloudBackup_PasswordSaved" xml:space="preserve">
+    <value>変更しない場合は空欄</value>
+  </data>
+  <data name="CloudBackup_Folder" xml:space="preserve">
+    <value>クラウドのフォルダー</value>
+  </data>
+  <data name="CloudBackup_Test" xml:space="preserve">
+    <value>テスト</value>
+  </data>
+  <data name="CloudBackup_TurnOff" xml:space="preserve">
+    <value>無効にする</value>
+  </data>
+  <data name="CloudBackup_Testing" xml:space="preserve">
+    <value>接続して書き込みを確認しています…</value>
+  </data>
+  <data name="CloudBackup_TestPassed" xml:space="preserve">
+    <value>接続できました。</value>
+  </data>
+  <data name="CloudBackup_TestPassedNotSaved" xml:space="preserve">
+    <value>接続できました。まだ保存していません。</value>
+  </data>
+  <data name="CloudBackup_Saved" xml:space="preserve">
+    <value>保存しました。</value>
+  </data>
+  <data name="CloudBackup_TurnedOff" xml:space="preserve">
+    <value>無効にしました。クラウドのバックアップは削除していません。</value>
+  </data>
+  <data name="CloudBackup_Error_MissingFields" xml:space="preserve">
+    <value>サーバーアドレス、アカウント、パスワードを入力してください。</value>
+  </data>
+  <data name="CloudBackup_Error_PasswordNeeded" xml:space="preserve">
+    <value>サーバーまたはアカウントが変わりました。パスワードを入力し直してください。</value>
+  </data>
+  <data name="CloudBackup_Error_InvalidServer" xml:space="preserve">
+    <value>サーバーアドレスが無効です。https:// で始まる WebDAV アドレスを入力してください。</value>
+  </data>
+  <data name="CloudBackup_Error_Unauthorized" xml:space="preserve">
+    <value>アカウントまたはパスワードが違います。アプリパスワードが必要なサービスもあります。</value>
+  </data>
+  <data name="CloudBackup_Error_Forbidden" xml:space="preserve">
+    <value>サーバーに拒否されました。このフォルダーに書き込めるアカウントか確認してください。</value>
+  </data>
+  <data name="CloudBackup_Error_NotFound" xml:space="preserve">
+    <value>このアドレスまたはファイルはサーバーにありません。</value>
+  </data>
+  <data name="CloudBackup_Error_TooManyRequests" xml:space="preserve">
+    <value>サービスが一時的に使えないか、リクエストが多すぎます。しばらくしてから再試行してください。</value>
+  </data>
+  <data name="CloudBackup_Error_StorageFull" xml:space="preserve">
+    <value>クラウドの空き容量が足りないか、ファイルがサイズ制限を超えています。</value>
+  </data>
+  <data name="CloudBackup_Error_NotWebDav" xml:space="preserve">
+    <value>このアドレスは WebDAV サービスではありません。アドレスを確認してください。</value>
+  </data>
+  <data name="CloudBackup_Error_Redirected" xml:space="preserve">
+    <value>サーバーは {0} への変更を求めています。信頼できる場合はこのアドレスを入力してください。</value>
+  </data>
+  <data name="CloudBackup_Error_SecureConnection" xml:space="preserve">
+    <value>安全な接続を確立できません。サーバー証明書がこの PC で信頼されていない可能性があります。</value>
+  </data>
+  <data name="CloudBackup_Error_ConnectFailed" xml:space="preserve">
+    <value>サーバーに接続できません。アドレスとネットワークを確認してください。</value>
+  </data>
+  <data name="CloudBackup_Error_Timeout" xml:space="preserve">
+    <value>サーバーの応答がタイムアウトしました。しばらくしてから再試行してください。</value>
+  </data>
+  <data name="CloudBackup_Error_Failed" xml:space="preserve">
+    <value>操作に失敗しました（{0}）。</value>
+  </data>
+  <data name="RestoreBackupDialog_Cloud" xml:space="preserve">
+    <value>クラウド</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudLoading" xml:space="preserve">
+    <value>クラウドのバックアップを読み込んでいます…</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudCount" xml:space="preserve">
+    <value>クラウドのバックアップ：{0} 件</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudLoadFailed" xml:space="preserve">
+    <value>クラウドのバックアップを読み込めません：{0}</value>
+  </data>
+  <data name="RestoreBackupDialog_Downloading" xml:space="preserve">
+    <value>クラウドからダウンロードしています…</value>
+  </data>
+  <data name="RestoreBackupDialog_BackupsWithCloud" xml:space="preserve">
+    <value>この PC とクラウドのバックアップ</value>
+  </data>
+  <data name="RestoreBackupDialog_TitleCloud" xml:space="preserve">
+    <value>クラウドのバックアップから復元</value>
+  </data>
+  <data name="RestoreBackupDialog_BackupsInCloud" xml:space="preserve">
+    <value>クラウドのバックアップ</value>
+  </data>
+  <data name="RestoreBackupDialog_NoBackupInCloud" xml:space="preserve">
+    <value>クラウドにはまだバックアップがありません。</value>
+  </data>
+  <data name="GachaLogPage_WebDavUpload" xml:space="preserve">
+    <value>アップロード</value>
+  </data>
+  <data name="GachaLogPage_WebDavDownload" xml:space="preserve">
+    <value>ダウンロード</value>
+  </data>
+  <data name="CloudBackup_Uploaded" xml:space="preserve">
+    <value>クラウドにアップロードしました</value>
+  </data>
+  <data name="CloudBackup_UploadedTip" xml:space="preserve">
+    <value>復元は「設定 &gt; {0}」から行えます。</value>
+  </data>
+  <data name="CloudBackup_ChooseProvider" xml:space="preserve">
+    <value>サービスを選択</value>
+  </data>
+  <data name="CloudBackup_ServerTemplateHint" xml:space="preserve">
+    <value>大文字の部分を自分のものに置き換えてください。</value>
+  </data>
+  <data name="CloudBackup_Provider_Nutstore" xml:space="preserve">
+    <value>Nutstore</value>
+  </data>
+  <data name="CloudBackup_Provider_123Pan" xml:space="preserve">
+    <value>123Pan</value>
+  </data>
+  <data name="CloudBackup_Provider_YandexDisk" xml:space="preserve">
+    <value>Yandex Disk</value>
+  </data>
+  <data name="CloudBackup_Provider_Synology" xml:space="preserve">
+    <value>Synology NAS</value>
   </data>
 </root>

@@ -536,6 +536,12 @@
                             <MenuFlyoutItem x:Name="MenuFlyoutItem_CloudGame"
                                             Command="{x:Bind OpenCloudGameWindowCommand}"
                                             Text="{x:Bind lang:Lang.GachaLogPage_ViaCloudGame}" />
+                            <MenuFlyoutSeparator />
+                            <!--  WebDAV（协议名不翻译）：上传整份备份，或选一份云端的备份还原  -->
+                            <MenuFlyoutSubItem Text="WebDAV">
+                                <MenuFlyoutItem Command="{x:Bind UploadToWebDavCommand}" Text="{x:Bind lang:Lang.GachaLogPage_WebDavUpload}" />
+                                <MenuFlyoutItem Command="{x:Bind DownloadFromWebDavCommand}" Text="{x:Bind lang:Lang.GachaLogPage_WebDavDownload}" />
+                            </MenuFlyoutSubItem>
                         </MenuFlyout>
                     </SplitButton.Flyout>
                 </SplitButton>

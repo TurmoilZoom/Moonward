@@ -10,6 +10,7 @@ using Starward.Core;
 using Starward.Core.Gacha;
 using Starward.Core.Gacha.Genshin;
 using Starward.Features.Background;
+using Starward.Features.CloudBackup;
 using Starward.Features.Gacha.UIGF;
 using Starward.Features.GameLauncher;
 using Starward.Features.Screenshot;
@@ -1354,6 +1355,33 @@ public sealed partial class GenshinBeyondGachaPage : PageBase
 
 
     #region Import & Export
+
+
+
+    /// <summary>
+    /// 上传到 WebDAV：备份全部记录并传到用户自己的网盘或 NAS，没有设置过时先打开设置。
+    /// </summary>
+    [RelayCommand]
+    private async Task UploadToWebDavAsync()
+    {
+        await CloudBackupActions.UploadAsync(this.XamlRoot);
+    }
+
+
+    /// <summary>
+    /// 从 WebDAV 下载：选一份云端的备份还原，没有设置过时先打开设置；合并还原后重新读取本页的记录。
+    /// </summary>
+    [RelayCommand]
+    private async Task DownloadFromWebDavAsync()
+    {
+        if (await CloudBackupActions.DownloadAsync(this.XamlRoot) && this.IsLoaded)
+        {
+            // 和本地导入后的刷新一样：补上新出现的 UID，当前 UID 不变
+            OnGachaLogImported(new GachaLogImportedMessage(_gachaLogService.GetUids().ConvertAll(x => (new GameBiz(SettingGameKey), x))));
+            // 补回的物品可能还没有图标信息
+            await EnsureGachaInfoAsync();
+        }
+    }
 
 
 

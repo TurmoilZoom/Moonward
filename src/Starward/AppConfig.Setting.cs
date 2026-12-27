@@ -564,6 +564,42 @@ public static partial class AppConfig
     }
 
     /// <summary>
+    /// 云备份的 WebDAV 服务器地址，为空表示没有开启。密码存在 Windows 凭据里，见 <see cref="Features.CloudBackup.CloudBackupService"/>。
+    /// </summary>
+    public static string? CloudBackupServer
+    {
+        get => GetValue<string>();
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 云备份在服务器上的文件夹，可以有多级，如 <c>Backup/Moonward</c>。
+    /// </summary>
+    public static string? CloudBackupFolder
+    {
+        get => GetValue<string>();
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 云备份的 WebDAV 账号。
+    /// </summary>
+    public static string? CloudBackupUserName
+    {
+        get => GetValue<string>();
+        set => SetValue(value);
+    }
+
+    /// <summary>
+    /// 上次成功上传到云端的时间，没有上传过时为 null。存 Unix 毫秒，原因同 <see cref="LastUpdateCheckTime"/>。
+    /// </summary>
+    public static DateTimeOffset? CloudBackupLastUploadTime
+    {
+        get => GetValue<long>() is > 0 and var ms ? DateTimeOffset.FromUnixTimeMilliseconds(ms) : null;
+        set => SetValue(value?.ToUnixTimeMilliseconds() ?? 0);
+    }
+
+    /// <summary>
     /// 「显示主窗口」快捷键是否启用，可在系统托盘菜单里随时切换。
     /// 关闭后不向系统注册该热键，但按键配置仍保留，重新打开即按原键恢复。
     /// </summary>

@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.AppLifecycle;
+using Starward.Features.CloudBackup;
 using Starward.Features.Database;
 using Starward.Features.LanSync;
 using Starward.Features.LanTransfer;
@@ -34,6 +35,7 @@ public sealed partial class FileManageSetting : PageBase
     protected override void OnLoaded()
     {
         _ = RefreshBackupStatusAsync();
+        _ = RefreshCloudBackupStatusAsync();
         _ = UpdateCacheSizeAsync();
     }
 
@@ -152,6 +154,8 @@ public sealed partial class FileManageSetting : PageBase
             if (result == ContentDialogResult.Primary && await LanTransferWindow.ConfirmExitAsync())
             {
                 AppConfig.DeleteAllSettings();
+                // 云备份的密码存在 Windows 凭据里，地址清掉后留着也没用
+                await Task.Run(CloudBackupService.RemoveCredentials);
                 AppInstance.GetCurrent().UnregisterKey();
                 Process.Start(AppConfig.MoonwardExecutePath);
                 // 即将自行拉起新进程，不能在退出时应用更新，否则会与新实例争用 current\
@@ -288,6 +292,8 @@ public sealed partial class FileManageSetting : PageBase
                 BackupDescription = result.Unchanged
                     ? string.Format(Lang.FileSettingPage_BackupUnchanged, timeText)
                     : string.Format(Lang.FileSettingPage_BackupStatusSame, timeText);
+                // 不等上传：网络慢时本机备份已经完成，按钮不用一直转。数据没变化也照传，补上之前失败的那次
+                _ = UploadBackupAsync(result);
             }
         }
         catch (Exception ex)
@@ -345,6 +351,99 @@ public sealed partial class FileManageSetting : PageBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Show restore backup dialog");
+        }
+    }
+
+
+
+    /// <summary>云备份卡片的说明：未设置时是功能介绍，设置后是上次上传的时间、进行中或失败原因。</summary>
+    public string CloudBackupDescription { get; set => SetProperty(ref field, value); } = Lang.CloudBackup_CardDescription;
+
+
+    public bool IsUploadingBackup { get; set => SetProperty(ref field, value); }
+
+
+    /// <summary>还没传完的份数，全部传完才收起进度。</summary>
+    private int _uploadingBackupCount;
+
+
+    /// <summary>
+    /// 刷新云备份卡片的说明。进程内第一次读 Windows 凭据要几十到一百多毫秒，放在后台线程。
+    /// </summary>
+    private async Task RefreshCloudBackupStatusAsync()
+    {
+        CloudBackupConfig? config = await Task.Run(() => CloudBackupService.TryGetConfig(out CloudBackupConfig? value) ? value : null);
+        if (_uploadingBackupCount > 0)
+        {
+            // 读取期间开始了上传，保留「正在上传」
+            return;
+        }
+        if (config is null)
+        {
+            CloudBackupDescription = Lang.CloudBackup_CardDescription;
+        }
+        else if (AppConfig.GetService<CloudBackupService>().LastUploadError is Exception error)
+        {
+            CloudBackupDescription = string.Format(Lang.CloudBackup_UploadFailed, CloudBackupService.GetErrorMessage(error));
+        }
+        else if (AppConfig.CloudBackupLastUploadTime is DateTimeOffset time)
+        {
+            CloudBackupDescription = $"{string.Format(Lang.CloudBackup_LastUpload, time.LocalDateTime.ToString("yyyy-MM-dd HH:mm:ss"))} · {config.Server.Host}";
+        }
+        else
+        {
+            CloudBackupDescription = string.Format(Lang.CloudBackup_CardReady, config.Server.Host);
+        }
+    }
+
+
+    /// <summary>
+    /// 把刚做好的备份传到云端，没有设置云备份时什么也不做。失败原因显示在云备份卡片上，不影响本机的备份。
+    /// </summary>
+    /// <param name="backup">手动备份的结果。</param>
+    private async Task UploadBackupAsync(ManualBackupResult backup)
+    {
+        if (!await Task.Run(() => CloudBackupService.IsConfigured))
+        {
+            return;
+        }
+        _uploadingBackupCount++;
+        IsUploadingBackup = true;
+        CloudBackupDescription = Lang.CloudBackup_Uploading;
+        try
+        {
+            await AppConfig.GetService<CloudBackupService>().UploadAsync(backup.File, backup.Time);
+        }
+        catch (Exception)
+        {
+            // 服务里已经记日志并留下失败原因
+        }
+        finally
+        {
+            _uploadingBackupCount--;
+            if (_uploadingBackupCount == 0)
+            {
+                IsUploadingBackup = false;
+                await RefreshCloudBackupStatusAsync();
+            }
+        }
+    }
+
+
+    /// <summary>
+    /// 打开云备份设置。
+    /// </summary>
+    [RelayCommand]
+    private async Task SetupCloudBackupAsync()
+    {
+        try
+        {
+            await new CloudBackupDialog { XamlRoot = this.XamlRoot }.ShowAsync();
+            await RefreshCloudBackupStatusAsync();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Show cloud backup dialog");
         }
     }
 

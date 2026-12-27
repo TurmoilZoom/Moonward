@@ -4626,7 +4626,7 @@ You are welcome to submit exported data to:</value>
     <value>Восстановление из резервной копии</value>
   </data>
   <data name="RestoreBackupDialog_Description" xml:space="preserve">
-    <value>Восстанавливаются только записи. Настройки, входы в аккаунты и ссылки на историю гачи на этом ПК сохраняются. Перед восстановлением создаётся копия текущих данных.</value>
+    <value>Копия содержит записи гачи, инструментов и игрового времени по всем играм.</value>
   </data>
   <data name="RestoreBackupDialog_Backups" xml:space="preserve">
     <value>Копии в папке резервных копий</value>
@@ -4644,10 +4644,10 @@ You are welcome to submit exported data to:</value>
     <value>Способ восстановления</value>
   </data>
   <data name="RestoreBackupDialog_ModeOverwrite" xml:space="preserve">
-    <value>Вернуть записи к состоянию на момент копии, не меняя настройки (Moonward перезапустится)</value>
+    <value>Вернуть записи к состоянию на момент копии (Moonward перезапустится)</value>
   </data>
   <data name="RestoreBackupDialog_ModeMerge" xml:space="preserve">
-    <value>Только добавить недостающие записи (гача, инструменты, игровое время), не меняя настройки</value>
+    <value>Только добавить недостающие записи (гача, инструменты, игровое время)</value>
   </data>
   <data name="RestoreBackupDialog_RestoreAndRestart" xml:space="preserve">
     <value>Восстановить и перезапустить</value>
@@ -6494,5 +6494,170 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="LanTransfer_Error_Restarted" xml:space="preserve">
     <value>«{0}» заново открыл доступ. Подключитесь ещё раз. Уже полученное не будет передаваться повторно.</value>
+  </data>
+  <data name="CloudBackup_Title" xml:space="preserve">
+    <value>Облачная копия</value>
+  </data>
+  <data name="CloudBackup_CardDescription" xml:space="preserve">
+    <value>Дополнительно загружать ручные копии в своё облако или на NAS по WebDAV</value>
+  </data>
+  <data name="CloudBackup_CardReady" xml:space="preserve">
+    <value>Настроено: {0}. Копия загружается при нажатии «Создать копию»</value>
+  </data>
+  <data name="CloudBackup_LastUpload" xml:space="preserve">
+    <value>Последняя загрузка {0}</value>
+  </data>
+  <data name="CloudBackup_Uploading" xml:space="preserve">
+    <value>Загрузка копии…</value>
+  </data>
+  <data name="CloudBackup_UploadFailed" xml:space="preserve">
+    <value>Не удалось загрузить: {0}</value>
+  </data>
+  <data name="CloudBackup_DialogDescription" xml:space="preserve">
+    <value>При нажатии «Создать копию» та же копия загружается в сервис с поддержкой WebDAV: Nextcloud, Nutstore или NAS. Для каждого ПК хранятся последние копии ({0}).</value>
+  </data>
+  <data name="CloudBackup_Server" xml:space="preserve">
+    <value>Адрес сервера</value>
+  </data>
+  <data name="CloudBackup_ServerHint" xml:space="preserve">
+    <value>Если сервиса нет в списке, см. его справку по WebDAV.</value>
+  </data>
+  <data name="CloudBackup_HttpWarning" xml:space="preserve">
+    <value>http не шифруется: пароль могут увидеть другие в сети. Используйте только в домашней сети.</value>
+  </data>
+  <data name="CloudBackup_UserName" xml:space="preserve">
+    <value>Учётная запись</value>
+  </data>
+  <data name="CloudBackup_Password" xml:space="preserve">
+    <value>Пароль приложения или пароль</value>
+  </data>
+  <data name="CloudBackup_PasswordHint" xml:space="preserve">
+    <value>Nutstore и некоторым другим сервисам нужен пароль приложения, созданный на их сайте, а не пароль для входа.</value>
+  </data>
+  <data name="CloudBackup_PasswordSaved" xml:space="preserve">
+    <value>Пусто — без изменений</value>
+  </data>
+  <data name="CloudBackup_Folder" xml:space="preserve">
+    <value>Папка в облаке</value>
+  </data>
+  <data name="CloudBackup_Test" xml:space="preserve">
+    <value>Проверить</value>
+  </data>
+  <data name="CloudBackup_TurnOff" xml:space="preserve">
+    <value>Отключить</value>
+  </data>
+  <data name="CloudBackup_Testing" xml:space="preserve">
+    <value>Подключение и проверка записи…</value>
+  </data>
+  <data name="CloudBackup_TestPassed" xml:space="preserve">
+    <value>Подключение работает.</value>
+  </data>
+  <data name="CloudBackup_TestPassedNotSaved" xml:space="preserve">
+    <value>Подключение работает. Ещё не сохранено.</value>
+  </data>
+  <data name="CloudBackup_Saved" xml:space="preserve">
+    <value>Настройки сохранены.</value>
+  </data>
+  <data name="CloudBackup_TurnedOff" xml:space="preserve">
+    <value>Отключено. Копии в облаке не удалены.</value>
+  </data>
+  <data name="CloudBackup_Error_MissingFields" xml:space="preserve">
+    <value>Укажите адрес сервера, учётную запись и пароль.</value>
+  </data>
+  <data name="CloudBackup_Error_PasswordNeeded" xml:space="preserve">
+    <value>Сервер или учётная запись изменены. Введите пароль ещё раз.</value>
+  </data>
+  <data name="CloudBackup_Error_InvalidServer" xml:space="preserve">
+    <value>Недопустимый адрес сервера. Укажите адрес WebDAV, начинающийся с https://.</value>
+  </data>
+  <data name="CloudBackup_Error_Unauthorized" xml:space="preserve">
+    <value>Неверная учётная запись или пароль. Некоторым сервисам нужен пароль приложения.</value>
+  </data>
+  <data name="CloudBackup_Error_Forbidden" xml:space="preserve">
+    <value>Сервер отклонил запрос. Проверьте, может ли учётная запись писать в эту папку.</value>
+  </data>
+  <data name="CloudBackup_Error_NotFound" xml:space="preserve">
+    <value>Такого адреса или файла нет на сервере.</value>
+  </data>
+  <data name="CloudBackup_Error_TooManyRequests" xml:space="preserve">
+    <value>Сервис недоступен или получил слишком много запросов. Повторите позже.</value>
+  </data>
+  <data name="CloudBackup_Error_StorageFull" xml:space="preserve">
+    <value>Недостаточно места в облаке или файл превышает допустимый размер.</value>
+  </data>
+  <data name="CloudBackup_Error_NotWebDav" xml:space="preserve">
+    <value>По этому адресу нет сервиса WebDAV. Проверьте адрес.</value>
+  </data>
+  <data name="CloudBackup_Error_Redirected" xml:space="preserve">
+    <value>Сервер перенаправляет на {0}. Укажите этот адрес, если доверяете ему.</value>
+  </data>
+  <data name="CloudBackup_Error_SecureConnection" xml:space="preserve">
+    <value>Не удалось установить защищённое соединение. Возможно, этот ПК не доверяет сертификату сервера.</value>
+  </data>
+  <data name="CloudBackup_Error_ConnectFailed" xml:space="preserve">
+    <value>Не удаётся подключиться к серверу. Проверьте адрес и сеть.</value>
+  </data>
+  <data name="CloudBackup_Error_Timeout" xml:space="preserve">
+    <value>Сервер не ответил вовремя. Повторите позже.</value>
+  </data>
+  <data name="CloudBackup_Error_Failed" xml:space="preserve">
+    <value>Не удалось выполнить операцию ({0}).</value>
+  </data>
+  <data name="RestoreBackupDialog_Cloud" xml:space="preserve">
+    <value>Облако</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudLoading" xml:space="preserve">
+    <value>Загрузка списка копий из облака…</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudCount" xml:space="preserve">
+    <value>Копий в облаке: {0}</value>
+  </data>
+  <data name="RestoreBackupDialog_CloudLoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить список копий из облака: {0}</value>
+  </data>
+  <data name="RestoreBackupDialog_Downloading" xml:space="preserve">
+    <value>Скачивание из облака…</value>
+  </data>
+  <data name="RestoreBackupDialog_BackupsWithCloud" xml:space="preserve">
+    <value>Копии на этом ПК и в облаке</value>
+  </data>
+  <data name="RestoreBackupDialog_TitleCloud" xml:space="preserve">
+    <value>Восстановление из облака</value>
+  </data>
+  <data name="RestoreBackupDialog_BackupsInCloud" xml:space="preserve">
+    <value>Копии в облаке</value>
+  </data>
+  <data name="RestoreBackupDialog_NoBackupInCloud" xml:space="preserve">
+    <value>В облаке пока нет копий.</value>
+  </data>
+  <data name="GachaLogPage_WebDavUpload" xml:space="preserve">
+    <value>Выгрузить</value>
+  </data>
+  <data name="GachaLogPage_WebDavDownload" xml:space="preserve">
+    <value>Скачать</value>
+  </data>
+  <data name="CloudBackup_Uploaded" xml:space="preserve">
+    <value>Загружено в облако</value>
+  </data>
+  <data name="CloudBackup_UploadedTip" xml:space="preserve">
+    <value>Восстановить можно в разделе «Настройки» &gt; «{0}».</value>
+  </data>
+  <data name="CloudBackup_ChooseProvider" xml:space="preserve">
+    <value>Выбрать сервис</value>
+  </data>
+  <data name="CloudBackup_ServerTemplateHint" xml:space="preserve">
+    <value>Замените части, написанные заглавными буквами, на свои.</value>
+  </data>
+  <data name="CloudBackup_Provider_Nutstore" xml:space="preserve">
+    <value>Nutstore</value>
+  </data>
+  <data name="CloudBackup_Provider_123Pan" xml:space="preserve">
+    <value>123Pan</value>
+  </data>
+  <data name="CloudBackup_Provider_YandexDisk" xml:space="preserve">
+    <value>Яндекс Диск</value>
+  </data>
+  <data name="CloudBackup_Provider_Synology" xml:space="preserve">
+    <value>Synology NAS</value>
   </data>
 </root>

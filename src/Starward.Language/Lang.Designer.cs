@@ -13944,7 +13944,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Only records are restored. Settings, signed-in accounts and gacha record links on this PC are kept. The current data is backed up before restoring. 的本地化字符串。
+        ///   查找类似 A backup contains the gacha, toolbox and play time records of all games. 的本地化字符串。
         /// </summary>
         public static string RestoreBackupDialog_Description {
             get {
@@ -13998,7 +13998,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Return records to the state at backup time without changing settings (Moonward will restart) 的本地化字符串。
+        ///   查找类似 Return records to the state at backup time (Moonward will restart) 的本地化字符串。
         /// </summary>
         public static string RestoreBackupDialog_ModeOverwrite {
             get {
@@ -14007,7 +14007,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Only add missing records (gacha, toolbox, play time) without changing settings 的本地化字符串。
+        ///   查找类似 Only add missing records (gacha, toolbox, play time) 的本地化字符串。
         /// </summary>
         public static string RestoreBackupDialog_ModeMerge {
             get {
@@ -19134,6 +19134,501 @@ namespace Starward.Language {
         public static string LanTransfer_Error_Restarted {
             get {
                 return ResourceManager.GetString("LanTransfer_Error_Restarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Cloud Backup 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Title {
+            get {
+                return ResourceManager.GetString("CloudBackup_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Also upload manual backups to your own cloud storage or NAS over WebDAV 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_CardDescription {
+            get {
+                return ResourceManager.GetString("CloudBackup_CardDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Set up for {0}. Backups are uploaded when you click Back Up Now 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_CardReady {
+            get {
+                return ResourceManager.GetString("CloudBackup_CardReady", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Last upload {0} 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_LastUpload {
+            get {
+                return ResourceManager.GetString("CloudBackup_LastUpload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Uploading the backup… 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Uploading {
+            get {
+                return ResourceManager.GetString("CloudBackup_Uploading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Upload failed: {0} 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_UploadFailed {
+            get {
+                return ResourceManager.GetString("CloudBackup_UploadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 When you click Back Up Now, the same backup is also uploaded to a WebDAV service such as Nutstore, Nextcloud or a NAS. The latest {0} backups of each PC are kept there. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_DialogDescription {
+            get {
+                return ResourceManager.GetString("CloudBackup_DialogDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Server address 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Server {
+            get {
+                return ResourceManager.GetString("CloudBackup_Server", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 For a service that is not listed, see its WebDAV help page. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_ServerHint {
+            get {
+                return ResourceManager.GetString("CloudBackup_ServerHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 http is not encrypted, so others on the network could see your password. Use it only on your home network. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_HttpWarning {
+            get {
+                return ResourceManager.GetString("CloudBackup_HttpWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Account 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_UserName {
+            get {
+                return ResourceManager.GetString("CloudBackup_UserName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 App password or password 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Password {
+            get {
+                return ResourceManager.GetString("CloudBackup_Password", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Nutstore and some other services need an app password created on their website, not your sign-in password. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_PasswordHint {
+            get {
+                return ResourceManager.GetString("CloudBackup_PasswordHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Saved. Leave blank to keep 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_PasswordSaved {
+            get {
+                return ResourceManager.GetString("CloudBackup_PasswordSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Cloud folder 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Folder {
+            get {
+                return ResourceManager.GetString("CloudBackup_Folder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Test 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Test {
+            get {
+                return ResourceManager.GetString("CloudBackup_Test", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Turn Off 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_TurnOff {
+            get {
+                return ResourceManager.GetString("CloudBackup_TurnOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Connecting and testing write access… 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Testing {
+            get {
+                return ResourceManager.GetString("CloudBackup_Testing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Connection works. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_TestPassed {
+            get {
+                return ResourceManager.GetString("CloudBackup_TestPassed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Connection works. Not saved yet. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_TestPassedNotSaved {
+            get {
+                return ResourceManager.GetString("CloudBackup_TestPassedNotSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Saved. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Saved {
+            get {
+                return ResourceManager.GetString("CloudBackup_Saved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Turned off. Backups in the cloud were not deleted. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_TurnedOff {
+            get {
+                return ResourceManager.GetString("CloudBackup_TurnedOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Enter the server address, account and password. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Error_MissingFields {
+            get {
+                return ResourceManager.GetString("CloudBackup_Error_MissingFields", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The server or account has changed. Enter the password again. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Error_PasswordNeeded {
+            get {
+                return ResourceManager.GetString("CloudBackup_Error_PasswordNeeded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The server address is invalid. Enter a WebDAV address that starts with https://. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Error_InvalidServer {
+            get {
+                return ResourceManager.GetString("CloudBackup_Error_InvalidServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The account or password is wrong. Some services need an app password. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Error_Unauthorized {
+            get {
+                return ResourceManager.GetString("CloudBackup_Error_Unauthorized", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The server refused the request. Check that the account can write to this folder. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Error_Forbidden {
+            get {
+                return ResourceManager.GetString("CloudBackup_Error_Forbidden", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 This address or file does not exist on the server. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Error_NotFound {
+            get {
+                return ResourceManager.GetString("CloudBackup_Error_NotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The service is unavailable or received too many requests. Try again later. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Error_TooManyRequests {
+            get {
+                return ResourceManager.GetString("CloudBackup_Error_TooManyRequests", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 There is not enough cloud space, or the file is over the size limit. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Error_StorageFull {
+            get {
+                return ResourceManager.GetString("CloudBackup_Error_StorageFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 This address is not a WebDAV service. Check the address. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Error_NotWebDav {
+            get {
+                return ResourceManager.GetString("CloudBackup_Error_NotWebDav", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The server redirects to {0}. Enter that address if you trust it. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Error_Redirected {
+            get {
+                return ResourceManager.GetString("CloudBackup_Error_Redirected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 A secure connection could not be made. The server certificate may not be trusted by this PC. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Error_SecureConnection {
+            get {
+                return ResourceManager.GetString("CloudBackup_Error_SecureConnection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Cannot connect to the server. Check the address and network. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Error_ConnectFailed {
+            get {
+                return ResourceManager.GetString("CloudBackup_Error_ConnectFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The server did not respond in time. Try again later. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Error_Timeout {
+            get {
+                return ResourceManager.GetString("CloudBackup_Error_Timeout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The operation failed ({0}). 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Error_Failed {
+            get {
+                return ResourceManager.GetString("CloudBackup_Error_Failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Cloud 的本地化字符串。
+        /// </summary>
+        public static string RestoreBackupDialog_Cloud {
+            get {
+                return ResourceManager.GetString("RestoreBackupDialog_Cloud", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Loading cloud backups… 的本地化字符串。
+        /// </summary>
+        public static string RestoreBackupDialog_CloudLoading {
+            get {
+                return ResourceManager.GetString("RestoreBackupDialog_CloudLoading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Backups in the cloud: {0} 的本地化字符串。
+        /// </summary>
+        public static string RestoreBackupDialog_CloudCount {
+            get {
+                return ResourceManager.GetString("RestoreBackupDialog_CloudCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Could not load cloud backups: {0} 的本地化字符串。
+        /// </summary>
+        public static string RestoreBackupDialog_CloudLoadFailed {
+            get {
+                return ResourceManager.GetString("RestoreBackupDialog_CloudLoadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Downloading from the cloud… 的本地化字符串。
+        /// </summary>
+        public static string RestoreBackupDialog_Downloading {
+            get {
+                return ResourceManager.GetString("RestoreBackupDialog_Downloading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Backups on this PC and in the cloud 的本地化字符串。
+        /// </summary>
+        public static string RestoreBackupDialog_BackupsWithCloud {
+            get {
+                return ResourceManager.GetString("RestoreBackupDialog_BackupsWithCloud", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Restore from Cloud Backup 的本地化字符串。
+        /// </summary>
+        public static string RestoreBackupDialog_TitleCloud {
+            get {
+                return ResourceManager.GetString("RestoreBackupDialog_TitleCloud", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Backups in the cloud 的本地化字符串。
+        /// </summary>
+        public static string RestoreBackupDialog_BackupsInCloud {
+            get {
+                return ResourceManager.GetString("RestoreBackupDialog_BackupsInCloud", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 There are no backups in the cloud yet. 的本地化字符串。
+        /// </summary>
+        public static string RestoreBackupDialog_NoBackupInCloud {
+            get {
+                return ResourceManager.GetString("RestoreBackupDialog_NoBackupInCloud", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Upload 的本地化字符串。
+        /// </summary>
+        public static string GachaLogPage_WebDavUpload {
+            get {
+                return ResourceManager.GetString("GachaLogPage_WebDavUpload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Download 的本地化字符串。
+        /// </summary>
+        public static string GachaLogPage_WebDavDownload {
+            get {
+                return ResourceManager.GetString("GachaLogPage_WebDavDownload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Uploaded to the cloud 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Uploaded {
+            get {
+                return ResourceManager.GetString("CloudBackup_Uploaded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 To restore it, go to Settings &gt; {0}. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_UploadedTip {
+            get {
+                return ResourceManager.GetString("CloudBackup_UploadedTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Choose a service 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_ChooseProvider {
+            get {
+                return ResourceManager.GetString("CloudBackup_ChooseProvider", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Replace the parts in capital letters with your own. 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_ServerTemplateHint {
+            get {
+                return ResourceManager.GetString("CloudBackup_ServerTemplateHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Nutstore 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Provider_Nutstore {
+            get {
+                return ResourceManager.GetString("CloudBackup_Provider_Nutstore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 123Pan 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Provider_123Pan {
+            get {
+                return ResourceManager.GetString("CloudBackup_Provider_123Pan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Yandex Disk 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Provider_YandexDisk {
+            get {
+                return ResourceManager.GetString("CloudBackup_Provider_YandexDisk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Synology NAS 的本地化字符串。
+        /// </summary>
+        public static string CloudBackup_Provider_Synology {
+            get {
+                return ResourceManager.GetString("CloudBackup_Provider_Synology", resourceCulture);
             }
         }
     }

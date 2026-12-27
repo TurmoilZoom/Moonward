@@ -75,6 +75,8 @@ internal static class BackupDataPolicy
         "bg_",
         "version_poster_",
         "game_background_ids_",
+        // 云备份的服务器、账号与上传记录（密码在 Windows 凭据里，不在数据库）
+        "CloudBackup",
     ];
 
 
