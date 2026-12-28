@@ -347,7 +347,7 @@ h1 {
     animation: show 0.16s linear calc((0.5 - var(--p)) * 1s) both paused;
   }
   .games li {
-    --at: calc(165deg - var(--i) * 30deg);
+    --a: calc(165deg - var(--i) * 30deg + var(--orbit-offset));
     position: absolute;
     left: 0;
     top: 0;
@@ -355,7 +355,7 @@ h1 {
     animation: orbit 0.24s ease-out calc((0.5 + var(--i) * 0.03 - var(--p)) * 1s) both paused;
   }
 }
-@property --a {
+@property --orbit-offset {
   syntax: '<angle>';
   inherits: false;
   initial-value: 0deg;
@@ -369,10 +369,11 @@ h1 {
 @keyframes show {
   from { opacity: 0; }
 }
+/* Firefox 在自定义角度的关键帧里遇到 var() 会跳变，因此只对固定的角度偏移量做插值。 */
 @keyframes orbit {
-  from { --a: calc(var(--at) - 80deg); opacity: 0; }
+  from { --orbit-offset: -80deg; opacity: 0; }
   40% { opacity: 1; }
-  to { --a: var(--at); }
+  to { --orbit-offset: 0deg; }
 }
 
 /* —— 通用段落 —— */
