@@ -1,4 +1,5 @@
 using Starward.Core;
+using Starward.Features.Gacha;
 using Starward.Language;
 using System;
 using System.Globalization;
@@ -15,7 +16,8 @@ internal static class TimeNodeTimeHelper
 
 
     /// <summary>
-    /// 按 GameBiz 与 UID 解析目标区服 UTC 偏移小时数（与 UIGF 一致：6→-5，7→+1，其余 +8）。
+    /// 按 GameBiz 与 UID 解析目标区服 UTC 偏移小时数。国际服各游戏的 UID 规则不同（绝区零是 10 位、看前两位），
+    /// 统一由 <see cref="GachaVersionTable.GetServerUtcOffset"/> 判断。
     /// 国服 / bilibili 固定 +8；global 无 UID 时回退 +8。
     /// </summary>
     /// <param name="gameBiz">当前游戏业务标识。</param>
@@ -31,17 +33,7 @@ internal static class TimeNodeTimeHelper
         {
             return 8;
         }
-        string s = uid.Value.ToString(CultureInfo.InvariantCulture);
-        if (s.Length == 0)
-        {
-            return 8;
-        }
-        return s[0] switch
-        {
-            '6' => -5,
-            '7' => 1,
-            _ => 8,
-        };
+        return (int)GachaVersionTable.GetServerUtcOffset(gameBiz.Game, uid.Value).TotalHours;
     }
 
 

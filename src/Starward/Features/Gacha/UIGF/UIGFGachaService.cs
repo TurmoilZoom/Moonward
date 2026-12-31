@@ -279,13 +279,8 @@ internal class UIGFGachaService
             List = list.ToList(),
             Lang = ResolveUigfExportLang(list.LastOrDefault()?.Lang),
         };
-        // nap 归档同样需要 timezone（UIGF schema required）
-        archive.Timezone = uid.ToString()[0] switch
-        {
-            '6' => -5,
-            '7' => 1,
-            _ => 8,
-        };
+        // nap 归档同样需要 timezone（UIGF schema required）。国际服 UID 是 10 位、看前两位，不能像原神、星铁那样只看首位
+        archive.Timezone = (int)GachaVersionTable.GetServerUtcOffset(GameBiz.nap, uid).TotalHours;
         return archive;
     }
 
