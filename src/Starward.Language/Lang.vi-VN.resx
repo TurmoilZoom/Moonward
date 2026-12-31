@@ -6720,4 +6720,13 @@ Chỉ tính các chu kỳ đã lưu trên máy này. Đội hình và đặc v�
   <data name="CloudBackup_Provider_Synology" xml:space="preserve">
     <value>Synology NAS</value>
   </data>
+  <data name="GameLaunchProfileDialog_RaisePriority" xml:space="preserve">
+    <value>Tăng mức ưu tiên của trò chơi</value>
+  </data>
+  <data name="GameLaunchProfileDialog_RaisePriorityDesc" xml:space="preserve">
+    <value>Cho trò chơi dùng CPU trước khi các chương trình nền chiếm nhiều CPU. Moonward sẽ yêu cầu quyền quản trị viên để khởi động trò chơi và thay đổi có hiệu lực khoảng 20 giây sau khi cửa sổ trò chơi xuất hiện.</value>
+  </data>
+  <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
+    <value>Chỉ áp dụng cho hồ sơ này và không có hiệu lực khi dùng chương trình khởi chạy tùy chỉnh.</value>
+  </data>
 </root>

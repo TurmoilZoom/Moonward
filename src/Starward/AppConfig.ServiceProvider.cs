@@ -66,7 +66,7 @@ public static partial class AppConfig
             Log.Logger = new LoggerConfiguration().WriteTo.File(path: LogFile, shared: true, outputTemplate: $$"""[{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz}] [{Level:u4}] [{{Path.GetFileName(Environment.ProcessPath)}} ({{Environment.ProcessId}})] {SourceContext}{NewLine}{Message}{NewLine}{Exception}{NewLine}""")
                                                   .Enrich.FromLogContext()
                                                   .CreateLogger();
-            Log.Information($"Welcome to Moonward v{AppVersion}\r\nSystem: {Environment.OSVersion}\r\nCommand Line: {Environment.CommandLine}");
+            Log.Information($"Welcome to Moonward v{AppVersion}\r\nSystem: {Environment.OSVersion}\r\nCommand Line: {GameLauncherService.MaskLoginAuthTicket(Environment.CommandLine)}");
             Starward.RPC.Telemetry.Initialize(logFolder, "app", AppVersion);
 
             var sc = new ServiceCollection();
@@ -162,6 +162,7 @@ public static partial class AppConfig
             sc.AddSingleton<IStartupHandler, RpcStartupHandler>();
             sc.AddSingleton<IStartupHandler, FrameRateAccessStartupHandler>();
             sc.AddSingleton<IStartupHandler, FirewallAccessStartupHandler>();
+            sc.AddSingleton<IStartupHandler, GamePriorityStartupHandler>();
             sc.AddSingleton<IStartupHandler, PlayTimeStartupHandler>();
             sc.AddSingleton<IStartupHandler, StartGameStartupHandler>();
             sc.AddSingleton<IStartupHandler, UrlProtocolStartupHandler>();

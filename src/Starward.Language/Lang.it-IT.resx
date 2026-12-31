@@ -6720,4 +6720,13 @@ Vengono contati solo i periodi salvati su questo computer. Squadre e agenti freq
   <data name="CloudBackup_Provider_Synology" xml:space="preserve">
     <value>Synology NAS</value>
   </data>
+  <data name="GameLaunchProfileDialog_RaisePriority" xml:space="preserve">
+    <value>Aumenta la priorità del gioco</value>
+  </data>
+  <data name="GameLaunchProfileDialog_RaisePriorityDesc" xml:space="preserve">
+    <value>Dà al gioco la precedenza sulla CPU quando i programmi in background la occupano molto. Moonward richiede i permessi di amministratore per avviare il gioco e la modifica ha effetto circa 20 secondi dopo la comparsa della finestra del gioco.</value>
+  </data>
+  <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
+    <value>Si applica solo a questo profilo e non ha effetto con un eseguibile di avvio personalizzato.</value>
+  </data>
 </root>

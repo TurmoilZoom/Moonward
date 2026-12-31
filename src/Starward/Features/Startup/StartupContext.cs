@@ -37,6 +37,9 @@ internal sealed class StartupContext
     /// </summary>
     public (GameBiz Biz, Process Process)? LaunchedGame { get; set; }
 
+    /// <summary>处理器返回 <see cref="StartupOutcome.Exit"/> 后进程的退出码，供启动它的进程判断是否成功；默认 0。</summary>
+    public int ExitCode { get; set; }
+
     /// <summary>以命令行参数构造上下文。</summary>
     /// <param name="args">已去除可执行文件路径的命令行参数。</param>
     public StartupContext(string[] args)

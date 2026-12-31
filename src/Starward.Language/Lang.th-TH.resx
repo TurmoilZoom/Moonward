@@ -6714,4 +6714,13 @@ You are welcome to submit exported data to:</value>
   <data name="CloudBackup_Provider_Synology" xml:space="preserve">
     <value>Synology NAS</value>
   </data>
+  <data name="GameLaunchProfileDialog_RaisePriority" xml:space="preserve">
+    <value>เพิ่มลำดับความสำคัญของเกม</value>
+  </data>
+  <data name="GameLaunchProfileDialog_RaisePriorityDesc" xml:space="preserve">
+    <value>ให้เกมใช้ CPU ก่อนเมื่อโปรแกรมเบื้องหลังใช้ CPU มาก Moonward จะขอสิทธิ์ผู้ดูแลระบบเพื่อเปิดเกม และจะมีผลหลังจากหน้าต่างเกมปรากฏประมาณ 20 วินาที</value>
+  </data>
+  <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
+    <value>มีผลกับโปรไฟล์นี้เท่านั้น และไม่มีผลเมื่อใช้ตัวเรียกใช้งานที่กำหนดเอง</value>
+  </data>
 </root>

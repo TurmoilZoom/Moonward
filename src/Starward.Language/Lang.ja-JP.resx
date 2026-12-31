@@ -6719,4 +6719,13 @@
   <data name="CloudBackup_Provider_Synology" xml:space="preserve">
     <value>Synology NAS</value>
   </data>
+  <data name="GameLaunchProfileDialog_RaisePriority" xml:space="preserve">
+    <value>ゲームの優先度を上げる</value>
+  </data>
+  <data name="GameLaunchProfileDialog_RaisePriorityDesc" xml:space="preserve">
+    <value>バックグラウンドのプログラムが CPU を多く使用しているとき、ゲームが CPU を優先的に使えるようにします。Moonward が管理者権限を求めてゲームを起動し、ゲームウィンドウが表示されてから約 20 秒後に有効になります。</value>
+  </data>
+  <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
+    <value>このプロファイルにのみ適用され、カスタム起動プログラムの使用時は無効です</value>
+  </data>
 </root>

@@ -6720,4 +6720,13 @@ You are welcome to submit exported data to:</value>
   <data name="CloudBackup_Provider_Synology" xml:space="preserve">
     <value>Synology NAS</value>
   </data>
+  <data name="GameLaunchProfileDialog_RaisePriority" xml:space="preserve">
+    <value>Повысить приоритет игры</value>
+  </data>
+  <data name="GameLaunchProfileDialog_RaisePriorityDesc" xml:space="preserve">
+    <value>Даёт игре преимущество при использовании процессора, когда его сильно нагружают фоновые программы. Moonward запрашивает права администратора для запуска игры, изменение вступает в силу примерно через 20 секунд после появления окна игры.</value>
+  </data>
+  <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
+    <value>Действует только для этого профиля и не работает с пользовательской программой запуска.</value>
+  </data>
 </root>

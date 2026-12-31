@@ -6718,4 +6718,13 @@ Gezählt werden nur auf diesem Computer gespeicherte Zeiträume. Häufige Teams 
   <data name="CloudBackup_Provider_Synology" xml:space="preserve">
     <value>Synology NAS</value>
   </data>
+  <data name="GameLaunchProfileDialog_RaisePriority" xml:space="preserve">
+    <value>Spielpriorität erhöhen</value>
+  </data>
+  <data name="GameLaunchProfileDialog_RaisePriorityDesc" xml:space="preserve">
+    <value>Gibt dem Spiel Vorrang bei der CPU, wenn Hintergrundprogramme sie stark auslasten. Moonward fordert zum Starten des Spiels Administratorrechte an. Die Änderung wird etwa 20 Sekunden nach Erscheinen des Spielfensters wirksam.</value>
+  </data>
+  <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
+    <value>Gilt nur für dieses Profil und hat mit einem benutzerdefinierten Startprogramm keine Wirkung.</value>
+  </data>
 </root>

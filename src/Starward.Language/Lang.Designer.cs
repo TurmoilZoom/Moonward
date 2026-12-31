@@ -19811,5 +19811,32 @@ namespace Starward.Language {
                 return ResourceManager.GetString("CloudBackup_Provider_Synology", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   查找类似 Raise game priority 的本地化字符串。
+        /// </summary>
+        public static string GameLaunchProfileDialog_RaisePriority {
+            get {
+                return ResourceManager.GetString("GameLaunchProfileDialog_RaisePriority", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Lets the game use the CPU first when background programs are keeping it busy. Moonward asks for administrator permission to start the game, and the change takes effect about 20 seconds after the game window appears. 的本地化字符串。
+        /// </summary>
+        public static string GameLaunchProfileDialog_RaisePriorityDesc {
+            get {
+                return ResourceManager.GetString("GameLaunchProfileDialog_RaisePriorityDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Applies to this profile only and has no effect with a custom startup executable. 的本地化字符串。
+        /// </summary>
+        public static string GameLaunchProfileDialog_RaisePriorityScopeHint {
+            get {
+                return ResourceManager.GetString("GameLaunchProfileDialog_RaisePriorityScopeHint", resourceCulture);
+            }
+        }
     }
 }

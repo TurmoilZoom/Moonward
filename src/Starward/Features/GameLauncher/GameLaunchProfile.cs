@@ -197,6 +197,14 @@ public sealed class GameLaunchProfile : ObservableObject
 
 
     /// <summary>
+    /// 启动后是否提高游戏的进程优先级（见 <see cref="GamePriorityBooster"/>）；使用自定义启动程序时不生效（游戏由该程序拉起）。
+    /// config1 存于 legacy 键，其余配置写入 JSON。
+    /// </summary>
+    [JsonPropertyName("raise_priority")]
+    public bool RaisePriority { get; set; }
+
+
+    /// <summary>
     /// 启动时用于自动登录的游戏角色 UID（与米游社工具箱 <c>GameRecordRole.Uid</c> 一致）。
     /// <c>null</c> 或 <c>≤0</c> 表示不指定；config1 存于 legacy 键，其余配置写入 JSON。
     /// </summary>

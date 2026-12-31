@@ -6719,4 +6719,13 @@
   <data name="CloudBackup_Provider_Synology" xml:space="preserve">
     <value>群暉 NAS</value>
   </data>
+  <data name="GameLaunchProfileDialog_RaisePriority" xml:space="preserve">
+    <value>提高遊戲優先權</value>
+  </data>
+  <data name="GameLaunchProfileDialog_RaisePriorityDesc" xml:space="preserve">
+    <value>背景程式佔用大量 CPU 嘅時候，畀遊戲優先使用 CPU。由 Moonward 要求管理員權限嚟開遊戲，遊戲視窗出現約 20 秒後生效</value>
+  </data>
+  <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
+    <value>僅對此設定檔生效，用自訂啟動程式時唔會生效</value>
+  </data>
 </root>

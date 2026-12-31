@@ -1788,6 +1788,27 @@ public static partial class AppConfig
 
 
     /// <summary>
+    /// 获取 config1 是否在启动后提高游戏的进程优先级。
+    /// </summary>
+    /// <param name="biz">游戏区服。</param>
+    public static bool GetDefaultLaunchProfileRaisePriority(GameBiz biz)
+    {
+        return GetValue(false, $"launch_profile_raise_priority_{biz}");
+    }
+
+
+    /// <summary>
+    /// 设置 config1 是否在启动后提高游戏的进程优先级。
+    /// </summary>
+    /// <param name="biz">游戏区服。</param>
+    /// <param name="value">是否提高优先级。</param>
+    public static void SetDefaultLaunchProfileRaisePriority(GameBiz biz, bool value)
+    {
+        SetValue(value, $"launch_profile_raise_priority_{biz}");
+    }
+
+
+    /// <summary>
     /// config1 是否已被删除。config1 的数据存在 legacy 键里，没有「不存在」这种状态，靠此标记表示；
     /// 未设置过（旧数据）时为 <see langword="false"/>，即 config1 存在。
     /// </summary>
@@ -1823,6 +1844,7 @@ public static partial class AppConfig
         SetDefaultLaunchProfileSkipAutoDx12(biz, false);
         // 显式写 false：与新建的其他配置文件一致，不继承旧版全局 CMD 开关
         SetDefaultLaunchProfileStartWithCmd(biz, false);
+        SetDefaultLaunchProfileRaisePriority(biz, false);
     }
 
     /// <summary>

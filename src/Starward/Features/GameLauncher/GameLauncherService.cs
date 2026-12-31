@@ -714,7 +714,7 @@ internal partial class GameLauncherService
     /// </summary>
     /// <param name="exeName">exe 文件名，带不带 .exe 扩展名均可</param>
     /// <returns>匹配的进程，可能为空数组</returns>
-    private static Process[] GetGameProcessesByExeName(string exeName)
+    internal static Process[] GetGameProcessesByExeName(string exeName)
     {
         int currentSessionId = Process.GetCurrentProcess().SessionId;
         return Process.GetProcessesByName(Path.GetFileNameWithoutExtension(exeName))
@@ -843,6 +843,7 @@ internal partial class GameLauncherService
     /// 启动游戏。使用自定义启动程序时不注入 <c>login_auth_ticket</c>（游戏由工具自行登录，配置的登录账号在此不生效）。
     /// </summary>
     /// <returns></returns>
+    /// <param name="installPath">游戏所在文件夹，由 <c>moonward://</c> 链接指定；为 null 或不存在时用设置的安装目录。</param>
     /// <param name="profile">额外配置文件（config2…）；null 且 <paramref name="useNoneLaunchMethod"/> 为 false 时使用 config1 的 legacy 键。</param>
     /// <param name="useNoneLaunchMethod">「无」：不使用启动参数配置（无命令行参数、无自定义启动程序、不用 CMD 启动），仍应用 DX12 等全局开关。</param>
     /// <param name="loginUid">URL 或调用方显式指定的游戏角色 UID；优先于配置文件中的 <see cref="GameLaunchProfile.LoginUid"/>。自定义程序启动时不用于换票。</param>
@@ -1020,6 +1021,16 @@ internal partial class GameLauncherService
             {
                 GameSettingService.SetGenshinEnableHDR(gameId.GameBiz, AppConfig.EnableGenshinHDR);
             }
+            // 经自定义启动程序启动时，游戏由那个程序拉起，这里不处理
+            bool raisePriority = !thirdPartyTool && ResolveRaisePriority(gameId.GameBiz, profile, useNoneLaunchMethod);
+            if (raisePriority && customGame is null && !IsConfiguredInstallFolder(gameId, Path.GetDirectoryName(exe)))
+            {
+                // 链接可以指定任意文件夹，不能让里面的同名程序借 Moonward 的 UAC 提示拿到管理员权限。
+                // 按普通方式启动，要不要提权由程序自己请求，UAC 上显示的也是它自己
+                _logger.LogWarning("Game folder is not the configured one, priority is not changed: {path}", exe);
+                raisePriority = false;
+            }
+            string gameExe = exe!;
             bool startWithCmd = !thirdPartyTool && ResolveStartWithCmd(gameId.GameBiz, profile, useNoneLaunchMethod);
             if (startWithCmd)
             {
@@ -1027,6 +1038,20 @@ internal partial class GameLauncherService
                 exe = "cmd.exe";
             }
             _logger.LogInformation("Start game ({biz})\r\npath: {exe}\r\narg: {arg}", gameId.GameBiz, exe, MaskLoginAuthTicket(arg));
+            if (raisePriority && customGame is null)
+            {
+                // 改优先级要管理员权限，把游戏也交给那个提权的进程启动，只弹一次 UAC。
+                // 它会运行到设置完优先级，游戏进程在这期间按进程名找
+                Process? booster = GamePriorityBooster.StartGame(gameExe, exe!, arg);
+                Task<Process?> findGame = _playTimeRecorderService.StartProcessToLogAsync(gameId, booster);
+                if (booster is not null && await Task.WhenAny(findGame, booster.WaitForExitAsync()) != findGame && booster.ExitCode != 0)
+                {
+                    // 游戏没能启动，不必再等。那个进程不显示提示，在这里抛出，由调用方按普通的启动失败提示；
+                    // 错误码是「用户取消」时仍按取消处理
+                    throw new Win32Exception(booster.ExitCode);
+                }
+                return await findGame;
+            }
             var info = new ProcessStartInfo
             {
                 FileName = exe,
@@ -1045,6 +1070,10 @@ internal partial class GameLauncherService
                 // 协议还在注册表里而对应程序已删掉（卸载没清干净）时打开失败（实测 CO_E_APPNOTFOUND），与未注册同样提示；
                 // 取消了目标程序的 UAC 仍按原逻辑当作用户取消
                 throw new ThirdPartyToolUrlNotRegisteredException(exe, ex);
+            }
+            if (raisePriority)
+            {
+                AttachPriorityBooster(gameExe);
             }
             if (thirdPartyTool || startWithCmd)
             {
@@ -1071,12 +1100,44 @@ internal partial class GameLauncherService
 
 
     /// <summary>
+    /// 文件夹是否就是设置里的游戏安装目录。
+    /// </summary>
+    /// <param name="gameId">游戏。</param>
+    /// <param name="folder">要比较的文件夹，完整路径。</param>
+    /// <returns>是同一个文件夹时为 true；没有设置安装目录时为 false。</returns>
+    private static bool IsConfiguredInstallFolder(GameId gameId, string? folder)
+    {
+        string? installPath = GetGameInstallPath(gameId);
+        return !string.IsNullOrWhiteSpace(folder) && !string.IsNullOrWhiteSpace(installPath)
+            && string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder)),
+                Path.TrimEndingDirectorySeparator(Path.GetFullPath(installPath)), StringComparison.OrdinalIgnoreCase);
+    }
+
+
+    /// <summary>
+    /// 为刚启动的自定义游戏提高优先级。失败只记日志，不影响已经启动的游戏。
+    /// </summary>
+    /// <param name="gameExe">游戏 exe 的完整路径。</param>
+    private void AttachPriorityBooster(string gameExe)
+    {
+        try
+        {
+            GamePriorityBooster.Attach(gameExe);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Start process to raise game priority: {path}", gameExe);
+        }
+    }
+
+
+    /// <summary>
     /// 把启动参数里的 <c>login_auth_ticket</c> 打码后再写日志。
     /// 票据能直接登录游戏账号，而用户报问题时常整份贴出日志，故记录的一律是掩码值。
     /// </summary>
     /// <param name="arg">实际传给游戏的启动参数。</param>
     /// <returns>票据值替换为 <c>***</c> 后的参数；无票据时原样返回。</returns>
-    private static string? MaskLoginAuthTicket(string? arg)
+    internal static string? MaskLoginAuthTicket(string? arg)
     {
         if (string.IsNullOrEmpty(arg))
         {
@@ -1107,6 +1168,19 @@ internal partial class GameLauncherService
         bool? value = profile is null ? AppConfig.GetDefaultLaunchProfileStartWithCmd(biz) : profile.StartWithCmd;
         // 旧版为全局开关，配置文件从未保存过该项时沿用旧值，升级后行为不变
         return value ?? AppConfig.StartGameWithCMD;
+    }
+
+
+    /// <summary>
+    /// 解析本次启动后是否提高游戏的进程优先级（按配置文件保存）。
+    /// </summary>
+    /// <param name="biz">游戏区服。</param>
+    /// <param name="profile">额外配置文件；null 表示 config1（legacy 键）。</param>
+    /// <param name="useNoneLaunchMethod">「无」启动方式：不使用任何配置文件，也不提高优先级。</param>
+    /// <returns>是否提高优先级。</returns>
+    internal static bool ResolveRaisePriority(GameBiz biz, GameLaunchProfile? profile, bool useNoneLaunchMethod)
+    {
+        return !useNoneLaunchMethod && (profile?.RaisePriority ?? AppConfig.GetDefaultLaunchProfileRaisePriority(biz));
     }
 
 

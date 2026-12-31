@@ -54,7 +54,7 @@
 
         <!--
           第一页：Padding 24 后内容区宽 552。
-          自上而下：标题行 → 配置文件栏（选哪个）→ 表单（按配置文件保存；分隔线下为 CMD 启动）→ 底栏（URL 指令 + 保存）。
+          自上而下：标题行 → 配置文件栏（选哪个）→ 表单（按配置文件保存；分隔线下为 CMD 启动与提高优先级）→ 底栏（URL 指令 + 保存）。
           对齐按「看得见的内容」：链接按钮、复制按钮用负边距抵掉自身内边距，让文字 / 图标贴齐内容区边缘。
           表单行用 *：ContentDialog 给内容的是有限高度，放得下时随内容高，窗口放不下时才滚动。
         -->
@@ -441,6 +441,34 @@
                                       VerticalAlignment="Center"
                                       IsEnabled="{x:Bind IsCmdToggleEnabled, Mode=OneWay}"
                                       IsOn="{x:Bind EditingStartWithCmd, Mode=TwoWay}"
+                                      OffContent="{x:Null}"
+                                      OnContent="{x:Null}" />
+                    </Grid>
+
+                    <!--  提高游戏优先级（按配置文件保存）；设了自定义启动程序时禁用  -->
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="{x:Bind lang:Lang.GameLaunchProfileDialog_RaisePriority}" TextWrapping="Wrap" />
+                            <TextBlock FontSize="12"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       TextWrapping="Wrap">
+                                <Run Text="{x:Bind lang:Lang.GameLaunchProfileDialog_RaisePriorityDesc}" />
+                                <LineBreak />
+                                <Run Text="{x:Bind lang:Lang.GameLaunchProfileDialog_RaisePriorityScopeHint}" />
+                            </TextBlock>
+                        </StackPanel>
+                        <ToggleSwitch x:Name="ToggleSwitch_RaisePriority"
+                                      Grid.Column="1"
+                                      MinWidth="0"
+                                      Margin="0,0,-12,0"
+                                      VerticalAlignment="Center"
+                                      AutomationProperties.Name="{x:Bind lang:Lang.GameLaunchProfileDialog_RaisePriority}"
+                                      IsEnabled="{x:Bind IsRaisePriorityEnabled, Mode=OneWay}"
+                                      IsOn="{x:Bind EditingRaisePriority, Mode=TwoWay}"
                                       OffContent="{x:Null}"
                                       OnContent="{x:Null}" />
                     </Grid>

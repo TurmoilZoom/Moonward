@@ -22,6 +22,11 @@ internal static class StartupVerbs
     /// <summary>允许局域网里的电脑连接本程序（以管理员权限启动）：<c>Moonward.exe firewall-access</c>。</summary>
     public const string FirewallAccess = "firewall-access";
 
+    /// <summary>
+    /// 启动游戏并提高它的优先级（以管理员权限启动）：<c>Moonward.exe game-priority --game {path} [--file {path} --arguments {arguments}]</c>。
+    /// </summary>
+    public const string GamePriority = "game-priority";
+
     // 点击系统通知的协议激活（moonward-notify://）不在此列：协议名随 Debug / 安装版不同，
     // 见 Features.Notification.NotificationActivation.ActivationScheme
 

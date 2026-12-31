@@ -296,6 +296,7 @@ public sealed partial class GameLaunchProfileDialog : ContentDialog
                 OnPropertyChanged(nameof(ThirdPartyToolPathVisibility));
                 OnPropertyChanged(nameof(ThirdPartyToolHintVisibility));
                 OnPropertyChanged(nameof(IsCmdToggleEnabled));
+                OnPropertyChanged(nameof(IsRaisePriorityEnabled));
                 OnPropertyChanged(nameof(IsArgumentEnabled));
                 OnPropertyChanged(nameof(ArgumentNotPassedToUrlVisibility));
                 OnPropertyChanged(nameof(Dx12ArgumentVisibility));
@@ -439,6 +440,28 @@ public sealed partial class GameLaunchProfileDialog : ContentDialog
 
 
     /// <summary>
+    /// 工作副本：启动后是否提高游戏的进程优先级。
+    /// </summary>
+    public bool EditingRaisePriority
+    {
+        get;
+        set
+        {
+            if (SetProperty(ref field, value))
+            {
+                UpdateIsDirty();
+            }
+        }
+    }
+
+
+    /// <summary>
+    /// 「提高游戏优先级」是否可改：设了自定义启动程序（程序或链接）时游戏由该程序拉起，不会生效，禁用（开关状态保留，去掉启动程序后照常使用）。
+    /// </summary>
+    public bool IsRaisePriorityEnabled => string.IsNullOrEmpty(EditingThirdPartyToolPath);
+
+
+    /// <summary>
     /// 当前编辑内容相对已保存配置文件是否有未保存改动。
     /// </summary>
     public bool IsDirty
@@ -517,7 +540,8 @@ public sealed partial class GameLaunchProfileDialog : ContentDialog
             || (EditingThirdPartyToolPath ?? "") != (p.ThirdPartyToolPath ?? "")
             || EditingLoginUid != savedUid
             || EditingSkipAutoDx12 != p.SkipAutoDx12
-            || EditingStartWithCmd != GetSavedStartWithCmd(p);
+            || EditingStartWithCmd != GetSavedStartWithCmd(p)
+            || EditingRaisePriority != p.RaisePriority;
     }
 
 
@@ -563,6 +587,7 @@ public sealed partial class GameLaunchProfileDialog : ContentDialog
                 LoginUid = AppConfig.GetDefaultLaunchLoginUid(CurrentGameBiz),
                 SkipAutoDx12 = AppConfig.GetDefaultLaunchProfileSkipAutoDx12(CurrentGameBiz),
                 StartWithCmd = AppConfig.GetDefaultLaunchProfileStartWithCmd(CurrentGameBiz),
+                RaisePriority = AppConfig.GetDefaultLaunchProfileRaisePriority(CurrentGameBiz),
             });
         }
         // 按编号排：新建时补上的空缺编号排回原位置，而不是列表末尾
@@ -648,6 +673,7 @@ public sealed partial class GameLaunchProfileDialog : ContentDialog
         SyncSelectedLoginAccountOption();
         EditingSkipAutoDx12 = profile.SkipAutoDx12;
         EditingStartWithCmd = GetSavedStartWithCmd(profile);
+        EditingRaisePriority = profile.RaisePriority;
         IsRenamingProfile = false;
         IsDirty = false;
         AppConfig.SetSelectedLaunchProfileId(CurrentGameBiz, profile.Id);
@@ -783,6 +809,7 @@ public sealed partial class GameLaunchProfileDialog : ContentDialog
             AppConfig.SetDefaultLaunchLoginUid(CurrentGameBiz, loginUid > 0 ? loginUid : null);
             AppConfig.SetDefaultLaunchProfileSkipAutoDx12(CurrentGameBiz, EditingSkipAutoDx12);
             AppConfig.SetDefaultLaunchProfileStartWithCmd(CurrentGameBiz, EditingStartWithCmd);
+            AppConfig.SetDefaultLaunchProfileRaisePriority(CurrentGameBiz, EditingRaisePriority);
             p.Argument = EditingArgument;
             p.EnableThirdPartyTool = enableTool;
             p.ThirdPartyToolPath = savedPath;
@@ -797,6 +824,7 @@ public sealed partial class GameLaunchProfileDialog : ContentDialog
             p.SkipAutoDx12 = EditingSkipAutoDx12;
         }
         p.StartWithCmd = EditingStartWithCmd;
+        p.RaisePriority = EditingRaisePriority;
         p.LoginUid = loginUid > 0 ? loginUid : null;
         p.Name = name;
         EditingName = name;

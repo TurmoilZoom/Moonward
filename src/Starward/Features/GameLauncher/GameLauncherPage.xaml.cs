@@ -1038,6 +1038,12 @@ public sealed partial class GameLauncherPage : PageBase
             _logger.LogWarning("Start game: {message}", ex.Message);
             InAppToast.MainWindow?.Warning(null, string.Format(Lang.LauncherPage_ThirdPartyToolUrlNotRegistered, ex.Url));
         }
+        catch (System.ComponentModel.Win32Exception ex)
+        {
+            // 系统拒绝启动（被安全软件拦截、没有权限等），不提示的话点了没有任何反应
+            _logger.LogError(ex, "Start game");
+            InAppToast.MainWindow?.Error(title: null, message: ex.Message);
+        }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Start game");

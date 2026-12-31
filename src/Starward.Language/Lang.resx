@@ -6809,4 +6809,13 @@ Only periods saved on this computer are counted. Frequent teams and agents only 
   <data name="CloudBackup_Provider_Synology" xml:space="preserve">
     <value>Synology NAS</value>
   </data>
+  <data name="GameLaunchProfileDialog_RaisePriority" xml:space="preserve">
+    <value>Raise game priority</value>
+  </data>
+  <data name="GameLaunchProfileDialog_RaisePriorityDesc" xml:space="preserve">
+    <value>Lets the game use the CPU first when background programs are keeping it busy. Moonward asks for administrator permission to start the game, and the change takes effect about 20 seconds after the game window appears.</value>
+  </data>
+  <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
+    <value>Applies to this profile only and has no effect with a custom startup executable.</value>
+  </data>
 </root>

@@ -219,7 +219,7 @@ public partial class App : Application
             }
             if (await handler.HandleAsync(context) is StartupOutcome.Exit)
             {
-                ProcessExitHelper.ExitImmediately(0);
+                ProcessExitHelper.ExitImmediately(context.ExitCode);
                 return true; // 不可达：进程已经结束
             }
             // Continue：已识别但放行（例如未注册的 moonward:// 主机名），继续询问后续处理器
