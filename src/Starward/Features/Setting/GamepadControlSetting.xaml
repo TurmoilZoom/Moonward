@@ -126,7 +126,7 @@
                        FontSize="20"
                        Text="{x:Bind lang:Lang.GamepadControlSetting_ButtonMapping}" />
 
-            <!--  导航键的单击、双击、长按和分享键  -->
+            <!--  导航键的单击、长按和分享键  -->
             <ItemsControl Margin="0,12,0,0"
                           sc:EntranceAnimation.CascadeItems="True"
                           IsTabStop="False"

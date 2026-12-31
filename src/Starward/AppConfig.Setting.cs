@@ -870,21 +870,6 @@ public static partial class AppConfig
     }
 
     /// <summary>
-    /// 双击手柄导航键的动作
-    /// </summary>
-    public static int GamepadGuideDoublePressMode
-    {
-        get => GetValue<int>();
-        set => SetValue(value);
-    }
-
-    public static string? GamepadGuideDoublePressMapKeys
-    {
-        get => GetValue<string>();
-        set => SetValue(value);
-    }
-
-    /// <summary>
     /// 长按手柄导航键的动作
     /// </summary>
     public static int GamepadGuideLongPressMode

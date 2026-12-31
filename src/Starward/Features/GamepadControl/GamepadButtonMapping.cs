@@ -15,7 +15,7 @@ internal enum GamepadButtonAction
 
 
 /// <summary>
-/// 手柄上一种操作（如双击导航键）对应的动作，直接读写设置。
+/// 手柄上一种操作（如长按导航键）对应的动作，直接读写设置。
 /// </summary>
 /// <param name="actionSetting">保存动作的设置名。</param>
 /// <param name="keysSetting">保存键盘按键文本的设置名。</param>
@@ -24,9 +24,6 @@ internal sealed class GamepadButtonMapping(string actionSetting, string keysSett
 
     /// <summary>按下导航键。</summary>
     public static readonly GamepadButtonMapping GuidePress = new(nameof(AppConfig.GamepadGuideButtonMode), nameof(AppConfig.GamepadGuideButtonMapKeys));
-
-    /// <summary>双击导航键。</summary>
-    public static readonly GamepadButtonMapping GuideDoublePress = new(nameof(AppConfig.GamepadGuideDoublePressMode), nameof(AppConfig.GamepadGuideDoublePressMapKeys));
 
     /// <summary>长按导航键。开启模拟输入时长按固定用来打开主窗口，这里的设置不生效。</summary>
     public static readonly GamepadButtonMapping GuideLongPress = new(nameof(AppConfig.GamepadGuideLongPressMode), nameof(AppConfig.GamepadGuideLongPressMapKeys));

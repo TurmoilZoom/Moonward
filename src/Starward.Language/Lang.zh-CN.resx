@@ -5672,14 +5672,8 @@
   <data name="InstantReplay_Saving" xml:space="preserve">
     <value>正在保存录像…</value>
   </data>
-  <data name="GamepadControlSetting_GuideButtonDoublePress" xml:space="preserve">
-    <value>双击导航键</value>
-  </data>
   <data name="GamepadControlSetting_GuideButtonLongPress" xml:space="preserve">
     <value>长按导航键</value>
-  </data>
-  <data name="GamepadControlSetting_DoublePressDesc" xml:space="preserve">
-    <value>设置后，单击导航键会晚约 0.3 秒触发</value>
   </data>
   <data name="GamepadControlSetting_LongPressDesc" xml:space="preserve">
     <value>按住约 0.6 秒触发</value>
@@ -5688,7 +5682,7 @@
     <value>开启模拟输入时，长按导航键固定用于打开 Moonward 主窗口</value>
   </data>
   <data name="GamepadControlSetting_ButtonMappingNoShareDesc" xml:space="preserve">
-    <value>• 没有分享键的手柄（如 Xbox 360 手柄），可以使用导航键的单击、双击和长按。</value>
+    <value>• 没有分享键的手柄（如 Xbox 360 手柄），可以使用导航键的单击和长按。</value>
   </data>
   <data name="GamepadControlSetting_ButtonMappingRecordingDesc" xml:space="preserve">
     <value>• 游戏录屏：操作一次开始，再操作一次停止。即时回放需要先在「{0}」页面启用。</value>

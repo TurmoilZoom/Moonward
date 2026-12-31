@@ -20,7 +20,6 @@ public sealed partial class GamepadControlSetting : PageBase
         ButtonMappings =
         [
             new(GamepadButtonMapping.GuidePress, "\uE9A1", Lang.GamepadControlSetting_GuideButton),
-            new(GamepadButtonMapping.GuideDoublePress, "\uE9A1", Lang.GamepadControlSetting_GuideButtonDoublePress, Lang.GamepadControlSetting_DoublePressDesc),
             _guideLongPress,
             new(GamepadButtonMapping.SharePress, "\uE7D4", Lang.GamepadControlSetting_ShareButton),
         ];

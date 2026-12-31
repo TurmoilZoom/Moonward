@@ -7,7 +7,7 @@ using Xunit;
 namespace Starward.Tests;
 
 
-/// <summary>手柄导航键的单击、双击与长按识别。</summary>
+/// <summary>手柄导航键的单击与长按识别。</summary>
 public class ButtonGestureRecognizerTests
 {
 
@@ -38,9 +38,9 @@ public class ButtonGestureRecognizerTests
 
 
     [Fact]
-    public void Press_FiresOnDown_WhenNothingElseIsMapped()
+    public void Press_FiresOnDown_WhenLongPressIsNotMapped()
     {
-        _recognizer.Down(false, false);
+        _recognizer.Down(false);
         Assert.Equal([ButtonGesture.Press], _gestures);
         _recognizer.Up();
         Assert.Empty(_timers);
@@ -49,36 +49,9 @@ public class ButtonGestureRecognizerTests
 
 
     [Fact]
-    public void Press_WaitsForSecondPress_WhenDoublePressIsMapped()
-    {
-        _recognizer.Down(true, false);
-        _recognizer.Up();
-        Assert.Empty(_gestures);
-        Assert.Equal(ButtonGestureRecognizer.DoublePressInterval, Assert.Single(_timers).Delay);
-        ElapseTimers();
-        Assert.Equal([ButtonGesture.Press], _gestures);
-    }
-
-
-    [Fact]
-    public void DoublePress_FiresOnce()
-    {
-        _recognizer.Down(true, true);
-        _recognizer.Up();
-        _recognizer.Down(true, true);
-        Assert.Equal([ButtonGesture.DoublePress], _gestures);
-        // 第二次按住不放也不能再算长按或单击
-        ElapseTimers();
-        _recognizer.Up();
-        ElapseTimers();
-        Assert.Single(_gestures);
-    }
-
-
-    [Fact]
     public void LongPress_FiresWhileHeld_AndReleaseIsIgnored()
     {
-        _recognizer.Down(true, true);
+        _recognizer.Down(true);
         Assert.Equal(ButtonGestureRecognizer.LongPressTime, Assert.Single(_timers).Delay);
         ElapseTimers();
         Assert.Equal([ButtonGesture.LongPress], _gestures);
@@ -89,9 +62,9 @@ public class ButtonGestureRecognizerTests
 
 
     [Fact]
-    public void Press_FiresOnRelease_WhenOnlyLongPressIsMapped()
+    public void Press_FiresOnRelease_WhenLongPressIsMapped()
     {
-        _recognizer.Down(false, true);
+        _recognizer.Down(true);
         Assert.Empty(_gestures);
         _recognizer.Up();
         Assert.Equal([ButtonGesture.Press], _gestures);
@@ -101,15 +74,17 @@ public class ButtonGestureRecognizerTests
 
 
     [Fact]
-    public void ThreePresses_AreDoublePressAndPress()
+    public void QuickPresses_EachFire_AndExpiredTimersAreIgnored()
     {
-        for (int i = 0; i < 3; i++)
-        {
-            _recognizer.Down(true, false);
-            _recognizer.Up();
-        }
+        _recognizer.Down(true);
+        _recognizer.Up();
+        // 第二次按下时，第一次的长按计时还没到点，到点后不能把第二次算成长按
+        _recognizer.Down(true);
+        _timers[0].Action();
+        Assert.Equal([ButtonGesture.Press], _gestures);
+        _recognizer.Up();
         ElapseTimers();
-        Assert.Equal([ButtonGesture.DoublePress, ButtonGesture.Press], _gestures);
+        Assert.Equal([ButtonGesture.Press, ButtonGesture.Press], _gestures);
     }
 
 
@@ -118,7 +93,7 @@ public class ButtonGestureRecognizerTests
     {
         var source = new TaskCompletionSource<ButtonGesture>();
         var recognizer = new ButtonGestureRecognizer(source.SetResult);
-        recognizer.Down(false, true);
+        recognizer.Down(true);
         Assert.Equal(ButtonGesture.LongPress, await source.Task.WaitAsync(TimeSpan.FromSeconds(10)));
     }
 

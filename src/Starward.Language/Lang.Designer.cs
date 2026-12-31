@@ -16421,29 +16421,11 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Double-Press Guide Button 的本地化字符串。
-        /// </summary>
-        public static string GamepadControlSetting_GuideButtonDoublePress {
-            get {
-                return ResourceManager.GetString("GamepadControlSetting_GuideButtonDoublePress", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 Press and Hold Guide Button 的本地化字符串。
         /// </summary>
         public static string GamepadControlSetting_GuideButtonLongPress {
             get {
                 return ResourceManager.GetString("GamepadControlSetting_GuideButtonLongPress", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 When this is set, a single press responds about 0.3 seconds later 的本地化字符串。
-        /// </summary>
-        public static string GamepadControlSetting_DoublePressDesc {
-            get {
-                return ResourceManager.GetString("GamepadControlSetting_DoublePressDesc", resourceCulture);
             }
         }
         
@@ -16466,7 +16448,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 • If your controller has no Share button (such as an Xbox 360 controller), use a press, double press, or long press of the Guide button. 的本地化字符串。
+        ///   查找类似 • If your controller has no Share button (such as an Xbox 360 controller), use a press or long press of the Guide button. 的本地化字符串。
         /// </summary>
         public static string GamepadControlSetting_ButtonMappingNoShareDesc {
             get {

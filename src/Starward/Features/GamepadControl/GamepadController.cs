@@ -142,7 +142,6 @@ internal static class GamepadController
     {
         return Enabled && Initialized
                && (GetAction(GamepadButtonMapping.GuidePress) == action
-                   || GetAction(GamepadButtonMapping.GuideDoublePress) == action
                    || GetAction(GamepadButtonMapping.GuideLongPress) == action
                    || GetAction(GamepadButtonMapping.SharePress) == action);
     }
@@ -528,8 +527,7 @@ internal static class GamepadController
             {
                 if (currentGuide)
                 {
-                    _guideGesture.Down(GetAction(GamepadButtonMapping.GuideDoublePress) is not GamepadButtonAction.None,
-                                       EnableGamepadSimulateInput || GetAction(GamepadButtonMapping.GuideLongPress) is not GamepadButtonAction.None);
+                    _guideGesture.Down(EnableGamepadSimulateInput || GetAction(GamepadButtonMapping.GuideLongPress) is not GamepadButtonAction.None);
                 }
                 else
                 {
@@ -559,12 +557,7 @@ internal static class GamepadController
             GuideLongPress();
             return;
         }
-        RunAction(gesture switch
-        {
-            ButtonGesture.DoublePress => GamepadButtonMapping.GuideDoublePress,
-            ButtonGesture.LongPress => GamepadButtonMapping.GuideLongPress,
-            _ => GamepadButtonMapping.GuidePress,
-        });
+        RunAction(gesture is ButtonGesture.LongPress ? GamepadButtonMapping.GuideLongPress : GamepadButtonMapping.GuidePress);
     }
 
 
@@ -886,7 +879,7 @@ internal static class GamepadController
     /// <summary>根据导航键各操作的动作决定何时接管：键盘按键在任何时候都有用，其他动作只对正在运行的游戏有用。</summary>
     private static GuideButtonTakeover GetGuideButtonTakeover()
     {
-        GamepadButtonAction[] actions = [GetAction(GamepadButtonMapping.GuidePress), GetAction(GamepadButtonMapping.GuideDoublePress), GetAction(GamepadButtonMapping.GuideLongPress)];
+        GamepadButtonAction[] actions = [GetAction(GamepadButtonMapping.GuidePress), GetAction(GamepadButtonMapping.GuideLongPress)];
         if (actions.Contains(GamepadButtonAction.KeyboardKeys))
         {
             return GuideButtonTakeover.Always;
