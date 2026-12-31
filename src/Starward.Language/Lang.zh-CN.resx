@@ -6137,6 +6137,12 @@
   <data name="PerformanceOverlay_ItemsDescription" xml:space="preserve">
     <value>本机读不到的项目不会显示</value>
   </data>
+  <data name="PerformanceOverlay_AdjustOrder" xml:space="preserve">
+    <value>调整顺序</value>
+  </data>
+  <data name="PerformanceOverlay_AdjustOrderHint" xml:space="preserve">
+    <value>按住拖动调整顺序，松手后立即生效，所有样式共用这个顺序。</value>
+  </data>
   <data name="PerformanceOverlay_GpuUsage" xml:space="preserve">
     <value>GPU 占用</value>
   </data>

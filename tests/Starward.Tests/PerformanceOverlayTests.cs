@@ -1,6 +1,7 @@
 using Starward.Features.PerformanceOverlay;
 using System;
 using System.Linq;
+using System.Numerics;
 using Xunit;
 
 namespace Starward.Tests;
@@ -65,6 +66,49 @@ public class PerformanceOverlayTests
         ], items);
         Assert.Empty(PerformanceOverlayText.GetEntries(FullSnapshot, PerformanceOverlayItems.None));
         Assert.Empty(PerformanceOverlayText.GetEntries(new PerformanceSnapshot(), PerformanceOverlayItems.All));
+    }
+
+
+    [Fact]
+    public void Entries_FollowTheCustomOrder()
+    {
+        PerformanceOverlayItems[] order = PerformanceOverlayOrder.Complete([PerformanceOverlayItems.Memory, PerformanceOverlayItems.CpuUsage, PerformanceOverlayItems.GpuUsage]);
+        PerformanceOverlayItems[] items = [.. PerformanceOverlayText.GetEntries(FullSnapshot, PerformanceOverlayPresets.Compact | PerformanceOverlayItems.Memory, order).Select(x => x.Item)];
+        Assert.Equal([PerformanceOverlayItems.Memory, PerformanceOverlayItems.CpuUsage, PerformanceOverlayItems.GpuUsage, PerformanceOverlayItems.GpuTemperature], items);
+    }
+
+
+    /// <summary>默认顺序要包含全部项目，漏掉的就永远排不出来。</summary>
+    [Fact]
+    public void Order_DefaultHasEveryItemOnce()
+    {
+        Assert.Equal(PerformanceOverlayItems.All, PerformanceOverlayOrder.Default.Aggregate((x, y) => x | y));
+        Assert.Equal(PerformanceOverlayOrder.Default.Length, BitOperations.PopCount((uint)PerformanceOverlayItems.All));
+        Assert.Null(PerformanceOverlayOrder.Serialize(PerformanceOverlayOrder.Parse(null)));
+        Assert.Null(PerformanceOverlayOrder.Serialize(PerformanceOverlayOrder.Parse("")));
+    }
+
+
+    [Fact]
+    public void Order_RoundTrips()
+    {
+        PerformanceOverlayItems[] order = [.. PerformanceOverlayOrder.Default.Reverse()];
+        Assert.Equal(order, PerformanceOverlayOrder.Parse(PerformanceOverlayOrder.Serialize(order)));
+    }
+
+
+    [Theory]
+    // 处理器整组移到最前，没勾选的频率、功耗跟着走
+    [InlineData("CpuUsage,CpuCoreUsage,GpuUsage,GpuTemperature,GpuMemory,Memory", "FrameRate,FrameRateLow,CpuUsage,CpuCoreUsage,CpuClock,CpuPower,GpuUsage,GpuTemperature,GpuFan,GpuClock,GpuPower,GpuMemory,Memory")]
+    // 组里的第一项没勾选时，排在同组的前面；整组都没勾选的，跟在默认顺序里的前一组后面
+    [InlineData("CpuCoreUsage,GpuTemperature", "FrameRate,FrameRateLow,CpuUsage,CpuCoreUsage,CpuClock,CpuPower,Memory,GpuUsage,GpuTemperature,GpuFan,GpuClock,GpuPower,GpuMemory")]
+    // 同一硬件被有意拆开时，保持拆开
+    [InlineData("GpuUsage,CpuUsage,GpuTemperature", "FrameRate,FrameRateLow,GpuUsage,CpuUsage,CpuCoreUsage,CpuClock,CpuPower,Memory,GpuTemperature,GpuFan,GpuClock,GpuPower,GpuMemory")]
+    // 不认识的、重复的、不是单独一项的名称都跳过
+    [InlineData("Memory, Unknown,All,1,Memory,FrameRate", "Memory,FrameRate,FrameRateLow,GpuUsage,GpuTemperature,GpuFan,GpuClock,GpuPower,GpuMemory,CpuUsage,CpuCoreUsage,CpuClock,CpuPower")]
+    public void Order_MissingItemsStayWithTheirHardware(string value, string expected)
+    {
+        Assert.Equal(expected, string.Join(',', PerformanceOverlayOrder.Parse(value)));
     }
 
 

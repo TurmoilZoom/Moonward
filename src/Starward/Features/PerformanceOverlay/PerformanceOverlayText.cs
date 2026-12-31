@@ -56,8 +56,9 @@ internal static class PerformanceOverlayText
     /// </summary>
     /// <param name="snapshot">采样结果。</param>
     /// <param name="items">用户勾选的项目。</param>
+    /// <param name="order">全部项目的顺序，为 null 时按默认顺序。</param>
     /// <returns>可能为空。</returns>
-    public static List<PerformanceOverlayEntry> GetEntries(PerformanceSnapshot snapshot, PerformanceOverlayItems items)
+    public static List<PerformanceOverlayEntry> GetEntries(PerformanceSnapshot snapshot, PerformanceOverlayItems items, PerformanceOverlayItems[]? order = null)
     {
         var entries = new List<PerformanceOverlayEntry>();
         GpuThrottle throttle = snapshot.GpuThrottle ?? GpuThrottle.None;
@@ -88,7 +89,7 @@ internal static class PerformanceOverlayText
         AddNumber(PerformanceOverlayItems.CpuClock, snapshot.CpuClock / 1000, "0.00", " GHz", "0.00", null);
         AddNumber(PerformanceOverlayItems.CpuPower, snapshot.CpuPower, "0", " W", "000", null);
         AddMemory(PerformanceOverlayItems.Memory, snapshot.MemoryUsed, snapshot.MemoryTotal);
-        return entries;
+        return order is null ? entries : [.. entries.OrderBy(x => Array.IndexOf(order, x.Item))];
 
         void AddNumber(PerformanceOverlayItems item, double? value, string format, string unit, string template, double? maximum, PerformanceOverlayLevel level = PerformanceOverlayLevel.Normal, GpuThrottle throttle = GpuThrottle.None)
         {

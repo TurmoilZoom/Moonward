@@ -6048,6 +6048,12 @@
   <data name="PerformanceOverlay_ItemsDescription" xml:space="preserve">
     <value>この PC で取得できない項目は表示されません</value>
   </data>
+  <data name="PerformanceOverlay_AdjustOrder" xml:space="preserve">
+    <value>並べ替え</value>
+  </data>
+  <data name="PerformanceOverlay_AdjustOrderHint" xml:space="preserve">
+    <value>ドラッグで並べ替えます。離すとすぐに反映され、順序はすべてのスタイルに共通です。</value>
+  </data>
   <data name="PerformanceOverlay_GpuUsage" xml:space="preserve">
     <value>GPU 使用率</value>
   </data>

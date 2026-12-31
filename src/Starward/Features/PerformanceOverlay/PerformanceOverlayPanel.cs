@@ -78,9 +78,9 @@ internal sealed partial class PerformanceOverlayPanel : Grid
 
     /// <summary>显示固定的示例数值，用于预览。</summary>
     /// <returns>面板的大小（逻辑像素）。</returns>
-    public Size ShowSample(PerformanceOverlayItems items, PerformanceOverlayStyle style, double fontSize, int opacity)
+    public Size ShowSample(PerformanceOverlayItems items, PerformanceOverlayStyle style, double fontSize, int opacity, PerformanceOverlayItems[]? order)
     {
-        List<PerformanceOverlayEntry> entries = PerformanceOverlayText.GetEntries(PerformanceOverlaySample.Snapshot, items);
+        List<PerformanceOverlayEntry> entries = PerformanceOverlayText.GetEntries(PerformanceOverlaySample.Snapshot, items, order);
         foreach (PerformanceOverlayEntry entry in entries)
         {
             _history[entry.Item] = PerformanceOverlaySample.GetHistory(entry);
@@ -267,12 +267,15 @@ internal sealed partial class PerformanceOverlayPanel : Grid
     private StackPanel BuildHardwareValues(List<PerformanceOverlayEntry> entries, double fontSize)
     {
         var values = new StackPanel { Orientation = Orientation.Horizontal, Spacing = Math.Round(fontSize * _style.ItemSpacing) };
+        bool hasLabel = false;
         foreach (PerformanceOverlayEntry entry in entries)
         {
             string label = GetLabel(entry.Item, _style.Layout);
-            if (label != GetHardwareName(entry.Item))
+            // 调整过顺序时，帧率、占用可能排在 1% Low、最忙核心后面，不写名称会被当成前一项的数值
+            if (label != GetHardwareName(entry.Item) || (hasLabel && entry.Item is PerformanceOverlayItems.FrameRate or PerformanceOverlayItems.GpuUsage or PerformanceOverlayItems.CpuUsage))
             {
                 values.Children.Add(CreateLabel(label, entry.Item, fontSize));
+                hasLabel = true;
             }
             values.Children.Add(CreateValue(entry, fontSize, null));
         }

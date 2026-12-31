@@ -6049,6 +6049,12 @@ You are welcome to submit exported data to:</value>
   <data name="PerformanceOverlay_ItemsDescription" xml:space="preserve">
     <value>Các mục mà máy này không đọc được sẽ không hiển thị</value>
   </data>
+  <data name="PerformanceOverlay_AdjustOrder" xml:space="preserve">
+    <value>Sắp xếp thứ tự</value>
+  </data>
+  <data name="PerformanceOverlay_AdjustOrderHint" xml:space="preserve">
+    <value>Kéo để sắp xếp. Thứ tự được áp dụng ngay khi thả và dùng chung cho mọi kiểu.</value>
+  </data>
   <data name="PerformanceOverlay_GpuUsage" xml:space="preserve">
     <value>Mức dùng GPU</value>
   </data>

@@ -6043,6 +6043,12 @@ You are welcome to submit exported data to:</value>
   <data name="PerformanceOverlay_ItemsDescription" xml:space="preserve">
     <value>รายการที่พีซีเครื่องนี้อ่านค่าไม่ได้จะไม่แสดง</value>
   </data>
+  <data name="PerformanceOverlay_AdjustOrder" xml:space="preserve">
+    <value>ปรับลำดับ</value>
+  </data>
+  <data name="PerformanceOverlay_AdjustOrderHint" xml:space="preserve">
+    <value>ลากเพื่อจัดลำดับ มีผลทันทีเมื่อปล่อย และใช้ร่วมกันทุกสไตล์</value>
+  </data>
   <data name="PerformanceOverlay_GpuUsage" xml:space="preserve">
     <value>การใช้งาน GPU</value>
   </data>

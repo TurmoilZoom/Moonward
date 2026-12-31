@@ -309,6 +309,14 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
+                            <!--  行号由代码按勾选框的数量定  -->
+                            <Button x:Name="Button_AdjustOrder"
+                                    Grid.Column="1"
+                                    Grid.ColumnSpan="2"
+                                    HorizontalAlignment="Right"
+                                    Click="Button_AdjustOrder_Click"
+                                    Content="{x:Bind lang:Lang.PerformanceOverlay_AdjustOrder}"
+                                    IsEnabled="{x:Bind CanAdjustOrder}" />
                         </Grid>
                     </Grid>
                 </Border>

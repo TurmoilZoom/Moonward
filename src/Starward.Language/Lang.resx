@@ -6138,6 +6138,12 @@ Repository:</value>
   <data name="PerformanceOverlay_ItemsDescription" xml:space="preserve">
     <value>Items this PC cannot report are not shown</value>
   </data>
+  <data name="PerformanceOverlay_AdjustOrder" xml:space="preserve">
+    <value>Adjust Order</value>
+  </data>
+  <data name="PerformanceOverlay_AdjustOrderHint" xml:space="preserve">
+    <value>Drag to reorder. Changes apply as soon as you release and are shared by all styles.</value>
+  </data>
   <data name="PerformanceOverlay_GpuUsage" xml:space="preserve">
     <value>GPU Usage</value>
   </data>

@@ -3,15 +3,37 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using Starward.Controls;
 using System;
 using System.Collections.Generic;
 using Windows.Foundation;
 
-namespace Starward.Features.GameLauncher;
+namespace Starward.Controls;
 
 /// <summary>
-/// 自定义功能栏对话框里的行拖动排序：按住一行上下拖，经过的行实时让位，松手时一次性换位。
+/// 可以用 <see cref="RowDragReorder"/> 拖动排序的一行。
+/// </summary>
+internal interface IDragReorderRow
+{
+
+    /// <summary>
+    /// 切换拖动中的外观：要换成不透明的底色，压在其他行上面时才不透字。
+    /// </summary>
+    /// <param name="dragging">是否正在拖动这一行。</param>
+    void SetDragging(bool dragging);
+
+
+    /// <summary>
+    /// 在某个元素上按下时能不能拖动，行里有开关等控件时要排除它们。
+    /// </summary>
+    /// <param name="source">指针事件的原始来源。</param>
+    bool CanStartDrag(DependencyObject? source) => true;
+
+}
+
+
+
+/// <summary>
+/// 竖排列表的行拖动排序：按住一行上下拖，经过的行实时让位，松手时一次性换位。各行高度要相同。
 /// </summary>
 /// <remarks>
 /// <para>系统拖放在管理员权限下用不了（microsoft-ui-xaml#7690），列表自带的 <c>CanReorderItems</c> 也就不能用，这里自己处理指针。</para>
@@ -20,7 +42,7 @@ namespace Starward.Features.GameLauncher;
 /// 不用 Storyboard、不写 Composition（被测量的元素上写 Composition 会在跨缩放换屏时崩溃）。
 /// 换位只在松手时用 <see cref="UIElementCollection.Move(uint, uint)"/> 做一次：它不重建可视树，行不会 Unloaded。</para>
 /// </remarks>
-internal sealed class RightToolbarRowDragReorder
+internal sealed class RowDragReorder
 {
 
     /// <summary>按下后移动超过该距离才算拖动。</summary>
@@ -40,9 +62,9 @@ internal sealed class RightToolbarRowDragReorder
 
     private readonly Action _onReordered;
 
-    private readonly List<RightToolbarCustomizeRow> _rows = new();
+    private readonly List<FrameworkElement> _rows = new();
 
-    private RightToolbarCustomizeRow? _dragged;
+    private FrameworkElement? _dragged;
 
     private Pointer? _pointer;
 
@@ -79,7 +101,7 @@ internal sealed class RightToolbarRowDragReorder
     /// </summary>
     /// <param name="panel">纵向排列各行的面板，行是它的直接子元素。</param>
     /// <param name="onReordered">换位提交后调用，此时面板子元素已是新顺序。</param>
-    public RightToolbarRowDragReorder(StackPanel panel, Action onReordered)
+    public RowDragReorder(StackPanel panel, Action onReordered)
     {
         _panel = panel;
         _onReordered = onReordered;
@@ -90,7 +112,7 @@ internal sealed class RightToolbarRowDragReorder
     /// 让一行可以拖动。行加入面板时调用。
     /// </summary>
     /// <param name="row">行。</param>
-    public void Attach(RightToolbarCustomizeRow row)
+    public void Attach<T>(T row) where T : FrameworkElement, IDragReorderRow
     {
         row.PointerPressed += OnPointerPressed;
         row.PointerMoved += OnPointerMoved;
@@ -104,7 +126,7 @@ internal sealed class RightToolbarRowDragReorder
     /// 解除一行的拖动。行移出面板前调用；正拖着它时按取消处理。
     /// </summary>
     /// <param name="row">行。</param>
-    public void Detach(RightToolbarCustomizeRow row)
+    public void Detach(FrameworkElement row)
     {
         row.PointerPressed -= OnPointerPressed;
         row.PointerMoved -= OnPointerMoved;
@@ -121,11 +143,7 @@ internal sealed class RightToolbarRowDragReorder
 
     private void OnPointerPressed(object sender, PointerRoutedEventArgs e)
     {
-        if (_pressed || sender is not RightToolbarCustomizeRow row)
-        {
-            return;
-        }
-        if (row.IsInToggle(e.OriginalSource as DependencyObject))
+        if (_pressed || sender is not FrameworkElement row || !((IDragReorderRow)row).CanStartDrag(e.OriginalSource as DependencyObject))
         {
             return;
         }
@@ -140,7 +158,7 @@ internal sealed class RightToolbarRowDragReorder
         _pointerId = e.Pointer.PointerId;
         _pressPoint = point.Position;
         _pressed = true;
-        // 行里没有其他要抢指针的控件（开关已排除），按下就捕获，拖出行外移动与松手仍回到这一行
+        // 行里没有其他要抢指针的控件（CanStartDrag 已排除），按下就捕获，拖出行外移动与松手仍回到这一行
         row.CapturePointer(e.Pointer);
         e.Handled = true;
     }
@@ -211,7 +229,7 @@ internal sealed class RightToolbarRowDragReorder
         _rows.Clear();
         foreach (UIElement child in _panel.Children)
         {
-            if (child is RightToolbarCustomizeRow row && row.Visibility == Visibility.Visible)
+            if (child is FrameworkElement row and IDragReorderRow && row.Visibility == Visibility.Visible)
             {
                 _rows.Add(row);
             }
@@ -234,7 +252,7 @@ internal sealed class RightToolbarRowDragReorder
         {
             HookRendering();
         }
-        _dragged.SetDragging(true);
+        ((IDragReorderRow)_dragged).SetDragging(true);
         Canvas.SetZIndex(_dragged, LiftZIndex);
         _dragging = true;
         return true;
@@ -402,18 +420,18 @@ internal sealed class RightToolbarRowDragReorder
         bool wasDragging = _dragging;
         _dragging = false;
         UnhookRendering();
-        RightToolbarCustomizeRow? dragged = _dragged;
+        FrameworkElement? dragged = _dragged;
         Pointer? pointer = _pointer;
         try
         {
             if (wasDragging)
             {
-                foreach (RightToolbarCustomizeRow row in _rows)
+                foreach (FrameworkElement row in _rows)
                 {
                     GetTransform(row).Y = 0;
                     Canvas.SetZIndex(row, 0);
                 }
-                dragged?.SetDragging(false);
+                (dragged as IDragReorderRow)?.SetDragging(false);
                 if (commit && dragged is not null && _targetSlot != _originalSlot && _targetSlot >= 0 && _targetSlot < _rows.Count)
                 {
                     int fromChild = _panel.Children.IndexOf(dragged);

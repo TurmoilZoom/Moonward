@@ -29,7 +29,7 @@ public sealed partial class RightToolbarCustomizeDialog : ContentDialog
     /// <summary>游戏列表的滑动选中指示条；持有引用，事件订阅随列表加载 / 卸载自行收放。</summary>
     private readonly ListViewSlidingIndicator _gameIndicator;
 
-    private readonly RightToolbarRowDragReorder _dragReorder;
+    private readonly RowDragReorder _dragReorder;
 
     /// <summary>右侧正在编辑的游戏（不分区服）。</summary>
     private string? _game;
@@ -42,7 +42,7 @@ public sealed partial class RightToolbarCustomizeDialog : ContentDialog
     {
         this.InitializeComponent();
         _gameIndicator = new ListViewSlidingIndicator(ListView_Games, Grid_GameIndicatorHost, Grid_GameIndicatorFollower, Border_GameIndicator);
-        _dragReorder = new RightToolbarRowDragReorder(StackPanel_Items, OnRowsReordered);
+        _dragReorder = new RowDragReorder(StackPanel_Items, OnRowsReordered);
         foreach (string game in GameOrder)
         {
             Games.Add(new RightToolbarGameView(game));

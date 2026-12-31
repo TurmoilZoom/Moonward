@@ -17816,6 +17816,24 @@ namespace Starward.Language {
         }
 
         /// <summary>
+        ///   查找类似 Adjust Order 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_AdjustOrder {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_AdjustOrder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Drag to reorder. Changes apply as soon as you release and are shared by all styles. 的本地化字符串。
+        /// </summary>
+        public static string PerformanceOverlay_AdjustOrderHint {
+            get {
+                return ResourceManager.GetString("PerformanceOverlay_AdjustOrderHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   查找类似 GPU Usage 的本地化字符串。
         /// </summary>
         public static string PerformanceOverlay_GpuUsage {

@@ -2,7 +2,7 @@ using System;
 
 namespace Starward.Features.PerformanceOverlay;
 
-/// <summary>面板上可以显示的项目，按显示顺序排列。以名称存入设置，不要改名。</summary>
+/// <summary>面板上可以显示的项目，默认的显示顺序见 <see cref="PerformanceOverlayOrder"/>。以名称存入设置，不要改名。</summary>
 [Flags]
 public enum PerformanceOverlayItems
 {

@@ -79,6 +79,7 @@
 		<Compile Include="..\..\src\Starward\Features\ComputerInfo\GraphicsAdapter.cs" Link="Linked\ComputerInfo\GraphicsAdapter.cs" />
 		<Compile Include="..\..\src\Starward\Features\ComputerInfo\SmbiosMemoryTable.cs" Link="Linked\ComputerInfo\SmbiosMemoryTable.cs" />
 		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayOptions.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayOptions.cs" />
+		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayOrder.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayOrder.cs" />
 		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayPlacement.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayPlacement.cs" />
 		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayText.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayText.cs" />
 		<Compile Include="..\..\src\Starward\Features\PerformanceOverlay\PerformanceOverlayStyle.cs" Link="Linked\PerformanceOverlay\PerformanceOverlayStyle.cs" />

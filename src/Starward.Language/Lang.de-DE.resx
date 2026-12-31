@@ -6047,6 +6047,12 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="PerformanceOverlay_ItemsDescription" xml:space="preserve">
     <value>Werte, die dieser PC nicht liefert, werden nicht angezeigt</value>
   </data>
+  <data name="PerformanceOverlay_AdjustOrder" xml:space="preserve">
+    <value>Reihenfolge ändern</value>
+  </data>
+  <data name="PerformanceOverlay_AdjustOrderHint" xml:space="preserve">
+    <value>Zum Neuordnen ziehen. Die Reihenfolge gilt sofort nach dem Loslassen und für alle Stile.</value>
+  </data>
   <data name="PerformanceOverlay_GpuUsage" xml:space="preserve">
     <value>GPU-Auslastung</value>
   </data>

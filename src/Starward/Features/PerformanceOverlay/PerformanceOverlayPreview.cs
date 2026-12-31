@@ -46,12 +46,13 @@ public sealed partial class PerformanceOverlayPreview : Grid
     /// <param name="style">样式。内容改了要换一个新的对象。</param>
     /// <param name="fontSize">文字大小（逻辑像素）。</param>
     /// <param name="opacity">背景不透明度（%）。</param>
-    internal void Show(PerformanceOverlayItems items, PerformanceOverlayStyle style, double fontSize, int opacity)
+    /// <param name="order">全部项目的顺序，为 null 时按默认顺序。</param>
+    internal void Show(PerformanceOverlayItems items, PerformanceOverlayStyle style, double fontSize, int opacity, PerformanceOverlayItems[]? order = null)
     {
         _panel.Visibility = items is PerformanceOverlayItems.None ? Visibility.Collapsed : Visibility.Visible;
         if (items is not PerformanceOverlayItems.None)
         {
-            _panel.ShowSample(items, style, fontSize, opacity);
+            _panel.ShowSample(items, style, fontSize, opacity, order);
         }
     }
 

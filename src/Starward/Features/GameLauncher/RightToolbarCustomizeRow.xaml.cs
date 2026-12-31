@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using Starward.Controls;
 using System;
 
 namespace Starward.Features.GameLauncher;
@@ -8,7 +9,7 @@ namespace Starward.Features.GameLauncher;
 /// <summary>
 /// 自定义功能栏对话框里的一行功能项。
 /// </summary>
-public sealed partial class RightToolbarCustomizeRow : UserControl
+public sealed partial class RightToolbarCustomizeRow : UserControl, IDragReorderRow
 {
 
     /// <summary>构造时给开关赋初值也会触发 Toggled，构造完成前不往外报。</summary>
@@ -51,10 +52,7 @@ public sealed partial class RightToolbarCustomizeRow : UserControl
     public event EventHandler? IsShownChanged;
 
 
-    /// <summary>
-    /// 切换拖动中的外观：拖动时换成不透明浮层底色和描边，压在其他行上面时不透字。
-    /// </summary>
-    /// <param name="dragging">是否正在拖动这一行。</param>
+    /// <inheritdoc/>
     public void SetDragging(bool dragging)
     {
         if (dragging)
@@ -71,21 +69,21 @@ public sealed partial class RightToolbarCustomizeRow : UserControl
 
 
     /// <summary>
-    /// 判断某个元素是否在显示开关里：开关上的按下要留给开关，不起拖。
+    /// 开关上的按下要留给开关，不起拖。
     /// </summary>
-    /// <param name="element">指针事件的原始来源。</param>
-    /// <returns>在开关里时为 <see langword="true"/>。</returns>
-    public bool IsInToggle(DependencyObject? element)
+    /// <param name="source">指针事件的原始来源。</param>
+    /// <returns>在开关里时为 <see langword="false"/>。</returns>
+    public bool CanStartDrag(DependencyObject? source)
     {
-        while (element is not null && !ReferenceEquals(element, this))
+        while (source is not null && !ReferenceEquals(source, this))
         {
-            if (ReferenceEquals(element, ToggleSwitch_Shown))
+            if (ReferenceEquals(source, ToggleSwitch_Shown))
             {
-                return true;
+                return false;
             }
-            element = VisualTreeHelper.GetParent(element);
+            source = VisualTreeHelper.GetParent(source);
         }
-        return false;
+        return true;
     }
 
 

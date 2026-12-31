@@ -6048,6 +6048,12 @@
   <data name="PerformanceOverlay_ItemsDescription" xml:space="preserve">
     <value>本機讀取唔到嘅項目唔會顯示</value>
   </data>
+  <data name="PerformanceOverlay_AdjustOrder" xml:space="preserve">
+    <value>調整順序</value>
+  </data>
+  <data name="PerformanceOverlay_AdjustOrderHint" xml:space="preserve">
+    <value>按住拖曳調整順序，放開後立即生效，所有樣式共用呢個順序。</value>
+  </data>
   <data name="PerformanceOverlay_GpuUsage" xml:space="preserve">
     <value>GPU 使用率</value>
   </data>

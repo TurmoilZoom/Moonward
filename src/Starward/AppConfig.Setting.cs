@@ -772,6 +772,15 @@ public static partial class AppConfig
     }
 
     /// <summary>
+    /// 性能监控面板各项目的顺序，见 <see cref="PerformanceOverlayOrder"/>，没有调整过时为 null
+    /// </summary>
+    public static string? PerformanceOverlayItemOrder
+    {
+        get => GetValue<string>();
+        set => SetValue(value);
+    }
+
+    /// <summary>
     /// 性能监控面板背景的不透明度（%）
     /// </summary>
     public static int PerformanceOverlayOpacity

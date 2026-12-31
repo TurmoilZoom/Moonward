@@ -138,7 +138,7 @@ public sealed partial class PerformanceOverlayStyleDialog : ContentDialog
         PerformanceOverlayStyle style = _style.Clone();
         PerformanceOverlayItems items = AppConfig.PerformanceOverlayItems;
         // 一项都没勾选时也要看得到样式
-        Preview_Style.Show(items is PerformanceOverlayItems.None ? PerformanceOverlayPresets.Standard : items, style, AppConfig.PerformanceOverlayFontSize, style.BackgroundOpacity);
+        Preview_Style.Show(items is PerformanceOverlayItems.None ? PerformanceOverlayPresets.Standard : items, style, AppConfig.PerformanceOverlayFontSize, style.BackgroundOpacity, PerformanceOverlayOrder.Parse(AppConfig.PerformanceOverlayItemOrder));
         PerformanceOverlayService.EditingStyle = style;
     }
 

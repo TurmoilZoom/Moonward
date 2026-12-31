@@ -6049,6 +6049,12 @@ You are welcome to submit exported data to:</value>
   <data name="PerformanceOverlay_ItemsDescription" xml:space="preserve">
     <value>Los elementos que este PC no puede leer no se muestran</value>
   </data>
+  <data name="PerformanceOverlay_AdjustOrder" xml:space="preserve">
+    <value>Cambiar orden</value>
+  </data>
+  <data name="PerformanceOverlay_AdjustOrderHint" xml:space="preserve">
+    <value>Arrastra para reordenar. El orden se aplica al soltar y es común a todos los estilos.</value>
+  </data>
   <data name="PerformanceOverlay_GpuUsage" xml:space="preserve">
     <value>Uso de la GPU</value>
   </data>

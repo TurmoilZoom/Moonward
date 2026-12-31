@@ -6049,6 +6049,12 @@ You are welcome to submit exported data to:</value>
   <data name="PerformanceOverlay_ItemsDescription" xml:space="preserve">
     <value>Показатели, которые этот компьютер не сообщает, не отображаются</value>
   </data>
+  <data name="PerformanceOverlay_AdjustOrder" xml:space="preserve">
+    <value>Изменить порядок</value>
+  </data>
+  <data name="PerformanceOverlay_AdjustOrderHint" xml:space="preserve">
+    <value>Перетаскивайте, чтобы изменить порядок. Он применяется сразу и действует для всех стилей.</value>
+  </data>
   <data name="PerformanceOverlay_GpuUsage" xml:space="preserve">
     <value>Загрузка ГП</value>
   </data>

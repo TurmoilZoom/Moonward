@@ -409,7 +409,7 @@ public sealed partial class PerformanceOverlaySetting : PageBase
 
     private void UpdatePreview()
     {
-        Preview_Current.Show(AppConfig.PerformanceOverlayItems, PerformanceOverlayStyleStore.Current.Style, AppConfig.PerformanceOverlayFontSize, AppConfig.PerformanceOverlayOpacity);
+        Preview_Current.Show(AppConfig.PerformanceOverlayItems, PerformanceOverlayStyleStore.Current.Style, AppConfig.PerformanceOverlayFontSize, AppConfig.PerformanceOverlayOpacity, PerformanceOverlayOrder.Parse(AppConfig.PerformanceOverlayItemOrder));
     }
 
 
@@ -568,12 +568,11 @@ public sealed partial class PerformanceOverlaySetting : PageBase
     #endregion
 
 
-    /// <summary>按显示顺序生成各项目的勾选框，每行三个。</summary>
+    /// <summary>生成各项目的勾选框，每行三个。始终按默认顺序，调整过显示顺序也不变，免得每次都要重新找。</summary>
     private void InitializeItems()
     {
         PerformanceOverlayItems enabled = AppConfig.PerformanceOverlayItems;
-        // 去掉 None 和 All，剩下的都是单独一项
-        PerformanceOverlayItems[] items = [.. Enum.GetValues<PerformanceOverlayItems>().Where(x => BitOperations.IsPow2((int)x))];
+        PerformanceOverlayItems[] items = PerformanceOverlayOrder.Default;
         for (int i = 0; i < items.Length; i++)
         {
             var checkBox = new CheckBox
@@ -591,6 +590,12 @@ public sealed partial class PerformanceOverlaySetting : PageBase
             Grid.SetColumn(checkBox, i % 3);
             Grid_Items.Children.Add(checkBox);
         }
+        // 最后一行只有一个勾选框时，按钮放在它右边的空处，否则另起一行
+        if (items.Length % 3 != 1)
+        {
+            Grid_Items.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        }
+        Grid.SetRow(Button_AdjustOrder, Grid_Items.RowDefinitions.Count - 1);
     }
 
 
@@ -606,9 +611,28 @@ public sealed partial class PerformanceOverlaySetting : PageBase
         }
         AppConfig.PerformanceOverlayItems = items;
         OnPropertyChanged(nameof(IsFrameRateUnavailable));
+        OnPropertyChanged(nameof(CanAdjustOrder));
         _presetIndex = PerformanceOverlayPresets.IndexOf(items);
         OnPropertyChanged(nameof(PresetIndex));
         UpdatePreview();
+    }
+
+
+    /// <summary>勾选了两项以上才有顺序可调。</summary>
+    public bool CanAdjustOrder => BitOperations.PopCount((uint)AppConfig.PerformanceOverlayItems) > 1;
+
+
+    private async void Button_AdjustOrder_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            await new PerformanceOverlayOrderDialog { XamlRoot = this.XamlRoot }.ShowAsync();
+            UpdatePreview();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Adjust performance overlay order");
+        }
     }
 
 
@@ -680,6 +704,7 @@ public sealed partial class PerformanceOverlaySetting : PageBase
                 PerformanceOverlayItems items = PerformanceOverlayPresets.All[value];
                 AppConfig.PerformanceOverlayItems = items;
                 OnPropertyChanged(nameof(IsFrameRateUnavailable));
+                OnPropertyChanged(nameof(CanAdjustOrder));
                 foreach (CheckBox checkBox in Grid_Items.Children.OfType<CheckBox>())
                 {
                     checkBox.IsChecked = items.HasFlag((PerformanceOverlayItems)checkBox.Tag);

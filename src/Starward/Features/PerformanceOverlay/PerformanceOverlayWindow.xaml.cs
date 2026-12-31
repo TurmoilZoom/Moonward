@@ -63,7 +63,7 @@ public sealed partial class PerformanceOverlayWindow : WindowEx
     {
         try
         {
-            List<PerformanceOverlayEntry> entries = PerformanceOverlayText.GetEntries(snapshot, AppConfig.PerformanceOverlayItems);
+            List<PerformanceOverlayEntry> entries = PerformanceOverlayText.GetEntries(snapshot, AppConfig.PerformanceOverlayItems, PerformanceOverlayOrder.Parse(AppConfig.PerformanceOverlayItemOrder));
             if (entries.Count == 0)
             {
                 HideOverlay();
