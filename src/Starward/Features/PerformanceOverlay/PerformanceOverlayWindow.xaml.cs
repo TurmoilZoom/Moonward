@@ -58,7 +58,7 @@ public sealed partial class PerformanceOverlayWindow : WindowEx
     /// <param name="snapshot">采样结果。</param>
     /// <param name="client">游戏画面在屏幕上的位置，物理像素。</param>
     /// <param name="scale">所在屏幕的缩放比例。</param>
-    /// <param name="backgroundGame">游戏不在前台时是它的窗口，面板紧贴在它上面，不挡住别的窗口；为 0 时面板置顶。</param>
+    /// <param name="backgroundGame">游戏不在前台时是它的窗口，有别的窗口挡住面板时，面板紧贴在它上面，不盖住那个窗口；为 0 时面板置顶。</param>
     internal void Update(PerformanceSnapshot snapshot, RectInt32 client, double scale, nint backgroundGame)
     {
         try
@@ -144,11 +144,27 @@ public sealed partial class PerformanceOverlayWindow : WindowEx
     }
 
 
+    /// <summary>
+    /// 只调整前后次序，不更新内容和大小，不会引起重新布局，可以在前台窗口变化的回调里调用。
+    /// </summary>
+    /// <param name="backgroundGame">同 <see cref="Update"/>。</param>
+    internal void UpdateZOrder(nint backgroundGame)
+    {
+        if (_isShown)
+        {
+            // 应该隐藏时不在这里处理，等下一次 Update
+            UpdateZOrder(backgroundGame, _rect);
+        }
+    }
+
+
     /// <summary>窗口的前后次序随时会变，游戏不在前台时每次都要检查。</summary>
     /// <returns>会挡住别的窗口、应该隐藏时为 false。</returns>
     private bool UpdateZOrder(nint backgroundGame, RectInt32 rect)
     {
-        if (backgroundGame != 0)
+        // 没有窗口挡住面板时（如在另一块屏幕上操作）一直置顶：不置顶的话，切回游戏时系统把游戏提到最前，
+        // 会先盖住面板，等重新置顶才露出来，看起来闪一下
+        if (backgroundGame != 0 && GameOverlayWindowHelper.IsCovered(backgroundGame, rect))
         {
             _isPlacedAboveGame = true;
             return GameOverlayWindowHelper.PlaceAbove(WindowHandle, backgroundGame, rect);

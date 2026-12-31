@@ -104,8 +104,37 @@ internal static partial class GameOverlayWindowHelper
 
 
     /// <summary>
+    /// 游戏上面有没有别的窗口挡住指定的区域。游戏自己的窗口和鼠标能穿过的窗口不算。
+    /// </summary>
+    /// <param name="gameWindow">游戏窗口句柄。</param>
+    /// <param name="rect">要检查的区域，物理像素。</param>
+    public static bool IsCovered(nint gameWindow, RectInt32 rect)
+    {
+        User32.GetWindowThreadProcessId(gameWindow, out uint gamePid);
+        HWND above = gameWindow;
+        for (int i = 0; i < MaxWindowCount; i++)
+        {
+            above = User32.GetWindow(above, User32.GetWindowCmd.GW_HWNDPREV);
+            if (above.IsNull)
+            {
+                return false;
+            }
+            if (IsCovering(above, rect))
+            {
+                User32.GetWindowThreadProcessId(above, out uint pid);
+                if (pid != gamePid)
+                {
+                    return true;
+                }
+            }
+        }
+        return true;
+    }
+
+
+    /// <summary>
     /// 把窗口放到紧贴游戏窗口上面的位置：能看到游戏的地方就能看到它，挡住游戏的窗口也会挡住它。
-    /// 游戏不在前台时用，置顶的话会挡住别的窗口。
+    /// 游戏不在前台、而且 <see cref="IsCovered"/> 时用，置顶的话会挡住别的窗口。
     /// </summary>
     /// <remarks>
     /// 本软件没有管理员权限时，系统不允许把窗口放到管理员权限的窗口后面（拒绝访问）。
@@ -148,8 +177,18 @@ internal static partial class GameOverlayWindowHelper
         const User32.WindowStylesEx overlay = User32.WindowStylesEx.WS_EX_LAYERED | User32.WindowStylesEx.WS_EX_TRANSPARENT;
         return User32.IsWindowVisible(window) && !User32.IsIconic(window) && !IsCloaked(window)
             && ((User32.WindowStylesEx)User32.GetWindowLong(window, User32.WindowLongFlags.GWL_EXSTYLE) & overlay) != overlay
-            && User32.GetWindowRect(window, out RECT area)
+            && TryGetVisibleArea(window, out RECT area)
             && area.left < rect.X + rect.Width && area.right > rect.X && area.top < rect.Y + rect.Height && area.bottom > rect.Y;
+    }
+
+
+    /// <summary>
+    /// 取窗口看得见的范围，物理像素。
+    /// 不能直接用窗口的位置：它包含四周看不见的边框，最大化时会伸出屏幕几个像素，落到旁边的屏幕上。
+    /// </summary>
+    private static bool TryGetVisibleArea(HWND window, out RECT area)
+    {
+        return DwmApi.DwmGetWindowAttribute(window, DwmApi.DWMWINDOWATTRIBUTE.DWMWA_EXTENDED_FRAME_BOUNDS, out area).Succeeded || User32.GetWindowRect(window, out area);
     }
 
 

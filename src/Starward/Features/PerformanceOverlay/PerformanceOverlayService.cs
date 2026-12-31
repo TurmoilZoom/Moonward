@@ -71,6 +71,12 @@ internal sealed class PerformanceOverlayService
 
     private static bool _isCheckQueued;
 
+    /// <summary>监听前台窗口的变化，只在定时器运行时有。</summary>
+    private static User32.HWINEVENTHOOK _foregroundHook;
+
+    /// <summary>要一直留着，被回收后系统再回调会崩溃。</summary>
+    private static readonly User32.WinEventProc _foregroundHookProc = OnForegroundChanged;
+
     /// <summary>打开着的「性能监控」设置页，没有打开时为 null。</summary>
     private static object? _settingPage;
 
@@ -117,6 +123,7 @@ internal sealed class PerformanceOverlayService
             _nextCheckTime = 0;
             _missingItems.Reset();
             _timer.Start();
+            _foregroundHook = User32.SetWinEventHook(User32.EventConstant.EVENT_SYSTEM_FOREGROUND, User32.EventConstant.EVENT_SYSTEM_FOREGROUND, HINSTANCE.NULL, _foregroundHookProc, 0, 0, User32.WINEVENT.WINEVENT_OUTOFCONTEXT);
             _logger.LogInformation("Performance overlay started.");
         }
     }
@@ -247,6 +254,7 @@ internal sealed class PerformanceOverlayService
             return;
         }
         _timer.Stop();
+        User32.UnhookWinEvent(_foregroundHook);
         _window?.HideOverlay();
         _snapshot = null;
         if (_sampler is PerformanceSampler sampler)
@@ -256,6 +264,28 @@ internal sealed class PerformanceOverlayService
             Task.Run(sampler.Dispose);
         }
         _logger.LogInformation("Performance overlay stopped.");
+    }
+
+
+    /// <summary>
+    /// 前台窗口变了，立刻调整面板的前后次序。只靠定时检查的话，切回游戏后面板会被游戏盖住一会儿，
+    /// 切到挡住面板的窗口时，面板也会在那个窗口上多留一会儿。
+    /// </summary>
+    private static void OnForegroundChanged(User32.HWINEVENTHOOK hWinEventHook, User32.EventConstant winEvent, HWND hwnd, User32.ObjectIdentifier idObject, int idChild, uint idEventThread, uint dwmsEventTime)
+    {
+        try
+        {
+            // 可能是在处理别的消息途中回调的，重新布局可能重入 XAML 而崩溃，所以只调整次序，其余的等定时检查
+            if (_window?.AppWindow is not null && TryGetTargetArea(out _, out _, out nint backgroundGame))
+            {
+                _window.UpdateZOrder(backgroundGame);
+            }
+        }
+        catch (Exception ex)
+        {
+            // 从系统回调里抛出去，进程会直接退出
+            _logger.LogWarning(ex, "Update performance overlay z-order");
+        }
     }
 
 
