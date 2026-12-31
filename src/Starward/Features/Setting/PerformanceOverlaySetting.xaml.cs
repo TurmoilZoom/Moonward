@@ -50,6 +50,14 @@ public sealed partial class PerformanceOverlaySetting : PageBase
         });
         // 本页开着时也可能在游戏里按快捷键
         WeakReferenceMessenger.Default.Register<PerformanceOverlayStateChangedMessage>(this, (_, _) => IsPanelHidden = PerformanceOverlayService.IsHidden);
+        // 也可能在托盘菜单里切换
+        WeakReferenceMessenger.Default.Register<HotkeyEnabledChangedMessage>(this, (_, message) =>
+        {
+            if (message.HotkeyId == HotkeyManager.PerformanceOverlay.Id)
+            {
+                IsOverlayEnabled = HotkeyManager.IsEnabled(message.HotkeyId);
+            }
+        });
         RefreshOnlineStyles();
     }
 

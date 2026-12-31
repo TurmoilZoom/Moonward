@@ -36,7 +36,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.ScreenRecordSetting_RecordingShortcut}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenRecordSetting_RecordingShortcutDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind RecordingShortcutDescription}" />
                         </StackPanel>
                         <local:HotkeyInput x:Name="HotkeyInput_ScreenRecord"
                                            Grid.Column="2"

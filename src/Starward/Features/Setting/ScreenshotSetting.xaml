@@ -36,7 +36,7 @@
                                     VerticalAlignment="Center"
                                     Spacing="2">
                             <TextBlock Text="{x:Bind lang:Lang.ScreenshotSetting_ScreenshotShortcut}" TextWrapping="Wrap" />
-                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind lang:Lang.ScreenshotSetting_ScreenshotShortcutDescription}" />
+                            <TextBlock Style="{StaticResource SettingCardDescriptionStyle}" Text="{x:Bind ScreenshotShortcutDescription}" />
                         </StackPanel>
                         <local:HotkeyInput x:Name="HotkeyInput_ScreenshotCapture"
                                            Grid.Column="2"

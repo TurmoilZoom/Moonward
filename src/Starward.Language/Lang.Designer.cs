@@ -7023,6 +7023,15 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Disabled; it can be enabled on the "{0}" page 的本地化字符串。
+        /// </summary>
+        public static string HotkeySetting_DisabledEnableOnPage0 {
+            get {
+                return ResourceManager.GetString("HotkeySetting_DisabledEnableOnPage0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Failed to register the shortcut keys. 的本地化字符串。
         /// </summary>
         public static string HotkeySetting_FailedToRegisterTheShortcutKeys {

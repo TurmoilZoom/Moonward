@@ -2879,6 +2879,9 @@ You are welcome to submit exported data to:</value>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>เปิดหน้าต่างหลัก</value>
   </data>
+  <data name="HotkeySetting_DisabledEnableOnPage0" xml:space="preserve">
+    <value>ปิดใช้งานอยู่ เปิดใช้งานได้ที่หน้า "{0}"</value>
+  </data>
   <data name="HotkeySetting_FailedToRegisterTheShortcutKeys" xml:space="preserve">
     <value>ลงทะเบียนแป้นพิมพ์ลัดไม่สำเร็จ</value>
   </data>

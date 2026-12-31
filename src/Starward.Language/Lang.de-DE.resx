@@ -2878,6 +2878,9 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>Hauptfenster öffnen</value>
   </data>
+  <data name="HotkeySetting_DisabledEnableOnPage0" xml:space="preserve">
+    <value>Deaktiviert; kann auf der Seite „{0}“ aktiviert werden</value>
+  </data>
   <data name="HotkeySetting_FailedToRegisterTheShortcutKeys" xml:space="preserve">
     <value>Registrierung der Tastenkombination fehlgeschlagen.</value>
   </data>

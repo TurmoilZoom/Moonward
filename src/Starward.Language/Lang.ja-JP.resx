@@ -2879,6 +2879,9 @@
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>メインウィンドウを開く</value>
   </data>
+  <data name="HotkeySetting_DisabledEnableOnPage0" xml:space="preserve">
+    <value>無効です。「{0}」ページで有効にできます</value>
+  </data>
   <data name="HotkeySetting_FailedToRegisterTheShortcutKeys" xml:space="preserve">
     <value>ショートカットキーを登録できませんでした。</value>
   </data>

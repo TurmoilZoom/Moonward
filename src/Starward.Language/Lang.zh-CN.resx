@@ -2941,6 +2941,9 @@
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>打开主窗口</value>
   </data>
+  <data name="HotkeySetting_DisabledEnableOnPage0" xml:space="preserve">
+    <value>已禁用，可在「{0}」页面启用</value>
+  </data>
   <data name="HotkeySetting_FailedToRegisterTheShortcutKeys" xml:space="preserve">
     <value>快捷键注册失败</value>
   </data>

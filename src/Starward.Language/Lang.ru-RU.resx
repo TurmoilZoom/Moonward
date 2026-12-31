@@ -2880,6 +2880,9 @@ You are welcome to submit exported data to:</value>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>Открыть главное Окно</value>
   </data>
+  <data name="HotkeySetting_DisabledEnableOnPage0" xml:space="preserve">
+    <value>Выключено; включить можно на странице «{0}»</value>
+  </data>
   <data name="HotkeySetting_FailedToRegisterTheShortcutKeys" xml:space="preserve">
     <value>Не удалось зарегистрировать сочетания клавиш.</value>
   </data>

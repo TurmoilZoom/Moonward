@@ -2880,6 +2880,9 @@ You are welcome to submit exported data to:</value>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>Mở cửa sổ chính</value>
   </data>
+  <data name="HotkeySetting_DisabledEnableOnPage0" xml:space="preserve">
+    <value>Đã tắt; có thể bật ở trang "{0}"</value>
+  </data>
   <data name="HotkeySetting_FailedToRegisterTheShortcutKeys" xml:space="preserve">
     <value>Gán phím tắt thất bại.</value>
   </data>

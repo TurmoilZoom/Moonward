@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.UI.Dispatching;
 using Serilog;
 using Starward.Features.PerformanceOverlay;
@@ -80,7 +81,7 @@ internal static class HotkeyManager
 
 
     /// <summary>
-    /// 指定热键是否启用（系统托盘菜单可逐个切换）。关闭时不向系统注册它，但按键配置保留。
+    /// 指定热键是否启用（系统托盘菜单和快捷键设置页可逐个切换）。关闭时不向系统注册它，但按键配置保留。
     /// </summary>
     /// <param name="id">热键 Id，见 <see cref="GetHotkeyInfo"/>。</param>
     public static bool IsEnabled(int id)
@@ -143,6 +144,17 @@ internal static class HotkeyManager
 
 
     /// <summary>
+    /// 供没有启用开关的设置页（截图、录屏）显示的快捷键说明：禁用时改为提示去哪里启用，否则改了按键也看不出不生效。
+    /// </summary>
+    /// <param name="id">热键 Id，见 <see cref="GetHotkeyInfo"/>。</param>
+    /// <param name="description">启用时显示的说明。</param>
+    public static string GetDescriptionOrDisabledTip(int id, string description)
+    {
+        return IsEnabled(id) ? description : string.Format(Lang.HotkeySetting_DisabledEnableOnPage0, Lang.SettingPage_KeyboardShortcuts);
+    }
+
+
+    /// <summary>
     /// 绑定热键宿主窗口，从配置载入各热键的按键，并在总开关打开时注册。由系统托盘窗口在构造时调用，幂等。
     /// </summary>
     /// <param name="ownerHandle">承载热键的窗口句柄，须与进程生命周期等长。</param>
@@ -174,7 +186,8 @@ internal static class HotkeyManager
 
 
     /// <summary>
-    /// 单独启用/禁用某个全局热键：打开则按其已保存的按键注册，关闭则注销。配置随即持久化。
+    /// 单独启用/禁用某个全局热键：打开则按其已保存的按键注册，关闭则注销。配置随即持久化，
+    /// 并发送 <see cref="HotkeyEnabledChangedMessage"/>。须在 UI 线程调用。
     /// </summary>
     /// <param name="id">热键 Id，见 <see cref="GetHotkeyInfo"/>。</param>
     /// <param name="enabled">是否启用。</param>
@@ -214,6 +227,7 @@ internal static class HotkeyManager
         {
             Log.Error(ex, "Toggle hotkey {name} to {enabled}", info.ConfigSetting, enabled);
         }
+        WeakReferenceMessenger.Default.Send(new HotkeyEnabledChangedMessage(id));
     }
 
 

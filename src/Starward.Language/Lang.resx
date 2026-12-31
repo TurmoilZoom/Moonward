@@ -2941,6 +2941,9 @@ Repository:</value>
   <data name="HotkeySetting_OpenMainWindow" xml:space="preserve">
     <value>Open Main Window</value>
   </data>
+  <data name="HotkeySetting_DisabledEnableOnPage0" xml:space="preserve">
+    <value>Disabled; it can be enabled on the "{0}" page</value>
+  </data>
   <data name="HotkeySetting_FailedToRegisterTheShortcutKeys" xml:space="preserve">
     <value>Failed to register the shortcut keys.</value>
   </data>
