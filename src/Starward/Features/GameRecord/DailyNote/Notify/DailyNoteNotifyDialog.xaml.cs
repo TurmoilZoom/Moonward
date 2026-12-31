@@ -12,8 +12,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
-using Windows.System;
-using Windows.UI.Notifications;
 
 namespace Starward.Features.GameRecord.DailyNote.Notify;
 
@@ -39,9 +37,6 @@ public sealed partial class DailyNoteNotifyDialog : ContentDialog
     private readonly DailyNoteNotifyService _dailyNoteNotifyService = AppConfig.GetService<DailyNoteNotifyService>();
 
     private bool _intervalInitialized;
-
-    /// <summary>最近一次测试通知发送失败；再发成功或系统状态变化时清除。</summary>
-    private bool _sendFailed;
 
 
     public DailyNoteNotifyDialog()
@@ -102,7 +97,7 @@ public sealed partial class DailyNoteNotifyDialog : ContentDialog
     {
         InitializeRoles();
         InitializeIntervalOptions();
-        UpdateStatus();
+        UpdateStatus(null);
     }
 
 
@@ -229,6 +224,7 @@ public sealed partial class DailyNoteNotifyDialog : ContentDialog
         {
             DailyNoteNotifyConfig config = DailyNoteNotifyConfigStore.Load(role.GameBiz, role.Uid);
             DailyNoteNotifyRule rule = config.GetOrAddRule(view.Item);
+            bool enabling = !rule.Enabled && view.Enabled;
             rule.Enabled = view.Enabled;
             rule.Threshold = view.ThresholdValue;
             DailyNoteNotifyConfigStore.Save(role.GameBiz, role.Uid, config);
@@ -237,7 +233,14 @@ public sealed partial class DailyNoteNotifyDialog : ContentDialog
                 roleView.HasReminder = config.HasEnabledRule;
             }
             _dailyNoteNotifyService.NotifyConfigChanged(role);
-            UpdateStatus();
+            if (enabling)
+            {
+                SystemNotificationFeedback.Check(sendTest: false, UpdateStatus);
+            }
+            else if (!view.Enabled)
+            {
+                UpdateStatus(null);
+            }
         }
         catch (Exception ex)
         {
@@ -287,30 +290,25 @@ public sealed partial class DailyNoteNotifyDialog : ContentDialog
     }
 
 
+    /// <summary>打开 Windows 通知设置，失败时在对话框底部显示手动打开的路径。</summary>
+    /// <param name="sender">设置链接。</param>
+    /// <param name="e">点击事件。</param>
+    private async void OpenSystemSettings_Click(object sender, RoutedEventArgs e)
+    {
+        if (!await SystemNotificationFeedback.TryOpenSettingsAsync() && IsLoaded)
+        {
+            UpdateStatus(Lang.SystemNotificationSetting_OpenFailed);
+        }
+    }
+
+
     /// <summary>
     /// 发一条测试通知；点它会打开主窗口。
     /// </summary>
     [RelayCommand]
     private void SendTestNotification()
     {
-        _sendFailed = !SystemNotificationService.Show(new SystemNotification
-        {
-            Title = "Moonward",
-            Lines = [Lang.SystemNotificationSetting_TestMessage],
-            LaunchUri = NotificationActivation.BuildOpenUri(null, 0),
-            Tag = "test",
-        });
-        UpdateStatus();
-    }
-
-
-    /// <summary>
-    /// 打开 Windows「通知」设置页。
-    /// </summary>
-    [RelayCommand]
-    private async Task OpenSystemNotificationSettingsAsync()
-    {
-        await Launcher.LaunchUriAsync(new Uri("ms-settings:notifications"));
+        SystemNotificationFeedback.Check(sendTest: true, UpdateStatus);
     }
 
 
@@ -324,13 +322,10 @@ public sealed partial class DailyNoteNotifyDialog : ContentDialog
     /// <summary>
     /// 底栏状态：测试失败或 Windows 关闭了本应用的通知时显示提示色文字，否则显示运行条件说明。
     /// </summary>
-    private void UpdateStatus()
+    /// <param name="message">检查或测试返回的警告，空表示恢复运行条件说明。</param>
+    private void UpdateStatus(string? message)
     {
-        NotificationSetting? setting = SystemNotificationService.GetSetting();
-        bool systemDisabled = setting is not null and not NotificationSetting.Enabled;
-        WarningText = _sendFailed ? Lang.SystemNotificationSetting_SendFailed
-                    : systemDisabled ? Lang.DailyNoteNotify_SystemDisabled
-                    : "";
+        WarningText = message ?? "";
         bool warning = !string.IsNullOrEmpty(WarningText);
         WarningVisibility = warning ? Visibility.Visible : Visibility.Collapsed;
         HintVisibility = warning ? Visibility.Collapsed : Visibility.Visible;

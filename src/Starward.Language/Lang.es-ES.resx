@@ -4734,10 +4734,10 @@ You are welcome to submit exported data to:</value>
     <value>Moonward must keep running (the tray is enough) to send reminders.</value>
   </data>
   <data name="DailyNoteNotify_SystemDisabled" xml:space="preserve">
-    <value>Notifications for Moonward are turned off in Windows settings.</value>
+    <value>Las notificaciones de Moonward están desactivadas en Windows.</value>
   </data>
   <data name="DailyNoteNotify_OpenSystemSettings" xml:space="preserve">
-    <value>Windows notification settings</value>
+    <value>Configuración de notificaciones de Windows</value>
   </data>
   <data name="DailyNoteNotify_ItemFull" xml:space="preserve">
     <value>{0} is full ({1}/{2})</value>
@@ -4761,13 +4761,25 @@ You are welcome to submit exported data to:</value>
     <value>Don't pop up while a game is running (still kept in the notification center)</value>
   </data>
   <data name="SystemNotificationSetting_SendTest" xml:space="preserve">
-    <value>Send a test notification</value>
+    <value>Enviar una notificación de prueba</value>
   </data>
   <data name="SystemNotificationSetting_TestMessage" xml:space="preserve">
-    <value>System notifications are working.</value>
+    <value>Las notificaciones del sistema funcionan correctamente.</value>
+  </data>
+  <data name="SystemNotificationSetting_DisabledForUser" xml:space="preserve">
+    <value>Las notificaciones de Windows están desactivadas.</value>
+  </data>
+  <data name="SystemNotificationSetting_DisabledByPolicy" xml:space="preserve">
+    <value>El administrador ha desactivado las notificaciones de Windows.</value>
+  </data>
+  <data name="SystemNotificationSetting_Unavailable" xml:space="preserve">
+    <value>Moonward no puede acceder a las notificaciones de Windows.</value>
+  </data>
+  <data name="SystemNotificationSetting_OpenFailed" xml:space="preserve">
+    <value>No se pudo abrir la configuración de notificaciones. Pulsa Win + I y ve a Sistema → Notificaciones.</value>
   </data>
   <data name="SystemNotificationSetting_SendFailed" xml:space="preserve">
-    <value>Couldn't send the notification. See the log for details.</value>
+    <value>No se pudo enviar la notificación. Consulta el registro para obtener más detalles.</value>
   </data>
   <data name="DailyNoteNotify_Account" xml:space="preserve">
     <value>Account</value>
@@ -5269,6 +5281,48 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ActivityCalendarPage_Banners" xml:space="preserve">
     <value>Banners de evento</value>
+  </data>
+  <data name="ActivityReminder_Events" xml:space="preserve">
+    <value>Eventos temporales</value>
+  </data>
+  <data name="ActivityReminder_Challenges" xml:space="preserve">
+    <value>Desafíos periódicos</value>
+  </data>
+  <data name="ActivityReminder_Settings" xml:space="preserve">
+    <value>Recordatorios de eventos</value>
+  </data>
+  <data name="ActivityReminder_Days" xml:space="preserve">
+    <value>Días de antelación</value>
+  </data>
+  <data name="ActivityReminder_Other" xml:space="preserve">
+    <value>Otros</value>
+  </data>
+  <data name="ActivityReminder_EventsHint" xml:space="preserve">
+    <value>Eventos con monedas o pases para tiradas</value>
+  </data>
+  <data name="ActivityReminder_OtherHint" xml:space="preserve">
+    <value>Recompensas dobles y otros eventos sin tiradas</value>
+  </data>
+  <data name="ActivityReminder_Daily" xml:space="preserve">
+    <value>Comprobar y avisar a diario</value>
+  </data>
+  <data name="ActivityReminder_DailyHint" xml:space="preserve">
+    <value>Si se activa, se avisará cada 24 horas de lo que quede pendiente. Si no, solo una vez por evento.</value>
+  </data>
+  <data name="ActivityReminder_Silent" xml:space="preserve">
+    <value>No mostrar avisos emergentes con un juego abierto</value>
+  </data>
+  <data name="ActivityReminder_SilentHint" xml:space="preserve">
+    <value>Los recordatorios de eventos se envían al cerrar el juego. Si quedan menos de 2 horas, van directamente al centro de notificaciones. También se aplica a la nota en tiempo real, el registro y otras notificaciones.</value>
+  </data>
+  <data name="ActivityReminder_Title" xml:space="preserve">
+    <value>{0} · Finalizan pronto ({1})</value>
+  </data>
+  <data name="ActivityReminder_View" xml:space="preserve">
+    <value>Ver eventos</value>
+  </data>
+  <data name="ActivityReminder_RoleUnavailable" xml:space="preserve">
+    <value>El personaje de este aviso ya no está disponible.</value>
   </data>
   <data name="ActivityCalendarPage_Events" xml:space="preserve">
     <value>Eventos</value>

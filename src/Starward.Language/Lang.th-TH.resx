@@ -4728,10 +4728,10 @@ You are welcome to submit exported data to:</value>
     <value>Moonward must keep running (the tray is enough) to send reminders.</value>
   </data>
   <data name="DailyNoteNotify_SystemDisabled" xml:space="preserve">
-    <value>Notifications for Moonward are turned off in Windows settings.</value>
+    <value>การแจ้งเตือนของ Moonward ถูกปิดไว้ในการตั้งค่า Windows</value>
   </data>
   <data name="DailyNoteNotify_OpenSystemSettings" xml:space="preserve">
-    <value>Windows notification settings</value>
+    <value>การตั้งค่าการแจ้งเตือนของ Windows</value>
   </data>
   <data name="DailyNoteNotify_ItemFull" xml:space="preserve">
     <value>{0} is full ({1}/{2})</value>
@@ -4755,13 +4755,25 @@ You are welcome to submit exported data to:</value>
     <value>Don't pop up while a game is running (still kept in the notification center)</value>
   </data>
   <data name="SystemNotificationSetting_SendTest" xml:space="preserve">
-    <value>Send a test notification</value>
+    <value>ส่งการแจ้งเตือนทดสอบ</value>
   </data>
   <data name="SystemNotificationSetting_TestMessage" xml:space="preserve">
-    <value>System notifications are working.</value>
+    <value>การแจ้งเตือนของระบบทำงานตามปกติ</value>
+  </data>
+  <data name="SystemNotificationSetting_DisabledForUser" xml:space="preserve">
+    <value>ปิดการแจ้งเตือนของ Windows อยู่</value>
+  </data>
+  <data name="SystemNotificationSetting_DisabledByPolicy" xml:space="preserve">
+    <value>ผู้ดูแลระบบปิดใช้งานการแจ้งเตือนของ Windows</value>
+  </data>
+  <data name="SystemNotificationSetting_Unavailable" xml:space="preserve">
+    <value>ขณะนี้ Moonward ไม่สามารถใช้การแจ้งเตือนของ Windows ได้</value>
+  </data>
+  <data name="SystemNotificationSetting_OpenFailed" xml:space="preserve">
+    <value>เปิดการตั้งค่าการแจ้งเตือนไม่ได้ กด Win + I แล้วไปที่ ระบบ → การแจ้งเตือน</value>
   </data>
   <data name="SystemNotificationSetting_SendFailed" xml:space="preserve">
-    <value>Couldn't send the notification. See the log for details.</value>
+    <value>ส่งการแจ้งเตือนไม่สำเร็จ โปรดดูรายละเอียดในบันทึก</value>
   </data>
   <data name="DailyNoteNotify_Account" xml:space="preserve">
     <value>Account</value>
@@ -5263,6 +5275,48 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ActivityCalendarPage_Banners" xml:space="preserve">
     <value>แบนเนอร์กิจกรรม</value>
+  </data>
+  <data name="ActivityReminder_Events" xml:space="preserve">
+    <value>กิจกรรมจำกัดเวลา</value>
+  </data>
+  <data name="ActivityReminder_Challenges" xml:space="preserve">
+    <value>การท้าทายเป็นรอบ</value>
+  </data>
+  <data name="ActivityReminder_Settings" xml:space="preserve">
+    <value>การแจ้งเตือนกิจกรรม</value>
+  </data>
+  <data name="ActivityReminder_Days" xml:space="preserve">
+    <value>ล่วงหน้า (วัน)</value>
+  </data>
+  <data name="ActivityReminder_Other" xml:space="preserve">
+    <value>อื่น ๆ</value>
+  </data>
+  <data name="ActivityReminder_EventsHint" xml:space="preserve">
+    <value>กิจกรรมที่ให้สกุลเงินหรือตั๋วสำหรับสุ่ม</value>
+  </data>
+  <data name="ActivityReminder_OtherHint" xml:space="preserve">
+    <value>รางวัลสองเท่าและกิจกรรมอื่นที่ไม่มีรางวัลสำหรับสุ่ม</value>
+  </data>
+  <data name="ActivityReminder_Daily" xml:space="preserve">
+    <value>ตรวจสอบและแจ้งเตือนทุกวัน</value>
+  </data>
+  <data name="ActivityReminder_DailyHint" xml:space="preserve">
+    <value>เมื่อเปิด จะแจ้งเตือนรายการที่ยังไม่เสร็จทุก 24 ชั่วโมง เมื่อปิด จะแจ้งเตือนเพียงครั้งเดียวต่อรอบ</value>
+  </data>
+  <data name="ActivityReminder_Silent" xml:space="preserve">
+    <value>ไม่แสดงการแจ้งเตือนแบบป๊อปอัปขณะเล่นเกม</value>
+  </data>
+  <data name="ActivityReminder_SilentHint" xml:space="preserve">
+    <value>การแจ้งเตือนกิจกรรมจะส่งหลังออกจากเกม หากเหลือเวลาไม่ถึง 2 ชั่วโมงจะส่งไปที่ศูนย์การแจ้งเตือนทันที การตั้งค่านี้ใช้กับบันทึกเรียลไทม์ เช็คอิน และการแจ้งเตือนอื่น ๆ ด้วย</value>
+  </data>
+  <data name="ActivityReminder_Title" xml:space="preserve">
+    <value>{0} · ใกล้สิ้นสุด ({1})</value>
+  </data>
+  <data name="ActivityReminder_View" xml:space="preserve">
+    <value>ดูกิจกรรม</value>
+  </data>
+  <data name="ActivityReminder_RoleUnavailable" xml:space="preserve">
+    <value>ตัวละครสำหรับการแจ้งเตือนนี้ไม่พร้อมใช้งานแล้ว</value>
   </data>
   <data name="ActivityCalendarPage_Events" xml:space="preserve">
     <value>กิจกรรม</value>

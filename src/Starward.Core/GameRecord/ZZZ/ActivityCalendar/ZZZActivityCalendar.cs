@@ -43,7 +43,15 @@ public class ZZZCalendarActivity
 
     /// <summary>已领取的菲林。</summary>
     [JsonPropertyName("monochrome_got_cnt")]
-    public int MonochromeGotCnt { get; set; }
+    public int? MonochromeGotCnt { get; set; }
+
+    /// <summary>可选的活动完成标记。仅有菲林统计的响应没有此字段。</summary>
+    [JsonPropertyName("is_finished")]
+    public bool? IsFinished { get; set; }
+
+    /// <summary>仅在接口明确列出奖励时识别母带，不能通过活动名称推断奖励。</summary>
+    [JsonPropertyName("reward_list")]
+    public List<ZZZCalendarReward>? RewardList { get; set; }
 
     [JsonPropertyName("start_ts")]
     [JsonConverter(typeof(LenientInt64JsonConverter))]
@@ -55,6 +63,25 @@ public class ZZZCalendarActivity
 
 }
 
+
+
+/// <summary>
+/// 活动的可选物品奖励。已领取数量缺失时不能视作零。
+/// </summary>
+public class ZZZCalendarReward
+{
+    [JsonPropertyName("item_id")]
+    [JsonNumberHandling(JsonNumberHandling.AllowReadingFromString)]
+    public int ItemId { get; set; }
+
+    [JsonPropertyName("num")]
+    [JsonNumberHandling(JsonNumberHandling.AllowReadingFromString)]
+    public int Num { get; set; }
+
+    [JsonPropertyName("got_num")]
+    [JsonNumberHandling(JsonNumberHandling.AllowReadingFromString)]
+    public int? GotNum { get; set; }
+}
 
 
 /// <summary>

@@ -4734,10 +4734,10 @@ You are welcome to submit exported data to:</value>
     <value>Moonward must keep running (the tray is enough) to send reminders.</value>
   </data>
   <data name="DailyNoteNotify_SystemDisabled" xml:space="preserve">
-    <value>Notifications for Moonward are turned off in Windows settings.</value>
+    <value>Уведомления Moonward отключены в настройках Windows.</value>
   </data>
   <data name="DailyNoteNotify_OpenSystemSettings" xml:space="preserve">
-    <value>Windows notification settings</value>
+    <value>Настройки уведомлений Windows</value>
   </data>
   <data name="DailyNoteNotify_ItemFull" xml:space="preserve">
     <value>{0} is full ({1}/{2})</value>
@@ -4761,13 +4761,25 @@ You are welcome to submit exported data to:</value>
     <value>Don't pop up while a game is running (still kept in the notification center)</value>
   </data>
   <data name="SystemNotificationSetting_SendTest" xml:space="preserve">
-    <value>Send a test notification</value>
+    <value>Отправить тестовое уведомление</value>
   </data>
   <data name="SystemNotificationSetting_TestMessage" xml:space="preserve">
-    <value>System notifications are working.</value>
+    <value>Системные уведомления работают.</value>
+  </data>
+  <data name="SystemNotificationSetting_DisabledForUser" xml:space="preserve">
+    <value>Уведомления Windows отключены.</value>
+  </data>
+  <data name="SystemNotificationSetting_DisabledByPolicy" xml:space="preserve">
+    <value>Администратор отключил уведомления Windows.</value>
+  </data>
+  <data name="SystemNotificationSetting_Unavailable" xml:space="preserve">
+    <value>Moonward не может получить доступ к уведомлениям Windows.</value>
+  </data>
+  <data name="SystemNotificationSetting_OpenFailed" xml:space="preserve">
+    <value>Не удалось открыть настройки уведомлений. Нажмите Win + I и выберите «Система» → «Уведомления».</value>
   </data>
   <data name="SystemNotificationSetting_SendFailed" xml:space="preserve">
-    <value>Couldn't send the notification. See the log for details.</value>
+    <value>Не удалось отправить уведомление. Подробности в журнале.</value>
   </data>
   <data name="DailyNoteNotify_Account" xml:space="preserve">
     <value>Account</value>
@@ -5269,6 +5281,48 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ActivityCalendarPage_Banners" xml:space="preserve">
     <value>Баннеры событий</value>
+  </data>
+  <data name="ActivityReminder_Events" xml:space="preserve">
+    <value>Временные события</value>
+  </data>
+  <data name="ActivityReminder_Challenges" xml:space="preserve">
+    <value>Периодические испытания</value>
+  </data>
+  <data name="ActivityReminder_Settings" xml:space="preserve">
+    <value>Напоминания о событиях</value>
+  </data>
+  <data name="ActivityReminder_Days" xml:space="preserve">
+    <value>За сколько дней</value>
+  </data>
+  <data name="ActivityReminder_Other" xml:space="preserve">
+    <value>Прочее</value>
+  </data>
+  <data name="ActivityReminder_EventsHint" xml:space="preserve">
+    <value>События с валютой или билетами для круток</value>
+  </data>
+  <data name="ActivityReminder_OtherHint" xml:space="preserve">
+    <value>Двойные награды и другие события без круток</value>
+  </data>
+  <data name="ActivityReminder_Daily" xml:space="preserve">
+    <value>Проверять и напоминать ежедневно</value>
+  </data>
+  <data name="ActivityReminder_DailyHint" xml:space="preserve">
+    <value>Напоминать о незавершённых событиях каждые 24 часа. Если отключено, напоминать один раз за период.</value>
+  </data>
+  <data name="ActivityReminder_Silent" xml:space="preserve">
+    <value>Не показывать всплывающие уведомления во время игры</value>
+  </data>
+  <data name="ActivityReminder_SilentHint" xml:space="preserve">
+    <value>Напоминания о событиях придут после выхода из игры. Если осталось меньше 2 часов, они сразу попадут в центр уведомлений. Действует и для заметки в реальном времени, отметки и других уведомлений.</value>
+  </data>
+  <data name="ActivityReminder_Title" xml:space="preserve">
+    <value>{0} · Скоро закончатся ({1})</value>
+  </data>
+  <data name="ActivityReminder_View" xml:space="preserve">
+    <value>Открыть события</value>
+  </data>
+  <data name="ActivityReminder_RoleUnavailable" xml:space="preserve">
+    <value>Персонаж из этого напоминания больше недоступен.</value>
   </data>
   <data name="ActivityCalendarPage_Events" xml:space="preserve">
     <value>События</value>

@@ -4,6 +4,7 @@ using Starward.Core;
 using Starward.Features.GameLauncher;
 using Starward.Features.LanTransfer;
 using Starward.Features.Overlay;
+using Starward.Features.Notification;
 using System;
 using System.Diagnostics;
 using System.Globalization;
@@ -152,10 +153,12 @@ internal static partial class ResidentInstanceMessenger
     /// </summary>
     /// <param name="biz">要切到的游戏区服，空则只打开主窗口。</param>
     /// <param name="uid">触发通知的角色 uid，0 表示不指定。</param>
+    /// <param name="batch">活动提醒批次；其它类型的通知不传。</param>
     /// <returns>已成功投递返回 <see langword="true"/>；未找到常驻实例或投递失败返回 <see langword="false"/>。</returns>
-    public static bool NotifyOpenMainWindow(GameBiz? biz, long uid)
+    public static bool NotifyOpenMainWindow(GameBiz? biz, long uid, Guid? batch = null)
     {
-        return NotifyActivation(MSG_OPEN_MAIN_WINDOW, $"{biz}|{uid.ToString(CultureInfo.InvariantCulture)}");
+        string payload = $"{biz}|{uid.ToString(CultureInfo.InvariantCulture)}";
+        return NotifyActivation(MSG_OPEN_MAIN_WINDOW, batch.HasValue ? $"{payload}|{batch:N}" : payload);
     }
 
 
@@ -305,14 +308,25 @@ internal static partial class ResidentInstanceMessenger
     /// <summary>
     /// 处理「打开主窗口」通知：排到 UI 队列里再做，让发送方的同步 <c>SendMessageTimeout</c> 立即返回，不必等主窗口建好。
     /// </summary>
-    /// <param name="payload">负载，格式 <c>{game_biz}|{uid}</c>，game_biz 可为空。</param>
+    /// <param name="payload">负载为 <c>{game_biz}|{uid}</c>，game_biz 可为空。活动提醒还会附加 <c>|{batch}</c>。</param>
     private static void OnOpenMainWindowMessageReceived(string payload)
     {
         string[] parts = payload.Split('|');
         GameBiz? biz = parts.Length > 0 && GameBiz.TryParse(parts[0], out GameBiz parsed) ? parsed : null;
         Log.Information("Resident IPC: open main window requested by notification ({biz})", biz);
         // 子类化过程跑在托盘窗口的 UI 线程上
-        Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread()?.TryEnqueue(() => App.Current.EnsureMainWindow(biz));
+        ActivityCalendarTarget? calendar = parts.Length == 3 && biz is { } target
+            && target.Game is GameBiz.hk4e or GameBiz.hkrpg or GameBiz.nap
+            && long.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out long uid) && uid > 0
+            && Guid.TryParseExact(parts[2], "N", out var batch) ? new(target, uid, batch) : null;
+        Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread()?.TryEnqueue(() =>
+        {
+            App.Current.EnsureMainWindow(biz);
+            if (calendar is not null)
+            {
+                App.OpenActivityCalendar(calendar);
+            }
+        });
     }
 
 

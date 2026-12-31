@@ -23,7 +23,7 @@ internal static class StartupVerbs
     public const string FirewallAccess = "firewall-access";
 
     // 点击系统通知的协议激活（moonward-notify://）不在此列：协议名随 Debug / 安装版不同，
-    // 见 Features.Notification.SystemNotificationService.ActivationScheme
+    // 见 Features.Notification.NotificationActivation.ActivationScheme
 
     /// <summary><c>moonward://</c> 自定义 URL 协议前缀。</summary>
     public const string UrlProtocolScheme = "moonward://";

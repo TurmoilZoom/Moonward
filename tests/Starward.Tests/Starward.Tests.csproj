@@ -58,6 +58,11 @@
 		<Compile Include="..\..\src\Starward\Features\CustomGame\CustomGameJsonContext.cs" Link="Linked\CustomGame\CustomGameJsonContext.cs" />
 		<Compile Include="..\..\src\Starward\Features\CustomGame\BackgroundFolder.cs" Link="Linked\CustomGame\BackgroundFolder.cs" />
 		<Compile Include="..\..\src\Starward\Features\CustomGame\CustomGameMerge.cs" Link="Linked\CustomGame\CustomGameMerge.cs" />
+		<Compile Include="..\..\src\Starward\Features\GameRecord\ActivityCalendar\ActivityReminderRules.cs" Link="Linked\GameRecord\ActivityReminderRules.cs" />
+		<Compile Include="..\..\src\Starward\Features\GameSelector\SelectGameBizMessage.cs" Link="Linked\GameSelector\SelectGameBizMessage.cs" />
+		<Compile Include="..\..\src\Starward\Features\TimeNode\TimeNodeModels.cs" Link="Linked\TimeNode\TimeNodeModels.cs" />
+		<Compile Include="..\..\src\Starward\Features\TimeNode\TimeNodeTimeHelper.cs" Link="Linked\TimeNode\TimeNodeTimeHelper.cs" />
+		<Compile Include="..\..\src\Starward\Features\Notification\NotificationActivation.cs" Link="Linked\Notification\NotificationActivation.cs" />
 		<Compile Include="..\..\src\Starward\Features\GameRecord\DailyNote\Notify\DailyNoteNotifyEvaluator.cs" Link="Linked\GameRecord\DailyNoteNotifyEvaluator.cs" />
 		<Compile Include="..\..\src\Starward\Features\GameRecord\DailyNote\Notify\DailyNoteNotifyItem.cs" Link="Linked\GameRecord\DailyNoteNotifyItem.cs" />
 		<Compile Include="..\..\src\Starward\Features\GameLauncher\GameCommandLineArgumentHelper.cs" Link="Linked\GameLauncher\GameCommandLineArgumentHelper.cs" />

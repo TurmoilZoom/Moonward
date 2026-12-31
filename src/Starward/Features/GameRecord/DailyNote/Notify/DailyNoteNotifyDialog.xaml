@@ -327,7 +327,8 @@
                         VerticalAlignment="Center"
                         Orientation="Horizontal"
                         Spacing="8">
-                <HyperlinkButton Command="{x:Bind OpenSystemNotificationSettingsCommand}" Content="{x:Bind lang:Lang.DailyNoteNotify_OpenSystemSettings}" />
+                <HyperlinkButton Click="OpenSystemSettings_Click"
+                                 Content="{x:Bind lang:Lang.DailyNoteNotify_OpenSystemSettings, Mode=OneTime}" />
                 <Button Height="36"
                         Command="{x:Bind SendTestNotificationCommand}"
                         Content="{x:Bind lang:Lang.SystemNotificationSetting_SendTest}"

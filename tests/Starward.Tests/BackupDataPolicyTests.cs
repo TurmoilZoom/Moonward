@@ -45,6 +45,7 @@ public class BackupDataPolicyTests
     [InlineData("GenshinBeyondGachaInfoETag")]
     [InlineData("ZZZGachaMetadataAutoPublishLastRunTicks")]
     [InlineData("auto_sign_in_last_failure_ticks_hk4e_cn_100000001")]
+    [InlineData("calendar_sent_hk4e_cn_100000001")]
     [InlineData("cloud_game_free_time_claimed_date_nap_cn_123456")]
     [InlineData("bg_hk4e_cn")]
     [InlineData("version_poster_hk4e_cn")]
@@ -61,6 +62,9 @@ public class BackupDataPolicyTests
 
     [Theory]
     [InlineData("EnablePreviewRelease")]
+    [InlineData("calendar_notify_hk4e_cn_100000001")]
+    [InlineData("calendar_notify_event_hk4e_cn_100000001")]
+    [InlineData("calendar_notify_challenge_nap_global_600000001")]
     [InlineData("CurrentGameBiz")]
     [InlineData("use_version_poster_hk4e_cn")]
     [InlineData("start_argument_hk4e_cn")]

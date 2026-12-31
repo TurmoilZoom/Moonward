@@ -48,7 +48,36 @@ public class HoyolabClient : GameRecordClient
 
 
     private string language;
-    public string Language { get => LanguageUtil.FilterLanguage(language); set => language = LanguageUtil.FilterLanguage(value); }
+
+    private readonly AsyncLocal<string?> _languageOverride = new();
+
+    /// <summary>
+    /// 请求 HoYoLAB 时使用的语言，没有设置过时为英文。设置后影响之后的全部请求；<see cref="UseLanguage"/> 的作用域内以它指定的为准。
+    /// </summary>
+    public string Language { get => _languageOverride.Value ?? LanguageUtil.FilterLanguage(language); set => language = LanguageUtil.FilterLanguage(value); }
+
+
+    /// <summary>
+    /// 让当前异步流的请求改用指定语言。<see cref="Language"/> 由界面和多个后台任务共用，
+    /// 后台任务直接改它会影响其他正在进行的请求，也可能中途被别处改掉。
+    /// </summary>
+    /// <param name="lang">语言代码，按 <see cref="LanguageUtil.FilterLanguage"/> 规范化。</param>
+    /// <returns>结束时恢复原来语言的作用域。</returns>
+    public IDisposable UseLanguage(string lang)
+    {
+        string? previous = _languageOverride.Value;
+        _languageOverride.Value = LanguageUtil.FilterLanguage(lang);
+        return new LanguageScope(this, previous);
+    }
+
+
+    /// <summary>
+    /// 结束 <see cref="UseLanguage"/> 的作用域。
+    /// </summary>
+    private sealed class LanguageScope(HoyolabClient owner, string? previous) : IDisposable
+    {
+        public void Dispose() => owner._languageOverride.Value = previous;
+    }
 
 
 

@@ -138,6 +138,9 @@
                                                              GroupName="SignInNotify"
                                                              Tag="2"
                                                              Text="{x:Bind lang:Lang.SignInButton_NotifyAll}" />
+                                        <MenuFlyoutSeparator />
+                                        <MenuFlyoutItem Click="MenuFlyoutItem_SendTestNotification_Click"
+                                                        Text="{x:Bind lang:Lang.SystemNotificationSetting_SendTest, Mode=OneTime}" />
                                     </MenuFlyout>
                                 </Button.Flyout>
                             </Button>

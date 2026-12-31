@@ -12,6 +12,7 @@ using Starward.Core.GameRecord.SignIn;
 using Starward.Core.HoYoPlay;
 using Starward.Features.GameLauncher;
 using Starward.Features.GameRecord.HomeRole;
+using Starward.Features.Notification;
 using Starward.Features.Setting;
 using Starward.Features.ViewHost;
 using Starward.Helpers;
@@ -221,15 +222,32 @@ public sealed partial class SignInButton : UserControl
     /// </summary>
     private void RadioMenuFlyoutItem_SignInNotify_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is FrameworkElement { Tag: string tag }
-            && int.TryParse(tag, out int value)
-            && Enum.IsDefined((AutoSignInNotifyMode)value)
-            && (AutoSignInNotifyMode)value != AppConfig.AutoSignInNotifyMode)
+        if (sender is not FrameworkElement { Tag: string tag }
+            || !int.TryParse(tag, out int value)
+            || !Enum.IsDefined((AutoSignInNotifyMode)value))
         {
-            AppConfig.AutoSignInNotifyMode = (AutoSignInNotifyMode)value;
-            OnPropertyChanged(nameof(AutoSignInNotifyGlyph));
-            OnPropertyChanged(nameof(AutoSignInNotifyTooltip));
+            return;
         }
+        var mode = (AutoSignInNotifyMode)value;
+        AutoSignInNotifyMode previous = AppConfig.AutoSignInNotifyMode;
+        if (mode == previous)
+        {
+            return;
+        }
+        AppConfig.AutoSignInNotifyMode = mode;
+        OnPropertyChanged(nameof(AutoSignInNotifyGlyph));
+        OnPropertyChanged(nameof(AutoSignInNotifyTooltip));
+        if (previous is AutoSignInNotifyMode.Off)
+        {
+            SystemNotificationFeedback.CheckFromMenu(Flyout_SignIn);
+        }
+    }
+
+
+    /// <summary>单独测试 Windows 通知，不改变签到通知方式。</summary>
+    private void MenuFlyoutItem_SendTestNotification_Click(object sender, RoutedEventArgs e)
+    {
+        SystemNotificationFeedback.CheckFromMenu(Flyout_SignIn, sendTest: true);
     }
 
 

@@ -142,6 +142,132 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Limited-time events 的本地化字符串。
+        /// </summary>
+        public static string ActivityReminder_Events {
+            get {
+                return ResourceManager.GetString("ActivityReminder_Events", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Recurring challenges 的本地化字符串。
+        /// </summary>
+        public static string ActivityReminder_Challenges {
+            get {
+                return ResourceManager.GetString("ActivityReminder_Challenges", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Activity reminders 的本地化字符串。
+        /// </summary>
+        public static string ActivityReminder_Settings {
+            get {
+                return ResourceManager.GetString("ActivityReminder_Settings", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Days in advance 的本地化字符串。
+        /// </summary>
+        public static string ActivityReminder_Days {
+            get {
+                return ResourceManager.GetString("ActivityReminder_Days", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Other 的本地化字符串。
+        /// </summary>
+        public static string ActivityReminder_Other {
+            get {
+                return ResourceManager.GetString("ActivityReminder_Other", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Events with pull currency or tickets 的本地化字符串。
+        /// </summary>
+        public static string ActivityReminder_EventsHint {
+            get {
+                return ResourceManager.GetString("ActivityReminder_EventsHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Double drops and other events without pull rewards 的本地化字符串。
+        /// </summary>
+        public static string ActivityReminder_OtherHint {
+            get {
+                return ResourceManager.GetString("ActivityReminder_OtherHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Check and remind daily 的本地化字符串。
+        /// </summary>
+        public static string ActivityReminder_Daily {
+            get {
+                return ResourceManager.GetString("ActivityReminder_Daily", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 If still incomplete, remind again after 24 hours. Otherwise, remind once per event. 的本地化字符串。
+        /// </summary>
+        public static string ActivityReminder_DailyHint {
+            get {
+                return ResourceManager.GetString("ActivityReminder_DailyHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Don't show pop-ups while a game is running 的本地化字符串。
+        /// </summary>
+        public static string ActivityReminder_Silent {
+            get {
+                return ResourceManager.GetString("ActivityReminder_Silent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Activity reminders are sent after you exit the game. Those with less than 2 hours left go straight to the notification center. This switch also applies to real-time note, check-in and other notifications. 的本地化字符串。
+        /// </summary>
+        public static string ActivityReminder_SilentHint {
+            get {
+                return ResourceManager.GetString("ActivityReminder_SilentHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 {0} · Ending soon ({1}) 的本地化字符串。
+        /// </summary>
+        public static string ActivityReminder_Title {
+            get {
+                return ResourceManager.GetString("ActivityReminder_Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 View events 的本地化字符串。
+        /// </summary>
+        public static string ActivityReminder_View {
+            get {
+                return ResourceManager.GetString("ActivityReminder_View", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 The character for this reminder is no longer available. 的本地化字符串。
+        /// </summary>
+        public static string ActivityReminder_RoleUnavailable {
+            get {
+                return ResourceManager.GetString("ActivityReminder_RoleUnavailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   查找类似 Events 的本地化字符串。
         /// </summary>
         public static string ActivityCalendarPage_Events {
@@ -14366,6 +14492,42 @@ namespace Starward.Language {
             }
         }
         
+        /// <summary>
+        ///   查找类似 Windows notifications are turned off. 的本地化字符串。
+        /// </summary>
+        public static string SystemNotificationSetting_DisabledForUser {
+            get {
+                return ResourceManager.GetString("SystemNotificationSetting_DisabledForUser", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Your administrator has disabled Windows notifications. 的本地化字符串。
+        /// </summary>
+        public static string SystemNotificationSetting_DisabledByPolicy {
+            get {
+                return ResourceManager.GetString("SystemNotificationSetting_DisabledByPolicy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Moonward can’t access Windows notifications. 的本地化字符串。
+        /// </summary>
+        public static string SystemNotificationSetting_Unavailable {
+            get {
+                return ResourceManager.GetString("SystemNotificationSetting_Unavailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Couldn’t open notification settings. Press Win + I and go to System → Notifications. 的本地化字符串。
+        /// </summary>
+        public static string SystemNotificationSetting_OpenFailed {
+            get {
+                return ResourceManager.GetString("SystemNotificationSetting_OpenFailed", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   查找类似 Couldn't send the notification. See the log for details. 的本地化字符串。
         /// </summary>

@@ -10,6 +10,7 @@ using Starward.Core;
 using Starward.Core.HoYoPlay;
 using Starward.Core.MiyoLive;
 using Starward.Features.GameLauncher;
+using Starward.Features.Notification;
 using Starward.Features.Setting;
 using Starward.Helpers;
 using Starward.Language;
@@ -150,7 +151,8 @@ public sealed partial class RedeemCodeButton : UserControl
         }
         string game = id.GameBiz.Game;
         var mode = (RedeemCodeNotifyMode)value;
-        if (mode == AppConfig.GetRedeemCodeNotifyMode(game))
+        RedeemCodeNotifyMode previous = AppConfig.GetRedeemCodeNotifyMode(game);
+        if (mode == previous)
         {
             return;
         }
@@ -158,6 +160,17 @@ public sealed partial class RedeemCodeButton : UserControl
         AppConfig.GetService<RedeemCodeNotifyService>().NotifyConfigChanged(game);
         OnPropertyChanged(nameof(NotifyGlyph));
         OnPropertyChanged(nameof(NotifyTooltip));
+        if (previous is RedeemCodeNotifyMode.Off)
+        {
+            SystemNotificationFeedback.CheckFromMenu(Button_RedeemCode.Flyout);
+        }
+    }
+
+
+    /// <summary>单独测试 Windows 通知，不改变兑换码通知方式。</summary>
+    private void MenuFlyoutItem_SendTestNotification_Click(object sender, RoutedEventArgs e)
+    {
+        SystemNotificationFeedback.CheckFromMenu(Button_RedeemCode.Flyout, sendTest: true);
     }
 
 

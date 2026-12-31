@@ -4734,10 +4734,10 @@ You are welcome to submit exported data to:</value>
     <value>Moonward must keep running (the tray is enough) to send reminders.</value>
   </data>
   <data name="DailyNoteNotify_SystemDisabled" xml:space="preserve">
-    <value>Notifications for Moonward are turned off in Windows settings.</value>
+    <value>Le notifiche di Moonward sono disattivate nelle impostazioni di Windows.</value>
   </data>
   <data name="DailyNoteNotify_OpenSystemSettings" xml:space="preserve">
-    <value>Windows notification settings</value>
+    <value>Impostazioni delle notifiche di Windows</value>
   </data>
   <data name="DailyNoteNotify_ItemFull" xml:space="preserve">
     <value>{0} is full ({1}/{2})</value>
@@ -4761,13 +4761,25 @@ You are welcome to submit exported data to:</value>
     <value>Don't pop up while a game is running (still kept in the notification center)</value>
   </data>
   <data name="SystemNotificationSetting_SendTest" xml:space="preserve">
-    <value>Send a test notification</value>
+    <value>Invia una notifica di prova</value>
   </data>
   <data name="SystemNotificationSetting_TestMessage" xml:space="preserve">
-    <value>System notifications are working.</value>
+    <value>Le notifiche di sistema funzionano correttamente.</value>
+  </data>
+  <data name="SystemNotificationSetting_DisabledForUser" xml:space="preserve">
+    <value>Le notifiche di Windows sono disattivate.</value>
+  </data>
+  <data name="SystemNotificationSetting_DisabledByPolicy" xml:space="preserve">
+    <value>L’amministratore ha disattivato le notifiche di Windows.</value>
+  </data>
+  <data name="SystemNotificationSetting_Unavailable" xml:space="preserve">
+    <value>Moonward non riesce ad accedere alle notifiche di Windows.</value>
+  </data>
+  <data name="SystemNotificationSetting_OpenFailed" xml:space="preserve">
+    <value>Impossibile aprire le impostazioni delle notifiche. Premi Win + I e vai a Sistema → Notifiche.</value>
   </data>
   <data name="SystemNotificationSetting_SendFailed" xml:space="preserve">
-    <value>Couldn't send the notification. See the log for details.</value>
+    <value>Impossibile inviare la notifica. Consulta il registro per i dettagli.</value>
   </data>
   <data name="DailyNoteNotify_Account" xml:space="preserve">
     <value>Account</value>
@@ -5269,6 +5281,48 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ActivityCalendarPage_Banners" xml:space="preserve">
     <value>Banner evento</value>
+  </data>
+  <data name="ActivityReminder_Events" xml:space="preserve">
+    <value>Eventi a tempo</value>
+  </data>
+  <data name="ActivityReminder_Challenges" xml:space="preserve">
+    <value>Sfide periodiche</value>
+  </data>
+  <data name="ActivityReminder_Settings" xml:space="preserve">
+    <value>Promemoria eventi</value>
+  </data>
+  <data name="ActivityReminder_Days" xml:space="preserve">
+    <value>Giorni di anticipo</value>
+  </data>
+  <data name="ActivityReminder_Other" xml:space="preserve">
+    <value>Altro</value>
+  </data>
+  <data name="ActivityReminder_EventsHint" xml:space="preserve">
+    <value>Eventi con valuta o biglietti per le estrazioni</value>
+  </data>
+  <data name="ActivityReminder_OtherHint" xml:space="preserve">
+    <value>Ricompense doppie e altri eventi senza estrazioni</value>
+  </data>
+  <data name="ActivityReminder_Daily" xml:space="preserve">
+    <value>Controlla e avvisa ogni giorno</value>
+  </data>
+  <data name="ActivityReminder_DailyHint" xml:space="preserve">
+    <value>Se attivo, ripete il promemoria ogni 24 ore per le attività incomplete. Altrimenti avvisa una sola volta per evento.</value>
+  </data>
+  <data name="ActivityReminder_Silent" xml:space="preserve">
+    <value>Non mostrare popup mentre un gioco è in esecuzione</value>
+  </data>
+  <data name="ActivityReminder_SilentHint" xml:space="preserve">
+    <value>I promemoria degli eventi vengono inviati alla chiusura del gioco. Se mancano meno di 2 ore, vanno direttamente nel centro notifiche. Vale anche per nota in tempo reale, check-in e altre notifiche.</value>
+  </data>
+  <data name="ActivityReminder_Title" xml:space="preserve">
+    <value>{0} · In scadenza ({1})</value>
+  </data>
+  <data name="ActivityReminder_View" xml:space="preserve">
+    <value>Mostra eventi</value>
+  </data>
+  <data name="ActivityReminder_RoleUnavailable" xml:space="preserve">
+    <value>Il personaggio di questo avviso non è più disponibile.</value>
   </data>
   <data name="ActivityCalendarPage_Events" xml:space="preserve">
     <value>Eventi</value>

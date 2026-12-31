@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Starward.Core;
+using Starward.Features.Notification;
 using System.Diagnostics;
 
 namespace Starward.Features.Startup;
@@ -12,6 +13,9 @@ internal sealed class StartupContext
 {
     /// <summary>已去除可执行文件路径的命令行参数；<c>Args[0]</c> 为用户传入的第一个参数。</summary>
     public string[] Args { get; }
+
+    /// <summary>无常驻实例时，留到主窗口创建后再导航。</summary>
+    public ActivityCalendarTarget? CalendarTarget { get; set; }
 
     private IConfiguration? _configuration;
 

@@ -5,6 +5,8 @@ using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
 using Starward.Core;
 using Starward.Features.GameSelector;
+using Starward.Features.GameRecord;
+using Starward.Features.Notification;
 using Starward.Features.GamepadControl;
 using Starward.Features.Overlay;
 using Starward.Features.PerformanceOverlay;
@@ -192,6 +194,10 @@ public partial class App : Application
         {
             m_MainWindow = new MainWindow();
             m_MainWindow.Activate();
+            if (context.CalendarTarget is { } calendar)
+            {
+                OpenActivityCalendar(calendar);
+            }
         }
     }
 
@@ -227,6 +233,14 @@ public partial class App : Application
     /// 当前进程的 <see cref="AppInstance"/>，用于单实例注册与跨实例激活重定向。
     /// </summary>
     private AppInstance instance;
+
+    /// <summary>游戏切换、主窗口初始化完成后，携带角色和批次进入工具箱。</summary>
+    /// <param name="target">活动通知目标。</param>
+    internal static void OpenActivityCalendar(ActivityCalendarTarget target)
+    {
+        WeakReferenceMessenger.Default.Send(new MainViewNavigateMessage(typeof(GameRecordPage), target));
+    }
+
 
     /// <summary>
     /// 主窗口实例；可能为 <see langword="null"/>（例如仅以 --hide 启动托盘时）。

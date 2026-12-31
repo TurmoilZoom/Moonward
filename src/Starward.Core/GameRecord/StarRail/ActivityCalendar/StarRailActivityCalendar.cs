@@ -161,7 +161,7 @@ public class StarRailCalendarActivity
     public StarRailCalendarReward? SpecialReward { get; set; }
 
     [JsonPropertyName("all_finished")]
-    public bool AllFinished { get; set; }
+    public bool? AllFinished { get; set; }
 
     /// <summary>服务端拼好的状态文案（已本地化），如「剩余次数12/12」「未签到」「未完成」「未开启」。</summary>
     [JsonPropertyName("show_text")]

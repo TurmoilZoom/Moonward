@@ -4733,10 +4733,10 @@
     <value>Moonward must keep running (the tray is enough) to send reminders.</value>
   </data>
   <data name="DailyNoteNotify_SystemDisabled" xml:space="preserve">
-    <value>Notifications for Moonward are turned off in Windows settings.</value>
+    <value>Windows の設定で Moonward の通知がオフになっています。</value>
   </data>
   <data name="DailyNoteNotify_OpenSystemSettings" xml:space="preserve">
-    <value>Windows notification settings</value>
+    <value>Windows の通知設定</value>
   </data>
   <data name="DailyNoteNotify_ItemFull" xml:space="preserve">
     <value>{0} is full ({1}/{2})</value>
@@ -4760,13 +4760,25 @@
     <value>Don't pop up while a game is running (still kept in the notification center)</value>
   </data>
   <data name="SystemNotificationSetting_SendTest" xml:space="preserve">
-    <value>Send a test notification</value>
+    <value>テスト通知を送信</value>
   </data>
   <data name="SystemNotificationSetting_TestMessage" xml:space="preserve">
-    <value>System notifications are working.</value>
+    <value>システム通知は正常に動作しています。</value>
+  </data>
+  <data name="SystemNotificationSetting_DisabledForUser" xml:space="preserve">
+    <value>Windows の通知がオフになっています。</value>
+  </data>
+  <data name="SystemNotificationSetting_DisabledByPolicy" xml:space="preserve">
+    <value>管理者が Windows の通知を無効にしています。</value>
+  </data>
+  <data name="SystemNotificationSetting_Unavailable" xml:space="preserve">
+    <value>Moonward は現在 Windows の通知を利用できません。</value>
+  </data>
+  <data name="SystemNotificationSetting_OpenFailed" xml:space="preserve">
+    <value>通知設定を開けません。Win + I を押し、「システム」→「通知」を開いてください。</value>
   </data>
   <data name="SystemNotificationSetting_SendFailed" xml:space="preserve">
-    <value>Couldn't send the notification. See the log for details.</value>
+    <value>通知を送信できませんでした。詳細はログを確認してください。</value>
   </data>
   <data name="DailyNoteNotify_Account" xml:space="preserve">
     <value>Account</value>
@@ -5268,6 +5280,48 @@
   </data>
   <data name="ActivityCalendarPage_Banners" xml:space="preserve">
     <value>イベントガチャ</value>
+  </data>
+  <data name="ActivityReminder_Events" xml:space="preserve">
+    <value>期間限定イベント</value>
+  </data>
+  <data name="ActivityReminder_Challenges" xml:space="preserve">
+    <value>定期挑戦</value>
+  </data>
+  <data name="ActivityReminder_Settings" xml:space="preserve">
+    <value>イベント通知設定</value>
+  </data>
+  <data name="ActivityReminder_Days" xml:space="preserve">
+    <value>何日前に通知</value>
+  </data>
+  <data name="ActivityReminder_Other" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="ActivityReminder_EventsHint" xml:space="preserve">
+    <value>ガチャ用通貨やチケットが報酬のイベント</value>
+  </data>
+  <data name="ActivityReminder_OtherHint" xml:space="preserve">
+    <value>報酬 2 倍など、ガチャ報酬のないイベント</value>
+  </data>
+  <data name="ActivityReminder_Daily" xml:space="preserve">
+    <value>毎日チェックして通知</value>
+  </data>
+  <data name="ActivityReminder_DailyHint" xml:space="preserve">
+    <value>オンのときは未完了の項目を 24 時間ごとに通知します。オフのときは各開催期間に 1 回のみ通知します。</value>
+  </data>
+  <data name="ActivityReminder_Silent" xml:space="preserve">
+    <value>ゲームの実行中は通知をポップアップしない</value>
+  </data>
+  <data name="ActivityReminder_SilentHint" xml:space="preserve">
+    <value>イベント通知はゲーム終了後に送信されます。残り 2 時間未満のものは直接通知センターに入ります。この設定はリアルタイムメモやチェックインなどの通知にも適用されます。</value>
+  </data>
+  <data name="ActivityReminder_Title" xml:space="preserve">
+    <value>{0} · まもなく終了（{1}件）</value>
+  </data>
+  <data name="ActivityReminder_View" xml:space="preserve">
+    <value>イベントを見る</value>
+  </data>
+  <data name="ActivityReminder_RoleUnavailable" xml:space="preserve">
+    <value>この通知のキャラクターは現在利用できません。</value>
   </data>
   <data name="ActivityCalendarPage_Events" xml:space="preserve">
     <value>イベント</value>

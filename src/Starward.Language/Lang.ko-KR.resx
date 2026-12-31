@@ -4734,10 +4734,10 @@
     <value>Moonward must keep running (the tray is enough) to send reminders.</value>
   </data>
   <data name="DailyNoteNotify_SystemDisabled" xml:space="preserve">
-    <value>Notifications for Moonward are turned off in Windows settings.</value>
+    <value>Windows 설정에서 Moonward 알림이 꺼져 있습니다.</value>
   </data>
   <data name="DailyNoteNotify_OpenSystemSettings" xml:space="preserve">
-    <value>Windows notification settings</value>
+    <value>Windows 알림 설정</value>
   </data>
   <data name="DailyNoteNotify_ItemFull" xml:space="preserve">
     <value>{0} is full ({1}/{2})</value>
@@ -4761,13 +4761,25 @@
     <value>Don't pop up while a game is running (still kept in the notification center)</value>
   </data>
   <data name="SystemNotificationSetting_SendTest" xml:space="preserve">
-    <value>Send a test notification</value>
+    <value>테스트 알림 보내기</value>
   </data>
   <data name="SystemNotificationSetting_TestMessage" xml:space="preserve">
-    <value>System notifications are working.</value>
+    <value>시스템 알림이 정상적으로 작동합니다.</value>
+  </data>
+  <data name="SystemNotificationSetting_DisabledForUser" xml:space="preserve">
+    <value>Windows 알림이 꺼져 있습니다.</value>
+  </data>
+  <data name="SystemNotificationSetting_DisabledByPolicy" xml:space="preserve">
+    <value>관리자가 Windows 알림을 사용하지 않도록 설정했습니다.</value>
+  </data>
+  <data name="SystemNotificationSetting_Unavailable" xml:space="preserve">
+    <value>현재 Moonward에서 Windows 알림을 사용할 수 없습니다.</value>
+  </data>
+  <data name="SystemNotificationSetting_OpenFailed" xml:space="preserve">
+    <value>알림 설정을 열 수 없습니다. Win + I를 누르고 시스템 → 알림으로 이동하세요.</value>
   </data>
   <data name="SystemNotificationSetting_SendFailed" xml:space="preserve">
-    <value>Couldn't send the notification. See the log for details.</value>
+    <value>알림을 보내지 못했습니다. 자세한 내용은 로그를 확인하세요.</value>
   </data>
   <data name="DailyNoteNotify_Account" xml:space="preserve">
     <value>Account</value>
@@ -5269,6 +5281,48 @@
   </data>
   <data name="ActivityCalendarPage_Banners" xml:space="preserve">
     <value>이벤트 배너</value>
+  </data>
+  <data name="ActivityReminder_Events" xml:space="preserve">
+    <value>기간 한정 이벤트</value>
+  </data>
+  <data name="ActivityReminder_Challenges" xml:space="preserve">
+    <value>주기별 도전</value>
+  </data>
+  <data name="ActivityReminder_Settings" xml:space="preserve">
+    <value>이벤트 알림 설정</value>
+  </data>
+  <data name="ActivityReminder_Days" xml:space="preserve">
+    <value>알림 시작일(일 전)</value>
+  </data>
+  <data name="ActivityReminder_Other" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="ActivityReminder_EventsHint" xml:space="preserve">
+    <value>뽑기 재화나 티켓을 주는 이벤트</value>
+  </data>
+  <data name="ActivityReminder_OtherHint" xml:space="preserve">
+    <value>보상 2배 등 뽑기 보상이 없는 이벤트</value>
+  </data>
+  <data name="ActivityReminder_Daily" xml:space="preserve">
+    <value>매일 확인하고 알림 받기</value>
+  </data>
+  <data name="ActivityReminder_DailyHint" xml:space="preserve">
+    <value>켜면 24시간마다 미완료 항목을 알려 줍니다. 끄면 회차당 한 번만 알려 줍니다.</value>
+  </data>
+  <data name="ActivityReminder_Silent" xml:space="preserve">
+    <value>게임 실행 중에는 알림 팝업 표시 안 함</value>
+  </data>
+  <data name="ActivityReminder_SilentHint" xml:space="preserve">
+    <value>이벤트 알림은 게임을 종료한 뒤에 보냅니다. 종료까지 2시간이 남지 않은 이벤트는 알림 센터로 바로 보냅니다. 이 설정은 실시간 메모, 출석 등 다른 알림에도 적용됩니다.</value>
+  </data>
+  <data name="ActivityReminder_Title" xml:space="preserve">
+    <value>{0} · 곧 종료되는 이벤트 {1}개</value>
+  </data>
+  <data name="ActivityReminder_View" xml:space="preserve">
+    <value>이벤트 보기</value>
+  </data>
+  <data name="ActivityReminder_RoleUnavailable" xml:space="preserve">
+    <value>이 알림에 해당하는 캐릭터를 더 이상 사용할 수 없습니다.</value>
   </data>
   <data name="ActivityCalendarPage_Events" xml:space="preserve">
     <value>이벤트</value>

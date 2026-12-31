@@ -289,6 +289,14 @@
                     <ColumnDefinition Width="Auto" MinWidth="72" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
+                <Border Grid.ColumnSpan="4"
+                        Margin="-13,-7,-9,-7"
+                        BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                        BorderThickness="2"
+                        CornerRadius="6"
+                        IsHitTestVisible="False"
+                        Loaded="ReminderHighlight_Loaded"
+                        Visibility="{x:Bind Highlight, Mode=OneTime}" />
                 <StackPanel VerticalAlignment="Center"
                             Opacity="{x:Bind Opacity}"
                             Spacing="3">
@@ -469,10 +477,11 @@
                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData}" />
         </StackPanel>
 
-        <!--  页头：标题 + 更新时间 + 刷新。不用其他工具箱页左上角的强调色刷新条：本页是整页铺开的卡片，没有左侧列表可贴  -->
+        <!--  页头：标题 + 更新时间 + 活动提醒 + 刷新。不用其他工具箱页左上角的强调色刷新条：本页是整页铺开的卡片，没有左侧列表可贴  -->
         <Grid Margin="24,18,24,6" ColumnSpacing="8">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
@@ -486,6 +495,19 @@
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        Text="{x:Bind UpdatedText}" />
             <Button Grid.Column="2"
+                    Width="36"
+                    Height="36"
+                    Padding="0"
+                    IsEnabled="{x:Bind CanNotify}"
+                    Command="{x:Bind OpenReminderSettingsCommand}"
+                    sc:InstantTooltip.Placement="Bottom"
+                    sc:InstantTooltip.Text="{x:Bind lang:Lang.DailyNoteNotify_Title, Mode=OneTime}"
+                    AutomationProperties.Name="{x:Bind lang:Lang.DailyNoteNotify_Title, Mode=OneTime}"
+                    CornerRadius="18"
+                    Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
+                <FontIcon FontSize="16" Glyph="{x:Bind ReminderGlyph}" />
+            </Button>
+            <Button Grid.Column="3"
                     Width="36"
                     Height="36"
                     Padding="0"

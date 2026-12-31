@@ -18,7 +18,7 @@ public sealed class ActivityCalendarView
     /// <summary>限时活动。</summary>
     public List<ActivityCalendarActivityView> Activities { get; set; } = [];
 
-    /// <summary>常驻挑战（原神深渊 / 剧诗，星铁忘却 / 虚构 / 末日 / 异相）；绝区零没有。</summary>
+    /// <summary>常驻挑战（原神深渊 / 剧诗，星铁忘却 / 虚构 / 末日 / 异相）；绝区零启用挑战提醒时补充式舆和危局。</summary>
     public List<ActivityCalendarActivityView> Challenges { get; set; } = [];
 
     /// <summary>三块都没有内容。</summary>
@@ -127,6 +127,12 @@ public enum ActivityCalendarStatusKind
 /// </summary>
 public sealed class ActivityCalendarActivityView
 {
+    /// <summary>与通知去重记录使用相同的活动期次标识。</summary>
+    internal string ReminderKey { get; set; } = "";
+
+    /// <summary>从通知进入时只高亮本批仍未完成的行。</summary>
+    public bool Highlight { get; set; }
+
 
     public string Name { get; set; } = "";
 

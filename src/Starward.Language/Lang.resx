@@ -4855,6 +4855,18 @@ Repository:</value>
   <data name="SystemNotificationSetting_TestMessage" xml:space="preserve">
     <value>System notifications are working.</value>
   </data>
+  <data name="SystemNotificationSetting_DisabledForUser" xml:space="preserve">
+    <value>Windows notifications are turned off.</value>
+  </data>
+  <data name="SystemNotificationSetting_DisabledByPolicy" xml:space="preserve">
+    <value>Your administrator has disabled Windows notifications.</value>
+  </data>
+  <data name="SystemNotificationSetting_Unavailable" xml:space="preserve">
+    <value>Moonward can’t access Windows notifications.</value>
+  </data>
+  <data name="SystemNotificationSetting_OpenFailed" xml:space="preserve">
+    <value>Couldn’t open notification settings. Press Win + I and go to System → Notifications.</value>
+  </data>
   <data name="SystemNotificationSetting_SendFailed" xml:space="preserve">
     <value>Couldn't send the notification. See the log for details.</value>
   </data>
@@ -5358,6 +5370,48 @@ Repository:</value>
   </data>
   <data name="ActivityCalendarPage_Banners" xml:space="preserve">
     <value>Event Banners</value>
+  </data>
+  <data name="ActivityReminder_Events" xml:space="preserve">
+    <value>Limited-time events</value>
+  </data>
+  <data name="ActivityReminder_Challenges" xml:space="preserve">
+    <value>Recurring challenges</value>
+  </data>
+  <data name="ActivityReminder_Settings" xml:space="preserve">
+    <value>Activity reminders</value>
+  </data>
+  <data name="ActivityReminder_Days" xml:space="preserve">
+    <value>Days in advance</value>
+  </data>
+  <data name="ActivityReminder_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="ActivityReminder_EventsHint" xml:space="preserve">
+    <value>Events with pull currency or tickets</value>
+  </data>
+  <data name="ActivityReminder_OtherHint" xml:space="preserve">
+    <value>Double drops and other events without pull rewards</value>
+  </data>
+  <data name="ActivityReminder_Daily" xml:space="preserve">
+    <value>Check and remind daily</value>
+  </data>
+  <data name="ActivityReminder_DailyHint" xml:space="preserve">
+    <value>If still incomplete, remind again after 24 hours. Otherwise, remind once per event.</value>
+  </data>
+  <data name="ActivityReminder_Silent" xml:space="preserve">
+    <value>Don't show pop-ups while a game is running</value>
+  </data>
+  <data name="ActivityReminder_SilentHint" xml:space="preserve">
+    <value>Activity reminders are sent after you exit the game. Those with less than 2 hours left go straight to the notification center. This switch also applies to real-time note, check-in and other notifications.</value>
+  </data>
+  <data name="ActivityReminder_Title" xml:space="preserve">
+    <value>{0} · Ending soon ({1})</value>
+  </data>
+  <data name="ActivityReminder_View" xml:space="preserve">
+    <value>View events</value>
+  </data>
+  <data name="ActivityReminder_RoleUnavailable" xml:space="preserve">
+    <value>The character for this reminder is no longer available.</value>
   </data>
   <data name="ActivityCalendarPage_Events" xml:space="preserve">
     <value>Events</value>

@@ -30,23 +30,19 @@ internal static class SystemNotificationService
     /// <summary>通知身份（AUMID）。</summary>
     public const string AppUserModelId = "Moonward.Dev";
 
-    /// <summary>点击通知时激活用的协议名。</summary>
-    public const string ActivationScheme = "moonward-notify-dev";
-
-    private const string DisplayName = "Moonward Dev";
+    /// <summary>Windows 通知列表里的应用名称。</summary>
+    public const string DisplayName = "Moonward Dev";
 #else
     /// <summary>通知身份（AUMID）。</summary>
     public const string AppUserModelId = "Moonward";
 
-    /// <summary>点击通知时激活用的协议名。</summary>
-    public const string ActivationScheme = "moonward-notify";
-
-    private const string DisplayName = "Moonward";
+    /// <summary>Windows 通知列表里的应用名称。</summary>
+    public const string DisplayName = "Moonward";
 #endif
 
     private const string AppUserModelIdKeyPath = @"Software\Classes\AppUserModelId\" + AppUserModelId;
 
-    private const string ActivationSchemeKeyPath = @"Software\Classes\" + ActivationScheme;
+    private const string ActivationSchemeKeyPath = @"Software\Classes\" + NotificationActivation.ActivationScheme;
 
     /// <summary>系统为每个发过通知的应用建的设置键（开关、横幅、声音），只在卸载时清掉。</summary>
     private const string SystemSettingKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\" + AppUserModelId;
@@ -95,23 +91,29 @@ internal static class SystemNotificationService
     /// <summary>
     /// 读取 Windows 对本应用通知的开关状态。
     /// </summary>
-    /// <returns>系统设置状态；读取失败时为 <see langword="null"/>。</returns>
-    public static NotificationSetting? GetSetting()
+    /// <param name="setting">系统设置状态；首次发送前 Windows 可能尚未创建设置项，此时为空。</param>
+    /// <returns>身份登记或查询出错时返回 false；尚未创建设置项不视为错误。</returns>
+    public static bool TryGetSetting(out NotificationSetting? setting)
     {
+        setting = null;
         try
         {
             EnsureRegistered();
-            return ToastNotificationManager.CreateToastNotifier(AppUserModelId).Setting;
-        }
-        catch (COMException ex) when (ex.HResult == E_ELEMENT_NOT_FOUND)
-        {
-            // 从没发过通知的身份，系统里还没有它的设置项；发过一条之后就能读到
-            return null;
+            var notifier = ToastNotificationManager.CreateToastNotifier(AppUserModelId);
+            try
+            {
+                setting = notifier.Setting;
+            }
+            catch (COMException ex) when (ex.HResult == E_ELEMENT_NOT_FOUND)
+            {
+                // 只有读取 Setting 时的「未找到」表示尚未发过通知，不能吞掉登记或创建通知器的错误。
+            }
+            return true;
         }
         catch (Exception ex)
         {
             Log.Warning(ex, "Get system notification setting");
-            return null;
+            return false;
         }
     }
 
@@ -120,8 +122,9 @@ internal static class SystemNotificationService
     /// 发送一条系统通知。
     /// </summary>
     /// <param name="notification">通知内容。</param>
+    /// <param name="onFailed">Windows 接收后异步报告失败时的回调，可能在后台线程执行。</param>
     /// <returns>已交给系统返回 <see langword="true"/>；出错返回 <see langword="false"/>（已记日志）。系统关闭了本应用通知时仍返回 true。</returns>
-    public static bool Show(SystemNotification notification)
+    public static bool Show(SystemNotification notification, Action? onFailed = null)
     {
         try
         {
@@ -139,6 +142,21 @@ internal static class SystemNotificationService
             if (!string.IsNullOrWhiteSpace(notification.Group))
             {
                 toast.Group = notification.Group;
+            }
+            if (onFailed is not null)
+            {
+                toast.Failed += (_, args) =>
+                {
+                    Log.Error("System notification failed (tag {tag}, error {error})", notification.Tag, args.ErrorCode);
+                    try
+                    {
+                        onFailed();
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error(ex, "Handle system notification failure (tag {tag})", notification.Tag);
+                    }
+                };
             }
             ToastNotificationManager.CreateToastNotifier(AppUserModelId).Show(toast);
             return true;

@@ -73,6 +73,7 @@ namespace Starward.Core.GameRecord;
 [JsonSerializable(typeof(miHoYoApiWrapper<BH3DailyNote>))]
 [JsonSerializable(typeof(miHoYoApiWrapper<ThresholdSimulationAbstractInfo>))]
 // 活动日历（原神 act_calendar 为 POST）
+[JsonSerializable(typeof(ZZZCalendarReward))]
 [JsonSerializable(typeof(miHoYoApiWrapper<GenshinActivityCalendar>))]
 [JsonSerializable(typeof(GenshinActivityCalendarRequest))]
 [JsonSerializable(typeof(miHoYoApiWrapper<StarRailActivityCalendar>))]

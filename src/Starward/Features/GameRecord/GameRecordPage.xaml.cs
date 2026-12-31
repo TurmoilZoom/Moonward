@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Navigation;
 using Starward.Core;
 using Starward.Core.GameRecord;
 using Starward.Features.GameLauncher;
+using Starward.Features.Notification;
 using Starward.Features.GameRecord.ActivityCalendar;
 using Starward.Features.GameRecord.Genshin;
 using Starward.Features.GameRecord.SignIn;
@@ -46,6 +47,9 @@ public sealed partial class GameRecordPage : PageBase
 
 
 
+    private ActivityCalendarTarget? _calendarTarget;
+
+
     public GameRecordPage()
     {
         this.InitializeComponent();
@@ -59,6 +63,12 @@ public sealed partial class GameRecordPage : PageBase
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
+        _calendarTarget = e.Parameter as ActivityCalendarTarget;
+        if (_calendarTarget is { } calendar)
+        {
+            CurrentGameBiz = calendar.Biz;
+            CurrentGameId = Core.HoYoPlay.GameId.FromGameBiz(calendar.Biz)!;
+        }
 
         // 将 B 服（bilibili）映射为国服，便于统一使用 HyperionClient 及国服逻辑。
         CurrentGameBiz = CurrentGameBiz.Value switch
@@ -126,14 +136,36 @@ public sealed partial class GameRecordPage : PageBase
         GameRecordAccountRecovery.SetGameRecordPageAlive(true);
 
         await Task.Delay(16);
+        if (!IsLoaded)
+        {
+            return;
+        }
         NavigateTo(typeof(BlankPage));
 
         // 先进行免责声明检查（仅首次），通过后才加载角色、更新设备指纹并导航到默认月报页。
         if (await CheckAgreementAsync())
         {
-            LoadGameRoles();
+            var target = _calendarTarget;
+            _calendarTarget = null;
+            LoadGameRoles(requestedUid: target?.Uid);
             await UpdateDeviceInfoAsync();
-            NavigateToDefaultPage();
+            if (!IsLoaded)
+            {
+                return;
+            }
+            if (target is not null && CurrentRole?.Uid == target.Uid)
+            {
+                NavigationView_Toolbox.SelectedItem = NavigationViewItem_ActivityCalendar;
+                NavigateTo(typeof(ActivityCalendarPage), new ActivityCalendarSelection(CurrentRole, target.Batch), force_navigate: true);
+            }
+            else
+            {
+                if (target is not null)
+                {
+                    InAppToast.MainWindow?.Warning(Lang.ActivityReminder_RoleUnavailable);
+                }
+                NavigateToDefaultPage();
+            }
             // 首次打开某游戏工具箱且无该游戏角色时，自动刷新一次已登录账号，补上之后才接入支持的游戏（如星布谷地）。
             // 放在导航之后：要逐个账号请求，多账号或 Cookie 过期时可能耗时数秒，不能让右侧一直空白
             await RefreshGameRolesOnFirstOpenIfNeededAsync();
@@ -408,16 +440,22 @@ public sealed partial class GameRecordPage : PageBase
     /// 加载当前游戏的角色列表。
     /// 优先使用传入角色或上次选择的角色，否则取第一个。
     /// </summary>
-    private void LoadGameRoles(GameRecordRole? role = null)
+    /// <param name="role">手动切换到的角色。</param>
+    /// <param name="requestedUid">从活动提醒打开时，在本区服仍有登录信息的角色中定位。</param>
+    private void LoadGameRoles(GameRecordRole? role = null, long? requestedUid = null)
     {
         try
         {
+            var list = _gameRecordService.GetGameRoles(CurrentGameBiz);
+            if (requestedUid.HasValue)
+            {
+                role = list.FirstOrDefault(x => x.Uid == requestedUid.Value);
+            }
             if (role != null)
             {
                 _gameRecordService.SetLastSelectGameRecordRole(CurrentGameBiz, role);
             }
             role ??= _gameRecordService.GetLastSelectGameRecordRoleOrTheFirstOne(CurrentGameBiz);
-            var list = _gameRecordService.GetGameRoles(CurrentGameBiz);
             CurrentRole = role ?? list.FirstOrDefault();
             GameRoleList = list;
         }

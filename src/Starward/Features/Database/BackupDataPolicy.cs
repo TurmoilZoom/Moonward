@@ -69,6 +69,8 @@ internal static class BackupDataPolicy
         "cloud_game_combo_token_",
         // 签到失败后的冷却时间
         "auto_sign_in_last_failure_ticks_",
+        // 活动日历通知的本机去重记录和点击批次
+        "calendar_sent_",
         // 云游戏免费时长的当日领取记录：每天都会变，备份进去只会让「数据有变化」天天成立
         "cloud_game_free_time_claimed_date_",
         // 已下载的官方背景、版本海报的文件名与背景 ID 列表，文件只在本机缓存里

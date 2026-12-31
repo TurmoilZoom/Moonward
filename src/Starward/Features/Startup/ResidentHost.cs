@@ -5,6 +5,7 @@ using Starward.Features.Gacha;
 using Starward.Features.Gacha.ZZZGachaToolbox;
 using Starward.Features.GamepadControl;
 using Starward.Features.GameRecord.AutoRefresh;
+using Starward.Features.GameRecord.ActivityCalendar;
 using Starward.Features.GameRecord.DailyNote.Notify;
 using Starward.Features.GameRecord.SignIn;
 using Starward.Features.PlayTime;
@@ -66,6 +67,7 @@ internal static class ResidentHost
             autoCloudGameFreeTime.StartResident(autoSignIn.StartupBatchCompleted);
             // 实时便笺提醒：排在签到首轮之后，之后按检查间隔与推算的到点时刻常驻检查
             AppConfig.GetService<DailyNoteNotifyService>().StartResident(autoSignIn.StartupBatchCompleted);
+            AppConfig.GetService<ActivityReminderService>().StartResident(autoSignIn.StartupBatchCompleted);
             // 前瞻直播兑换码通知：同样排在签到首轮之后，之后按直播开播 / 结束时间常驻检查
             AppConfig.GetService<RedeemCodeNotifyService>().StartResident(autoSignIn.StartupBatchCompleted);
             // 自动更新战绩：等前面两轮启动批量都打完再检查一次到期板块。只判这一次，不跨日重判。

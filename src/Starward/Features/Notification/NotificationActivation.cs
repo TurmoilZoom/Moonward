@@ -9,6 +9,7 @@ namespace Starward.Features.Notification;
 /// <summary>
 /// 系统通知点击后的协议地址：生成与解析 <c>{scheme}://open/?biz={game_biz}&amp;uid={uid}</c>（打开主窗口）
 /// <c>{scheme}://copy/?text={text}</c>（通知按钮：复制文本，如兑换码）
+/// <c>{scheme}://calendar/?…</c>（查看活动或启动游戏）
 /// 与 <c>{scheme}://transfer/?content={game|file}&amp;page={receive|send}</c>（打开局域网传输窗口）。
 /// </summary>
 /// <remarks>
@@ -16,6 +17,56 @@ namespace Starward.Features.Notification;
 /// </remarks>
 internal static class NotificationActivation
 {
+    /// <summary>调试版和安装版分别注册，避免打开错误的实例。</summary>
+#if DEBUG
+    public const string ActivationScheme = "moonward-notify-dev";
+#else
+    public const string ActivationScheme = "moonward-notify";
+#endif
+
+
+    /// <summary>活动提醒的点击地址。不接受启动路径或额外命令行参数。</summary>
+    /// <param name="target">对应的角色和本地通知批次。</param>
+    /// <param name="launch">仅「启动游戏」按钮为 true。</param>
+    /// <returns>独立于用户可关闭的通用 URL 协议的通知地址。</returns>
+    public static string BuildCalendarUri(ActivityCalendarTarget target, bool launch = false)
+        => $"{ActivationScheme}://calendar/?biz={target.Biz}&uid={target.Uid}&batch={target.Batch:N}&action={(launch ? "launch" : "view")}";
+
+
+    /// <summary>只接受三款支持活动日历的游戏。启动游戏前还需核对本机批次。</summary>
+    /// <param name="argument">通知激活参数。</param>
+    /// <param name="target">解析出的活动日历目标。</param>
+    /// <param name="launch">是否为启动按钮。</param>
+    /// <returns>是否是有效的日历操作。</returns>
+    public static bool TryParseCalendar(string argument, [NotNullWhen(true)] out ActivityCalendarTarget? target, out bool launch)
+    {
+        target = null;
+        launch = false;
+        if (!TryParse(argument, "calendar", out Uri? uri))
+        {
+            return false;
+        }
+        var fields = new Dictionary<string, string>();
+        foreach (var (key, value) in ParseQuery(uri))
+        {
+            if (!fields.TryAdd(key, value))
+            {
+                return false;
+            }
+        }
+        if (fields.Count != 4 || !GameBiz.TryParse(fields.GetValueOrDefault("biz"), out var biz)
+            || biz.Game is not (GameBiz.hk4e or GameBiz.hkrpg or GameBiz.nap)
+            || !long.TryParse(fields.GetValueOrDefault("uid"), NumberStyles.None, CultureInfo.InvariantCulture, out long uid) || uid <= 0
+            || !Guid.TryParseExact(fields.GetValueOrDefault("batch"), "N", out Guid batch) || batch == Guid.Empty
+            || fields.GetValueOrDefault("action") is not ("launch" or "view"))
+        {
+            return false;
+        }
+        launch = fields["action"] == "launch";
+        target = new(biz, uid, batch);
+        return true;
+    }
+
 
     private const string OpenHost = "open";
 
@@ -33,7 +84,7 @@ internal static class NotificationActivation
     public static string BuildOpenUri(GameBiz? biz, long uid)
     {
         string query = $"biz={Uri.EscapeDataString(biz?.ToString() ?? "")}&uid={uid.ToString(CultureInfo.InvariantCulture)}";
-        return $"{SystemNotificationService.ActivationScheme}://{OpenHost}/?{query}";
+        return $"{ActivationScheme}://{OpenHost}/?{query}";
     }
 
 
@@ -45,7 +96,7 @@ internal static class NotificationActivation
     public static bool IsActivationArgument(string? argument)
     {
         // 带上冒号比较：Debug 的 moonward-notify-dev 与安装版的 moonward-notify 前缀相同
-        return argument?.StartsWith(SystemNotificationService.ActivationScheme + ":", StringComparison.OrdinalIgnoreCase) ?? false;
+        return argument?.StartsWith(ActivationScheme + ":", StringComparison.OrdinalIgnoreCase) ?? false;
     }
 
 
@@ -86,7 +137,7 @@ internal static class NotificationActivation
     /// <returns>协议激活地址。</returns>
     public static string BuildCopyUri(string text)
     {
-        return $"{SystemNotificationService.ActivationScheme}://{CopyHost}/?text={Uri.EscapeDataString(text)}";
+        return $"{ActivationScheme}://{CopyHost}/?text={Uri.EscapeDataString(text)}";
     }
 
 
@@ -122,7 +173,7 @@ internal static class NotificationActivation
     /// <returns>协议激活地址。</returns>
     public static string BuildTransferUri(bool isGame, bool isReceive)
     {
-        return $"{SystemNotificationService.ActivationScheme}://{TransferHost}/?content={(isGame ? "game" : "file")}&page={(isReceive ? "receive" : "send")}";
+        return $"{ActivationScheme}://{TransferHost}/?content={(isGame ? "game" : "file")}&page={(isReceive ? "receive" : "send")}";
     }
 
 
@@ -179,3 +230,7 @@ internal static class NotificationActivation
     }
 
 }
+
+
+/// <summary>从活动结束通知定位角色和本次提醒的活动。</summary>
+internal sealed record ActivityCalendarTarget(GameBiz Biz, long Uid, Guid Batch);

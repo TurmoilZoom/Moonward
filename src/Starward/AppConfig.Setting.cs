@@ -1369,7 +1369,8 @@ public static partial class AppConfig
 
     /// <summary>
     /// 有游戏在运行时，系统通知（便笺提醒、自动签到结果、兑换码）不弹出横幅，直接进通知中心。默认开启。
-    /// 设置入口在提醒设置对话框；键名沿用最初只给便笺提醒用时的名字。
+    /// 活动结束提醒默认只发一次，开启时改为等游戏退出后再发（临近截止时照常进通知中心）。
+    /// 设置入口在实时便笺和活动提醒的设置对话框；键名沿用最初只给便笺提醒用时的名字。
     /// </summary>
     public static bool DailyNoteNotifySilentWhenGameRunning
     {

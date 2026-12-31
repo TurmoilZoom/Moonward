@@ -4854,6 +4854,18 @@
   <data name="SystemNotificationSetting_TestMessage" xml:space="preserve">
     <value>系统通知工作正常。</value>
   </data>
+  <data name="SystemNotificationSetting_DisabledForUser" xml:space="preserve">
+    <value>Windows 的通知总开关已关闭。</value>
+  </data>
+  <data name="SystemNotificationSetting_DisabledByPolicy" xml:space="preserve">
+    <value>管理员已禁用 Windows 通知。</value>
+  </data>
+  <data name="SystemNotificationSetting_Unavailable" xml:space="preserve">
+    <value>Moonward 暂时无法使用 Windows 通知。</value>
+  </data>
+  <data name="SystemNotificationSetting_OpenFailed" xml:space="preserve">
+    <value>无法打开通知设置。请按 Win + I，进入「系统」→「通知」。</value>
+  </data>
   <data name="SystemNotificationSetting_SendFailed" xml:space="preserve">
     <value>通知发送失败，详情见日志。</value>
   </data>
@@ -5357,6 +5369,48 @@
   </data>
   <data name="ActivityCalendarPage_Banners" xml:space="preserve">
     <value>活动卡池</value>
+  </data>
+  <data name="ActivityReminder_Events" xml:space="preserve">
+    <value>限时活动</value>
+  </data>
+  <data name="ActivityReminder_Challenges" xml:space="preserve">
+    <value>周期挑战</value>
+  </data>
+  <data name="ActivityReminder_Settings" xml:space="preserve">
+    <value>活动提醒设置</value>
+  </data>
+  <data name="ActivityReminder_Days" xml:space="preserve">
+    <value>提前天数</value>
+  </data>
+  <data name="ActivityReminder_Other" xml:space="preserve">
+    <value>其它</value>
+  </data>
+  <data name="ActivityReminder_EventsHint" xml:space="preserve">
+    <value>含抽卡货币或抽卡道具的活动</value>
+  </data>
+  <data name="ActivityReminder_OtherHint" xml:space="preserve">
+    <value>双倍掉落等不含抽卡奖励的活动</value>
+  </data>
+  <data name="ActivityReminder_Daily" xml:space="preserve">
+    <value>每天检查并提醒</value>
+  </data>
+  <data name="ActivityReminder_DailyHint" xml:space="preserve">
+    <value>开启后每隔 24 小时提醒仍未完成的项目，关闭时每期只提醒一次。</value>
+  </data>
+  <data name="ActivityReminder_Silent" xml:space="preserve">
+    <value>游戏运行时不弹出通知</value>
+  </data>
+  <data name="ActivityReminder_SilentHint" xml:space="preserve">
+    <value>活动提醒会等游戏退出后再发，离结束不到 2 小时的直接放入通知中心。便笺、签到等其他通知也共用此开关。</value>
+  </data>
+  <data name="ActivityReminder_Title" xml:space="preserve">
+    <value>{0} · {1} 项活动即将结束</value>
+  </data>
+  <data name="ActivityReminder_View" xml:space="preserve">
+    <value>查看活动</value>
+  </data>
+  <data name="ActivityReminder_RoleUnavailable" xml:space="preserve">
+    <value>此提醒对应的角色已不可用。</value>
   </data>
   <data name="ActivityCalendarPage_Events" xml:space="preserve">
     <value>活动</value>

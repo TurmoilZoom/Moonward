@@ -5,14 +5,17 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Navigation;
+using Starward.Controls;
 using Starward.Core;
 using Starward.Core.GameRecord;
+using Starward.Core.GameRecord.ZZZ.ActivityCalendar;
 using Starward.Frameworks;
 using Starward.Helpers;
 using Starward.Language;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 
@@ -33,7 +36,16 @@ public sealed partial class ActivityCalendarPage : PageBase
 
     private GameRecordRole? gameRole;
 
+    private readonly ActivityReminderService _reminders = AppConfig.GetService<ActivityReminderService>();
+    private ActivityReminderOptions _options;
+    private Guid? _batch;
+    private bool _scrolledToReminder;
 
+    /// <summary>没有选中角色时不能写入提醒偏好。</summary>
+    public bool CanNotify => gameRole is not null;
+
+    /// <summary>任一类提醒开启时显示正常铃铛。</summary>
+    public string ReminderGlyph => _options.Enabled ? "\uEA8F" : "\uE7ED";
 
     public ActivityCalendarPage()
     {
@@ -44,10 +56,16 @@ public sealed partial class ActivityCalendarPage : PageBase
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
-        if (e.Parameter is GameRecordRole role)
+        if (e.Parameter is ActivityCalendarSelection selection)
         {
-            gameRole = role;
+            gameRole = selection.Role;
+            _batch = selection.Batch;
         }
+        else
+        {
+            gameRole = e.Parameter as GameRecordRole;
+        }
+        _options = gameRole is null ? default : ActivityReminderStore.Load(gameRole);
         string emoji = new GameBiz(gameRole?.GameBiz).Game switch
         {
             GameBiz.hk4e => "ms-appx:///Assets/Image/UI_EmotionIcon5.png",
@@ -57,6 +75,67 @@ public sealed partial class ActivityCalendarPage : PageBase
         Image_EmojiPicture.Source = new BitmapImage(new Uri(emoji));
     }
 
+
+
+    /// <summary>打开跨游戏的提醒配置，关闭后只更新当前日历对应的账号。</summary>
+    /// <returns>对话框关闭且页面状态已同步。</returns>
+    [RelayCommand]
+    private async Task OpenReminderSettingsAsync()
+    {
+        if (gameRole is not { } role)
+        {
+            return;
+        }
+        try
+        {
+            await new ActivityReminderDialog { InitialRole = role, XamlRoot = XamlRoot }.ShowAsync();
+            if (!IsLoaded || gameRole != role)
+            {
+                return;
+            }
+            bool showChallenges = _options.DaysFor(ActivityReminderCategory.Challenges) > 0;
+            _options = ActivityReminderStore.Load(role);
+            OnPropertyChanged(nameof(ReminderGlyph));
+            if (new GameBiz(role.GameBiz).Game == GameBiz.nap && showChallenges != (_options.DaysFor(ActivityReminderCategory.Challenges) > 0))
+            {
+                await LoadAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Open activity reminder dialog");
+        }
+    }
+
+
+    /// <summary>通知入口仅滚到第一个命中的活动，所有命中行短暂描边。</summary>
+    private async void ReminderHighlight_Loaded(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Border { Visibility: Visibility.Visible } border)
+        {
+            return;
+        }
+        if (!_scrolledToReminder)
+        {
+            _scrolledToReminder = true;
+            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+            {
+                if (border.IsLoaded)
+                {
+                    border.StartBringIntoView(new BringIntoViewOptions
+                    {
+                        VerticalAlignmentRatio = 0.3,
+                        AnimationDesired = EntranceAnimation.AnimationsEnabled(),
+                    });
+                }
+            });
+        }
+        await Task.Delay(TimeSpan.FromSeconds(5));
+        if (border.IsLoaded)
+        {
+            border.Visibility = Visibility.Collapsed;
+        }
+    }
 
 
     protected override async void OnLoaded()
@@ -168,9 +247,40 @@ public sealed partial class ActivityCalendarPage : PageBase
         }
         if (game == GameBiz.nap)
         {
-            var activity = await _gameRecordService.GetZZZActivityCalendarAsync(role);
-            var gacha = await _gameRecordService.GetZZZGachaCalendarAsync(role);
-            return ActivityCalendarViewBuilder.FromZZZ(activity, gacha, DateTimeOffset.UtcNow);
+            bool showChallenges = _options.DaysFor(ActivityReminderCategory.Challenges) > 0 || _batch is not null && ActivityReminderStore.Read(role.GameBiz, role.Uid)
+                .Any(x => x.Batch == _batch && (x.Key.StartsWith("shiyu:", StringComparison.Ordinal) || x.Key.StartsWith("assault:", StringComparison.Ordinal)));
+            // 进入通知指向的页面时，调频或活动接口单独失败不应挡住另一部分的进度。
+            ZZZActivityCalendar activity = new();
+            ZZZGachaCalendar gacha = new();
+            Exception? error = null;
+            try
+            {
+                activity = await _gameRecordService.GetZZZActivityCalendarAsync(role);
+            }
+            catch (Exception ex) when (_batch is not null && showChallenges)
+            {
+                error = ex;
+            }
+            try
+            {
+                gacha = await _gameRecordService.GetZZZGachaCalendarAsync(role);
+            }
+            catch (Exception ex) when (_batch is not null)
+            {
+                error ??= ex;
+            }
+            var result = ActivityCalendarViewBuilder.FromZZZ(activity, gacha, DateTimeOffset.UtcNow);
+            if (showChallenges)
+            {
+                var (challenges, challengeError) = await _reminders.GetZZZChallengesAsync(role);
+                error ??= challengeError;
+                result.Challenges = ActivityCalendarViewBuilder.ZZZChallenges(challenges, DateTimeOffset.UtcNow);
+            }
+            if (error is not null)
+            {
+                HandleException(error);
+            }
+            return result;
         }
         return null;
     }
@@ -191,6 +301,15 @@ public sealed partial class ActivityCalendarPage : PageBase
             Segmented_PoolTabs.Items.Clear();
             Image_Emoji.Visibility = Visibility.Visible;
             return;
+        }
+        if (_batch is { } batch && gameRole is { } role)
+        {
+            var keys = ActivityReminderStore.Read(role.GameBiz, role.Uid).Where(x => x.Batch == batch).Select(x => x.Key).ToHashSet();
+            foreach (var item in view.Activities.Concat(view.Challenges))
+            {
+                item.Highlight = item.StatusKind == ActivityCalendarStatusKind.InProgress && keys.Contains(item.ReminderKey);
+            }
+            _batch = null;
         }
         CurrentView = view;
         UpdatedText = string.Format(Lang.ActivityCalendarPage_UpdatedAt, DateTime.Now.ToString("HH:mm", CultureInfo.CurrentCulture));
@@ -258,3 +377,7 @@ public sealed partial class ActivityCalendarPage : PageBase
 
 
 }
+
+
+/// <summary>从提醒导航到角色日历时传递已选择的角色和通知批次。</summary>
+internal sealed record ActivityCalendarSelection(GameRecordRole Role, Guid Batch);

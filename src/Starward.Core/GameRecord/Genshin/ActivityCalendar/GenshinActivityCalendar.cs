@@ -192,7 +192,7 @@ public class GenshinCalendarActivity
     public List<GenshinCalendarReward> RewardList { get; set; } = [];
 
     [JsonPropertyName("is_finished")]
-    public bool IsFinished { get; set; }
+    public bool? IsFinished { get; set; }
 
     /// <summary>双倍掉落类活动（地脉移涌）的剩余次数。</summary>
     [JsonPropertyName("double_detail")]

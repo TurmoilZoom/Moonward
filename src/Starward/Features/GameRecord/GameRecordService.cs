@@ -166,6 +166,14 @@ internal class GameRecordService
 
 
     /// <summary>
+    /// 让当前异步流的国际服请求改用指定语言，不影响其他请求。国服接口只有中文，不受影响。
+    /// </summary>
+    /// <param name="language">语言代码。</param>
+    /// <returns>结束时恢复原来语言的作用域。</returns>
+    internal IDisposable UseLanguage(string language) => _hoyolabClient.UseLanguage(language);
+
+
+    /// <summary>
     /// 当前异步流是否要对连续请求加间隔。
     /// </summary>
     private bool HasRequestPacing => _requestPace.Value is not null;
@@ -2184,6 +2192,21 @@ internal class GameRecordService
 
 
     #region Shiyu Defense
+
+    /// <summary>只读取式舆当期进度，后台提醒不改写战绩存档。</summary>
+    /// <param name="role">战绩角色。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>当期式舆数据。</returns>
+    public Task<ShiyuDefenseWrapper> GetCurrentShiyuAsync(GameRecordRole role, CancellationToken cancellationToken = default)
+        => ExecuteWithRequestRecoveryAsync(role, client => client.GetShiyuDefenseInfoAsync(role, 1, cancellationToken), cancellationToken);
+
+
+    /// <summary>只读取危局当期进度，后台提醒不改写战绩存档。</summary>
+    /// <param name="role">战绩角色。</param>
+    /// <param name="cancellationToken">取消令牌。</param>
+    /// <returns>当期危局数据。</returns>
+    public Task<DeadlyAssaultInfo> GetCurrentDeadlyAssaultAsync(GameRecordRole role, CancellationToken cancellationToken = default)
+        => ExecuteWithRequestRecoveryAsync(role, client => client.GetDeadlyAssaultInfoAsync(role, 1, cancellationToken), cancellationToken);
 
 
 

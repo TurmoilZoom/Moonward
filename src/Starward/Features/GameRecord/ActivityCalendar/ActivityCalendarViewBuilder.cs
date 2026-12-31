@@ -43,7 +43,7 @@ internal static class ActivityCalendarViewBuilder
         AddPoolTab(view, CoreLang.GachaType_WeaponEventWish, data.WeaponCardPoolList, now, CreateGenshinPool);
         AddPoolTab(view, CoreLang.GachaType_ChronicledWish, data.MixedCardPoolList, now, CreateGenshinPool);
         view.Activities = SortActivities(data.ActList.Select(x => CreateGenshinActivity(x, now)));
-        view.Challenges = SortActivities(data.FixedActList.Select(x => CreateGenshinActivity(x, now)));
+        view.Challenges = SortActivities(data.FixedActList.Select(x => CreateGenshinActivity(x, now, challenge: true)));
         return view;
     }
 
@@ -88,7 +88,7 @@ internal static class ActivityCalendarViewBuilder
     /// <summary>
     /// 原神活动 / 挑战行。status 1 是未开启（地脉移涌这类时间未定的也是 1，起止时间为 0）。
     /// </summary>
-    private static (ActivityCalendarActivityView? View, bool Upcoming, long Start) CreateGenshinActivity(GenshinCalendarActivity act, DateTimeOffset now)
+    private static (ActivityCalendarActivityView? View, bool Upcoming, long Start) CreateGenshinActivity(GenshinCalendarActivity act, DateTimeOffset now, bool challenge = false)
     {
         var time = DescribeTime(act.StartTimestamp, act.EndTimestamp, now);
         if (time.IsEnded)
@@ -100,6 +100,7 @@ internal static class ActivityCalendarViewBuilder
         var view = new ActivityCalendarActivityView
         {
             Name = act.Name,
+            ReminderKey = challenge ? $"fixed:{act.Type}:{act.EndTimestamp}" : $"event:{act.Id}:{act.EndTimestamp}",
             Description = CleanDescription(act.Desc, act.Name),
             TimeText = time.Text,
             TimeGlyph = upcoming ? ActivityCalendarGlyphs.Lock : ActivityCalendarGlyphs.Clock,
@@ -115,7 +116,7 @@ internal static class ActivityCalendarViewBuilder
         {
             SetStatus(view, ActivityCalendarStatusKind.NotStarted);
         }
-        else if (act.IsFinished)
+        else if (act.IsFinished is true || act.TowerDetail is { MaxStar: > 0 } full && full.TotalStar >= full.MaxStar)
         {
             SetStatus(view, ActivityCalendarStatusKind.Completed);
         }
@@ -224,6 +225,7 @@ internal static class ActivityCalendarViewBuilder
         var view = new ActivityCalendarActivityView
         {
             Name = act.Name,
+            ReminderKey = $"event:{act.Id}:{end}",
             Description = CleanDescription(act.PanelDesc, act.Name),
             // 长期活动（如货币战争）没有起止时间
             TimeText = start == 0 && end == 0 ? Lang.ActivityCalendarPage_LongTerm : time.Text,
@@ -240,7 +242,7 @@ internal static class ActivityCalendarViewBuilder
         {
             SetStatus(view, ActivityCalendarStatusKind.NotStarted);
         }
-        else if (act.AllFinished)
+        else if (act.AllFinished is true)
         {
             SetStatus(view, ActivityCalendarStatusKind.Completed);
         }
@@ -279,6 +281,7 @@ internal static class ActivityCalendarViewBuilder
         var view = new ActivityCalendarActivityView
         {
             Name = challenge.Name,
+            ReminderKey = $"challenge:{challenge.ChallengeType}:{challenge.GroupId}:{challenge.TimeInfo?.EndTs}",
             TimeText = time.Text,
             TimeGlyph = upcoming ? ActivityCalendarGlyphs.Lock : ActivityCalendarGlyphs.Clock,
             IsUrgent = time.IsUrgent,
@@ -406,6 +409,7 @@ internal static class ActivityCalendarViewBuilder
         var view = new ActivityCalendarActivityView
         {
             Name = act.Name,
+            ReminderKey = $"event:{act.ActivityId}:{act.EndTs}",
             TimeText = time.Text,
             TimeGlyph = upcoming ? ActivityCalendarGlyphs.Lock : ActivityCalendarGlyphs.Clock,
             IsUrgent = time.IsUrgent,
@@ -413,7 +417,7 @@ internal static class ActivityCalendarViewBuilder
         if (act.MonochromeCnt > 0)
         {
             view.RewardIcon = ZZZPolychromeIcon;
-            view.RewardText = upcoming ? act.MonochromeCnt.ToString() : $"{act.MonochromeGotCnt}/{act.MonochromeCnt}";
+            view.RewardText = upcoming || act.MonochromeGotCnt is null ? act.MonochromeCnt.ToString() : $"{act.MonochromeGotCnt}/{act.MonochromeCnt}";
         }
         if (upcoming)
         {
@@ -421,10 +425,41 @@ internal static class ActivityCalendarViewBuilder
         }
         else
         {
-            bool done = act.MonochromeCnt > 0 && act.MonochromeGotCnt >= act.MonochromeCnt;
+            bool done = act.IsFinished is true || (act.MonochromeCnt > 0 && act.MonochromeGotCnt >= act.MonochromeCnt
+                && !ActivityReminderRules.HasPendingZZZReward(act));
             SetStatus(view, done ? ActivityCalendarStatusKind.Completed : ActivityCalendarStatusKind.InProgress);
         }
         return (view, upcoming, act.StartTs);
+    }
+
+
+    /// <summary>把额外取得的式舆和危局映射到现有挑战区。</summary>
+    /// <param name="entries">当期挑战。</param>
+    /// <param name="now">当前时间。</param>
+    /// <returns>未结束的挑战。</returns>
+    public static List<ActivityCalendarActivityView> ZZZChallenges(IEnumerable<CalendarEntry> entries, DateTimeOffset now)
+    {
+        List<ActivityCalendarActivityView> result = [];
+        foreach (var entry in entries.OrderBy(x => x.End))
+        {
+            var time = DescribeTime(entry.Start, entry.End, now);
+            if (time.IsEnded || entry.End <= 0)
+            {
+                continue;
+            }
+            var item = new ActivityCalendarActivityView
+            {
+                Name = entry.Name,
+                ReminderKey = entry.Key,
+                TimeText = time.Text,
+                TimeGlyph = time.Glyph,
+                IsUrgent = time.IsUrgent,
+            };
+            SetStatus(item, time.IsUpcoming ? ActivityCalendarStatusKind.NotStarted
+                : entry.Completed ? ActivityCalendarStatusKind.Completed : ActivityCalendarStatusKind.InProgress);
+            result.Add(item);
+        }
+        return result;
     }
 
 
@@ -493,7 +528,7 @@ internal static class ActivityCalendarViewBuilder
     /// </summary>
     /// <param name="seconds">秒数，大于 0。</param>
     /// <returns>本地化时长。</returns>
-    private static string FormatDuration(long seconds)
+    internal static string FormatDuration(long seconds)
     {
         var span = TimeSpan.FromSeconds(seconds);
         if (span.TotalDays >= 1)
