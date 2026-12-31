@@ -6729,4 +6729,19 @@ You are welcome to submit exported data to:</value>
   <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
     <value>Действует только для этого профиля и не работает с пользовательской программой запуска.</value>
   </data>
+  <data name="GameRecordAccount_AccountId" xml:space="preserve">
+    <value>ID аккаунта {0}</value>
+  </data>
+  <data name="GameRecordAccount_EditRemark" xml:space="preserve">
+    <value>Изменить заметку</value>
+  </data>
+  <data name="GameRecordAccount_EditRemarkDescription" xml:space="preserve">
+    <value>Помогает различать ваши аккаунты. Оставьте поле пустым, чтобы показывать никнейм аккаунта.</value>
+  </data>
+  <data name="GameRecordAccount_SignOut" xml:space="preserve">
+    <value>Выйти из аккаунта</value>
+  </data>
+  <data name="GameRecordAccount_SignOutConfirm" xml:space="preserve">
+    <value>Данные входа «{0}» и игровые профили ({1}) будут удалены из приложения. Сохранённые боевые записи и история молитв останутся.</value>
+  </data>
 </root>

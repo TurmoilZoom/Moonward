@@ -6817,4 +6817,19 @@
   <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
     <value>仅对当前配置文件生效，使用自定义启动程序时不生效</value>
   </data>
+  <data name="GameRecordAccount_AccountId" xml:space="preserve">
+    <value>通行证 {0}</value>
+  </data>
+  <data name="GameRecordAccount_EditRemark" xml:space="preserve">
+    <value>修改备注</value>
+  </data>
+  <data name="GameRecordAccount_EditRemarkDescription" xml:space="preserve">
+    <value>用来区分不同的账号，留空则显示账号昵称。</value>
+  </data>
+  <data name="GameRecordAccount_SignOut" xml:space="preserve">
+    <value>退出账号</value>
+  </data>
+  <data name="GameRecordAccount_SignOutConfirm" xml:space="preserve">
+    <value>将删除「{0}」的登录信息和 {1} 个游戏角色，已保存的战绩和抽卡记录不受影响。</value>
+  </data>
 </root>

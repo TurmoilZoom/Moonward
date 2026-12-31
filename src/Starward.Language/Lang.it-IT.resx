@@ -6729,4 +6729,19 @@ Vengono contati solo i periodi salvati su questo computer. Squadre e agenti freq
   <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
     <value>Si applica solo a questo profilo e non ha effetto con un eseguibile di avvio personalizzato.</value>
   </data>
+  <data name="GameRecordAccount_AccountId" xml:space="preserve">
+    <value>ID account {0}</value>
+  </data>
+  <data name="GameRecordAccount_EditRemark" xml:space="preserve">
+    <value>Modifica nota</value>
+  </data>
+  <data name="GameRecordAccount_EditRemarkDescription" xml:space="preserve">
+    <value>Ti aiuta a distinguere i tuoi account. Lascia vuoto per mostrare il nickname dell'account.</value>
+  </data>
+  <data name="GameRecordAccount_SignOut" xml:space="preserve">
+    <value>Esci dall'account</value>
+  </data>
+  <data name="GameRecordAccount_SignOutConfirm" xml:space="preserve">
+    <value>Verranno rimossi da questa app i dati di accesso di "{0}" e {1} personaggi. I dati di battaglia e i record gacha salvati vengono conservati.</value>
+  </data>
 </root>

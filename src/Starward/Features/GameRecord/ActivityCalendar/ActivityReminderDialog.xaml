@@ -2,6 +2,7 @@
 <ContentDialog x:Class="Starward.Features.GameRecord.ActivityCalendar.ActivityReminderDialog"
                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:account="using:Starward.Features.GameRecord.Account"
                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                xmlns:lang="using:Starward.Language"
                xmlns:notify="using:Starward.Features.GameRecord.DailyNote.Notify"
@@ -72,7 +73,7 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!--  账号列表：跨游戏，开了提醒的账号带铃铛  -->
+            <!--  角色列表：跨游戏，开了提醒的带铃铛；登录了多个账号时按账号分组，数据源由代码设置  -->
             <Border Padding="0,4"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
@@ -81,13 +82,44 @@
                 <Grid>
                     <ListView x:Name="ListView_Roles"
                               AutomationProperties.Name="{x:Bind lang:Lang.DailyNoteNotify_Account, Mode=OneTime}"
-                              ItemsSource="{x:Bind Roles}"
+                              IsSynchronizedWithCurrentItem="False"
                               SelectionChanged="ListView_Roles_SelectionChanged"
                               SelectionMode="Single">
                         <ListView.Resources>
                             <!--  自带的选中指示条只会在新项上直接出现，换成下面叠加的滑动指示条  -->
                             <x:Boolean x:Key="ListViewItemSelectionIndicatorVisualEnabled">False</x:Boolean>
                         </ListView.Resources>
+                        <ListView.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <!--  组标题不吸顶：选中指示条叠在列表上方，会画到吸顶的标题上  -->
+                                <ItemsStackPanel AreStickyGroupHeadersEnabled="False" />
+                            </ItemsPanelTemplate>
+                        </ListView.ItemsPanel>
+                        <ListView.GroupStyle>
+                            <GroupStyle HidesIfEmpty="True">
+                                <GroupStyle.HeaderContainerStyle>
+                                    <Style TargetType="ListViewHeaderItem">
+                                        <Setter Property="IsTabStop" Value="False" />
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <!--  去掉自带的分隔线和最小高度  -->
+                                                <ControlTemplate TargetType="ListViewHeaderItem">
+                                                    <ContentPresenter Margin="16,8,12,4"
+                                                                      HorizontalAlignment="Stretch"
+                                                                      Content="{TemplateBinding Content}"
+                                                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </GroupStyle.HeaderContainerStyle>
+                                <GroupStyle.HeaderTemplate>
+                                    <DataTemplate x:DataType="notify:DailyNoteNotifyAccountGroup">
+                                        <account:GameRecordAccountHeader Account="{x:Bind Account}" />
+                                    </DataTemplate>
+                                </GroupStyle.HeaderTemplate>
+                            </GroupStyle>
+                        </ListView.GroupStyle>
                         <ListView.ItemTemplate>
                             <DataTemplate x:DataType="notify:DailyNoteNotifyRoleView">
                                 <Grid Height="52" ColumnSpacing="10">
@@ -98,6 +130,7 @@
                                     </Grid.ColumnDefinitions>
                                     <sc:CachedImage Width="32"
                                                     Height="32"
+                                                    Margin="{x:Bind Indent, Mode=OneTime}"
                                                     VerticalAlignment="Center"
                                                     CornerRadius="16"
                                                     Source="{x:Bind HeadIcon}" />

@@ -6729,4 +6729,19 @@
   <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
     <value>僅對此設定檔生效，使用自訂啟動程式時不生效</value>
   </data>
+  <data name="GameRecordAccount_AccountId" xml:space="preserve">
+    <value>通行證 {0}</value>
+  </data>
+  <data name="GameRecordAccount_EditRemark" xml:space="preserve">
+    <value>修改備註</value>
+  </data>
+  <data name="GameRecordAccount_EditRemarkDescription" xml:space="preserve">
+    <value>用來區分不同的帳號，留空則顯示帳號暱稱。</value>
+  </data>
+  <data name="GameRecordAccount_SignOut" xml:space="preserve">
+    <value>登出帳號</value>
+  </data>
+  <data name="GameRecordAccount_SignOutConfirm" xml:space="preserve">
+    <value>將刪除「{0}」的登入資訊和 {1} 個遊戲角色，已儲存的戰績和抽卡紀錄不受影響。</value>
+  </data>
 </root>

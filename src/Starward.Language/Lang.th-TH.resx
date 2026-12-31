@@ -6723,4 +6723,19 @@ You are welcome to submit exported data to:</value>
   <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
     <value>มีผลกับโปรไฟล์นี้เท่านั้น และไม่มีผลเมื่อใช้ตัวเรียกใช้งานที่กำหนดเอง</value>
   </data>
+  <data name="GameRecordAccount_AccountId" xml:space="preserve">
+    <value>ID บัญชี {0}</value>
+  </data>
+  <data name="GameRecordAccount_EditRemark" xml:space="preserve">
+    <value>แก้ไขหมายเหตุ</value>
+  </data>
+  <data name="GameRecordAccount_EditRemarkDescription" xml:space="preserve">
+    <value>ช่วยให้แยกแยะบัญชีของคุณได้ เว้นว่างไว้เพื่อแสดงชื่อเล่นของบัญชี</value>
+  </data>
+  <data name="GameRecordAccount_SignOut" xml:space="preserve">
+    <value>ออกจากระบบ</value>
+  </data>
+  <data name="GameRecordAccount_SignOutConfirm" xml:space="preserve">
+    <value>ข้อมูลการล็อกอินของ "{0}" และบทบาทในเกม {1} รายการจะถูกลบออกจากแอปนี้ บันทึกการต่อสู้และบันทึกกาชาที่บันทึกไว้จะยังคงอยู่</value>
+  </data>
 </root>

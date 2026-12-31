@@ -6729,4 +6729,19 @@ Chỉ tính các chu kỳ đã lưu trên máy này. Đội hình và đặc v�
   <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
     <value>Chỉ áp dụng cho hồ sơ này và không có hiệu lực khi dùng chương trình khởi chạy tùy chỉnh.</value>
   </data>
+  <data name="GameRecordAccount_AccountId" xml:space="preserve">
+    <value>ID tài khoản {0}</value>
+  </data>
+  <data name="GameRecordAccount_EditRemark" xml:space="preserve">
+    <value>Sửa ghi chú</value>
+  </data>
+  <data name="GameRecordAccount_EditRemarkDescription" xml:space="preserve">
+    <value>Giúp bạn phân biệt các tài khoản. Để trống để hiển thị biệt danh của tài khoản.</value>
+  </data>
+  <data name="GameRecordAccount_SignOut" xml:space="preserve">
+    <value>Đăng xuất</value>
+  </data>
+  <data name="GameRecordAccount_SignOutConfirm" xml:space="preserve">
+    <value>Thông tin đăng nhập của "{0}" và {1} vai trò trò chơi sẽ bị xoá khỏi ứng dụng này. Hồ sơ chiến đấu và lịch sử gacha đã lưu vẫn được giữ lại.</value>
+  </data>
 </root>

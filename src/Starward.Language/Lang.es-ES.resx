@@ -6729,4 +6729,19 @@ Solo se cuentan los períodos guardados en este equipo. Los equipos y agentes fr
   <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
     <value>Solo se aplica a este perfil y no tiene efecto con un ejecutable de inicio personalizado.</value>
   </data>
+  <data name="GameRecordAccount_AccountId" xml:space="preserve">
+    <value>ID de cuenta {0}</value>
+  </data>
+  <data name="GameRecordAccount_EditRemark" xml:space="preserve">
+    <value>Editar nota</value>
+  </data>
+  <data name="GameRecordAccount_EditRemarkDescription" xml:space="preserve">
+    <value>Te ayuda a distinguir tus cuentas. Déjalo vacío para mostrar el apodo de la cuenta.</value>
+  </data>
+  <data name="GameRecordAccount_SignOut" xml:space="preserve">
+    <value>Cerrar sesión</value>
+  </data>
+  <data name="GameRecordAccount_SignOutConfirm" xml:space="preserve">
+    <value>Se eliminarán de esta aplicación los datos de inicio de sesión de «{0}» y {1} rol(es) de juego. Los registros de batalla y de gacha guardados se conservan.</value>
+  </data>
 </root>

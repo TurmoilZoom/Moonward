@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Xaml;
 using Starward.Core;
 using Starward.Core.GameRecord;
+using Starward.Features.GameRecord.HomeRole;
 
 namespace Starward.Features.GameRecord.DailyNote.Notify;
 
@@ -30,8 +31,11 @@ public sealed partial class DailyNoteNotifyRoleView : ObservableObject
     /// <summary>昵称。</summary>
     public string Nickname => Role.Nickname;
 
-    /// <summary>头像地址。</summary>
-    public string HeadIcon => Role.HeadIcon;
+    /// <summary>头像地址；没取到头像时为平台图标（头像只在工具箱里选中该角色时才更新，小号常常没有）。</summary>
+    public string HeadIcon => HomeRolePicker.GetAvatarUrl(Role.HeadIcon, Role.GameBiz);
+
+    /// <summary>按账号分组时的左侧缩进，其余情况为 0。</summary>
+    public Thickness Indent { get; internal set; }
 
     /// <summary>游戏与区服，如「原神 · 天空岛」。</summary>
     public string GameAndServer { get; }

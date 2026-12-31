@@ -2,12 +2,12 @@
 <sf:PageBase x:Class="Starward.Features.GameRecord.GameRecordPage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:account="using:Starward.Features.GameRecord.Account"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:lang="using:Starward.Language"
              xmlns:local="using:Starward.Features.GameRecord"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:sc="using:Starward.Controls"
-             xmlns:scg="using:Starward.Core.GameRecord"
              xmlns:sf="using:Starward.Frameworks"
              xmlns:sh="using:Starward.Helpers"
              x:DefaultBindMode="OneWay"
@@ -213,67 +213,149 @@
 
                                     <MenuFlyoutSeparator Grid.Row="1" Grid.ColumnSpan="2" />
 
-                                    <ListView Name="ListView_GameRoles"
-                                              Grid.Row="2"
-                                              Grid.ColumnSpan="2"
-                                              ItemsSource="{x:Bind GameRoleList}"
-                                              SelectionChanged="ListView_GameRoles_SelectionChanged"
-                                              SelectionMode="Single">
-                                        <!--  条数少、需要选择：用 StackPanel 关掉默认虚拟化，避免跨显示器 DPI 变化时 MeasureOverride 失败。  -->
-                                        <ListView.ItemsPanel>
-                                            <ItemsPanelTemplate>
-                                                <StackPanel />
-                                            </ItemsPanelTemplate>
-                                        </ListView.ItemsPanel>
-                                        <ListView.ItemTemplate>
-                                            <DataTemplate x:DataType="scg:GameRecordRole">
-                                                <Grid Padding="0,6,0,6">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition />
-                                                        <ColumnDefinition Width="Auto" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <StackPanel VerticalAlignment="Center" Spacing="2">
-                                                        <TextBlock Text="{x:Bind Nickname}" TextTrimming="CharacterEllipsis" />
-                                                        <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                                                            <Run Text="{x:Bind RegionName}" />
-                                                            <Run Text="" />
-                                                            <Run Text="Lv." /><Run Text="{x:Bind Level}" />
-                                                        </TextBlock>
-                                                    </StackPanel>
-                                                    <Button Grid.Column="1"
-                                                            Width="36"
-                                                            Height="28"
-                                                            Padding="0"
-                                                            VerticalAlignment="Stretch"
-                                                            Content="&#xE712;"
-                                                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
-                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                            Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
-                                                        <Button.Flyout>
-                                                            <MenuFlyout Placement="RightEdgeAlignedTop">
-                                                                <MenuFlyoutItem Name="MenuFlyoutItem_CopyCookie"
-                                                                                Click="MenuFlyoutItem_CopyCookie_Click"
-                                                                                Tag="{x:Bind}"
-                                                                                Text="{x:Bind lang:Lang.HoyolabToolboxPage_CopyCookie}">
-                                                                    <MenuFlyoutItem.Icon>
-                                                                        <FontIcon Glyph="&#xE8C8;" />
-                                                                    </MenuFlyoutItem.Icon>
-                                                                </MenuFlyoutItem>
-                                                                <MenuFlyoutItem Name="MenuFlyoutItem_DeleteGameRole"
-                                                                                Click="MenuFlyoutItem_DeleteGameRole_Click"
-                                                                                Tag="{x:Bind}"
-                                                                                Text="{x:Bind lang:Lang.HoyolabToolboxPage_DeleteGameRole}">
-                                                                    <MenuFlyoutItem.Icon>
-                                                                        <FontIcon Glyph="&#xE74D;" />
-                                                                    </MenuFlyoutItem.Icon>
-                                                                </MenuFlyoutItem>
-                                                            </MenuFlyout>
-                                                        </Button.Flyout>
-                                                    </Button>
-                                                </Grid>
+                                    <!--
+                                      按账号分组：一个账号一段（标题 + 该账号在当前游戏的角色）；只登录了一个账号时标题不显示。
+                                      每段是各自独立的 ListView，选中态由代码统一；滚动交给浮层自带的 ScrollViewer。
+                                    -->
+                                    <ItemsControl Grid.Row="2"
+                                                  Grid.ColumnSpan="2"
+                                                  IsTabStop="False"
+                                                  ItemsSource="{x:Bind GameRoleGroups}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="account:GameRecordRoleGroup">
+                                                <StackPanel>
+                                                    <!--  账号标题 + 账号菜单，左右与下面的角色对齐  -->
+                                                    <Grid Margin="16,10,12,2"
+                                                          ColumnSpacing="8"
+                                                          Visibility="{x:Bind HeaderVisibility}">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <account:GameRecordAccountHeader Account="{x:Bind Account}" />
+                                                        <Button Grid.Column="1"
+                                                                Width="36"
+                                                                Height="28"
+                                                                Padding="0"
+                                                                VerticalAlignment="Center"
+                                                                AutomationProperties.Name="{x:Bind lang:Lang.Common_More}"
+                                                                Content="&#xE712;"
+                                                                FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
+                                                            <Button.Flyout>
+                                                                <MenuFlyout Placement="RightEdgeAlignedTop">
+                                                                    <MenuFlyoutItem Click="MenuFlyoutItem_EditAccountRemark_Click"
+                                                                                    Tag="{x:Bind}"
+                                                                                    Text="{x:Bind lang:Lang.GameRecordAccount_EditRemark}"
+                                                                                    Visibility="{x:Bind EditRemarkVisibility}">
+                                                                        <MenuFlyoutItem.Icon>
+                                                                            <FontIcon Glyph="&#xE70F;" />
+                                                                        </MenuFlyoutItem.Icon>
+                                                                    </MenuFlyoutItem>
+                                                                    <MenuFlyoutItem Click="MenuFlyoutItem_RefreshAccount_Click"
+                                                                                    Tag="{x:Bind}"
+                                                                                    Text="{x:Bind lang:Lang.HoyolabToolboxPage_RefreshInfo}">
+                                                                        <MenuFlyoutItem.Icon>
+                                                                            <FontIcon Glyph="&#xE72C;" />
+                                                                        </MenuFlyoutItem.Icon>
+                                                                    </MenuFlyoutItem>
+                                                                    <MenuFlyoutItem Click="MenuFlyoutItem_CopyAccountCookie_Click"
+                                                                                    Tag="{x:Bind}"
+                                                                                    Text="{x:Bind lang:Lang.HoyolabToolboxPage_CopyCookie}">
+                                                                        <MenuFlyoutItem.Icon>
+                                                                            <FontIcon Glyph="&#xE8C8;" />
+                                                                        </MenuFlyoutItem.Icon>
+                                                                    </MenuFlyoutItem>
+                                                                    <MenuFlyoutSeparator />
+                                                                    <MenuFlyoutItem Click="MenuFlyoutItem_SignOutAccount_Click"
+                                                                                    Tag="{x:Bind}"
+                                                                                    Text="{x:Bind lang:Lang.GameRecordAccount_SignOut}">
+                                                                        <MenuFlyoutItem.Icon>
+                                                                            <FontIcon Glyph="&#xF3B1;" />
+                                                                        </MenuFlyoutItem.Icon>
+                                                                    </MenuFlyoutItem>
+                                                                </MenuFlyout>
+                                                            </Button.Flyout>
+                                                        </Button>
+                                                    </Grid>
+                                                    <!--  方向键只移动焦点，回车或点击才切换角色：切换会重新打开右侧子页  -->
+                                                    <ListView IsItemClickEnabled="True"
+                                                              ItemClick="ListView_GameRoles_ItemClick"
+                                                              ItemsSource="{x:Bind Roles}"
+                                                              ScrollViewer.VerticalScrollMode="Disabled"
+                                                              SelectedItem="{x:Bind SelectedRole}"
+                                                              SelectionMode="Single"
+                                                              SingleSelectionFollowsFocus="False">
+                                                        <!--  条数少、需要选择：用 StackPanel 关掉默认虚拟化，避免跨显示器 DPI 变化时 MeasureOverride 失败。  -->
+                                                        <ListView.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <StackPanel />
+                                                            </ItemsPanelTemplate>
+                                                        </ListView.ItemsPanel>
+                                                        <ListView.ItemTemplate>
+                                                            <DataTemplate x:DataType="account:GameRecordRoleItem">
+                                                                <Grid Padding="0,6,0,6" ColumnSpacing="12">
+                                                                    <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition Width="Auto" />
+                                                                        <ColumnDefinition />
+                                                                        <ColumnDefinition Width="Auto" />
+                                                                    </Grid.ColumnDefinitions>
+                                                                    <sc:CachedImage Width="32"
+                                                                                    Height="32"
+                                                                                    VerticalAlignment="Center"
+                                                                                    Margin="{x:Bind Indent}"
+                                                                                    CornerRadius="16"
+                                                                                    Source="{x:Bind AvatarUrl}" />
+                                                                    <StackPanel Grid.Column="1"
+                                                                                VerticalAlignment="Center"
+                                                                                Spacing="2">
+                                                                        <TextBlock Text="{x:Bind Role.Nickname}" TextTrimming="CharacterEllipsis" />
+                                                                        <TextBlock FontSize="12"
+                                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                   Text="{x:Bind RegionLevelAndUid}"
+                                                                                   TextTrimming="CharacterEllipsis" />
+                                                                    </StackPanel>
+                                                                    <Button Grid.Column="2"
+                                                                            Width="36"
+                                                                            Height="28"
+                                                                            Padding="0"
+                                                                            VerticalAlignment="Stretch"
+                                                                            AutomationProperties.Name="{x:Bind lang:Lang.Common_More}"
+                                                                            Content="&#xE712;"
+                                                                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                            Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
+                                                                        <Button.Flyout>
+                                                                            <MenuFlyout Placement="RightEdgeAlignedTop">
+                                                                                <MenuFlyoutItem Name="MenuFlyoutItem_CopyCookie"
+                                                                                                Click="MenuFlyoutItem_CopyCookie_Click"
+                                                                                                Tag="{x:Bind Role}"
+                                                                                                Text="{x:Bind lang:Lang.HoyolabToolboxPage_CopyCookie}"
+                                                                                                Visibility="{x:Bind CopyCookieVisibility}">
+                                                                                    <MenuFlyoutItem.Icon>
+                                                                                        <FontIcon Glyph="&#xE8C8;" />
+                                                                                    </MenuFlyoutItem.Icon>
+                                                                                </MenuFlyoutItem>
+                                                                                <MenuFlyoutItem Name="MenuFlyoutItem_DeleteGameRole"
+                                                                                                Click="MenuFlyoutItem_DeleteGameRole_Click"
+                                                                                                Tag="{x:Bind Role}"
+                                                                                                Text="{x:Bind lang:Lang.HoyolabToolboxPage_DeleteGameRole}">
+                                                                                    <MenuFlyoutItem.Icon>
+                                                                                        <FontIcon Glyph="&#xE74D;" />
+                                                                                    </MenuFlyoutItem.Icon>
+                                                                                </MenuFlyoutItem>
+                                                                            </MenuFlyout>
+                                                                        </Button.Flyout>
+                                                                    </Button>
+                                                                </Grid>
+                                                            </DataTemplate>
+                                                        </ListView.ItemTemplate>
+                                                    </ListView>
+                                                </StackPanel>
                                             </DataTemplate>
-                                        </ListView.ItemTemplate>
-                                    </ListView>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
                                 </Grid>
                             </Flyout>
                         </Button.Flyout>

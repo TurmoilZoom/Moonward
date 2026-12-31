@@ -58,6 +58,8 @@
 		<Compile Include="..\..\src\Starward\Features\CustomGame\CustomGameJsonContext.cs" Link="Linked\CustomGame\CustomGameJsonContext.cs" />
 		<Compile Include="..\..\src\Starward\Features\CustomGame\BackgroundFolder.cs" Link="Linked\CustomGame\BackgroundFolder.cs" />
 		<Compile Include="..\..\src\Starward\Features\CustomGame\CustomGameMerge.cs" Link="Linked\CustomGame\CustomGameMerge.cs" />
+		<Compile Include="..\..\src\Starward\Features\GameRecord\Account\GameRecordAccount.cs" Link="Linked\GameRecord\GameRecordAccount.cs" />
+		<Compile Include="..\..\src\Starward\Features\GameRecord\Account\GameRecordAccountDirectory.cs" Link="Linked\GameRecord\GameRecordAccountDirectory.cs" />
 		<Compile Include="..\..\src\Starward\Features\GameRecord\ActivityCalendar\ActivityReminderRules.cs" Link="Linked\GameRecord\ActivityReminderRules.cs" />
 		<Compile Include="..\..\src\Starward\Features\GameSelector\SelectGameBizMessage.cs" Link="Linked\GameSelector\SelectGameBizMessage.cs" />
 		<Compile Include="..\..\src\Starward\Features\TimeNode\TimeNodeModels.cs" Link="Linked\TimeNode\TimeNodeModels.cs" />

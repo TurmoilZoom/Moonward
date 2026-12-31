@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Navigation;
 using Starward.Core;
 using Starward.Core.GameRecord;
 using Starward.Features.GameLauncher;
+using Starward.Features.GameRecord.Account;
 using Starward.Features.Notification;
 using Starward.Features.GameRecord.ActivityCalendar;
 using Starward.Features.GameRecord.Genshin;
@@ -189,7 +190,7 @@ public sealed partial class GameRecordPage : PageBase
         NavigationViewItem_BattleChronicle.Tapped -= NavigationViewItem_BattleChronicle_Tapped;
         _navHoverEffect.Detach();
         CurrentRole = null;
-        GameRoleList = null!;
+        GameRoleGroups = null!;
         _battleChronicleWindow = null;
     }
 
@@ -424,9 +425,9 @@ public sealed partial class GameRecordPage : PageBase
 
 
     /// <summary>
-    /// 当前游戏下所有已添加的角色列表（用于角色切换下拉）。
+    /// 当前游戏下所有已添加的角色，按账号分组（用于角色切换下拉）。
     /// </summary>
-    public List<GameRecordRole> GameRoleList { get; set => SetProperty(ref field, value); }
+    public List<GameRecordRoleGroup> GameRoleGroups { get; set => SetProperty(ref field, value); }
 
 
     /// <summary>
@@ -457,11 +458,27 @@ public sealed partial class GameRecordPage : PageBase
             }
             role ??= _gameRecordService.GetLastSelectGameRecordRoleOrTheFirstOne(CurrentGameBiz);
             CurrentRole = role ?? list.FirstOrDefault();
-            GameRoleList = list;
+            var directory = _gameRecordService.GetAccountDirectory();
+            bool showHeader = directory.HasMultiple(CurrentGameBiz.IsGlobalServer());
+            // 数据库里的先后会随刷新头像改变，按 UID 固定下来
+            GameRoleGroups = directory.Group(list.OrderBy(x => x.Uid)).Select(x => new GameRecordRoleGroup(x.Account, x.Roles, showHeader)).ToList();
+            UpdateSelectedGameRole();
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Load game roles ({gameBiz}).", CurrentGameBiz);
+        }
+    }
+
+
+    /// <summary>
+    /// 让角色列表选中当前角色，并清掉其他账号那一段里的选中项。
+    /// </summary>
+    private void UpdateSelectedGameRole()
+    {
+        foreach (GameRecordRoleGroup group in GameRoleGroups)
+        {
+            group.SelectedRole = group.Roles.FirstOrDefault(x => x.Role.Uid == CurrentRole?.Uid);
         }
     }
 
@@ -573,52 +590,200 @@ public sealed partial class GameRecordPage : PageBase
 
 
     [RelayCommand]
-    private async Task RefreshGameRoleInfoAsync()
+    private Task RefreshGameRoleInfoAsync() => RefreshAccountOfRoleAsync(CurrentRole);
+
+
+    /// <summary>
+    /// 刷新角色所属账号的信息和它的全部角色，完成后重新加载列表。
+    /// </summary>
+    /// <param name="role">账号名下的任一角色；为 null 时刷新当前平台的全部账号。</param>
+    private async Task RefreshAccountOfRoleAsync(GameRecordRole? role)
     {
         try
         {
-            if (CurrentRole is null)
+            if (role is null)
             {
                 await _gameRecordService.RefreshAllGameRolesInfoAsync(CurrentGameBiz.IsGlobalServer());
             }
             else
             {
-                await _gameRecordService.RefreshGameRoleInfoAsync(CurrentRole);
+                await _gameRecordService.RefreshGameRoleInfoAsync(role);
             }
             LoadGameRoles();
         }
         catch (miHoYoApiException ex)
         {
-            _logger.LogError(ex, "Refresh game role info ({gameBiz}, {uid}).", CurrentRole?.GameBiz, CurrentRole?.Uid);
-            HandleMiHoYoApiException(ex, CurrentGameBiz, CurrentRole);
+            _logger.LogError(ex, "Refresh game role info ({gameBiz}, {uid}).", role?.GameBiz, role?.Uid);
+            HandleMiHoYoApiException(ex, CurrentGameBiz, role);
         }
         catch (HttpRequestException ex)
         {
-            _logger.LogError(ex, "Refresh game role info ({gameBiz}, {uid}).", CurrentRole?.GameBiz, CurrentRole?.Uid);
+            _logger.LogError(ex, "Refresh game role info ({gameBiz}, {uid}).", role?.GameBiz, role?.Uid);
             HandleMiHoYoHttpException(ex);
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Refresh game role info ({gameBiz}, {uid}).", CurrentRole?.GameBiz, CurrentRole?.Uid);
+            _logger.LogError(ex, "Refresh game role info ({gameBiz}, {uid}).", role?.GameBiz, role?.Uid);
             InAppToast.MainWindow?.Error(ex);
         }
     }
 
 
 
-    private void ListView_GameRoles_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    /// <summary>
+    /// 在角色列表里选了角色：设为当前角色并重新打开右侧子页；点的是当前角色时不处理。
+    /// </summary>
+    private void ListView_GameRoles_ItemClick(object sender, ItemClickEventArgs e)
     {
-        if (e.AddedItems.FirstOrDefault() is GameRecordRole role)
+        if (e.ClickedItem is GameRecordRoleItem item && item.Role.Uid != CurrentRole?.Uid)
         {
-            CurrentRole = role;
-            _gameRecordService.SetLastSelectGameRecordRole(CurrentGameBiz, role);
-            if (frame.SourcePageType is not null)
-            {
-                NavigateTo(frame.SourcePageType, force_navigate: true);
-            }
+            CurrentRole = item.Role;
+            _gameRecordService.SetLastSelectGameRecordRole(CurrentGameBiz, item.Role);
+            UpdateSelectedGameRole();
+            ReloadCurrentSubpage();
         }
     }
 
+
+    /// <summary>
+    /// 换了当前角色后重新打开右侧子页：子页只在导航时从参数拿一次角色。
+    /// </summary>
+    private void ReloadCurrentSubpage()
+    {
+        if (frame.SourcePageType is not null)
+        {
+            NavigateTo(frame.SourcePageType, force_navigate: true);
+        }
+    }
+
+
+
+    /// <summary>
+    /// 账号菜单「修改备注」：弹出输入框，留空表示清除备注。
+    /// </summary>
+    private async void MenuFlyoutItem_EditAccountRemark_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (sender is not FrameworkElement { Tag: GameRecordRoleGroup { Account: { AccountId.Length: > 0 } account } })
+            {
+                return;
+            }
+            // 角色列表浮层不收起的话会盖在对话框上面
+            Flyout_GameRoles.Hide();
+            var textBox = new TextBox
+            {
+                IsSpellCheckEnabled = false,
+                MaxLength = 20,
+                PlaceholderText = account.Nickname ?? "",
+                Text = account.Remark ?? "",
+            };
+            textBox.SelectAll();
+            var dialog = new ContentDialog
+            {
+                // 修改备注
+                Title = Lang.GameRecordAccount_EditRemark,
+                Content = new StackPanel
+                {
+                    Spacing = 12,
+                    Children =
+                    {
+                        // 用来区分不同的账号，留空则显示账号昵称。
+                        new TextBlock { Text = Lang.GameRecordAccount_EditRemarkDescription, TextWrapping = TextWrapping.Wrap },
+                        textBox,
+                    },
+                },
+                PrimaryButtonText = Lang.Common_Confirm,
+                SecondaryButtonText = Lang.Common_Cancel,
+                DefaultButton = ContentDialogButton.Primary,
+                XamlRoot = this.XamlRoot,
+            };
+            if (await dialog.ShowAsync() is ContentDialogResult.Primary)
+            {
+                string remark = textBox.Text.Trim();
+                AppConfig.SetGameRecordAccountRemark(account.IsHoyolab, account.AccountId, remark.Length > 0 ? remark : null);
+                LoadGameRoles();
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Edit account remark");
+        }
+    }
+
+
+    /// <summary>
+    /// 账号菜单「刷新信息」：刷新这个账号，不必先切换到它的角色。
+    /// </summary>
+    private async void MenuFlyoutItem_RefreshAccount_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: GameRecordRoleGroup group })
+        {
+            await RefreshAccountOfRoleAsync(group.Roles[0].Role);
+        }
+    }
+
+
+    /// <summary>
+    /// 账号菜单「复制 Cookie」：同一账号的角色共用一份 Cookie。
+    /// </summary>
+    private void MenuFlyoutItem_CopyAccountCookie_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (sender is FrameworkElement { Tag: GameRecordRoleGroup group })
+            {
+                ClipboardHelper.SetText(group.Roles[0].Role.Cookie);
+            }
+        }
+        catch { }
+    }
+
+
+    /// <summary>
+    /// 账号菜单「退出账号」：确认后删除登录信息和名下全部游戏的角色。
+    /// </summary>
+    private async void MenuFlyoutItem_SignOutAccount_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (sender is not FrameworkElement { Tag: GameRecordRoleGroup { Account: { } account } group })
+            {
+                return;
+            }
+            Flyout_GameRoles.Hide();
+            var dialog = new ContentDialog
+            {
+                // 退出账号
+                Title = Lang.GameRecordAccount_SignOut,
+                Content = new TextBlock
+                {
+                    // 将删除「{0}」的登录信息和 {1} 个游戏角色，已保存的战绩和抽卡记录不受影响。
+                    Text = string.Format(Lang.GameRecordAccount_SignOutConfirm, account.DisplayName, account.Roles.Count),
+                    TextWrapping = TextWrapping.Wrap,
+                },
+                PrimaryButtonText = Lang.GameRecordAccount_SignOut,
+                SecondaryButtonText = Lang.Common_Cancel,
+                DefaultButton = ContentDialogButton.Secondary,
+                XamlRoot = this.XamlRoot,
+            };
+            if (await dialog.ShowAsync() is ContentDialogResult.Primary)
+            {
+                bool isCurrent = group.Roles.Any(x => x.Role.Uid == CurrentRole?.Uid);
+                _gameRecordService.DeleteAccount(account);
+                LoadGameRoles();
+                if (isCurrent)
+                {
+                    ReloadCurrentSubpage();
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Sign out account");
+            InAppToast.MainWindow?.Error(ex);
+        }
+    }
 
 
 

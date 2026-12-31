@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Data;
 using Starward.Core;
 using Starward.Controls;
 using Starward.Core.GameRecord;
@@ -59,6 +60,10 @@ public sealed partial class DailyNoteNotifyDialog : ContentDialog
     public ObservableCollection<DailyNoteNotifyRoleView> Roles { get; } = new();
 
 
+    /// <summary>按账号分组的列表数据源，只登录了一个账号时为 null；持有引用，列表只用到它的 View。</summary>
+    private CollectionViewSource? _groupedRoles;
+
+
     /// <summary>所选账号各可提醒项目的设置行。</summary>
     public ObservableCollection<DailyNoteNotifyItemView> Items { get; } = new();
 
@@ -102,7 +107,7 @@ public sealed partial class DailyNoteNotifyDialog : ContentDialog
 
 
     /// <summary>
-    /// 列出所有支持实时便笺的账号（按游戏、区服排列），选中 <see cref="InitialRole"/>。
+    /// 列出所有支持实时便笺的角色（登录了多个账号时先按账号分组，组内按游戏、区服排列），选中 <see cref="InitialRole"/>。
     /// </summary>
     private void InitializeRoles()
     {
@@ -112,12 +117,15 @@ public sealed partial class DailyNoteNotifyDialog : ContentDialog
             IEnumerable<GameRecordRole> roles = _gameRecordService.GetAllGameRoles()
                 .Where(r => !string.IsNullOrWhiteSpace(r.GameBiz) && GameFeatureConfig.FromGameBiz(r.GameBiz).SupportDailyNote)
                 .OrderBy(r => GetGameIndex(r.GameBiz))
-                .ThenBy(r => r.GameBiz, StringComparer.Ordinal);
+                .ThenBy(r => r.GameBiz, StringComparer.Ordinal)
+                .ThenBy(r => r.Uid);
             foreach (GameRecordRole role in roles)
             {
                 Roles.Add(new DailyNoteNotifyRoleView(role, DailyNoteNotifyConfigStore.Load(role.GameBiz, role.Uid).HasEnabledRule));
             }
-            DailyNoteNotifyRoleView? initial = Roles.FirstOrDefault(x => x.IsSameRole(InitialRole)) ?? Roles.FirstOrDefault();
+            _groupedRoles = DailyNoteNotifyAccountGroup.CreateViewSource(_gameRecordService.GetAccountDirectory(), Roles);
+            ListView_Roles.ItemsSource = _groupedRoles is null ? Roles : _groupedRoles.View;
+            DailyNoteNotifyRoleView? initial = Roles.FirstOrDefault(x => x.IsSameRole(InitialRole)) ?? ListView_Roles.Items.OfType<DailyNoteNotifyRoleView>().FirstOrDefault();
             if (initial is not null)
             {
                 ListView_Roles.SelectedItem = initial;

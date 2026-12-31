@@ -620,9 +620,10 @@ public sealed partial class GameLaunchProfileDialog : ContentDialog
         }
         try
         {
+            var directory = _gameRecordService.GetAccountDirectory();
             foreach (GameRecordRole role in _gameRecordService.GetGameRoles(CurrentGameBiz))
             {
-                LoginAccountOptions.Add(LoginAccountOption.FromRole(role));
+                LoginAccountOptions.Add(LoginAccountOption.FromRole(role, directory.GetTag(role)));
             }
         }
         catch (Exception ex)
@@ -1391,16 +1392,23 @@ public sealed partial class GameLaunchProfileDialog : ContentDialog
         /// <summary>下拉显示文本。</summary>
         public string DisplayName { get; set; } = "";
 
-        public static LoginAccountOption FromRole(GameRecordRole role)
+        /// <summary>
+        /// 由游戏角色生成选项。
+        /// </summary>
+        /// <param name="role">游戏角色。</param>
+        /// <param name="accountTag">所属账号名；只登录了一个账号时为 null，不显示。</param>
+        /// <returns>下拉选项。</returns>
+        public static LoginAccountOption FromRole(GameRecordRole role, string? accountTag)
         {
             string nickname = string.IsNullOrWhiteSpace(role.Nickname) ? "-" : role.Nickname;
             string region = string.IsNullOrWhiteSpace(role.RegionName) ? "" : role.RegionName;
             string level = role.Level > 0 ? $" Lv.{role.Level}" : "";
             string regionPart = string.IsNullOrEmpty(region) ? "" : $"（{region}）";
+            string accountPart = string.IsNullOrEmpty(accountTag) ? "" : $" · {accountTag}";
             return new LoginAccountOption
             {
                 Uid = role.Uid,
-                DisplayName = $"{nickname}{regionPart}{level} · {role.Uid}",
+                DisplayName = $"{nickname}{regionPart}{level} · {role.Uid}{accountPart}",
             };
         }
     }

@@ -6728,4 +6728,19 @@
   <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
     <value>このプロファイルにのみ適用され、カスタム起動プログラムの使用時は無効です</value>
   </data>
+  <data name="GameRecordAccount_AccountId" xml:space="preserve">
+    <value>アカウント ID {0}</value>
+  </data>
+  <data name="GameRecordAccount_EditRemark" xml:space="preserve">
+    <value>メモを編集</value>
+  </data>
+  <data name="GameRecordAccount_EditRemarkDescription" xml:space="preserve">
+    <value>アカウントを見分けるためのメモです。空欄にするとアカウントのニックネームが表示されます。</value>
+  </data>
+  <data name="GameRecordAccount_SignOut" xml:space="preserve">
+    <value>ログアウト</value>
+  </data>
+  <data name="GameRecordAccount_SignOutConfirm" xml:space="preserve">
+    <value>「{0}」のログイン情報と {1} 件のゲームロールをこのアプリから削除します。保存済みの戦績とガチャ履歴は残ります。</value>
+  </data>
 </root>

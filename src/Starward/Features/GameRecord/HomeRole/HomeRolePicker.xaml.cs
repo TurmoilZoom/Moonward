@@ -1,8 +1,7 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Starward.Core;
 using Starward.Core.GameRecord;
+using Starward.Features.GameRecord.Account;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -28,7 +27,7 @@ public sealed partial class HomeRolePicker : UserControl
     /// <summary>
     /// 列表里的角色。
     /// </summary>
-    public ObservableCollection<GameRecordRole> Roles { get; } = new();
+    public ObservableCollection<GameRecordRoleItem> Roles { get; } = new();
 
 
     /// <summary>
@@ -47,34 +46,23 @@ public sealed partial class HomeRolePicker : UserControl
     {
         this.Bindings.Update();
         Roles.Clear();
-        foreach (GameRecordRole role in roles)
+        GameRecordAccountDirectory directory = AppConfig.GetService<GameRecordService>().GetAccountDirectory();
+        // 同一账号的角色排在一起，先后与工具箱的角色列表一致
+        foreach (GameRecordRole role in directory.Group(roles.OrderBy(x => x.Uid)).SelectMany(x => x.Roles))
         {
-            Roles.Add(role);
+            Roles.Add(new GameRecordRoleItem(role, directory.GetTag(role)));
         }
-        ListView_Roles.SelectedItem = Roles.FirstOrDefault(x => x.Uid == currentUid);
+        // 有账号标签时加宽：默认昵称形如「米游社用户12345678」，截断后各个账号看起来一样
+        Grid_Root.Width = Roles.Any(x => x.AccountTag.Length > 0) ? 340 : 280;
+        ListView_Roles.SelectedItem = Roles.FirstOrDefault(x => x.Role.Uid == currentUid);
     }
 
 
     private void ListView_Roles_ItemClick(object sender, ItemClickEventArgs e)
     {
-        if (e.ClickedItem is GameRecordRole role)
+        if (e.ClickedItem is GameRecordRoleItem item)
         {
-            RoleSelected?.Invoke(this, role);
-        }
-    }
-
-
-    /// <summary>
-    /// 给列表项设置读屏名称：不设的话读出来的是数据类的类型名。
-    /// </summary>
-    /// <remarks>
-    /// 列表用不虚拟化的 StackPanel，ContainerContentChanging 不会触发，只能在项模板加载时找到所在的容器。
-    /// </remarks>
-    private void RoleItem_Loaded(object sender, RoutedEventArgs e)
-    {
-        if (sender is FrameworkElement { DataContext: GameRecordRole role } && ListView_Roles.ContainerFromItem(role) is DependencyObject container)
-        {
-            AutomationProperties.SetName(container, $"{role.Nickname} {role.RegionName} {role.Uid}");
+            RoleSelected?.Invoke(this, item.Role);
         }
     }
 

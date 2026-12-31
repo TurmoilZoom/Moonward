@@ -1933,7 +1933,8 @@ public sealed partial class GachaLogPage : PageBase
     /// </summary>
     private async Task<GameRecordRole?> SelectMiyousheRoleAsync(List<GameRecordRole> roles, GameBiz roleGameBiz)
     {
-        var items = roles.Select(role => new MiyousheRoleItem(role)).ToList();
+        var directory = _gameRecordService.GetAccountDirectory();
+        var items = roles.Select(role => new MiyousheRoleItem(role, directory.GetTag(role))).ToList();
         MiyousheRoleItem? selectedItem = null;
         if (SelectUid is long currentUid && currentUid > 0)
         {
@@ -1990,10 +1991,16 @@ public sealed partial class GachaLogPage : PageBase
 
         public string DisplayText { get; }
 
-        public MiyousheRoleItem(GameRecordRole role)
+        /// <param name="role">游戏角色。</param>
+        /// <param name="accountTag">所属账号名；只登录了一个账号时为 null，不显示。</param>
+        public MiyousheRoleItem(GameRecordRole role, string? accountTag)
         {
             Role = role;
             DisplayText = $"{role.Nickname} ({role.Uid}) | {role.RegionName}";
+            if (!string.IsNullOrEmpty(accountTag))
+            {
+                DisplayText = $"{DisplayText} | {accountTag}";
+            }
         }
     }
 

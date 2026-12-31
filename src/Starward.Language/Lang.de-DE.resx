@@ -6727,4 +6727,19 @@ Gezählt werden nur auf diesem Computer gespeicherte Zeiträume. Häufige Teams 
   <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
     <value>Gilt nur für dieses Profil und hat mit einem benutzerdefinierten Startprogramm keine Wirkung.</value>
   </data>
+  <data name="GameRecordAccount_AccountId" xml:space="preserve">
+    <value>Konto-ID {0}</value>
+  </data>
+  <data name="GameRecordAccount_EditRemark" xml:space="preserve">
+    <value>Notiz bearbeiten</value>
+  </data>
+  <data name="GameRecordAccount_EditRemarkDescription" xml:space="preserve">
+    <value>Hilft dir, deine Konten zu unterscheiden. Leer lassen, um den Kontonamen anzuzeigen.</value>
+  </data>
+  <data name="GameRecordAccount_SignOut" xml:space="preserve">
+    <value>Abmelden</value>
+  </data>
+  <data name="GameRecordAccount_SignOutConfirm" xml:space="preserve">
+    <value>Die Anmeldedaten von „{0}“ und {1} Spielrolle(n) werden aus dieser App entfernt. Gespeicherte Kampfberichte und Gacha-Aufzeichnungen bleiben erhalten.</value>
+  </data>
 </root>

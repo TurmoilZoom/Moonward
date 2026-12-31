@@ -6729,4 +6729,19 @@
   <data name="GameLaunchProfileDialog_RaisePriorityScopeHint" xml:space="preserve">
     <value>이 프로필에만 적용되며 사용자 지정 시작 프로그램을 사용할 때는 적용되지 않습니다.</value>
   </data>
+  <data name="GameRecordAccount_AccountId" xml:space="preserve">
+    <value>계정 ID {0}</value>
+  </data>
+  <data name="GameRecordAccount_EditRemark" xml:space="preserve">
+    <value>메모 편집</value>
+  </data>
+  <data name="GameRecordAccount_EditRemarkDescription" xml:space="preserve">
+    <value>계정을 구분하기 위한 메모입니다. 비워 두면 계정 닉네임이 표시됩니다.</value>
+  </data>
+  <data name="GameRecordAccount_SignOut" xml:space="preserve">
+    <value>로그아웃</value>
+  </data>
+  <data name="GameRecordAccount_SignOutConfirm" xml:space="preserve">
+    <value>"{0}"의 로그인 정보와 게임 캐릭터 {1}개를 이 앱에서 삭제합니다. 저장된 전적과 뽑기 기록은 유지됩니다.</value>
+  </data>
 </root>

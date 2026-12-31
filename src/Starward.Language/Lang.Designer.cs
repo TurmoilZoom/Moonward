@@ -19838,5 +19838,50 @@ namespace Starward.Language {
                 return ResourceManager.GetString("GameLaunchProfileDialog_RaisePriorityScopeHint", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   查找类似 Account ID {0} 的本地化字符串。
+        /// </summary>
+        public static string GameRecordAccount_AccountId {
+            get {
+                return ResourceManager.GetString("GameRecordAccount_AccountId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Edit note 的本地化字符串。
+        /// </summary>
+        public static string GameRecordAccount_EditRemark {
+            get {
+                return ResourceManager.GetString("GameRecordAccount_EditRemark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Helps you tell your accounts apart. Leave it empty to show the account nickname. 的本地化字符串。
+        /// </summary>
+        public static string GameRecordAccount_EditRemarkDescription {
+            get {
+                return ResourceManager.GetString("GameRecordAccount_EditRemarkDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Log out 的本地化字符串。
+        /// </summary>
+        public static string GameRecordAccount_SignOut {
+            get {
+                return ResourceManager.GetString("GameRecordAccount_SignOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 This removes the login info of "{0}" and its {1} game role(s) from this app. Saved battle records and gacha records are kept. 的本地化字符串。
+        /// </summary>
+        public static string GameRecordAccount_SignOutConfirm {
+            get {
+                return ResourceManager.GetString("GameRecordAccount_SignOutConfirm", resourceCulture);
+            }
+        }
     }
 }

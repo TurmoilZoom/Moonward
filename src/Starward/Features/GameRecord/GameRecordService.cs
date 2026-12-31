@@ -30,6 +30,7 @@ using Starward.Core.GameRecord.ZZZ.ShiyuDefense;
 using Starward.Core.GameRecord.ZZZ.UpgradeGuide;
 using Starward.Core.GameRecord.Passport;
 using Starward.Features.Database;
+using Starward.Features.GameRecord.Account;
 using Starward.Features.ViewHost;
 using Microsoft.UI.Xaml;
 using System;
@@ -930,6 +931,17 @@ internal class GameRecordService
 
 
     /// <summary>
+    /// 读取全部已登录账号与角色，得到「角色属于哪个账号」的快照，供各处角色列表分组或标注账号。
+    /// </summary>
+    /// <returns>当前时刻的快照；登录、退出或改备注后要重新取。</returns>
+    public GameRecordAccountDirectory GetAccountDirectory()
+    {
+        return new GameRecordAccountDirectory([.. GetRecordUsers(false), .. GetRecordUsers(true)], GetAllGameRoles(), AppConfig.GetGameRecordAccountRemark);
+    }
+
+
+
+    /// <summary>
     /// 刷新指定平台下全部账号的角色信息。
     /// </summary>
     /// <param name="isHoyolab">是否国际服，理由见 <see cref="AddRecordUserAsync"/>。</param>
@@ -970,6 +982,29 @@ internal class GameRecordService
                 """, role);
             _memoryCache.Set(key, true, TimeSpan.FromMinutes(5));
         }
+    }
+
+
+
+    /// <summary>
+    /// 退出账号：删除它在本机的登录信息和名下全部游戏的角色。已保存的战绩、抽卡记录不受影响；
+    /// 备注也留着，重新登录同一个账号后仍然有效。
+    /// </summary>
+    /// <param name="account">由 <see cref="GetAccountDirectory"/> 得到的账号。</param>
+    public void DeleteAccount(GameRecordAccount account)
+    {
+        using (var dapper = DatabaseService.CreateConnection())
+        using (var t = dapper.BeginTransaction())
+        {
+            dapper.Execute("DELETE FROM GameRecordRole WHERE GameBiz = @GameBiz AND Uid = @Uid;", account.Roles, t);
+            // 取不到通行证 ID 的账号只能按 Cookie 找
+            dapper.Execute("DELETE FROM GameRecordUser WHERE Cookie = @Cookie;", account.Roles, t);
+            dapper.Execute("DELETE FROM GameRecordUser WHERE Uid = @AccountId AND IsHoyolab = @IsHoyolab;", new { account.AccountId, account.IsHoyolab }, t);
+            t.Commit();
+        }
+        _logger.LogInformation("Deleted account {accountId} (hoyolab: {isHoyolab}) with {count} game roles.", account.AccountId, account.IsHoyolab, account.Roles.Count);
+        // 云游戏凭证等同云游戏的登录态，账号都删了就不该留在本机；AccountId 为空时该方法直接返回
+        AppConfig.DeleteCloudGameComboTokens(account.AccountId);
     }
 
 

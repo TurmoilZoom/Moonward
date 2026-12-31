@@ -1983,6 +1983,28 @@ public static partial class AppConfig
     }
 
 
+    /// <summary>
+    /// 获取用户给米游社 / HoYoLAB 账号起的备注，登录了多个账号时用来区分。
+    /// </summary>
+    /// <remarks>不放进 <c>GameRecordUser</c> 表：那张表每次刷新账号信息都会整行覆盖。</remarks>
+    /// <param name="isHoyolab">是否国际服账号。</param>
+    /// <param name="accountId">通行证 ID。</param>
+    /// <returns>备注；没有设置时为 null。</returns>
+    public static string? GetGameRecordAccountRemark(bool isHoyolab, string accountId)
+    {
+        return GetValue<string>(null, $"game_record_account_remark_{(isHoyolab ? "hoyolab" : "hyperion")}_{accountId}");
+    }
+
+    /// <summary>
+    /// 保存账号备注，null 表示清除。
+    /// </summary>
+    /// <inheritdoc cref="GetGameRecordAccountRemark"/>
+    public static void SetGameRecordAccountRemark(bool isHoyolab, string accountId, string? value)
+    {
+        SetValue(value, $"game_record_account_remark_{(isHoyolab ? "hoyolab" : "hyperion")}_{accountId}");
+    }
+
+
     [Obsolete("已不用")]
     public static GameBiz GetLastRegionOfGame(GameBiz game)
     {

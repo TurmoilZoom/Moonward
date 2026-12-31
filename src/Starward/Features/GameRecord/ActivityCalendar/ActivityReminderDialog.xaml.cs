@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Data;
 using Starward.Controls;
 using Starward.Core.GameRecord;
 using Starward.Features.GameRecord.DailyNote.Notify;
@@ -24,6 +25,9 @@ public sealed partial class ActivityReminderDialog : ContentDialog
     private readonly Dictionary<DailyNoteNotifyRoleView, ActivityReminderOptions> _options = [];
     private readonly HashSet<DailyNoteNotifyRoleView> _changed = [];
     private bool _loading = true;
+
+    /// <summary>按账号分组的列表数据源，只登录了一个账号时为 null；持有引用，列表只用到它的 View。</summary>
+    private CollectionViewSource? _groupedRoles;
 
 
     /// <summary>创建与实时便笺一致的账号选择列表和通知状态栏。</summary>
@@ -81,7 +85,9 @@ public sealed partial class ActivityReminderDialog : ContentDialog
                 _options.Add(account, options);
                 Roles.Add(account);
             }
-            var initial = Roles.FirstOrDefault(r => r.IsSameRole(InitialRole)) ?? Roles.FirstOrDefault();
+            _groupedRoles = DailyNoteNotifyAccountGroup.CreateViewSource(AppConfig.GetService<GameRecordService>().GetAccountDirectory(), Roles);
+            ListView_Roles.ItemsSource = _groupedRoles is null ? Roles : _groupedRoles.View;
+            var initial = Roles.FirstOrDefault(r => r.IsSameRole(InitialRole)) ?? ListView_Roles.Items.OfType<DailyNoteNotifyRoleView>().FirstOrDefault();
             if (initial is not null)
             {
                 ListView_Roles.SelectedItem = initial;

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  角色列表按账号分组时的组标题：头像 + 账号名（有备注显示备注）+ 昵称与通行证 ID。
+  米游社工具箱、便笺提醒、活动提醒共用。
+-->
+<UserControl x:Class="Starward.Features.GameRecord.Account.GameRecordAccountHeader"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sc="using:Starward.Controls"
+             x:DefaultBindMode="OneWay"
+             IsTabStop="False"
+             mc:Ignorable="d">
+
+    <Grid ColumnSpacing="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <sc:CachedImage Width="24"
+                        Height="24"
+                        VerticalAlignment="Center"
+                        CornerRadius="12"
+                        Source="{x:Bind AvatarUrl}" />
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock sc:TrimmedTextTooltip.IsEnabled="True"
+                       FontSize="12"
+                       FontWeight="SemiBold"
+                       Text="{x:Bind AccountName}"
+                       TextTrimming="CharacterEllipsis" />
+            <TextBlock sc:TrimmedTextTooltip.IsEnabled="True"
+                       FontSize="11"
+                       Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                       Text="{x:Bind Description}"
+                       TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+    </Grid>
+
+</UserControl>

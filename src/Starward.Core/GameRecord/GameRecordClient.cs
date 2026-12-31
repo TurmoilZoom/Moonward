@@ -504,9 +504,10 @@ public abstract class GameRecordClient
 
 
     /// <summary>
-    /// 从 Cookie 取米游社通行证 UID，供 <c>x-rpc-geetest_ext.viewUid</c> 与名片接口使用；缺失时与官方 notebook 请求一致填 <c>0</c>。
+    /// 从 Cookie 取米游社 / HoYoLAB 通行证 UID，供 <c>x-rpc-geetest_ext.viewUid</c>、名片接口与按账号归类角色使用；
+    /// 缺失时与官方 notebook 请求一致填 <c>0</c>。
     /// </summary>
-    protected static string GetBbsUidFromCookie(string? cookie)
+    public static string GetBbsUidFromCookie(string? cookie)
     {
         if (string.IsNullOrWhiteSpace(cookie))
         {
