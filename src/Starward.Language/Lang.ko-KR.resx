@@ -2847,6 +2847,9 @@
   <data name="HotkeyInput_PressTheShortcutKeys" xml:space="preserve">
     <value>단축키를 눌러주세요</value>
   </data>
+  <data name="HotkeyInput_RestoreDefault" xml:space="preserve">
+    <value>기본값으로 복원</value>
+  </data>
   <data name="HotkeyManager_TheShortcutKeys0IsAlreadyInUse" xml:space="preserve">
     <value>({0}) 키는 사용중입니다.</value>
   </data>
@@ -2865,8 +2868,8 @@
   <data name="HotkeySetting_GameRunningOnly" xml:space="preserve">
     <value>게임 실행 중에만 사용</value>
   </data>
-  <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
-    <value>선택하면 Moonward에서 실행했거나 감지한 게임이 실행 중일 때만 단축키를 등록하고, 그 외에는 키를 점유하지 않습니다.</value>
+  <data name="HotkeySetting_FeatureSwitchDescription" xml:space="preserve">
+    <value>스위치는 단축키뿐 아니라 기능 전체를 켜고 끕니다</value>
   </data>
   <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
     <value>가챠 기록 업데이트</value>

@@ -2847,6 +2847,9 @@ You are welcome to submit exported data to:</value>
   <data name="HotkeyInput_PressTheShortcutKeys" xml:space="preserve">
     <value>Premi i tasti di scelta rapida</value>
   </data>
+  <data name="HotkeyInput_RestoreDefault" xml:space="preserve">
+    <value>Ripristina predefinito</value>
+  </data>
   <data name="HotkeyManager_TheShortcutKeys0IsAlreadyInUse" xml:space="preserve">
     <value>La combinazione di tasti ({0}) è già in uso.</value>
   </data>
@@ -2865,8 +2868,8 @@ You are welcome to submit exported data to:</value>
   <data name="HotkeySetting_GameRunningOnly" xml:space="preserve">
     <value>Solo mentre un gioco è in esecuzione</value>
   </data>
-  <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
-    <value>Se selezionato, la scorciatoia viene registrata solo mentre è in esecuzione un gioco avviato o rilevato da Moonward; per il resto del tempo i tasti restano liberi per le altre app.</value>
+  <data name="HotkeySetting_FeatureSwitchDescription" xml:space="preserve">
+    <value>L’interruttore controlla l’intera funzione, non solo la scorciatoia</value>
   </data>
   <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
     <value>Aggiorna registri gacha</value>

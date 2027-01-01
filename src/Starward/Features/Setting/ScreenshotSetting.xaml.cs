@@ -87,7 +87,6 @@ public sealed partial class ScreenshotSetting : PageBase
     {
         try
         {
-            this.XamlRoot.Content.Focus(FocusState.Programmatic);
             HotkeyManager.DeleteHotkey(e.HotkeyId);
         }
         catch { }
@@ -99,7 +98,6 @@ public sealed partial class ScreenshotSetting : PageBase
     {
         try
         {
-            this.XamlRoot.Content.Focus(FocusState.Programmatic);
             HotkeyManager.ApplyEditedHotkey((HotkeyInput)sender, e);
         }
         catch (Exception ex)

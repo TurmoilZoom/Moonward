@@ -6987,6 +6987,15 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Restore Default 的本地化字符串。
+        /// </summary>
+        public static string HotkeyInput_RestoreDefault {
+            get {
+                return ResourceManager.GetString("HotkeyInput_RestoreDefault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Failed to register the shortcut keys ({0}). 的本地化字符串。
         /// </summary>
         public static string HotkeyManager_FailedToRegisterTheShortcutKeys0 {
@@ -7041,20 +7050,20 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Each switch controls the whole feature, not just its shortcut 的本地化字符串。
+        /// </summary>
+        public static string HotkeySetting_FeatureSwitchDescription {
+            get {
+                return ResourceManager.GetString("HotkeySetting_FeatureSwitchDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Only while a game is running 的本地化字符串。
         /// </summary>
         public static string HotkeySetting_GameRunningOnly {
             get {
                 return ResourceManager.GetString("HotkeySetting_GameRunningOnly", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 When checked, the shortcut is registered only while a game launched or detected by Moonward is running, leaving the keys free for other apps the rest of the time. 的本地化字符串。
-        /// </summary>
-        public static string HotkeySetting_GameRunningOnlyDescription {
-            get {
-                return ResourceManager.GetString("HotkeySetting_GameRunningOnlyDescription", resourceCulture);
             }
         }
         

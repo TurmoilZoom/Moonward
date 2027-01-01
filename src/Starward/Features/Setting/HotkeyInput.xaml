@@ -4,114 +4,119 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:lang="using:Starward.Language"
-             xmlns:local="using:Starward.Features.Setting"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              x:DefaultBindMode="OneWay"
              mc:Ignorable="d">
 
 
-    <Grid ColumnSpacing="8">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition />
-            <ColumnDefinition Width="Auto" />
-        </Grid.ColumnDefinitions>
-        <Grid x:Name="Grid_EditHotkey"
-              Grid.ColumnSpan="2"
-              Background="Transparent"
-              BorderBrush="{ThemeResource TextFillColorTertiaryBrush}"
-              BorderThickness="1"
-              CornerRadius="4"
-              KeyDown="Grid_EditHotkey_KeyDown"
-              KeyUp="Grid_EditHotkey_KeyUp"
-              LostFocus="Grid_EditHotkey_LostFocus">
-            <Button x:Name="Button_EditHotkey"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    Click="Button_EditHotkey_Click">
-                <Button.Resources>
-                    <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="ControlFillColorTransparentBrush" />
-                    <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="ControlFillColorTransparentBrush" />
-                </Button.Resources>
-            </Button>
-            <TextBlock x:Name="TextBlock_EditingText"
-                       Margin="12,6,32,6"
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Center"
-                       Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                       IsHitTestVisible="False"
-                       Text="{x:Bind EditingText}"
-                       Visibility="Collapsed" />
+    <UserControl.Resources>
+        <!--  一个键帽，文字颜色跟随所在的列表  -->
+        <DataTemplate x:Key="DataTemplate_KeyCap" x:DataType="x:String">
+            <Border MinWidth="26"
+                    Padding="7,2,7,3"
+                    Background="{ThemeResource ControlFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                    BorderThickness="1,1,1,2"
+                    CornerRadius="4">
+                <TextBlock HorizontalAlignment="Center"
+                           FontSize="12"
+                           Text="{x:Bind Mode=OneTime}" />
+            </Border>
+        </DataTemplate>
+        <ItemsPanelTemplate x:Key="ItemsPanelTemplate_KeyCaps">
+            <StackPanel Orientation="Horizontal" Spacing="4" />
+        </ItemsPanelTemplate>
+    </UserControl.Resources>
+
+
+    <!--  平时只显示键帽，点开小窗才改键  -->
+    <Button x:Name="Button_EditHotkey"
+            MinHeight="36"
+            Padding="8,4"
+            HorizontalAlignment="Right"
+            CornerRadius="8"
+            Style="{StaticResource DateTimePickerFlyoutButtonStyle}">
+        <Button.Flyout>
+            <Flyout x:Name="Flyout_Edit"
+                    Closed="Flyout_Edit_Closed"
+                    Opened="Flyout_Edit_Opened"
+                    Placement="BottomEdgeAlignedRight">
+                <StackPanel MinWidth="240" Spacing="12">
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.HotkeyInput_PressTheShortcutKeys}" />
+                    <!--  录入区：有焦点时才接收按键，边框用强调色表示正在录入  -->
+                    <ContentControl x:Name="ContentControl_Recorder"
+                                    HorizontalContentAlignment="Stretch"
+                                    AutomationProperties.Name="{x:Bind lang:Lang.HotkeyInput_PressTheShortcutKeys}"
+                                    GotFocus="ContentControl_Recorder_GotFocus"
+                                    IsTabStop="True"
+                                    KeyDown="ContentControl_Recorder_KeyDown"
+                                    KeyUp="ContentControl_Recorder_KeyUp"
+                                    LostFocus="ContentControl_Recorder_LostFocus"
+                                    PointerPressed="ContentControl_Recorder_PointerPressed"
+                                    UseSystemFocusVisuals="False">
+                        <Grid Height="52"
+                              Background="{ThemeResource ControlFillColorDefaultBrush}"
+                              BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                              BorderThickness="1"
+                              CornerRadius="4">
+                            <Border x:Name="Border_Recording"
+                                    BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="4"
+                                    Visibility="Collapsed" />
+                            <ItemsControl x:Name="ItemsControl_EditingKeys"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          IsTabStop="False"
+                                          ItemTemplate="{StaticResource DataTemplate_KeyCap}"
+                                          ItemsPanel="{StaticResource ItemsPanelTemplate_KeyCaps}" />
+                        </Grid>
+                    </ContentControl>
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="Button_RestoreDefault"
+                                HorizontalAlignment="Left"
+                                Click="Button_RestoreDefault_Click"
+                                Content="{x:Bind lang:Lang.HotkeyInput_RestoreDefault}" />
+                        <Button x:Name="Button_DeleteHotkey"
+                                Grid.Column="1"
+                                Click="Button_DeleteHotkey_Click"
+                                Content="{x:Bind lang:Lang.Common_Clear}" />
+                    </Grid>
+                </StackPanel>
+            </Flyout>
+        </Button.Flyout>
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <ItemsControl x:Name="ItemsControl_Keys"
+                          VerticalAlignment="Center"
+                          IsTabStop="False"
+                          ItemTemplate="{StaticResource DataTemplate_KeyCap}"
+                          ItemsPanel="{StaticResource ItemsPanelTemplate_KeyCaps}" />
             <TextBlock x:Name="TextBlock_ClickToSetHotkey"
-                       Margin="12,6,12,6"
-                       HorizontalAlignment="Center"
                        VerticalAlignment="Center"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       IsHitTestVisible="False"
                        Text="{x:Bind lang:Lang.HotkeyInput_ClickToSetShortcutKeys}" />
-            <TextBlock x:Name="TextBlock_HotkeyText"
-                       Margin="12,6,32,6"
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Center"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       IsHitTestVisible="False"
-                       Text="{x:Bind HotkeyText}"
-                       Visibility="Collapsed" />
-            <TextBlock x:Name="TextBlock_HotkeyText_Warning"
-                       Margin="12,6,32,6"
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Center"
-                       Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                       IsHitTestVisible="False"
-                       Text="{x:Bind HotkeyText}"
-                       Visibility="Collapsed" />
-        </Grid>
-
-        <Button x:Name="Button_DeleteHotkey"
-                Grid.Column="1"
-                Margin="0,0,4,0"
-                Padding="4"
-                VerticalAlignment="Center"
-                Click="Button_DeleteHotkey_Click"
-                Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                Visibility="Collapsed">
-            <FontIcon Margin="0,2,0,0"
-                      FontSize="16"
-                      Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                      Glyph="&#xEA39;"
-                      IsTextScaleFactorEnabled="False" />
-        </Button>
-
-        <Button x:Name="Button_Success"
-                Grid.Column="1"
-                Margin="0,0,4,0"
-                Padding="4"
-                VerticalAlignment="Center"
-                IsEnabled="False"
-                Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                Visibility="Collapsed">
-            <FontIcon Margin="0,2,0,0"
-                      FontSize="16"
-                      Foreground="{ThemeResource SystemFillColorSuccessBrush}"
-                      Glyph="&#xE930;"
-                      IsTextScaleFactorEnabled="False" />
-        </Button>
-
-        <Button x:Name="Button_CancelEdit"
-                Grid.Column="1"
-                Margin="0,0,4,0"
-                Padding="4"
-                VerticalAlignment="Center"
-                Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                Visibility="Collapsed">
-            <FontIcon Margin="0,2,0,0"
-                      FontSize="16"
-                      Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                      Glyph="&#xE845;"
-                      IsTextScaleFactorEnabled="False" />
-        </Button>
-
-    </Grid>
+            <!--  末尾的图标：平时是铅笔，刚改好是对勾，按键冲突或注册失败是警告  -->
+            <Grid Width="16" VerticalAlignment="Center">
+                <FontIcon x:Name="FontIcon_Edit"
+                          FontSize="14"
+                          Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                          Glyph="&#xE70F;" />
+                <FontIcon x:Name="FontIcon_Success"
+                          FontSize="16"
+                          Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                          Glyph="&#xE930;"
+                          Visibility="Collapsed" />
+                <FontIcon x:Name="FontIcon_Warning"
+                          FontSize="16"
+                          Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                          Glyph="&#xE7BA;"
+                          Visibility="Collapsed" />
+            </Grid>
+        </StackPanel>
+    </Button>
 
 </UserControl>

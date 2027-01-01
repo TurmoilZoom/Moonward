@@ -2847,6 +2847,9 @@ You are welcome to submit exported data to:</value>
   <data name="HotkeyInput_PressTheShortcutKeys" xml:space="preserve">
     <value>Нажмите сочетания клавиш</value>
   </data>
+  <data name="HotkeyInput_RestoreDefault" xml:space="preserve">
+    <value>По умолчанию</value>
+  </data>
   <data name="HotkeyManager_TheShortcutKeys0IsAlreadyInUse" xml:space="preserve">
     <value>Сочетание клавиш ({0}) уже используется.</value>
   </data>
@@ -2865,8 +2868,8 @@ You are welcome to submit exported data to:</value>
   <data name="HotkeySetting_GameRunningOnly" xml:space="preserve">
     <value>Только во время игры</value>
   </data>
-  <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
-    <value>Если включено, сочетание клавиш регистрируется только пока работает игра, запущенная или обнаруженная Moonward; в остальное время клавиши свободны для других программ.</value>
+  <data name="HotkeySetting_FeatureSwitchDescription" xml:space="preserve">
+    <value>Переключатель управляет всей функцией, а не только сочетанием клавиш</value>
   </data>
   <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
     <value>Обновить записи гачи</value>

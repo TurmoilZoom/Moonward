@@ -51,7 +51,6 @@
                                 Glyph="&#xEDA7;"
                                 Header="{x:Bind lang:Lang.PerformanceOverlay_Shortcut}">
                     <local:HotkeyInput x:Name="HotkeyInput_PerformanceOverlay"
-                                       MinWidth="180"
                                        VerticalAlignment="Center"
                                        HotkeyDeleted="HotkeyInput_HotkeyDeleted"
                                        HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"

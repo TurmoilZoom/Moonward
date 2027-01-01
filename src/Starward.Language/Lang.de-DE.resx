@@ -2845,6 +2845,9 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="HotkeyInput_PressTheShortcutKeys" xml:space="preserve">
     <value>Tastenkombination drücken</value>
   </data>
+  <data name="HotkeyInput_RestoreDefault" xml:space="preserve">
+    <value>Standard wiederherstellen</value>
+  </data>
   <data name="HotkeyManager_TheShortcutKeys0IsAlreadyInUse" xml:space="preserve">
     <value>Die Tastenkombination ({0}) wird bereits verwendet.</value>
   </data>
@@ -2863,8 +2866,8 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="HotkeySetting_GameRunningOnly" xml:space="preserve">
     <value>Nur während ein Spiel läuft</value>
   </data>
-  <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
-    <value>Wenn aktiviert, wird das Tastenkürzel nur registriert, während ein von Moonward gestartetes oder erkanntes Spiel läuft; den Rest der Zeit bleiben die Tasten für andere Apps frei.</value>
+  <data name="HotkeySetting_FeatureSwitchDescription" xml:space="preserve">
+    <value>Der Schalter steuert die gesamte Funktion, nicht nur die Tastenkombination</value>
   </data>
   <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
     <value>Gacha-Aufzeichnungen aktualisieren</value>

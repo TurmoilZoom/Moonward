@@ -620,15 +620,6 @@ public static partial class AppConfig
     }
 
     /// <summary>
-    /// 「显示主窗口」快捷键仅在游戏运行时生效：平时不向系统注册，本软件登记的游戏运行时才注册，全部退出后注销。
-    /// </summary>
-    public static bool ShowMainWindowHotkeyGameRunningOnly
-    {
-        get => GetValue(false);
-        set => SetValue(value);
-    }
-
-    /// <summary>
     /// 「更新抽卡记录」快捷键是否启用，可在快捷键设置页里随时切换。
     /// </summary>
     public static bool EnableUpdateGachaLogHotkey

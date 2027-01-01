@@ -40,7 +40,6 @@
                         </StackPanel>
                         <local:HotkeyInput x:Name="HotkeyInput_ScreenshotCapture"
                                            Grid.Column="2"
-                                           MinWidth="180"
                                            VerticalAlignment="Center"
                                            HotkeyDeleted="HotkeyInput_HotkeyDeleted"
                                            HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"

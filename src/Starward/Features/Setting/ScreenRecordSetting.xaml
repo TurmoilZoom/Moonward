@@ -40,7 +40,6 @@
                         </StackPanel>
                         <local:HotkeyInput x:Name="HotkeyInput_ScreenRecord"
                                            Grid.Column="2"
-                                           MinWidth="180"
                                            VerticalAlignment="Center"
                                            HotkeyDeleted="HotkeyInput_HotkeyDeleted"
                                            HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
@@ -163,7 +162,6 @@
                         </StackPanel>
                         <local:HotkeyInput x:Name="HotkeyInput_InstantReplay"
                                            Grid.Column="2"
-                                           MinWidth="180"
                                            VerticalAlignment="Center"
                                            HotkeyDeleted="HotkeyInput_HotkeyDeleted"
                                            HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"

@@ -11,30 +11,38 @@
              x:DefaultBindMode="OneWay"
              mc:Ignorable="d">
 
+    <sf:PageBase.Resources>
+        <!--  按键与开关之间的分隔线  -->
+        <Style x:Key="HotkeyRowDividerStyle" TargetType="Border">
+            <Setter Property="Width" Value="1" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Background" Value="{ThemeResource DividerStrokeColorDefaultBrush}" />
+        </Style>
+    </sf:PageBase.Resources>
+
     <ScrollViewer x:Name="scr" Background="Transparent">
         <StackPanel Padding="{StaticResource SettingPageContentPadding}">
 
-            <!--  快捷键：说明随启用状态变化，由代码设置  -->
+            <!--  快捷键  -->
             <TextBlock FontSize="20" Text="{x:Bind lang:Lang.SettingPage_KeyboardShortcuts}" />
+            <TextBlock Margin="0,4,0,0"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Text="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}"
+                       TextWrapping="Wrap" />
             <StackPanel Margin="0,12,0,0"
                         sc:EntranceAnimation.CascadeItems="True"
                         Spacing="8">
                 <!--  打开主窗口  -->
-                <sc:SettingCard x:Name="SettingCard_ShowMainWindow"
-                                Glyph="&#xE8A7;"
-                                Header="{x:Bind lang:Lang.HotkeySetting_OpenMainWindow}">
+                <sc:SettingCard Glyph="&#xE8A7;" Header="{x:Bind lang:Lang.HotkeySetting_OpenMainWindow}">
                     <StackPanel Orientation="Horizontal" Spacing="16">
-                        <CheckBox x:Name="CheckBox_ShowMainWindowGameRunningOnly"
-                                  VerticalAlignment="Center"
-                                  Click="CheckBox_GameRunningOnly_Click"
-                                  Content="{x:Bind lang:Lang.HotkeySetting_GameRunningOnly}" />
                         <local:HotkeyInput x:Name="HotkeyInput_ShowMainWindow"
-                                           MinWidth="180"
                                            VerticalAlignment="Center"
                                            HotkeyDeleted="HotkeyInput_HotkeyDeleted"
                                            HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
                                            HotkeyEditing="HotkeyInput_HotkeyEditing"
                                            HotkeyId="44444" />
+                        <Border Style="{StaticResource HotkeyRowDividerStyle}" />
                         <ToggleSwitch x:Name="ToggleSwitch_ShowMainWindow"
                                       AutomationProperties.Name="{x:Bind lang:Lang.HotkeySetting_OpenMainWindow}"
                                       Style="{StaticResource SettingCardToggleSwitchStyle}"
@@ -42,17 +50,15 @@
                     </StackPanel>
                 </sc:SettingCard>
                 <!--  游戏截图  -->
-                <sc:SettingCard x:Name="SettingCard_ScreenshotCapture"
-                                Glyph="&#xE91B;"
-                                Header="{x:Bind lang:Lang.MainPage_GameScreenshot}">
+                <sc:SettingCard Glyph="&#xE91B;" Header="{x:Bind lang:Lang.MainPage_GameScreenshot}">
                     <StackPanel Orientation="Horizontal" Spacing="16">
                         <local:HotkeyInput x:Name="HotkeyInput_ScreenshotCapture"
-                                           MinWidth="180"
                                            VerticalAlignment="Center"
                                            HotkeyDeleted="HotkeyInput_HotkeyDeleted"
                                            HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
                                            HotkeyEditing="HotkeyInput_HotkeyEditing"
                                            HotkeyId="44445" />
+                        <Border Style="{StaticResource HotkeyRowDividerStyle}" />
                         <ToggleSwitch x:Name="ToggleSwitch_ScreenshotCapture"
                                       AutomationProperties.Name="{x:Bind lang:Lang.MainPage_GameScreenshot}"
                                       Style="{StaticResource SettingCardToggleSwitchStyle}"
@@ -60,17 +66,15 @@
                     </StackPanel>
                 </sc:SettingCard>
                 <!--  更新抽卡记录  -->
-                <sc:SettingCard x:Name="SettingCard_UpdateGachaLog"
-                                Glyph="&#xF4A5;"
-                                Header="{x:Bind lang:Lang.HotkeySetting_UpdateGachaLog}">
+                <sc:SettingCard Glyph="&#xF4A5;" Header="{x:Bind lang:Lang.HotkeySetting_UpdateGachaLog}">
                     <StackPanel Orientation="Horizontal" Spacing="16">
                         <local:HotkeyInput x:Name="HotkeyInput_UpdateGachaLog"
-                                           MinWidth="180"
                                            VerticalAlignment="Center"
                                            HotkeyDeleted="HotkeyInput_HotkeyDeleted"
                                            HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
                                            HotkeyEditing="HotkeyInput_HotkeyEditing"
                                            HotkeyId="44446" />
+                        <Border Style="{StaticResource HotkeyRowDividerStyle}" />
                         <ToggleSwitch x:Name="ToggleSwitch_UpdateGachaLog"
                                       AutomationProperties.Name="{x:Bind lang:Lang.HotkeySetting_UpdateGachaLog}"
                                       Style="{StaticResource SettingCardToggleSwitchStyle}"
@@ -78,53 +82,65 @@
                     </StackPanel>
                 </sc:SettingCard>
                 <!--  游戏录屏  -->
-                <sc:SettingCard x:Name="SettingCard_ScreenRecord"
-                                Glyph="&#xE714;"
-                                Header="{x:Bind lang:Lang.ScreenRecord_GameRecording}">
+                <sc:SettingCard Glyph="&#xE714;" Header="{x:Bind lang:Lang.ScreenRecord_GameRecording}">
                     <StackPanel Orientation="Horizontal" Spacing="16">
                         <local:HotkeyInput x:Name="HotkeyInput_ScreenRecord"
-                                           MinWidth="180"
                                            VerticalAlignment="Center"
                                            HotkeyDeleted="HotkeyInput_HotkeyDeleted"
                                            HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
                                            HotkeyEditing="HotkeyInput_HotkeyEditing"
                                            HotkeyId="44447" />
+                        <Border Style="{StaticResource HotkeyRowDividerStyle}" />
                         <ToggleSwitch x:Name="ToggleSwitch_ScreenRecord"
                                       AutomationProperties.Name="{x:Bind lang:Lang.ScreenRecord_GameRecording}"
                                       Style="{StaticResource SettingCardToggleSwitchStyle}"
                                       Toggled="ToggleSwitch_Hotkey_Toggled" />
                     </StackPanel>
                 </sc:SettingCard>
-                <!--  即时回放：开关控制的是整个功能，不只是快捷键  -->
-                <sc:SettingCard x:Name="SettingCard_InstantReplay"
+            </StackPanel>
+
+
+            <!--  功能：开关控制的是整个功能，不只是快捷键  -->
+            <TextBlock Margin="0,28,0,0"
+                       FontSize="20"
+                       Text="{x:Bind lang:Lang.ExperienceSettingPage_Features}" />
+            <TextBlock Margin="0,4,0,0"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Text="{x:Bind lang:Lang.HotkeySetting_FeatureSwitchDescription}"
+                       TextWrapping="Wrap" />
+            <StackPanel Margin="0,12,0,0"
+                        sc:EntranceAnimation.CascadeItems="True"
+                        Spacing="8">
+                <!--  即时回放  -->
+                <sc:SettingCard Description="{x:Bind lang:Lang.InstantReplay_Description}"
                                 Glyph="&#xE81C;"
                                 Header="{x:Bind lang:Lang.InstantReplay_InstantReplay}">
                     <StackPanel Orientation="Horizontal" Spacing="16">
                         <local:HotkeyInput x:Name="HotkeyInput_InstantReplay"
-                                           MinWidth="180"
                                            VerticalAlignment="Center"
                                            HotkeyDeleted="HotkeyInput_HotkeyDeleted"
                                            HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
                                            HotkeyEditing="HotkeyInput_HotkeyEditing"
                                            HotkeyId="44448" />
+                        <Border Style="{StaticResource HotkeyRowDividerStyle}" />
                         <ToggleSwitch x:Name="ToggleSwitch_InstantReplay"
                                       AutomationProperties.Name="{x:Bind lang:Lang.InstantReplay_InstantReplay}"
                                       Style="{StaticResource SettingCardToggleSwitchStyle}"
                                       Toggled="ToggleSwitch_Hotkey_Toggled" />
                     </StackPanel>
                 </sc:SettingCard>
-                <!--  性能监控：同上  -->
-                <sc:SettingCard x:Name="SettingCard_PerformanceOverlay"
+                <!--  性能监控  -->
+                <sc:SettingCard Description="{x:Bind lang:Lang.PerformanceOverlay_EnableDescription}"
                                 Glyph="&#xE9D9;"
                                 Header="{x:Bind lang:Lang.PerformanceOverlay_PerformanceMonitor}">
                     <StackPanel Orientation="Horizontal" Spacing="16">
                         <local:HotkeyInput x:Name="HotkeyInput_PerformanceOverlay"
-                                           MinWidth="180"
                                            VerticalAlignment="Center"
                                            HotkeyDeleted="HotkeyInput_HotkeyDeleted"
                                            HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
                                            HotkeyEditing="HotkeyInput_HotkeyEditing"
                                            HotkeyId="44449" />
+                        <Border Style="{StaticResource HotkeyRowDividerStyle}" />
                         <ToggleSwitch x:Name="ToggleSwitch_PerformanceOverlay"
                                       AutomationProperties.Name="{x:Bind lang:Lang.PerformanceOverlay_PerformanceMonitor}"
                                       Style="{StaticResource SettingCardToggleSwitchStyle}"

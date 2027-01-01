@@ -2908,6 +2908,9 @@ Repository:</value>
   <data name="HotkeyInput_PressTheShortcutKeys" xml:space="preserve">
     <value>Press the Shortcut Keys</value>
   </data>
+  <data name="HotkeyInput_RestoreDefault" xml:space="preserve">
+    <value>Restore Default</value>
+  </data>
   <data name="HotkeyManager_TheShortcutKeys0IsAlreadyInUse" xml:space="preserve">
     <value>The shortcut keys ({0}) is already in use.</value>
   </data>
@@ -2926,8 +2929,8 @@ Repository:</value>
   <data name="HotkeySetting_GameRunningOnly" xml:space="preserve">
     <value>Only while a game is running</value>
   </data>
-  <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
-    <value>When checked, the shortcut is registered only while a game launched or detected by Moonward is running, leaving the keys free for other apps the rest of the time.</value>
+  <data name="HotkeySetting_FeatureSwitchDescription" xml:space="preserve">
+    <value>Each switch controls the whole feature, not just its shortcut</value>
   </data>
   <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
     <value>Update Gacha Records</value>

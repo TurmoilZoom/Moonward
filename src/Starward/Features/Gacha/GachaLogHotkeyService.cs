@@ -71,7 +71,7 @@ internal sealed class GachaLogHotkeyService
         RunningGame? game = RunningGameService.GetLatestActiveGame();
         if (game is null)
         {
-            // 关掉「仅游戏运行时生效」后，没有游戏时也能按到这里
+            // 托盘菜单在没有游戏时也能点到这里
             _logger.LogInformation("Gacha log hotkey pressed but no running game is tracked.");
             _gameWindow = 0;
             ShowState(HotkeyInfoState.Error, Lang.GachaLogHotkey_UpdateFailed, Lang.GachaLogHotkey_NoRunningGame);

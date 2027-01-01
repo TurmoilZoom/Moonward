@@ -1,18 +1,19 @@
-using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using System;
 using System.Collections.Generic;
-using System.Text;
 using Windows.System;
 using Windows.UI.Core;
 
 
 namespace Starward.Features.Setting;
 
-[INotifyPropertyChanged]
+/// <summary>
+/// 一组快捷键：平时用键帽显示，点开小窗才能改键、恢复默认或清除。改键期间小窗里的录入区独占键盘输入。
+/// </summary>
 public sealed partial class HotkeyInput : UserControl
 {
 
@@ -20,6 +21,7 @@ public sealed partial class HotkeyInput : UserControl
     public HotkeyInput()
     {
         InitializeComponent();
+        UpdateKeys();
         this.Unloaded += HotkeyInput_Unloaded;
     }
 
@@ -34,63 +36,28 @@ public sealed partial class HotkeyInput : UserControl
     public VirtualKey Key { get; private set; }
 
 
+    /// <summary>显示状态，决定末尾的图标；<see cref="HoykeyInputState.Edit"/> 表示小窗开着、还没得到结果。</summary>
     public HoykeyInputState State
     {
         get; set
         {
             field = value;
-            if (value is HoykeyInputState.None)
-            {
-                TextBlock_EditingText.Visibility = Visibility.Collapsed;
-                TextBlock_HotkeyText_Warning.Visibility = Visibility.Collapsed;
-                Button_Success.Visibility = Visibility.Collapsed;
-                Button_CancelEdit.Visibility = Visibility.Collapsed;
-                if (string.IsNullOrWhiteSpace(HotkeyText))
-                {
-                    TextBlock_ClickToSetHotkey.Visibility = Visibility.Visible;
-                    TextBlock_HotkeyText.Visibility = Visibility.Collapsed;
-                    Button_DeleteHotkey.Visibility = Visibility.Collapsed;
-                }
-                else
-                {
-                    TextBlock_ClickToSetHotkey.Visibility = Visibility.Collapsed;
-                    TextBlock_HotkeyText.Visibility = Visibility.Visible;
-                    Button_DeleteHotkey.Visibility = Visibility.Visible;
-                }
-            }
-            else if (value is HoykeyInputState.Edit)
-            {
-                TextBlock_ClickToSetHotkey.Visibility = Visibility.Collapsed;
-                TextBlock_HotkeyText.Visibility = Visibility.Collapsed;
-                TextBlock_EditingText.Visibility = Visibility.Visible;
-                TextBlock_HotkeyText_Warning.Visibility = Visibility.Collapsed;
-                Button_Success.Visibility = Visibility.Collapsed;
-                Button_DeleteHotkey.Visibility = Visibility.Collapsed;
-                Button_CancelEdit.Visibility = Visibility.Visible;
-            }
-            else if (value is HoykeyInputState.Success)
-            {
-                TextBlock_ClickToSetHotkey.Visibility = Visibility.Collapsed;
-                TextBlock_HotkeyText.Visibility = Visibility.Visible;
-                TextBlock_EditingText.Visibility = Visibility.Collapsed;
-                TextBlock_HotkeyText_Warning.Visibility = Visibility.Collapsed;
-                Button_Success.Visibility = Visibility.Visible;
-                Button_DeleteHotkey.Visibility = Visibility.Collapsed;
-                Button_CancelEdit.Visibility = Visibility.Collapsed;
-            }
-            else if (value is HoykeyInputState.Warning)
-            {
-                TextBlock_ClickToSetHotkey.Visibility = Visibility.Collapsed;
-                TextBlock_HotkeyText.Visibility = Visibility.Collapsed;
-                TextBlock_EditingText.Visibility = Visibility.Collapsed;
-                TextBlock_HotkeyText_Warning.Visibility = Visibility.Visible;
-                Button_Success.Visibility = Visibility.Collapsed;
-                Button_DeleteHotkey.Visibility = Visibility.Visible;
-                Button_CancelEdit.Visibility = Visibility.Collapsed;
-            }
+            FontIcon_Edit.Visibility = value is HoykeyInputState.None or HoykeyInputState.Edit ? Visibility.Visible : Visibility.Collapsed;
+            FontIcon_Success.Visibility = value is HoykeyInputState.Success ? Visibility.Visible : Visibility.Collapsed;
+            FontIcon_Warning.Visibility = value is HoykeyInputState.Warning ? Visibility.Visible : Visibility.Collapsed;
         }
     }
 
+
+    /// <summary>是否把按键调暗，表示这个快捷键没有启用。仍然可以改键。</summary>
+    public bool IsDimmed
+    {
+        get; set
+        {
+            field = value;
+            ItemsControl_Keys.Opacity = value ? 0.4 : 1;
+        }
+    }
 
 
     public event EventHandler<HotkeyInputEventArg> HotkeyEditing;
@@ -106,7 +73,7 @@ public sealed partial class HotkeyInput : UserControl
         {
             Modifiers = modifiers;
             Key = key;
-            UpdateText();
+            UpdateKeys();
             State = HoykeyInputState.None;
             return true;
         }
@@ -119,30 +86,38 @@ public sealed partial class HotkeyInput : UserControl
 
     public bool SetHotkey(uint fsModifiers, uint key)
     {
-        return SetHotkey((VirtualKeyModifiers)SwitchModifiesBit01(fsModifiers), (VirtualKey)key);
+        return SetHotkey(ToVirtualKeyModifiers(fsModifiers), (VirtualKey)key);
     }
 
 
-    public string? EditingText { get; private set => SetProperty(ref field, value); }
-
-
-    public string? HotkeyText { get; private set => SetProperty(ref field, value); }
-
-
-    private void Button_EditHotkey_Click(object sender, RoutedEventArgs e)
+    /// <summary>
+    /// 小窗打开：暂时注销当前快捷键（否则按下同一组按键会直接触发功能），开始录入。
+    /// </summary>
+    private void Flyout_Edit_Opened(object? sender, object e)
     {
-        OnHotkeyEditing();
-        _pressedKeys.Clear();
-        _editingModifiers = VirtualKeyModifiers.None;
-        _editingKey = VirtualKey.None;
+        ResetEditing();
         State = HoykeyInputState.Edit;
-        UpdateText();
+        OnHotkeyEditing();
+        Button_RestoreDefault.IsEnabled = HotkeyManager.GetHotkeyInfo(HotkeyId) is HotkeyManager.HotkeyInfo info
+            && (Modifiers != ToVirtualKeyModifiers((uint)info.DefaultModifiers) || Key != (VirtualKey)info.DefaultKey);
+        Button_DeleteHotkey.IsEnabled = IsHotkeyAvaliable(Modifiers, Key);
+        UpdateEditingKeys();
+        ContentControl_Recorder.Focus(FocusState.Programmatic);
     }
 
 
-    private void Grid_EditHotkey_LostFocus(object sender, RoutedEventArgs e)
+    /// <summary>
+    /// 小窗关闭。没有得到结果（按 Esc、点了别处、切到其他程序）就算取消，按键恢复原样。
+    /// </summary>
+    private void Flyout_Edit_Closed(object? sender, object e)
     {
-        _pressedKeys.Clear();
+        CancelEditing();
+    }
+
+
+    private void CancelEditing()
+    {
+        ResetEditing();
         if (State is HoykeyInputState.Edit)
         {
             OnHotkeyEditFinished();
@@ -150,48 +125,71 @@ public sealed partial class HotkeyInput : UserControl
     }
 
 
-    private void Grid_EditHotkey_KeyDown(object sender, KeyRoutedEventArgs e)
+    private void ResetEditing()
+    {
+        _pressedKeys.Clear();
+        _editingModifiers = VirtualKeyModifiers.None;
+        _editingKey = VirtualKey.None;
+    }
+
+
+    private void ContentControl_Recorder_GotFocus(object sender, RoutedEventArgs e)
+    {
+        Border_Recording.Visibility = Visibility.Visible;
+    }
+
+
+    private void ContentControl_Recorder_LostFocus(object sender, RoutedEventArgs e)
+    {
+        // 收不到松开按键的事件了，按到一半的不算
+        Border_Recording.Visibility = Visibility.Collapsed;
+        ResetEditing();
+        UpdateEditingKeys();
+    }
+
+
+    private void ContentControl_Recorder_PointerPressed(object sender, PointerRoutedEventArgs e)
+    {
+        ContentControl_Recorder.Focus(FocusState.Pointer);
+        e.Handled = true;
+    }
+
+
+    private void ContentControl_Recorder_KeyDown(object sender, KeyRoutedEventArgs e)
     {
         try
         {
+            if (e.Key is VirtualKey.Escape or VirtualKey.Tab)
+            {
+                // 留给小窗自己处理：关闭、移动焦点
+                return;
+            }
+            // 方向键、翻页键等会被小窗用来滚动
+            e.Handled = true;
             if (e.KeyStatus.WasKeyDown)
             {
                 return;
             }
-            State = HoykeyInputState.Edit;
             if (!_pressedKeys.Contains(e.Key))
             {
                 _pressedKeys.Add(e.Key);
             }
             _editingModifiers = GetKeyModifiers();
-            if (e.Key is VirtualKey.Control or VirtualKey.Shift or VirtualKey.Menu or VirtualKey.LeftWindows or VirtualKey.RightWindows)
-            {
-                _editingKey = VirtualKey.None;
-            }
-            else if (AvaliableKeyDict.TryGetValue(e.Key, out _))
-            {
-                _editingKey = e.Key;
-            }
-            else
-            {
-                _editingKey = VirtualKey.None;
-            }
-            UpdateText();
+            _editingKey = !IsModifierKey(e.Key) && AvaliableKeyDict.ContainsKey(e.Key) ? e.Key : VirtualKey.None;
+            UpdateEditingKeys();
         }
         catch { }
     }
 
 
-    private void Grid_EditHotkey_KeyUp(object sender, KeyRoutedEventArgs e)
+    private void ContentControl_Recorder_KeyUp(object sender, KeyRoutedEventArgs e)
     {
         try
         {
-            if (_pressedKeys.Contains(e.Key))
-            {
-                _pressedKeys.Remove(e.Key);
-            }
+            _pressedKeys.Remove(e.Key);
             if (IsHotkeyAvaliable(_editingModifiers, _editingKey))
             {
+                // 全部松开才算按完
                 if (_pressedKeys.Count == 0)
                 {
                     OnHotkeyEditFinished();
@@ -199,24 +197,34 @@ public sealed partial class HotkeyInput : UserControl
                 return;
             }
 
-            if (e.Key is VirtualKey.Control or VirtualKey.Shift or VirtualKey.Menu or VirtualKey.LeftWindows or VirtualKey.RightWindows)
+            if (IsModifierKey(e.Key))
             {
                 _editingModifiers &= e.Key switch
                 {
                     VirtualKey.Control => ~VirtualKeyModifiers.Control,
                     VirtualKey.Shift => ~VirtualKeyModifiers.Shift,
                     VirtualKey.Menu => ~VirtualKeyModifiers.Menu,
-                    VirtualKey.LeftWindows or VirtualKey.RightWindows => ~VirtualKeyModifiers.Windows,
-                    _ => ~VirtualKeyModifiers.None,
+                    _ => ~VirtualKeyModifiers.Windows,
                 };
             }
             else if (e.Key == _editingKey)
             {
                 _editingKey = VirtualKey.None;
             }
-            UpdateText();
+            UpdateEditingKeys();
         }
         catch { }
+    }
+
+
+    private void Button_RestoreDefault_Click(object sender, RoutedEventArgs e)
+    {
+        if (HotkeyManager.GetHotkeyInfo(HotkeyId) is HotkeyManager.HotkeyInfo info)
+        {
+            _editingModifiers = ToVirtualKeyModifiers((uint)info.DefaultModifiers);
+            _editingKey = (VirtualKey)info.DefaultKey;
+            OnHotkeyEditFinished();
+        }
     }
 
 
@@ -224,10 +232,10 @@ public sealed partial class HotkeyInput : UserControl
     {
         Modifiers = VirtualKeyModifiers.None;
         Key = VirtualKey.None;
-        _editingModifiers = VirtualKeyModifiers.None;
-        _editingKey = VirtualKey.None;
-        UpdateText();
+        UpdateKeys();
+        // 先离开编辑状态，小窗关闭时才不会当成取消
         State = HoykeyInputState.None;
+        Flyout_Edit.Hide();
         HotkeyDeleted?.Invoke(this, new HotkeyInputEventArg
         {
             HotkeyId = HotkeyId,
@@ -241,10 +249,17 @@ public sealed partial class HotkeyInput : UserControl
     private void HotkeyInput_Unloaded(object sender, RoutedEventArgs e)
     {
         this.Unloaded -= HotkeyInput_Unloaded;
-        Button_EditHotkey.Click -= Button_EditHotkey_Click;
-        Grid_EditHotkey.LostFocus -= Grid_EditHotkey_LostFocus;
-        Grid_EditHotkey.KeyDown -= Grid_EditHotkey_KeyDown;
-        Grid_EditHotkey.KeyUp -= Grid_EditHotkey_KeyUp;
+        // 小窗开着时离开页面：要把打开时注销的快捷键注册回去
+        CancelEditing();
+        Flyout_Edit.Hide();
+        Flyout_Edit.Opened -= Flyout_Edit_Opened;
+        Flyout_Edit.Closed -= Flyout_Edit_Closed;
+        ContentControl_Recorder.GotFocus -= ContentControl_Recorder_GotFocus;
+        ContentControl_Recorder.LostFocus -= ContentControl_Recorder_LostFocus;
+        ContentControl_Recorder.PointerPressed -= ContentControl_Recorder_PointerPressed;
+        ContentControl_Recorder.KeyDown -= ContentControl_Recorder_KeyDown;
+        ContentControl_Recorder.KeyUp -= ContentControl_Recorder_KeyUp;
+        Button_RestoreDefault.Click -= Button_RestoreDefault_Click;
         Button_DeleteHotkey.Click -= Button_DeleteHotkey_Click;
     }
 
@@ -257,54 +272,69 @@ public sealed partial class HotkeyInput : UserControl
     private VirtualKey _editingKey;
 
 
-    private void UpdateText()
+    /// <summary>刷新平时显示的键帽，没有设置按键时改为提示点击设置。</summary>
+    private void UpdateKeys()
     {
-        HotkeyText = GetHotkeyText(Modifiers, Key);
-        EditingText = GetHotkeyText(_editingModifiers, _editingKey) ?? Lang.HotkeyInput_PressTheShortcutKeys;
+        string[] keys = GetKeyNames(Modifiers, Key);
+        ItemsControl_Keys.ItemsSource = keys;
+        ItemsControl_Keys.Visibility = keys.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        TextBlock_ClickToSetHotkey.Visibility = keys.Length > 0 ? Visibility.Collapsed : Visibility.Visible;
+        AutomationProperties.SetName(Button_EditHotkey, GetHotkeyText(Modifiers, Key) ?? Lang.HotkeyInput_ClickToSetShortcutKeys);
+    }
+
+
+    /// <summary>刷新录入区的键帽：正在按的按键；还没按时调暗显示当前按键。</summary>
+    private void UpdateEditingKeys()
+    {
+        string[] keys = GetKeyNames(_editingModifiers, _editingKey);
+        ItemsControl_EditingKeys.Opacity = keys.Length > 0 ? 1 : 0.4;
+        ItemsControl_EditingKeys.ItemsSource = keys.Length > 0 ? keys : GetKeyNames(Modifiers, Key);
+    }
+
+
+    /// <summary>
+    /// 一组按键逐个的显示名称，如 <c>["Ctrl", "Alt", "D"]</c>。
+    /// </summary>
+    /// <param name="modifiers">修饰键。</param>
+    /// <param name="key">主键，不在 <see cref="AvaliableKeyDict"/> 里的忽略。</param>
+    /// <returns>按键名称，没有任何按键时为空数组。</returns>
+    private static string[] GetKeyNames(VirtualKeyModifiers modifiers, VirtualKey key)
+    {
+        List<string> names = [];
+        if (modifiers.HasFlag(VirtualKeyModifiers.Windows))
+        {
+            names.Add("Win");
+        }
+        if (modifiers.HasFlag(VirtualKeyModifiers.Control))
+        {
+            names.Add("Ctrl");
+        }
+        if (modifiers.HasFlag(VirtualKeyModifiers.Menu))
+        {
+            names.Add("Alt");
+        }
+        if (modifiers.HasFlag(VirtualKeyModifiers.Shift))
+        {
+            names.Add("Shift");
+        }
+        if (AvaliableKeyDict.TryGetValue(key, out string? name))
+        {
+            names.Add(name);
+        }
+        return [.. names];
     }
 
 
     private static string? GetHotkeyText(VirtualKeyModifiers modifiers, VirtualKey key)
     {
-        if (modifiers == 0 && key >= VirtualKey.F1 && key <= VirtualKey.F10)
-        {
-            return AvaliableKeyDict.GetValueOrDefault(key)!;
-        }
-        else if (AvaliableKeyDict.TryGetValue(key, out string? name) || modifiers > 0)
-        {
-            var sb = new StringBuilder();
-            if (modifiers.HasFlag(VirtualKeyModifiers.Windows))
-            {
-                sb.Append("Win + ");
-            }
-            if (modifiers.HasFlag(VirtualKeyModifiers.Control))
-            {
-                sb.Append("Ctrl + ");
-            }
-            if (modifiers.HasFlag(VirtualKeyModifiers.Menu))
-            {
-                sb.Append("Alt + ");
-            }
-            if (modifiers.HasFlag(VirtualKeyModifiers.Shift))
-            {
-                sb.Append("Shift + ");
-            }
-            if (!string.IsNullOrWhiteSpace(name))
-            {
-                sb.Append($"{name} + ");
-            }
-            return sb.ToString(0, sb.Length - 3);
-        }
-        else
-        {
-            return null;
-        }
+        string[] names = GetKeyNames(modifiers, key);
+        return names.Length > 0 ? string.Join(" + ", names) : null;
     }
 
 
     public static string? GetHotkeyText(uint fsModifiers, uint key)
     {
-        return GetHotkeyText((VirtualKeyModifiers)SwitchModifiesBit01(fsModifiers), (VirtualKey)key);
+        return GetHotkeyText(ToVirtualKeyModifiers(fsModifiers), (VirtualKey)key);
     }
 
 
@@ -328,7 +358,13 @@ public sealed partial class HotkeyInput : UserControl
 
     public static bool IsHotkeyAvaliable(uint fsModifiers, uint key)
     {
-        return IsHotkeyAvaliable((VirtualKeyModifiers)SwitchModifiesBit01(fsModifiers), (VirtualKey)key);
+        return IsHotkeyAvaliable(ToVirtualKeyModifiers(fsModifiers), (VirtualKey)key);
+    }
+
+
+    private static bool IsModifierKey(VirtualKey key)
+    {
+        return key is VirtualKey.Control or VirtualKey.Shift or VirtualKey.Menu or VirtualKey.LeftWindows or VirtualKey.RightWindows;
     }
 
 
@@ -368,41 +404,38 @@ public sealed partial class HotkeyInput : UserControl
     }
 
 
+    /// <summary>
+    /// 结束改键并关闭小窗：录到了可用的按键就改成它，否则保持原样。
+    /// </summary>
     private void OnHotkeyEditFinished()
     {
-        if (IsHotkeyAvaliable(_editingModifiers, _editingKey))
+        bool avaliable = IsHotkeyAvaliable(_editingModifiers, _editingKey);
+        bool changed = avaliable && (Modifiers != _editingModifiers || Key != _editingKey);
+        if (avaliable)
         {
-            var e = new HotkeyEditFinishedEventArg
-            {
-                HotkeyId = HotkeyId,
-                Modifiers = _editingModifiers,
-                Key = _editingKey,
-                fsModifiers = SwitchModifiesBit01((uint)_editingModifiers),
-                HotkeyAvaliable = true,
-                HotkeyChanged = Modifiers != _editingModifiers || Key != _editingKey,
-            };
             Modifiers = _editingModifiers;
             Key = _editingKey;
-            UpdateText();
-            State = HoykeyInputState.None;
-            HotkeyEditFinished?.Invoke(this, e);
         }
-        else
+        UpdateKeys();
+        // 先离开编辑状态，小窗关闭时才不会再结束一次
+        State = HoykeyInputState.None;
+        Flyout_Edit.Hide();
+        HotkeyEditFinished?.Invoke(this, new HotkeyEditFinishedEventArg
         {
-            var e = new HotkeyEditFinishedEventArg
-            {
-                HotkeyId = HotkeyId,
-                Modifiers = Modifiers,
-                Key = Key,
-                fsModifiers = SwitchModifiesBit01((uint)Modifiers),
-                HotkeyAvaliable = IsHotkeyAvaliable(Modifiers, Key),
-                HotkeyChanged = false,
-            };
-            UpdateText();
-            State = HoykeyInputState.None;
-            HotkeyEditFinished?.Invoke(this, e);
-        }
+            HotkeyId = HotkeyId,
+            Modifiers = Modifiers,
+            Key = Key,
+            fsModifiers = SwitchModifiesBit01((uint)Modifiers),
+            HotkeyAvaliable = IsHotkeyAvaliable(Modifiers, Key),
+            HotkeyChanged = changed,
+        });
+    }
 
+
+    /// <summary>把 <c>RegisterHotKey</c> 的修饰键转成 <see cref="VirtualKeyModifiers"/>。</summary>
+    private static VirtualKeyModifiers ToVirtualKeyModifiers(uint fsModifiers)
+    {
+        return (VirtualKeyModifiers)SwitchModifiesBit01(fsModifiers);
     }
 
 

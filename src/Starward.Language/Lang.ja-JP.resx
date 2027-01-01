@@ -2846,6 +2846,9 @@
   <data name="HotkeyInput_PressTheShortcutKeys" xml:space="preserve">
     <value>ショートカットキーを押す</value>
   </data>
+  <data name="HotkeyInput_RestoreDefault" xml:space="preserve">
+    <value>既定に戻す</value>
+  </data>
   <data name="HotkeyManager_TheShortcutKeys0IsAlreadyInUse" xml:space="preserve">
     <value>ショートカットキー（{0}）は既に使用されています。</value>
   </data>
@@ -2864,8 +2867,8 @@
   <data name="HotkeySetting_GameRunningOnly" xml:space="preserve">
     <value>ゲーム起動中のみ有効</value>
   </data>
-  <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
-    <value>チェックすると、Moonward で起動または検出したゲームの実行中だけショートカットを登録し、それ以外の時間はキーを占有しません。</value>
+  <data name="HotkeySetting_FeatureSwitchDescription" xml:space="preserve">
+    <value>スイッチはショートカットだけでなく、機能全体のオン／オフを切り替えます</value>
   </data>
   <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
     <value>ガチャ記録を更新</value>

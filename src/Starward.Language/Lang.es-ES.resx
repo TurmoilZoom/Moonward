@@ -2847,6 +2847,9 @@ You are welcome to submit exported data to:</value>
   <data name="HotkeyInput_PressTheShortcutKeys" xml:space="preserve">
     <value>Presione las teclas de método abreviado</value>
   </data>
+  <data name="HotkeyInput_RestoreDefault" xml:space="preserve">
+    <value>Restablecer</value>
+  </data>
   <data name="HotkeyManager_TheShortcutKeys0IsAlreadyInUse" xml:space="preserve">
     <value>Las teclas de método abreviado ({0}) ya están en uso.</value>
   </data>
@@ -2865,8 +2868,8 @@ You are welcome to submit exported data to:</value>
   <data name="HotkeySetting_GameRunningOnly" xml:space="preserve">
     <value>Solo mientras se ejecuta un juego</value>
   </data>
-  <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
-    <value>Si se marca, el atajo solo se registra mientras se ejecuta un juego iniciado o detectado por Moonward; el resto del tiempo las teclas quedan libres para otras aplicaciones.</value>
+  <data name="HotkeySetting_FeatureSwitchDescription" xml:space="preserve">
+    <value>El interruptor controla toda la función, no solo el atajo</value>
   </data>
   <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
     <value>Actualizar registros de gacha</value>

@@ -2847,6 +2847,9 @@
   <data name="HotkeyInput_PressTheShortcutKeys" xml:space="preserve">
     <value>按下快捷鍵</value>
   </data>
+  <data name="HotkeyInput_RestoreDefault" xml:space="preserve">
+    <value>還原預設</value>
+  </data>
   <data name="HotkeyManager_TheShortcutKeys0IsAlreadyInUse" xml:space="preserve">
     <value>快捷鍵 ({0}) 已被佔用</value>
   </data>
@@ -2865,8 +2868,8 @@
   <data name="HotkeySetting_GameRunningOnly" xml:space="preserve">
     <value>僅遊戲執行時生效</value>
   </data>
-  <data name="HotkeySetting_GameRunningOnlyDescription" xml:space="preserve">
-    <value>勾選後，只在 Moonward 啟動或偵測到的遊戲執行期間註冊該快捷鍵，其餘時間不佔用這組按鍵。</value>
+  <data name="HotkeySetting_FeatureSwitchDescription" xml:space="preserve">
+    <value>開關控制的是整個功能，不只是快捷鍵</value>
   </data>
   <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
     <value>更新抽卡紀錄</value>

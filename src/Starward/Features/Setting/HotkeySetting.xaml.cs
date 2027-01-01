@@ -1,7 +1,6 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Starward.Controls;
 using Starward.Frameworks;
 using Starward.Helpers;
 using System;
@@ -16,8 +15,8 @@ public sealed partial class HotkeySetting : PageBase
     private readonly ILogger<HotkeySetting> _logger = AppConfig.GetLogger<HotkeySetting>();
 
 
-    /// <summary>每个快捷键一行：按键输入框、启用开关和所在的卡片。</summary>
-    private readonly (HotkeyInput Input, ToggleSwitch Switch, SettingCard Card)[] _rows;
+    /// <summary>每个快捷键一行：按键和启用开关。</summary>
+    private readonly (HotkeyInput Input, ToggleSwitch Switch)[] _rows;
 
 
     public HotkeySetting()
@@ -25,14 +24,13 @@ public sealed partial class HotkeySetting : PageBase
         InitializeComponent();
         _rows =
         [
-            (HotkeyInput_ShowMainWindow, ToggleSwitch_ShowMainWindow, SettingCard_ShowMainWindow),
-            (HotkeyInput_ScreenshotCapture, ToggleSwitch_ScreenshotCapture, SettingCard_ScreenshotCapture),
-            (HotkeyInput_UpdateGachaLog, ToggleSwitch_UpdateGachaLog, SettingCard_UpdateGachaLog),
-            (HotkeyInput_ScreenRecord, ToggleSwitch_ScreenRecord, SettingCard_ScreenRecord),
-            (HotkeyInput_InstantReplay, ToggleSwitch_InstantReplay, SettingCard_InstantReplay),
-            (HotkeyInput_PerformanceOverlay, ToggleSwitch_PerformanceOverlay, SettingCard_PerformanceOverlay),
+            (HotkeyInput_ShowMainWindow, ToggleSwitch_ShowMainWindow),
+            (HotkeyInput_ScreenshotCapture, ToggleSwitch_ScreenshotCapture),
+            (HotkeyInput_UpdateGachaLog, ToggleSwitch_UpdateGachaLog),
+            (HotkeyInput_ScreenRecord, ToggleSwitch_ScreenRecord),
+            (HotkeyInput_InstantReplay, ToggleSwitch_InstantReplay),
+            (HotkeyInput_PerformanceOverlay, ToggleSwitch_PerformanceOverlay),
         ];
-        CheckBox_ShowMainWindowGameRunningOnly.IsChecked = HotkeyManager.IsGameRunningOnly(HotkeyInput_ShowMainWindow.HotkeyId);
         foreach (var row in _rows)
         {
             RefreshRow(row.Input.HotkeyId);
@@ -42,46 +40,21 @@ public sealed partial class HotkeySetting : PageBase
 
 
     /// <summary>
-    /// 按当前配置刷新一行的开关、按键（含冲突警告）和说明。
+    /// 按当前配置刷新一行的开关和按键（没有启用的调暗，注册失败的显示警告）。
     /// </summary>
     /// <param name="hotkeyId">热键 Id，见 <see cref="HotkeyManager.GetHotkeyInfo"/>。</param>
     private void RefreshRow(int hotkeyId)
     {
         try
         {
-            var (input, toggleSwitch, card) = _rows.First(x => x.Input.HotkeyId == hotkeyId);
+            var (input, toggleSwitch) = _rows.First(x => x.Input.HotkeyId == hotkeyId);
             toggleSwitch.IsOn = HotkeyManager.IsEnabled(hotkeyId);
             HotkeyManager.InitializeHotkeyInput(input);
-            card.Description = GetDescription(hotkeyId);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Refresh hotkey {id}", hotkeyId);
         }
-    }
-
-
-    /// <summary>
-    /// 一行的说明。即时回放和性能监控的开关控制的是整个功能，始终写明打开后会做什么，免得当成只是启用快捷键而误开。
-    /// </summary>
-    /// <param name="hotkeyId">热键 Id，见 <see cref="HotkeyManager.GetHotkeyInfo"/>。</param>
-    /// <returns>说明文本；不需要说明时返回 null。</returns>
-    private static string? GetDescription(int hotkeyId)
-    {
-        if (hotkeyId == HotkeyManager.InstantReplay.Id)
-        {
-            return Lang.InstantReplay_Description;
-        }
-        if (hotkeyId == HotkeyManager.PerformanceOverlay.Id)
-        {
-            return Lang.PerformanceOverlay_EnableDescription;
-        }
-        if (!HotkeyManager.IsEnabled(hotkeyId))
-        {
-            return Lang.Common_Disabled;
-        }
-        // 「打开主窗口」是否仅游戏运行时生效由旁边的复选框表示
-        return hotkeyId == HotkeyManager.ShowMainWindow.Id ? null : Lang.HotkeySetting_GameRunningOnly;
     }
 
 
@@ -94,7 +67,7 @@ public sealed partial class HotkeySetting : PageBase
     {
         try
         {
-            var (input, toggleSwitch, _) = _rows.First(x => ReferenceEquals(x.Switch, sender));
+            var (input, toggleSwitch) = _rows.First(x => ReferenceEquals(x.Switch, sender));
             if (toggleSwitch.IsOn == HotkeyManager.IsEnabled(input.HotkeyId))
             {
                 // 打开页面时给开关赋初值也会触发
@@ -106,26 +79,6 @@ public sealed partial class HotkeySetting : PageBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Toggle hotkey");
-        }
-    }
-
-
-    /// <summary>
-    /// 勾选/取消「仅游戏运行时生效」。用 Click 而非 Checked：初始化时给 IsChecked 赋值不会触发它。
-    /// </summary>
-    /// <param name="sender">被点击的复选框。</param>
-    /// <param name="e">事件参数（未使用）。</param>
-    private void CheckBox_GameRunningOnly_Click(object sender, RoutedEventArgs e)
-    {
-        try
-        {
-            HotkeyManager.SetGameRunningOnly(HotkeyInput_ShowMainWindow.HotkeyId, CheckBox_ShowMainWindowGameRunningOnly.IsChecked is true);
-            // 切换会注册或注销热键，按最新结果刷新冲突警告
-            HotkeyManager.InitializeHotkeyInput(HotkeyInput_ShowMainWindow);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Set hotkey game running only");
         }
     }
 
@@ -145,7 +98,6 @@ public sealed partial class HotkeySetting : PageBase
     {
         try
         {
-            this.XamlRoot.Content.Focus(FocusState.Programmatic);
             HotkeyManager.DeleteHotkey(e.HotkeyId);
         }
         catch { }
@@ -157,7 +109,6 @@ public sealed partial class HotkeySetting : PageBase
     {
         try
         {
-            this.XamlRoot.Content.Focus(FocusState.Programmatic);
             HotkeyManager.ApplyEditedHotkey((HotkeyInput)sender, e);
         }
         catch (Exception ex)
