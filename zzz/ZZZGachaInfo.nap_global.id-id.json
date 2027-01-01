@@ -510,6 +510,14 @@
         "profession": 3
       },
       {
+        "id": 1651,
+        "name": "Kafka",
+        "icon": "https://act-webstatic.hoyoverse.com/game_record/zzzv2/role_square_avatar/role_square_avatar_1651.png",
+        "rarity": 4,
+        "element_type": 203,
+        "profession": 3
+      },
+      {
         "id": 1661,
         "name": "Robin",
         "icon": "https://act-webstatic.hoyoverse.com/game_record/zzzv2/role_square_avatar/role_square_avatar_1661.png",
@@ -520,7 +528,7 @@
       {
         "id": 12001,
         "name": "[Lunar] Pleniluna",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/cef0de26d6109c2c50866018b43be69d.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/dea1e075bf8e2da07d52a2e31927b5eb.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 1
@@ -528,7 +536,7 @@
       {
         "id": 12002,
         "name": "[Lunar] Decrescent",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/94d3b47a96763f61743d3ae85bf5c56b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/dfb211f689ce1b857cc3b9133561759b.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 1
@@ -536,7 +544,7 @@
       {
         "id": 12003,
         "name": "[Lunar] Noviluna",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/77c3e1d12dcb4a43c8bef17d8ffe5585.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/0a2e92710e5340e06eba8b271952ecdf.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 1
@@ -544,7 +552,7 @@
       {
         "id": 12004,
         "name": "[Reverb] Mark I",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/d8fa687bddafab2762a9a5c1010a1d82.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/127c5f7553df31eef9595d556f0c672c.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 4
@@ -552,7 +560,7 @@
       {
         "id": 12005,
         "name": "[Reverb] Mark II",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/028f761fcd566fd924d47d852f01e852.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/e2e049933fec960fd7046dc53d79c85b.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 4
@@ -560,7 +568,7 @@
       {
         "id": 12006,
         "name": "[Reverb] Mark III",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/8f07d2fbf686ab1f10e59489680d0ad3.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/30e99e66f607f3f1d3bfc02f50715ff5.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 4
@@ -568,7 +576,7 @@
       {
         "id": 12007,
         "name": "[Vortex] Revolver",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/23b56c4305d4e4871ec63fa78ff0af80.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/6d5b145bbb5fae941cd0c55c92c03aa7.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 2
@@ -576,7 +584,7 @@
       {
         "id": 12008,
         "name": "[Vortex] Arrow",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/ebc355f8ede74d09f3b16879172719bb.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/ee273ff78405f6f89d11cd18070dddc3.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 2
@@ -584,7 +592,7 @@
       {
         "id": 12009,
         "name": "[Vortex] Hatchet",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/e7e1862d6c726648a1b1f573b0ecf627.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/d4a9014f45c0f5d57bee5cca836c54b4.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 2
@@ -592,7 +600,7 @@
       {
         "id": 12010,
         "name": "[Magnetic Storm] Alpha",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c4d102db1bd69df0d8f3f09807133f2b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/f5ef3cd2b888ce3ecc4b0514ba0aa777.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 3
@@ -600,7 +608,7 @@
       {
         "id": 12011,
         "name": "[Magnetic Storm] Bravo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/85c5da95f5c021eb7954f5f169e209ed.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/6f7e2522ae311d787e5d48c3b0d54722.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 3
@@ -608,7 +616,7 @@
       {
         "id": 12012,
         "name": "[Magnetic Storm] Charlie",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/a282786a871ef1e233019f030d9c142e.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/32a027d71c5cd6ffd8101390779b613b.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 3
@@ -616,7 +624,7 @@
       {
         "id": 12013,
         "name": "[Identity] Base",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/242cf4bbd53e72f49b65233139418ea2.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/859a4a42c1d5c6b0e0d80ae391911f75.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 5
@@ -624,7 +632,7 @@
       {
         "id": 12014,
         "name": "[Identity] Inflection",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/94966b12fc4302e938f84b664e61d782.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/f10dbc34b07930779ffd9bb29027439e.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 5
@@ -632,7 +640,7 @@
       {
         "id": 12015,
         "name": "[Cinder] Cobalt",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/8c118fb3d2731e14af9d900b555314f2.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/7ce7b6327ac8d0630b9aa3af730fedfe.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 6
@@ -640,7 +648,7 @@
       {
         "id": 12016,
         "name": "[Lunar] Semiluna",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/f8f4d79ee43a9e06fb027e10467ac7a6.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/e756a288e19ec7a4940833018fe1220b.png",
         "rarity": 2,
         "element_type": 0,
         "profession": 7
@@ -648,7 +656,7 @@
       {
         "id": 13001,
         "name": "Street Superstar",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/6d5d94d96f0362c6a146cb42b0a52074.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/e27401b0bbf16e69c08af090deb9df20.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 1
@@ -656,7 +664,7 @@
       {
         "id": 13002,
         "name": "Slice of Time",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/76b810c11616502cc8e4f8f763093a77.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/75005525c673edae3c744e8672e09f0a.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 4
@@ -664,7 +672,7 @@
       {
         "id": 13003,
         "name": "Rainforest Gourmet",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/abe4f4b87e0e4e1f09dbf51156efa802.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/0c99e17355e9502bfb7a712ed6c1f323.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 3
@@ -672,7 +680,7 @@
       {
         "id": 13004,
         "name": "Starlight Engine",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/2f06acfbeda7126b07d856f4e3551388.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/cf482857a433643af8bc3842671bba62.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 1
@@ -680,7 +688,7 @@
       {
         "id": 13005,
         "name": "Steam Oven",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/0996d9f6e36a60681097138a3e5bc0e9.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/0da79a478e8e8132cb28350c172106c1.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 2
@@ -688,7 +696,7 @@
       {
         "id": 13006,
         "name": "Precious Fossilized Core",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/a49e3b2d1654f6b0af15c1d2cddb643e.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/ee50e7d1db857221fa81e43b244d4759.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 2
@@ -696,7 +704,7 @@
       {
         "id": 13007,
         "name": "Original Transmorpher",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/3c27aed6ab84273cd1c828a9b24571dd.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/d80f6a42f4db069d77faf606e5f9bba4.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 5
@@ -704,7 +712,7 @@
       {
         "id": 13008,
         "name": "Weeping Gemini",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/7763cb6b1954e51c2d82e6797f92a3b4.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/e39c4a1e25401d0e1cd6e0d837a35a50.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 3
@@ -712,7 +720,7 @@
       {
         "id": 13009,
         "name": "Electro-Lip Gloss",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/2d566459225fc4be3397b051977cf8d4.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/ee18f7b26ae8610dcefd0988b3aa543d.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 3
@@ -720,7 +728,7 @@
       {
         "id": 13010,
         "name": "Bunny Band",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/0175b2afe063667fe98c8eab9f8df6bb.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/d5defda6242696ee6eafc39117df6c32.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 5
@@ -728,7 +736,7 @@
       {
         "id": 13011,
         "name": "Spring Embrace",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/bceff7b23c0d488bff34e26bced0a7ec.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/a673e6057cd112a1f94eb05961c058f2.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 5
@@ -736,7 +744,7 @@
       {
         "id": 13012,
         "name": "Puzzle Sphere",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c9326fcc20b2244fb760cadd4bcb195b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/53f1325aab139209cfd746fbe981b80f.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 6
@@ -744,7 +752,7 @@
       {
         "id": 13013,
         "name": "Gilded Blossom",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/b3dab5bc99f593fad8b14d5298fd7067.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/9dd47436b9eec5b7f3a2189adbb0230b.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 1
@@ -752,7 +760,7 @@
       {
         "id": 13014,
         "name": "Radiowave Journey",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/7c13c3ee46abb55c361cbefb30d79bb8.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/79d32a3ae98a7c71a20defc9bf26468b.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 6
@@ -760,7 +768,7 @@
       {
         "id": 13015,
         "name": "Marcato Desire",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/8080c416c337a503e08a978119ab4555.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/9e0cc16882c3ce6e3a9a385967bd47bf.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 1
@@ -768,7 +776,7 @@
       {
         "id": 13016,
         "name": "Reel Projector",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/12b816d2cacfc7b3a43f4ea1335b8104.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/4a6ec100a82f662e19c1aaecc163c4ab.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 5
@@ -776,7 +784,7 @@
       {
         "id": 13017,
         "name": "Catty Luck",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/e5e99ebf84d7206b79357be151a70363.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/4fa485572702f7f7cffada02eb08b893.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 7
@@ -784,7 +792,7 @@
       {
         "id": 13018,
         "name": "Boisterous Echoes",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/33c9a959e397889083ea404b5a2d1604.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/d03adea35210f368c0633ff2abc0b4f0.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 3
@@ -792,7 +800,7 @@
       {
         "id": 13019,
         "name": "Cauldron of Clarity",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/931674c456afa1b6ede35c4ed4096e7c.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/67b448421e5e363eb1fdef730a5b76e7.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 6
@@ -800,7 +808,7 @@
       {
         "id": 13020,
         "name": "The Simmering Pot",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/a383c61ad2e30f84015a79ebe184d9ad.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/2c5abc304452a09bc94062bfbd66bc76.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 2
@@ -808,7 +816,7 @@
       {
         "id": 13021,
         "name": "Bloodmarrow Coffer",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/59fc2def741b186e5fb444099101704b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/c691ca7af24c076bd1c453c224d0df24.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 7
@@ -816,7 +824,7 @@
       {
         "id": 13022,
         "name": "Candlelit Scheme",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/f816f5421b8d09a3d75e54419ec42e1f.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/02dec91159dd69e4c2ee311703f488a0.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 7
@@ -824,7 +832,7 @@
       {
         "id": 13101,
         "name": "Demara Battery Mark II",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/ca5070cb3ddb7fbd748953fb1abe8ca5.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/4b11bae711b2ae18b9c29cd1400947f9.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 2
@@ -832,7 +840,7 @@
       {
         "id": 13103,
         "name": "The Vault",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/5830d7dfd541b31438d038c301dbccb7.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/e8644dfef11cc16a5faf6d993b958fb0.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 4
@@ -840,7 +848,7 @@
       {
         "id": 13106,
         "name": "Housekeeper",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/6ca64e77fab040b08868634a264c401c.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/76d3a8d6e4bcff9d6fabf40c0031d5ac.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 1
@@ -848,7 +856,7 @@
       {
         "id": 13108,
         "name": "Starlight Engine Replica",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/ac3b5a9cc2549c02101ec6766c58f7bc.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/7b39fb1f698470b6b2929ba454a666b4.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 1
@@ -856,7 +864,7 @@
       {
         "id": 13111,
         "name": "Drill Rig - Red Axis",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/3208a69ca154578f7fabc8291b5b4130.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/fba4887427c41244f5633c88bc78d958.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 1
@@ -864,7 +872,7 @@
       {
         "id": 13112,
         "name": "Big Cylinder",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/7329589ffec2aa57d29fbf82e5ad4dae.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/b68f05780ef48c7f3e0bbbaab50499d4.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 5
@@ -872,7 +880,7 @@
       {
         "id": 13113,
         "name": "Bashful Demon",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/b99eb90d9a60c7ca064249ee1f999731.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/7974a7a734b9d482acf832ce66007fcc.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 4
@@ -880,7 +888,7 @@
       {
         "id": 13115,
         "name": "Kaboom the Cannon",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/ab56fffbecf61f94bde99fcb714778f2.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/1c03d6db42b5ecd04fec398ca2a4b54a.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 4
@@ -888,7 +896,7 @@
       {
         "id": 13127,
         "name": "Peacekeeper - Specialized",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/e44cf99a0ba766de7e1074a374563c5b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/9fa7ff53aaa82754e2f137151d9743a0.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 5
@@ -896,7 +904,7 @@
       {
         "id": 13128,
         "name": "Roaring Ride",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/42862d25c38652b4b5217a7db27f4327.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/ea988f997428b4180ce23f4b40977209.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 3
@@ -904,7 +912,7 @@
       {
         "id": 13135,
         "name": "Box Cutter",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/962e8dd4be66f143a4730511326df167.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/786765157482a3dc482bf5fbcf880324.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 2
@@ -912,7 +920,7 @@
       {
         "id": 13142,
         "name": "Tremor Trigram Vessel",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/6f0aabd58a6f4363906869d9d1f57cf9.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/2bc51dbbd699276695c3818289ed2efb.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 5
@@ -920,7 +928,7 @@
       {
         "id": 13144,
         "name": "Grill O'Wisp",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/961709749a073e8da3a3033d0008d02c.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/305bd9e555d0f314c7b7809776733f79.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 6
@@ -928,7 +936,7 @@
       {
         "id": 14001,
         "name": "Cannon Rotor",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/95be8ac075fbab2a42c4deec8e03c5b9.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/42fc966f90e3be1042665152c5cb1238.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 1
@@ -936,7 +944,7 @@
       {
         "id": 14002,
         "name": "Unfettered Game Ball",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/efeab3cf06d1aaeeccda76f06eb7fe81.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/bb44637e36e99d1edeb1042d609e5a66.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 4
@@ -944,7 +952,7 @@
       {
         "id": 14003,
         "name": "Six Shooter",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/3db1c2313986327df3281e7b5a20d569.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/26aa5ec14c5a264088033b350c5267dc.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 2
@@ -952,7 +960,7 @@
       {
         "id": 14102,
         "name": "Steel Cushion",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c3aa9901c88b9a2fdf51b9e669344d0c.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/cf7184ddd0ecf8430afaf1885416a4b6.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -960,7 +968,7 @@
       {
         "id": 14104,
         "name": "The Brimstone",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/2a72f68090bf8b98f2064ac8165ea558.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/6cadf4328793f28881967c6c8083b1d0.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -968,7 +976,7 @@
       {
         "id": 14105,
         "name": "Kraken's Cradle",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/d0ccecc7869373b8a3e5fcb2fc2046ec.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/29cb9002c77fe8705dc3b0dc67db4851.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 6
@@ -976,7 +984,7 @@
       {
         "id": 14107,
         "name": "Tusks of Fury",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/b8455e4879a88eaf489a422fdb2ed6e7.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/faea207ff66a690dad4ac0dd36ac5603.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 5
@@ -984,7 +992,7 @@
       {
         "id": 14109,
         "name": "Hailstorm Shrine",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/d18141630af05fa544a34bbc1542bb10.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/ed71ff16dcb5a1892d4fc7528f44e417.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -992,7 +1000,7 @@
       {
         "id": 14110,
         "name": "Hellfire Gears",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/61224aa0dd9902ce422f62ed6994fca4.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/b48eb9197345deca146841139328cc87.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1000,7 +1008,7 @@
       {
         "id": 14114,
         "name": "The Restrained",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/2bef62fbadec56b60971034c554b95f1.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/eea92f4e18f2861d9f8675183ff1218a.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1008,7 +1016,7 @@
       {
         "id": 14116,
         "name": "Blazing Laurel",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/707a942f904836fbe0605b074526f8d9.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/d088f507a8c823f05797eb8addeaee75.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1016,7 +1024,7 @@
       {
         "id": 14117,
         "name": "Flamemaker Shaker",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/8e6807cd2a80848c49c180fb94634317.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/2de99602a144a4e7829c8c66532ee2ed.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1024,7 +1032,7 @@
       {
         "id": 14118,
         "name": "Fusion Compiler",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/d73e042904684b4f20e4870826a90c6a.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/ccb0470586ad84d794a53133b414d366.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1032,7 +1040,7 @@
       {
         "id": 14119,
         "name": "Deep Sea Visitor",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/93814f6c8621365e054193e2fed9e7ed.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/3693bdd630de4fe8c3be2a532390a798.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1040,7 +1048,7 @@
       {
         "id": 14120,
         "name": "Zanshin Herb Case",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/380ee7019dc57474d0a2a7e710715bc3.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/e92b5ee1857191274e4183ab547e7957.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1048,7 +1056,7 @@
       {
         "id": 14121,
         "name": "Weeping Cradle",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/f50a5c00ad21a0254cb6f78d3f6fee21.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/7b03aa074bf0ca149641e3552c998759.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 4
@@ -1056,7 +1064,7 @@
       {
         "id": 14122,
         "name": "Timeweaver",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c085abb10fc65f3ece7e5a8d9392e45e.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/b6327b77bcdb0d0e9f8edd5792269716.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1064,7 +1072,7 @@
       {
         "id": 14124,
         "name": "Riot Suppressor Mark VI",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/9300522b048b16e0d6bd4b082e9eddf7.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/ce7f3285b16b7f0546a15b5c6c81712c.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1072,7 +1080,7 @@
       {
         "id": 14125,
         "name": "Ice-Jade Teapot",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c971f96db17ebbb1b8b1eecb41fdff62.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/ccfb3fcc175b526ac74bcb05776fc997.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1080,7 +1088,7 @@
       {
         "id": 14126,
         "name": "Sharpened Stinger",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/fde487cc40ecf732eeccedf1b0fd9528.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/29820b2d04eab14390bfc460d22cf6f6.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1088,7 +1096,7 @@
       {
         "id": 14129,
         "name": "Myriad Eclipse",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/46ff6cf6fee620e61a01bf5806e64e81.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/378c009026430297e241fa660a1574d3.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1096,7 +1104,7 @@
       {
         "id": 14130,
         "name": "Bellicose Blaze",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/d53f56d7e66f22cc40f8d92acd5169d7.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/00a9b355c6d9014c33add90d5d39c027.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1104,7 +1112,7 @@
       {
         "id": 14131,
         "name": "Elegant Vanity",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/7ed01b95d1b88eef653e580f72b19de5.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/3fbcd638b4c6acf2b0ca67fc6cc5e1bd.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 4
@@ -1112,7 +1120,7 @@
       {
         "id": 14132,
         "name": "Heartstring Nocturne",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/f6f1845a1727a89aa62a32f3ba5717c5.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/dbe6fe8b5385685c700cf45a38afc5a1.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1120,7 +1128,7 @@
       {
         "id": 14133,
         "name": "Flight of Fancy",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/95c26ef31a2ec961d0a06a0b0aa35b8e.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/0a99d37c5b6ae65d01ed7c1452a30d93.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1128,7 +1136,7 @@
       {
         "id": 14134,
         "name": "Half-Sugar Bunny",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/972f876b129d77a2ca4a7a1dbad423bd.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/255650dd5b15e9bb6aa45c6e8c9d5db4.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 5
@@ -1136,7 +1144,7 @@
       {
         "id": 14136,
         "name": "Spectral Gaze",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/8afa236027f4bd34ce0beab6b258b1e0.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/0b9c9d925a795f15be7c6f27b07d1887.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1144,7 +1152,7 @@
       {
         "id": 14137,
         "name": "Qingming Birdcage",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/7c8cf51071897b97425799d74aa1731f.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/d3060eb87903562209fa64b4114487f5.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 6
@@ -1152,7 +1160,7 @@
       {
         "id": 14138,
         "name": "Severed Innocence",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/20be346a3bfe4d2658ca403333ea9f25.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/38c364fb5661f35cf8d40409852a7023.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1160,7 +1168,7 @@
       {
         "id": 14139,
         "name": "Roaring Fur-nace",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/750badcfed606a9dc0b1f3f5f315f7d2.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/a61bf494fea7d46f3c8df61c617f2667.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1168,7 +1176,7 @@
       {
         "id": 14140,
         "name": "Practiced Perfection",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c80ec48e6ef90f81dac4e5dd2c61a736.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/e5a623a99e09b03ea1ebb225e589f501.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1176,7 +1184,7 @@
       {
         "id": 14141,
         "name": "Metanukimorphosis",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/2375d03400c2b21e354161e6fa3952f5.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/1c1e1595c4a430716e43b9b3b3954948.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 4
@@ -1184,7 +1192,7 @@
       {
         "id": 14143,
         "name": "Cloudcleave Radiance",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/d2fb16ad82c29944942621d7538deb1e.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/61f6d2c3a0eb84cc05174d59c3b32905.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1192,7 +1200,7 @@
       {
         "id": 14145,
         "name": "Dreamlit Hearth",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/2d99ad1ed6f5ae6d4ec66c4d0f1b1ab0.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/eabcbd740a1fd42444f8ec19d5727ccb.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 4
@@ -1200,7 +1208,7 @@
       {
         "id": 14146,
         "name": "Cordis Germina",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/ebc6acb358d9187505e2205bc43740b2.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/76692107423499d43a9cf1eeb4edf5a4.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1208,7 +1216,7 @@
       {
         "id": 14147,
         "name": "Wrathful Vajra",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/6657ff8562c2c57ae227ea6955b71b01.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/a8a6d435c7e71432b0dbb32c59d94eef.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 6
@@ -1216,7 +1224,7 @@
       {
         "id": 14148,
         "name": "Yesterday Calls",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/74d758e1c8cd5e38e7584a84d2002d0b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/ec3d62748840ed54804e3f9bc8e3c3e8.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1224,7 +1232,7 @@
       {
         "id": 14149,
         "name": "Thoughtbop",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/2191c1bbd4876727cb2f59353f0b4d52.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/05d0beec9421c2644d333ad74e1240d1.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 4
@@ -1232,7 +1240,7 @@
       {
         "id": 14150,
         "name": "Angel in the Shell",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/9316c6edaf6afa81030f5cc69a0232a4.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/0cb0c5cc6a44053a8b80475ce1980f41.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1240,7 +1248,7 @@
       {
         "id": 14151,
         "name": "Neon Fantasies",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/fd9a07f03cb7e29a1556b6d421e40fdb.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/515a6074d66e726ab38a959fe83df0b7.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1248,7 +1256,7 @@
       {
         "id": 14152,
         "name": "Serpentine Seeker",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/9c8897de6a1c38ce2924e958f497b0e6.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/56fc16afb5a871399750af454220375d.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1256,7 +1264,7 @@
       {
         "id": 14153,
         "name": "Starlight Rider Faceplate",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/326772ac53709ad59bc165523af9e18c.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/e6e7105e9f4fbd6d927b4fe0cc0f3f5b.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 6
@@ -1264,7 +1272,7 @@
       {
         "id": 14154,
         "name": "Frostfall Sickle",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/654e28f60bec83d922c3285519753f16.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/ea6812b0b87a54d8e1a415f8ddd84f42.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1272,7 +1280,7 @@
       {
         "id": 14155,
         "name": "Sol Exuvia",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/1c393b5e010666f23bf6314f5ca883f6.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/addda6f5e5edd511398444bba74f9635.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1280,7 +1288,7 @@
       {
         "id": 14156,
         "name": "Joyau Dore",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/81e1b210ee71119565a24c26ffc1a8b6.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/31b1897f358bc91913ef019ed8c3ccdf.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1288,7 +1296,7 @@
       {
         "id": 14157,
         "name": "Chief Sidekick",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/a7ea6bc18bf4aa59890d7dc48a962f0d.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/f17f79b4ece18a2da3ea138314cb1318.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1296,7 +1304,7 @@
       {
         "id": 14158,
         "name": "Ode of Resurrected Wings",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/294ac1f3cec7ca20eb714d39d6c3e795.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/029306b8ced628c7fbc221cf9b30d9da.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1304,7 +1312,7 @@
       {
         "id": 14159,
         "name": "Knight's Extolment",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/7d7562e74ba62dc83d7ae7d3878c2dbe.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/969a58d99996532563aed1c83fe850e2.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1312,7 +1320,7 @@
       {
         "id": 14160,
         "name": "Dragonfire Mirage",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/3f12c075cc4e1bcb9ba936e7d6134d55.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/7d462b803360e74508e84ee6ff46c30d.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 7
@@ -1320,7 +1328,7 @@
       {
         "id": 14161,
         "name": "Crimson Thirst",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/5ff227aeac2d05b49eef75ffeff49610.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/56a7696de4339c7e028206d21651169d.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 7
@@ -1328,7 +1336,7 @@
       {
         "id": 14162,
         "name": "Crimson Moon Casket",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/34ecadbc60bc50717b08dc051241cb7b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/ff76628a51e9ada8fa7942e0b20fd877.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 2
@@ -1336,7 +1344,7 @@
       {
         "id": 14163,
         "name": "Incarcerating Grip",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/1516802248273b38dba8265afa4b01d4.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/76b81e8fa8b21fb8e7d99ffd9818467b.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 1
@@ -1344,7 +1352,7 @@
       {
         "id": 14164,
         "name": "Plume of Rebirth",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/7ec1b2b17907af6fee2d83ba54c54b68.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/be2a3d26a700a6ff236673821ecebd41.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1352,7 +1360,7 @@
       {
         "id": 14165,
         "name": "Requiem Araneae",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/e4264bb9ba07b5d040967168edb81d17.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/862a2a880963d1fb694f6523bda1d4b9.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 3
@@ -1360,7 +1368,7 @@
       {
         "id": 14166,
         "name": "Iridescent Starsong",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/968c75109ee1d58fa2f8f62a1690b406.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/316ff45887493f29a1a9b1d588e74985.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 5
@@ -1368,7 +1376,7 @@
       {
         "id": 53001,
         "name": "Penguinboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/78bb38ff7026c7c3203088e9475f8856.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/118a78aea173cbcaaaa6d46c37d5d867.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1376,7 +1384,7 @@
       {
         "id": 53002,
         "name": "Luckyboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/d226cc779f136a7b791039431980deb5.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/f5947e13395e19cc0f7282b48c87a01f.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1384,7 +1392,7 @@
       {
         "id": 53003,
         "name": "Exploreboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c2234d8d66ee763d085daf91b3e9396b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/f9625625464eb4ddf3bb51b2cf12c03f.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1392,7 +1400,7 @@
       {
         "id": 53004,
         "name": "Sumoboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/99bbcfed981036977f98a09e9b045fb4.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/92b8ba7b9300d3215de069030cfc22f0.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1400,7 +1408,7 @@
       {
         "id": 53005,
         "name": "Paperboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/d34504f0351093b2351d360a1af7e7c5.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/4269204c8de60b50396d154b28e1ade6.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1408,7 +1416,7 @@
       {
         "id": 53006,
         "name": "Bagboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/1eb56b4d4a04019aaf4fc03578e40418.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/1adfffa6c313b90551c850ea92dcdeee.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1416,7 +1424,7 @@
       {
         "id": 53007,
         "name": "Cryboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/74703b65666cae530fec71a6d7d0fc88.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/263fbec49bc89a2fffd27ad7b972745a.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1424,7 +1432,7 @@
       {
         "id": 53008,
         "name": "Avocaboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/3fda98764b380694b0dd8ce77ab3bdfc.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/830ae612fdd8705e5af8a9cb06492704.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1432,7 +1440,7 @@
       {
         "id": 53009,
         "name": "Boollseye",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/5eb66dd6dd1dd3f60c804318bac7d89e.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/b968ed482c83ebc5d22d4dca18d9973b.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1440,7 +1448,7 @@
       {
         "id": 53010,
         "name": "Electroboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/61a86d6d26a46b52faa197c1dcaac558.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/b4c6d9ad18d058b66fc262a4f43ff7fe.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1448,7 +1456,7 @@
       {
         "id": 53011,
         "name": "Magnetiboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/8600e619c6c311e2a14fbf1a4dc4a1cb.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/ab329f70de5287f36458ef5e3373e647.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1456,7 +1464,7 @@
       {
         "id": 53012,
         "name": "Booressure",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/58b4a68b17899c5fd75241881187e2ea.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/b5fd3037c06c3f0633586a7271cc1518.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1464,7 +1472,7 @@
       {
         "id": 53013,
         "name": "Baddieboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/fd3e73e6d9dd98c53c0db21812ee0e9e.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/a55e47f314f8be873a8a4fe1acbd81ce.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1472,7 +1480,7 @@
       {
         "id": 53014,
         "name": "Overtimeboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c3f5f47a74597b720344e81f8b09c10b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/9f2ca495def9d39fe388f6f2703b628d.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1480,7 +1488,7 @@
       {
         "id": 53015,
         "name": "Brawlerboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/acbf5815153ba97a4942964fbc0df42b.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/f8afa662f58c0cabe054ab10a028021d.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1488,7 +1496,7 @@
       {
         "id": 53016,
         "name": "Excaliboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/b0f6464aaef2c05b1d29de260f10e7e0.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/78388e70e970dde71b6b6919b33043d5.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1496,7 +1504,7 @@
       {
         "id": 53017,
         "name": "Knightboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/cf662a759c9f31fee20cbacb904fc3af.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/3bb1407ff1dbcf60a3ac8eed2fd87e97.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1504,7 +1512,7 @@
       {
         "id": 53019,
         "name": "Bild N. Boolok",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/58fd5e65b21f14ed318c057e33f760d2.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/f1af3bee53e39f59a9351465be070162.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1512,7 +1520,7 @@
       {
         "id": 53021,
         "name": "Booltergeist",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/0769039aa38a83791df88d664477d080.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/cb7bfb45a32a051f536f6bb83ce15f87.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1520,7 +1528,7 @@
       {
         "id": 54001,
         "name": "Sharkboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/0687aa39475ecbc8ad4908b76b25bb59.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/9d381bc89b11d40b3b20e23622aa1b3b.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1528,7 +1536,7 @@
       {
         "id": 54002,
         "name": "Safety",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/438a7c8bbd8ba59e4b9a9e8ed1956c3a.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/e606452f0e6c94079c3031f908ca0f28.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1536,7 +1544,7 @@
       {
         "id": 54003,
         "name": "Devilboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/43312570c89d810885a12c1f673f0576.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/cf7d58c21c97d288ef990c4cd9ee60f7.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
@@ -1544,7 +1552,7 @@
       {
         "id": 54004,
         "name": "Butler",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/7a724b94395813af5dbc6d0ca665ff52.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/7f88d2c398b149935a1d63ef154f5554.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1552,7 +1560,7 @@
       {
         "id": 54005,
         "name": "Amillion",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/b9c00437c5b430b724298bab31526d73.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/a4d258626df87f97df542173c055ffa0.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1560,7 +1568,7 @@
       {
         "id": 54006,
         "name": "Rocketboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/0e65307b3d42106747f6dfa965015694.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/4576a77c6d1971a7c4c64d0e34d846f7.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1568,7 +1576,7 @@
       {
         "id": 54008,
         "name": "Plugboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/b7851527dbcf562caa472581aa820f59.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/dbd8b7f3864b7090476b90c8038020f6.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1576,7 +1584,7 @@
       {
         "id": 54009,
         "name": "Resonaboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/a089c22817ca53e684196408d199a47a.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/8073251ebee76a56181bf9e11e2d5590.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1584,7 +1592,7 @@
       {
         "id": 54010,
         "name": "Biggest Fan",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/50cb38b51e686d5b716ec2dcf518afb2.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/1c7d0ee3b6bcd1bf90a423ab7a47fe66.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1592,7 +1600,7 @@
       {
         "id": 54011,
         "name": "Red Moccus",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/845788027db780ad1033c657c5af00c8.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/ce6073f178f127fc23def0603e4d36a8.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1600,7 +1608,7 @@
       {
         "id": 54012,
         "name": "Officer Cui",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/9b42e8bc51be6e57aad47ea7c7df68e4.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/4da8e85d650bf0d2d0f597a15eb22635.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1608,7 +1616,7 @@
       {
         "id": 54013,
         "name": "Bangvolver",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/5063523ae9e13fedcd38b296d1ec3632.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/1116336b0ded3ad8e4bbd00d0197d72a.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1616,7 +1624,7 @@
       {
         "id": 54014,
         "name": "Agent Gulliver",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/92af32bc70eb1f1e37d44f52fd2ba734.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/e49026603bcdbab72594d2f8199732fc.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1624,7 +1632,7 @@
       {
         "id": 54015,
         "name": "Snap",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/57a7903ec8ab96510ee4ebfec96aefa0.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/e202c7951a2b840eafa9e795c731339e.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1632,7 +1640,7 @@
       {
         "id": 54016,
         "name": "Robin",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/42b3ea56299e3e5075970bbacbabe9ba.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/dce957c23a7515f81f081a6df436284e.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1640,7 +1648,7 @@
       {
         "id": 54017,
         "name": "Belion",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/3d2e4655df29bba96aded66eaddcbb94.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/6283a9b198ce539dc97d13a2f991f503.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1648,7 +1656,7 @@
       {
         "id": 54018,
         "name": "Miss Esme",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/93c7b095c2cd414f831517cdfc627c91.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/7c8288a2a078b5bba9983a4447541e39.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1656,7 +1664,7 @@
       {
         "id": 54019,
         "name": "Mercury",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/f6f92cf8f6039eb7fab6b8af2a453c75.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/f646e65b0cdd4475540af445b44312d0.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1664,7 +1672,7 @@
       {
         "id": 54020,
         "name": "Birkblick",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/5aec0014061bd96d286f0738f35aff3d.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/6875452c67a5a006de7ef549ad1c3738.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1672,7 +1680,7 @@
       {
         "id": 54021,
         "name": "Sprout",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/48144d466577908dcc7ce9a4797a7632.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/ff8c9c5be1440af4c276ddf218032f0e.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1680,7 +1688,7 @@
       {
         "id": 54022,
         "name": "Ultra Jake",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/228d5ca8d35c2a04ddd6f1164f1cb982.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/fcfd4c401951c421081f8aaba4e9c306.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1688,7 +1696,7 @@
       {
         "id": 54023,
         "name": "Ariel",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/556324d706783e10e4c2910ddd3a6446.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/5c0ac7ef9bd337eca610b1f54d835a16.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1696,7 +1704,7 @@
       {
         "id": 54024,
         "name": "Sleepwalkerboo",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/e64bac652a9ca9e4f813b2921050ce45.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/cf58f8c4b31a0693dafac620ea76f81a.png",
         "rarity": 4,
         "element_type": 0,
         "profession": 0
@@ -1704,7 +1712,7 @@
       {
         "id": 54025,
         "name": "Pom-Pom",
-        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/55ebfe50df821f3a246c405223c55266.png",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u82ase/bdb4e489e66d05d644dbf43cc67947f6.png",
         "rarity": 3,
         "element_type": 0,
         "profession": 0
