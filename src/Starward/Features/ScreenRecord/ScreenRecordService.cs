@@ -158,7 +158,7 @@ internal sealed class ScreenRecordService
 
 
     /// <summary>
-    /// 快捷键与手柄按键入口：没在录制就开始，正在录制就停止。须在 UI 线程调用；开始或停止尚未完成时忽略。
+    /// 快捷键、手柄按键和托盘菜单的入口：没在录制就开始，正在录制就停止。须在 UI 线程调用；开始或停止尚未完成时忽略。
     /// </summary>
     /// <param name="byGamepad">是否由手柄按键触发，决定开始时提示怎么停止。</param>
     public static async void Toggle(bool byGamepad = false)
@@ -176,7 +176,7 @@ internal sealed class ScreenRecordService
             }
             else
             {
-                await StopAsync(byGamepad ? "gamepad" : "hotkey");
+                await StopAsync(byGamepad ? "gamepad" : "hotkey or tray menu");
             }
         }
         catch (Exception ex)
@@ -298,7 +298,20 @@ internal sealed class ScreenRecordService
     /// <param name="byGamepad">是否由手柄按键触发。</param>
     private static string GetStartedMessage(WindowRecorder recorder, bool byGamepad)
     {
-        string message = byGamepad ? Lang.ScreenRecord_RepeatOnControllerToStop : string.Format(Lang.ScreenRecord_Press0ToStop, HotkeyManager.GetHotkeyText(HotkeyManager.ScreenRecord.Id));
+        string message;
+        if (byGamepad)
+        {
+            message = Lang.ScreenRecord_RepeatOnControllerToStop;
+        }
+        else if (HotkeyManager.ScreenRecord.IsRegistered)
+        {
+            message = string.Format(Lang.ScreenRecord_Press0ToStop, HotkeyManager.GetHotkeyText(HotkeyManager.ScreenRecord.Id));
+        }
+        else
+        {
+            // 快捷键用不了时，只会是从托盘菜单开始的
+            message = Lang.ScreenRecord_StopInTrayMenu;
+        }
         if (AppConfig.ScreenRecordAudio && !recorder.HasGameAudio)
         {
             message += $"\n{Lang.ScreenRecord_SoundIsNotRecorded}";

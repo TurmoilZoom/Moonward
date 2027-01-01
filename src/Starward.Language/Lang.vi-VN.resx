@@ -651,9 +651,6 @@ việc đóng ứng dụng trong khi giải nén sẽ gây ra hư hỏng tập t
   <data name="MainPage_ClickTheRightMouseButtonOnTheGameIconOnTheLeft" xml:space="preserve">
     <value>Nhấn chuột phải trên biểu tượng trò chơi ở bên trái.</value>
   </data>
-  <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
-    <value>Phím tắt toàn cục</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>Trình khởi chạy</value>
   </data>
@@ -5610,6 +5607,12 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
     <value>Lặp lại thao tác vừa rồi trên tay cầm để dừng</value>
+  </data>
+  <data name="ScreenRecord_StopInTrayMenu" xml:space="preserve">
+    <value>Bạn có thể dừng từ menu ở khay hệ thống</value>
+  </data>
+  <data name="ScreenRecord_StopRecording" xml:space="preserve">
+    <value>Dừng quay</value>
   </data>
   <data name="InstantReplay_TurnedOff" xml:space="preserve">
     <value>Chưa được bật. Bạn có thể bật trong phần cài đặt.</value>

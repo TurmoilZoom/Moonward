@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Button x:Class="Starward.Features.ViewHost.SystemTrayMenuButton"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        Height="36"
+        HorizontalAlignment="Stretch"
+        HorizontalContentAlignment="Stretch"
+        x:DefaultBindMode="OneWay"
+        AutomationProperties.Name="{x:Bind Text}"
+        Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
+        mc:Ignorable="d">
+
+    <Grid ColumnSpacing="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <!--  忙碌时图标原地换成转圈，外层固定大小：托盘窗口的尺寸只在弹出时按内容量一次，中途变大会被窗口边界裁掉  -->
+        <Grid Width="16"
+              Height="16"
+              VerticalAlignment="Center">
+            <FontIcon FontSize="16"
+                      Glyph="{x:Bind Glyph}"
+                      Visibility="{x:Bind IsBusy, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
+            <ProgressRing x:Name="ProgressRing_Busy"
+                          Width="16"
+                          Height="16"
+                          x:Load="{x:Bind IsBusy}" />
+        </Grid>
+
+        <TextBlock Grid.Column="1"
+                   VerticalAlignment="Center"
+                   Text="{x:Bind Text}" />
+
+        <!--  键帽：能触发同一功能的快捷键  -->
+        <Border Grid.Column="2"
+                Margin="16,0,0,0"
+                Padding="6,1"
+                VerticalAlignment="Center"
+                Background="{ThemeResource ControlFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="4"
+                Visibility="{x:Bind HotkeyText, Converter={StaticResource ObjectToVisibilityConverter}}">
+            <TextBlock FontSize="11"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Text="{x:Bind HotkeyText}" />
+        </Border>
+    </Grid>
+
+</Button>

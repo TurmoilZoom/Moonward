@@ -710,9 +710,6 @@
   <data name="MainPage_ClickTheRightMouseButtonOnTheGameIconOnTheLeft" xml:space="preserve">
     <value>在左侧的游戏图标上点击鼠标右键</value>
   </data>
-  <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
-    <value>全局快捷键</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>启动器</value>
   </data>
@@ -5698,6 +5695,12 @@
   </data>
   <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
     <value>在手柄上重复刚才的操作即可停止</value>
+  </data>
+  <data name="ScreenRecord_StopInTrayMenu" xml:space="preserve">
+    <value>可在托盘菜单中停止</value>
+  </data>
+  <data name="ScreenRecord_StopRecording" xml:space="preserve">
+    <value>停止录屏</value>
   </data>
   <data name="InstantReplay_TurnedOff" xml:space="preserve">
     <value>尚未启用，可在设置中打开</value>

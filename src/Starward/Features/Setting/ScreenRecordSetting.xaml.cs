@@ -1,5 +1,4 @@
 using CommunityToolkit.Mvvm.Input;
-using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
@@ -31,41 +30,11 @@ public sealed partial class ScreenRecordSetting : PageBase
     }
 
 
-    protected override void OnLoaded()
-    {
-        // 本页开着时也可能在托盘菜单里切换
-        WeakReferenceMessenger.Default.Register<HotkeyEnabledChangedMessage>(this, (_, message) =>
-        {
-            if (message.HotkeyId == HotkeyManager.ScreenRecord.Id)
-            {
-                HotkeyManager.InitializeHotkeyInput(HotkeyInput_ScreenRecord);
-                RecordingShortcutDescription = GetRecordingShortcutDescription();
-            }
-            else if (message.HotkeyId == HotkeyManager.InstantReplay.Id)
-            {
-                EnableInstantReplay = HotkeyManager.IsEnabled(message.HotkeyId);
-            }
-        });
-    }
-
-
-    protected override void OnUnloaded()
-    {
-        WeakReferenceMessenger.Default.UnregisterAll(this);
-    }
-
-
     #region Hotkey
 
 
     /// <summary>录屏快捷键的说明，禁用时改为提示去哪里启用。</summary>
-    public string RecordingShortcutDescription { get; private set => SetProperty(ref field, value); } = GetRecordingShortcutDescription();
-
-
-    private static string GetRecordingShortcutDescription()
-    {
-        return HotkeyManager.GetDescriptionOrDisabledTip(HotkeyManager.ScreenRecord.Id, Lang.ScreenRecordSetting_RecordingShortcutDescription);
-    }
+    public string RecordingShortcutDescription { get; } = HotkeyManager.GetDescriptionOrDisabledTip(HotkeyManager.ScreenRecord.Id, Lang.ScreenRecordSetting_RecordingShortcutDescription);
 
 
     private void HotkeyInput_HotkeyEditing(object sender, HotkeyInputEventArg e)

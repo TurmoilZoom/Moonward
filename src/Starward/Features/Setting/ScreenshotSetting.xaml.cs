@@ -1,5 +1,4 @@
 using CommunityToolkit.Mvvm.Input;
-using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using Microsoft.Graphics.Canvas;
 using Microsoft.Graphics.Canvas.Effects;
@@ -46,23 +45,8 @@ public sealed partial class ScreenshotSetting : PageBase
     private ScreenCaptureInfoWindow? _infoWindow;
 
 
-    protected override void OnLoaded()
-    {
-        // 本页开着时也可能在托盘菜单里切换
-        WeakReferenceMessenger.Default.Register<HotkeyEnabledChangedMessage>(this, (_, message) =>
-        {
-            if (message.HotkeyId == HotkeyManager.ScreenshotCapture.Id)
-            {
-                InitializeHotkeyInput();
-                ScreenshotShortcutDescription = GetScreenshotShortcutDescription();
-            }
-        });
-    }
-
-
     protected override void OnUnloaded()
     {
-        WeakReferenceMessenger.Default.UnregisterAll(this);
         if (_infoWindow?.AppWindow is not null)
         {
             _infoWindow.Close();
@@ -75,13 +59,7 @@ public sealed partial class ScreenshotSetting : PageBase
 
 
     /// <summary>截图快捷键的说明，禁用时改为提示去哪里启用。</summary>
-    public string ScreenshotShortcutDescription { get; private set => SetProperty(ref field, value); } = GetScreenshotShortcutDescription();
-
-
-    private static string GetScreenshotShortcutDescription()
-    {
-        return HotkeyManager.GetDescriptionOrDisabledTip(HotkeyManager.ScreenshotCapture.Id, Lang.ScreenshotSetting_ScreenshotShortcutDescription);
-    }
+    public string ScreenshotShortcutDescription { get; } = HotkeyManager.GetDescriptionOrDisabledTip(HotkeyManager.ScreenshotCapture.Id, Lang.ScreenshotSetting_ScreenshotShortcutDescription);
 
 
     private void InitializeHotkeyInput()

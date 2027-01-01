@@ -1,4 +1,3 @@
-using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
@@ -22,6 +21,7 @@ using Starward.Features.Update;
 using Starward.Frameworks;
 using Starward.Helpers;
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Vanara.PInvoke;
@@ -41,7 +41,6 @@ namespace Starward.Features.ViewHost;
 /// 挂在主窗口上会导致仅托盘驻留或快捷方式启动时热键完全缺席，见 issue #10。
 /// </para>
 /// </summary>
-[INotifyPropertyChanged]
 public sealed partial class SystemTrayWindow : WindowEx
 {
 
@@ -63,20 +62,13 @@ public sealed partial class SystemTrayWindow : WindowEx
 
 
 
-    /// <summary>
-    /// 窗口始终是展开「全局快捷键」后的大小，菜单以外的部分透明，见 <see cref="ToggleHotkeyGroup"/>。
-    /// </summary>
-    private readonly RoundedMaskBackdrop _menuBackdrop = new();
-
-
     private unsafe void InitializeWindow()
     {
-        SystemBackdrop = _menuBackdrop;
         bool acrylic = new SystemBackdropHelper(this, SystemBackdropProperty.AcrylicDefault with
         {
             TintColorLight = 0xFFE7E7E7,
             TintColorDark = 0xFF404040
-        }).TrySetAcrylic(true, _menuBackdrop.MaterialTarget);
+        }).TrySetAcrylic(true);
         if (!acrylic)
         {
             Border_SolidBackground.Visibility = Visibility.Visible;
@@ -91,7 +83,6 @@ public sealed partial class SystemTrayWindow : WindowEx
             presenter.IsMinimizable = false;
             presenter.IsResizable = false;
             presenter.IsAlwaysOnTop = true;
-            presenter.SetBorderAndTitleBar(false, false);
         }
 
         var flag = User32.GetWindowLongPtr(WindowHandle, User32.WindowLongFlags.GWL_STYLE);
@@ -107,13 +98,8 @@ public sealed partial class SystemTrayWindow : WindowEx
                             User32.SetWindowPosFlags.SWP_NOMOVE
                             | User32.SetWindowPosFlags.SWP_NOSIZE
                             | User32.SetWindowPosFlags.SWP_NOACTIVATE);
-        // 系统的圆角、描边和阴影都按整个窗口画，收起时会在透明部分的外沿露出一圈，全部关掉，由 Border_Menu 自己画
-        var corner = DwmApi.DWM_WINDOW_CORNER_PREFERENCE.DWMWCP_DONOTROUND;
+        var corner = DwmApi.DWM_WINDOW_CORNER_PREFERENCE.DWMWCP_ROUND;
         DwmApi.DwmSetWindowAttribute(WindowHandle, DwmApi.DWMWINDOWATTRIBUTE.DWMWA_WINDOW_CORNER_PREFERENCE, (nint)(&corner), sizeof(DwmApi.DWM_WINDOW_CORNER_PREFERENCE));
-        uint borderColor = 0xFFFFFFFE; // DWMWA_COLOR_NONE
-        DwmApi.DwmSetWindowAttribute(WindowHandle, DwmApi.DWMWINDOWATTRIBUTE.DWMWA_BORDER_COLOR, (nint)(&borderColor), sizeof(uint));
-        var ncRendering = DwmApi.DWMNCRENDERINGPOLICY.DWMNCRP_DISABLED;
-        DwmApi.DwmSetWindowAttribute(WindowHandle, DwmApi.DWMWINDOWATTRIBUTE.DWMWA_NCRENDERING_POLICY, (nint)(&ncRendering), sizeof(DwmApi.DWMNCRENDERINGPOLICY));
 
         Show();
         Hide();
@@ -148,8 +134,7 @@ public sealed partial class SystemTrayWindow : WindowEx
     [RelayCommand]
     public override void Show()
     {
-        // 设置页改键/删键不会通知托盘，每次弹出时兜底重读一遍
-        RefreshHotkeyStates();
+        RefreshMenu();
         RootGrid.RequestedTheme = ShouldSystemUseDarkMode() ? ElementTheme.Dark : ElementTheme.Light;
         User32.GetCursorPos(out POINT point);
         PlaceMenu(point);
@@ -158,181 +143,50 @@ public sealed partial class SystemTrayWindow : WindowEx
     }
 
 
-    /// <summary>「全局快捷键」分组当前是否展开。</summary>
-    private bool _hotkeyGroupExpanded;
+    /// <summary>
+    /// 刷新会变化的内容：各行的快捷键，以及录屏一行是开始还是停止。
+    /// 改键、启用和录屏状态变化都不会通知托盘，所以每次弹出时重读。
+    /// </summary>
+    private void RefreshMenu()
+    {
+        Button_ShowMainWindow.HotkeyText = GetUsableHotkeyText(HotkeyManager.ShowMainWindow);
+        Button_Screenshot.HotkeyText = GetUsableHotkeyText(HotkeyManager.ScreenshotCapture);
+        Button_UpdateGachaLog.HotkeyText = GetUsableHotkeyText(HotkeyManager.UpdateGachaLog);
+        Button_ScreenRecord.HotkeyText = GetUsableHotkeyText(HotkeyManager.ScreenRecord);
+        Button_InstantReplay.HotkeyText = GetUsableHotkeyText(HotkeyManager.InstantReplay);
 
-    /// <summary>窗口的屏幕矩形（物理像素），即展开后菜单的位置，弹出期间不变。</summary>
-    private RECT _expandedMenuRect;
-
-    /// <summary>收起时菜单的屏幕矩形（物理像素），在 <see cref="_expandedMenuRect"/> 之内。</summary>
-    private RECT _collapsedMenuRect;
-
-    /// <summary>菜单所在屏幕的缩放。</summary>
-    private double _menuScale = 1;
+        bool recording = ScreenRecordService.IsRecording;
+        Button_ScreenRecord.Glyph = recording ? "\uE71A" : "\uE714";
+        Button_ScreenRecord.Text = recording ? Lang.ScreenRecord_StopRecording : Lang.ScreenRecord_GameRecording;
+    }
 
 
     /// <summary>
-    /// 以收起状态把菜单放到指定位置旁边，窗口按展开后的大小预留。
+    /// 取行尾显示的快捷键。
+    /// </summary>
+    /// <param name="hotkey">热键。</param>
+    /// <returns>按键文本；已禁用、没有设置或被其他程序占用时按了没有用，返回 null。</returns>
+    private static string? GetUsableHotkeyText(HotkeyManager.HotkeyInfo hotkey)
+    {
+        return HotkeyManager.IsEnabled(hotkey.Id) && hotkey.Key != 0 && hotkey.Error.Succeeded ? HotkeyManager.GetHotkeyText(hotkey.Id) : null;
+    }
+
+
+    /// <summary>
+    /// 把菜单放到指定位置旁边，窗口大小与内容相同。
     /// </summary>
     /// <param name="point">弹出位置的屏幕坐标，一般是光标处。</param>
     private void PlaceMenu(POINT point)
     {
-        _menuScale = GetScaleForPoint(point);
-        // 每次弹出都从收起开始。宽度取展开时的：快捷键行比其他行宽，按收起时量的话，展开那一下菜单会突然变宽
-        Size expanded = MeasureMenu(true);
-        Size collapsed = MeasureMenu(false);
-        SIZE collapsedSize = new()
-        {
-            Width = (int)Math.Ceiling(expanded.Width * _menuScale),
-            Height = (int)Math.Ceiling(collapsed.Height * _menuScale)
-        };
-        User32.CalculatePopupWindowPosition(point, collapsedSize, User32.TrackPopupMenuFlags.TPM_RIGHTALIGN | User32.TrackPopupMenuFlags.TPM_BOTTOMALIGN | User32.TrackPopupMenuFlags.TPM_WORKAREA, null, out _collapsedMenuRect);
-
-        // 展开时底边不动、向上长；上方放不下时（任务栏在屏幕顶部）顶边停在工作区上沿，改为向下长
-        int height = (int)Math.Ceiling(expanded.Height * _menuScale);
-        int workAreaTop = DisplayArea.GetFromPoint(new PointInt32(point.X, point.Y), DisplayAreaFallback.Nearest).WorkArea.Y;
-        int top = Math.Max(_collapsedMenuRect.Bottom - height, Math.Min(workAreaTop, _collapsedMenuRect.Top));
-        _expandedMenuRect = new RECT(_collapsedMenuRect.Left, top, _collapsedMenuRect.Right, top + height);
-
-        SetHotkeyGroupExpanded(false);
-        UpdateMenuBackdrop();
-        ClipWindow(true);
-        RectInt32 rect = new(_expandedMenuRect.Left, _expandedMenuRect.Top, _expandedMenuRect.Width, _expandedMenuRect.Height);
-        GameOverlayWindowHelper.MoveAndResize(AppWindow, rect);
-    }
-
-
-    /// <summary>
-    /// 展开或收起「全局快捷键」分组，菜单底边不动。
-    /// <para>
-    /// 窗口尺寸不随之变化。向上长时窗口顶边会移动，而内容按窗口左上角定位，两者不在同一帧生效，
-    /// 整个菜单会先跳上去再落回来，看着就是闪一下（<c>DwmFlush</c>、<c>UpdateLayout()</c> 都消不掉）。
-    /// 所以窗口一直是展开后的大小，切换时只改内容和背景的显示范围。
-    /// </para>
-    /// <para>
-    /// 内容和背景分属两个合成器，也不保证同一帧生效，所以总是让背景盖住内容：展开时先扩背景，收起时后缩背景。
-    /// 顺序反了会有一帧文字没有底色。
-    /// </para>
-    /// </summary>
-    [RelayCommand]
-    private void ToggleHotkeyGroup()
-    {
-        // 裁窗口会同步触发窗口消息，不能在点击事件里和布局改动一起做，推到本轮布局之后
-        DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () =>
-        {
-            // 排队期间菜单可能已因失焦收起，下次 Show() 会重新排
-            if (!AppWindow.IsVisible)
-            {
-                return;
-            }
-            if (_hotkeyGroupExpanded)
-            {
-                SetHotkeyGroupExpanded(false);
-                ShrinkToCollapsedMenuLater();
-            }
-            else
-            {
-                SetHotkeyGroupExpanded(true);
-                UpdateMenuBackdrop();
-                ClipWindow(false);
-            }
-        });
-    }
-
-
-    /// <summary>
-    /// 切换快捷键列表的显示与标题行箭头，并把菜单放到窗口里对应的范围，不含背景。
-    /// </summary>
-    /// <param name="expanded">是否展开。</param>
-    private void SetHotkeyGroupExpanded(bool expanded)
-    {
-        _hotkeyGroupExpanded = expanded;
-        StackPanel_Hotkeys.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
-        FontIcon_HotkeyGroupChevron.Glyph = expanded ? "\uE70D" : "\uE70E";
-
-        RECT menu = GetVisibleMenuRect();
-        int top = menu.Top - _expandedMenuRect.Top;
-        int bottom = _expandedMenuRect.Bottom - menu.Bottom;
-        Thickness margin = new(0, top / _menuScale, 0, bottom / _menuScale);
-        Border_Menu.Margin = margin;
-        StackPanel_Menu.Margin = margin;
-    }
-
-
-    /// <summary>
-    /// 取菜单当前看得见的范围。
-    /// </summary>
-    /// <returns>屏幕矩形（物理像素）。</returns>
-    private RECT GetVisibleMenuRect() => _hotkeyGroupExpanded ? _expandedMenuRect : _collapsedMenuRect;
-
-
-    /// <summary>
-    /// 让亚克力背景只显示在菜单当前的范围内。
-    /// </summary>
-    private void UpdateMenuBackdrop()
-    {
-        RECT menu = GetVisibleMenuRect();
-        _menuBackdrop.SetMask(new Size(_expandedMenuRect.Width, _expandedMenuRect.Height),
-                              new Rect(0, menu.Top - _expandedMenuRect.Top, menu.Width, menu.Height),
-                              Border_Menu.CornerRadius.TopLeft * _menuScale);
-    }
-
-
-    /// <summary>
-    /// 把窗口裁到只剩收起时的菜单，或恢复完整。透明的部分看不见，但不裁掉会挡住下面窗口的点击。
-    /// </summary>
-    /// <param name="collapsed">true 只留收起时的菜单，false 恢复完整窗口。</param>
-    private void ClipWindow(bool collapsed)
-    {
-        HRGN region = default;
-        if (collapsed)
-        {
-            // 设置后归系统所有，不能再释放
-            region = Gdi32.CreateRectRgn(0,
-                                         _collapsedMenuRect.Top - _expandedMenuRect.Top,
-                                         _collapsedMenuRect.Width,
-                                         _collapsedMenuRect.Bottom - _expandedMenuRect.Top).ReleaseOwnership();
-        }
-        User32.SetWindowRgn(WindowHandle, region, false);
-    }
-
-
-    /// <summary>
-    /// 等收起后的内容显示出来，再把背景和窗口缩到收起时的菜单。
-    /// </summary>
-    private void ShrinkToCollapsedMenuLater()
-    {
-        int frames = 0;
-        void OnRendering(object? sender, object e)
-        {
-            if (++frames < 3)
-            {
-                return;
-            }
-            Microsoft.UI.Xaml.Media.CompositionTarget.Rendering -= OnRendering;
-            // 等待期间可能又展开了
-            if (!_hotkeyGroupExpanded)
-            {
-                UpdateMenuBackdrop();
-                ClipWindow(true);
-            }
-        }
-        Microsoft.UI.Xaml.Media.CompositionTarget.Rendering += OnRendering;
-    }
-
-
-    /// <summary>
-    /// 量菜单在指定状态下的尺寸。会改动内容的显示状态，量完要用 <see cref="SetHotkeyGroupExpanded"/> 归位。
-    /// </summary>
-    /// <param name="expanded">是否按展开状态量。</param>
-    /// <returns>内容需要的尺寸（逻辑像素）。</returns>
-    private Size MeasureMenu(bool expanded)
-    {
-        StackPanel_Hotkeys.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
-        Border_Menu.Margin = default;
-        StackPanel_Menu.Margin = default;
+        double scale = GetScaleForPoint(point);
         RootGrid.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        return RootGrid.DesiredSize;
+        SIZE size = new()
+        {
+            Width = (int)Math.Ceiling(RootGrid.DesiredSize.Width * scale),
+            Height = (int)Math.Ceiling(RootGrid.DesiredSize.Height * scale)
+        };
+        User32.CalculatePopupWindowPosition(point, size, User32.TrackPopupMenuFlags.TPM_RIGHTALIGN | User32.TrackPopupMenuFlags.TPM_BOTTOMALIGN | User32.TrackPopupMenuFlags.TPM_WORKAREA, null, out RECT rect);
+        GameOverlayWindowHelper.MoveAndResize(AppWindow, new RectInt32(rect.Left, rect.Top, rect.Width, rect.Height));
     }
 
 
@@ -460,202 +314,83 @@ public sealed partial class SystemTrayWindow : WindowEx
 
 
     /// <summary>
-    /// 取托盘菜单当前看得见的屏幕矩形，供检查更新的结果提示窗贴着菜单原位弹出。
+    /// 取托盘菜单窗口的屏幕矩形，供检查更新的结果提示窗贴着菜单原位弹出。
     /// </summary>
     /// <returns>菜单的屏幕矩形（物理像素）。</returns>
     private RectInt32 GetMenuRect()
     {
-        RECT rect = GetVisibleMenuRect();
+        User32.GetWindowRect(WindowHandle, out RECT rect);
         return new RectInt32(rect.X, rect.Y, rect.Width, rect.Height);
     }
 
 
     /// <summary>
-    /// 「显示主窗口」热键当前是否启用。托盘菜单里以绿/红状态灯显示。
+    /// 截图。按快捷键时游戏多半就在眼前，从菜单点则未必，截不了要说明原因。
     /// </summary>
-    public bool ShowMainWindowHotkeyEnabled { get; private set => SetProperty(ref field, value); }
-        = HotkeyManager.IsEnabled(HotkeyManager.ShowMainWindow.Id);
-
-
-    /// <summary>
-    /// 「游戏截图」热键当前是否启用。托盘菜单里以绿/红状态灯显示。
-    /// </summary>
-    public bool ScreenshotHotkeyEnabled { get; private set => SetProperty(ref field, value); }
-        = HotkeyManager.IsEnabled(HotkeyManager.ScreenshotCapture.Id);
-
-
-    /// <summary>
-    /// 「更新抽卡记录」热键当前是否启用。托盘菜单里以绿/红状态灯显示。
-    /// </summary>
-    public bool UpdateGachaLogHotkeyEnabled { get; private set => SetProperty(ref field, value); }
-        = HotkeyManager.IsEnabled(HotkeyManager.UpdateGachaLog.Id);
-
-
-    /// <summary>
-    /// 「游戏录屏」热键当前是否启用。托盘菜单里以绿/红状态灯显示。
-    /// </summary>
-    public bool ScreenRecordHotkeyEnabled { get; private set => SetProperty(ref field, value); }
-        = HotkeyManager.IsEnabled(HotkeyManager.ScreenRecord.Id);
-
-
-    /// <summary>
-    /// 「即时回放」是否开启。托盘菜单里以绿/红状态灯显示。
-    /// </summary>
-    public bool InstantReplayHotkeyEnabled { get; private set => SetProperty(ref field, value); }
-        = HotkeyManager.IsEnabled(HotkeyManager.InstantReplay.Id);
-
-
-    /// <summary>
-    /// 「性能监控」是否开启。托盘菜单里以绿/红状态灯显示。
-    /// </summary>
-    public bool PerformanceOverlayHotkeyEnabled { get; private set => SetProperty(ref field, value); }
-        = HotkeyManager.IsEnabled(HotkeyManager.PerformanceOverlay.Id);
-
-
-    /// <summary>「显示主窗口」当前按键的可读文本，显示在行尾键帽里。</summary>
-    public string ShowMainWindowHotkeyText { get; private set => SetProperty(ref field, value); }
-        = HotkeyManager.GetHotkeyText(HotkeyManager.ShowMainWindow.Id);
-
-
-    /// <summary>「游戏截图」当前按键的可读文本，显示在行尾键帽里。</summary>
-    public string ScreenshotHotkeyText { get; private set => SetProperty(ref field, value); }
-        = HotkeyManager.GetHotkeyText(HotkeyManager.ScreenshotCapture.Id);
-
-
-    /// <summary>「更新抽卡记录」当前按键的可读文本，显示在行尾键帽里。</summary>
-    public string UpdateGachaLogHotkeyText { get; private set => SetProperty(ref field, value); }
-        = HotkeyManager.GetHotkeyText(HotkeyManager.UpdateGachaLog.Id);
-
-
-    /// <summary>「游戏录屏」当前按键的可读文本，显示在行尾键帽里。</summary>
-    public string ScreenRecordHotkeyText { get; private set => SetProperty(ref field, value); }
-        = HotkeyManager.GetHotkeyText(HotkeyManager.ScreenRecord.Id);
-
-
-    /// <summary>「即时回放」当前按键的可读文本，显示在行尾键帽里。</summary>
-    public string InstantReplayHotkeyText { get; private set => SetProperty(ref field, value); }
-        = HotkeyManager.GetHotkeyText(HotkeyManager.InstantReplay.Id);
-
-
-    /// <summary>「性能监控」当前按键的可读文本，显示在行尾键帽里。</summary>
-    public string PerformanceOverlayHotkeyText { get; private set => SetProperty(ref field, value); }
-        = HotkeyManager.GetHotkeyText(HotkeyManager.PerformanceOverlay.Id);
-
-
-    /// <summary>
-    /// 供 x:Bind 函数绑定用的 bool→Visibility 映射。
-    /// 不用 <c>BoolToVisibilityConverter</c>：Window 根上的 x:Bind 取不到 StaticResource 转换器。
-    /// 也不能声明成 <c>static</c> —— x:Bind 生成的代码用实例引用调用它（CS0176）。
-    /// </summary>
-    private Visibility ToVisibility(bool value) => value ? Visibility.Visible : Visibility.Collapsed;
-
-
-    /// <inheritdoc cref="ToVisibility"/>
-    private Visibility ToVisibilityReversed(bool value) => value ? Visibility.Collapsed : Visibility.Visible;
-
-
-    /// <summary>关闭状态下把键帽淡化，与状态灯一起表达「这个键当前不生效」。</summary>
-    private double ToOpacity(bool enabled) => enabled ? 1 : 0.4;
-
-
-    /// <summary>检查更新期间把静态图标淡出、转圈淡入。用 Opacity 而非 Visibility，两者始终占位，托盘窗口尺寸才不会变。</summary>
-    private double ToOpacityHiddenWhen(bool value) => value ? 0 : 1;
-
-
-    /// <inheritdoc cref="ToOpacityHiddenWhen"/>
-    private double ToOpacityVisibleWhen(bool value) => value ? 1 : 0;
-
-
-    /// <summary>
-    /// 从 <see cref="HotkeyManager"/> 重新读取各热键的启用状态与按键文本。
-    /// 每次弹出菜单时调用：用户可能刚在设置页改过键，托盘收不到通知，靠这里兜底刷新。
-    /// </summary>
-    private void RefreshHotkeyStates()
+    [RelayCommand]
+    private void CaptureScreenshot()
     {
-        ShowMainWindowHotkeyEnabled = HotkeyManager.IsEnabled(HotkeyManager.ShowMainWindow.Id);
-        ScreenshotHotkeyEnabled = HotkeyManager.IsEnabled(HotkeyManager.ScreenshotCapture.Id);
-        ShowMainWindowHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.ShowMainWindow.Id);
-        ScreenshotHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.ScreenshotCapture.Id);
-        UpdateGachaLogHotkeyEnabled = HotkeyManager.IsEnabled(HotkeyManager.UpdateGachaLog.Id);
-        UpdateGachaLogHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.UpdateGachaLog.Id);
-        ScreenRecordHotkeyEnabled = HotkeyManager.IsEnabled(HotkeyManager.ScreenRecord.Id);
-        ScreenRecordHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.ScreenRecord.Id);
-        InstantReplayHotkeyEnabled = HotkeyManager.IsEnabled(HotkeyManager.InstantReplay.Id);
-        InstantReplayHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.InstantReplay.Id);
-        PerformanceOverlayHotkeyEnabled = HotkeyManager.IsEnabled(HotkeyManager.PerformanceOverlay.Id);
-        PerformanceOverlayHotkeyText = HotkeyManager.GetHotkeyText(HotkeyManager.PerformanceOverlay.Id);
+        // 这几项都先收起菜单，焦点回到游戏后再执行：提示窗按游戏是否在前台决定位置
+        Hide();
+        if (!TryGetRunningGame(Lang.ScreenCaptureInfoWindow_ScreenshotFailed, out RunningGame? game))
+        {
+            return;
+        }
+        if (User32.IsIconic(game.WindowHandle))
+        {
+            ScreenRecordService.ShowState(game.WindowHandle, HotkeyInfoState.Error, Lang.ScreenCaptureInfoWindow_ScreenshotFailed, Lang.ScreenRecord_GameWindowIsMinimized);
+            return;
+        }
+        ScreenCaptureService.Capture();
+    }
+
+
+    /// <summary>更新抽卡记录，没有游戏在运行时由服务提示。</summary>
+    [RelayCommand]
+    private void UpdateGachaLog()
+    {
+        Hide();
+        GachaLogHotkeyService.Update();
+    }
+
+
+    /// <summary>开始或停止录屏，没有游戏在运行时由服务提示。</summary>
+    [RelayCommand]
+    private void ToggleScreenRecord()
+    {
+        Hide();
+        ScreenRecordService.Toggle();
+    }
+
+
+    /// <summary>把即时回放缓冲的画面保存为录像，功能没有开启时由服务提示。</summary>
+    [RelayCommand]
+    private void SaveInstantReplay()
+    {
+        Hide();
+        // 开启后没有游戏时服务只会说「后台还没有录到画面」，看不出原因
+        if (HotkeyManager.IsEnabled(HotkeyManager.InstantReplay.Id) && !TryGetRunningGame(Lang.InstantReplay_InstantReplay, out _))
+        {
+            return;
+        }
+        InstantReplayService.Save();
     }
 
 
     /// <summary>
-    /// 切换「显示主窗口」热键：立即注册/注销并持久化，无需重启。
+    /// 取最近在前台的游戏，没有游戏在运行时弹出提示。
     /// </summary>
-    [RelayCommand]
-    private void ToggleShowMainWindowHotkey()
+    /// <param name="title">提示的标题。</param>
+    /// <param name="game">正在运行的游戏。</param>
+    /// <returns>有游戏在运行时返回 <see langword="true"/>。</returns>
+    private static bool TryGetRunningGame(string title, [NotNullWhen(true)] out RunningGame? game)
     {
-        int id = HotkeyManager.ShowMainWindow.Id;
-        HotkeyManager.SetEnabled(id, !HotkeyManager.IsEnabled(id));
-        RefreshHotkeyStates();
-    }
-
-
-    /// <summary>
-    /// 切换「游戏截图」热键：立即注册/注销并持久化，无需重启。
-    /// </summary>
-    [RelayCommand]
-    private void ToggleScreenshotHotkey()
-    {
-        int id = HotkeyManager.ScreenshotCapture.Id;
-        HotkeyManager.SetEnabled(id, !HotkeyManager.IsEnabled(id));
-        RefreshHotkeyStates();
-    }
-
-
-    /// <summary>
-    /// 切换「更新抽卡记录」热键：立即注册/注销并持久化，无需重启。
-    /// </summary>
-    [RelayCommand]
-    private void ToggleUpdateGachaLogHotkey()
-    {
-        int id = HotkeyManager.UpdateGachaLog.Id;
-        HotkeyManager.SetEnabled(id, !HotkeyManager.IsEnabled(id));
-        RefreshHotkeyStates();
-    }
-
-
-    /// <summary>
-    /// 切换「游戏录屏」热键：立即注册/注销并持久化，无需重启。
-    /// </summary>
-    [RelayCommand]
-    private void ToggleScreenRecordHotkey()
-    {
-        int id = HotkeyManager.ScreenRecord.Id;
-        HotkeyManager.SetEnabled(id, !HotkeyManager.IsEnabled(id));
-        RefreshHotkeyStates();
-    }
-
-
-    /// <summary>
-    /// 切换「即时回放」：注册/注销热键并持久化，游戏正在运行时立即开始或停止后台录制。
-    /// </summary>
-    [RelayCommand]
-    private void ToggleInstantReplayHotkey()
-    {
-        int id = HotkeyManager.InstantReplay.Id;
-        HotkeyManager.SetEnabled(id, !HotkeyManager.IsEnabled(id));
-        RefreshHotkeyStates();
-    }
-
-
-    /// <summary>
-    /// 切换「性能监控」：注册/注销热键并持久化，游戏正在运行时面板立即出现或消失。
-    /// </summary>
-    [RelayCommand]
-    private void TogglePerformanceOverlayHotkey()
-    {
-        int id = HotkeyManager.PerformanceOverlay.Id;
-        HotkeyManager.SetEnabled(id, !HotkeyManager.IsEnabled(id));
-        RefreshHotkeyStates();
+        game = RunningGameService.GetLatestActiveGame();
+        if (game is null)
+        {
+            ScreenRecordService.ShowState(0, HotkeyInfoState.Error, title, Lang.GachaLogHotkey_NoRunningGame);
+        }
+        return game is not null;
     }
 
 

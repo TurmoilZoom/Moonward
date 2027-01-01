@@ -146,7 +146,7 @@ internal sealed class PerformanceOverlayService
     }
 
 
-    /// <summary>重新显示被快捷键或手柄按键隐藏的面板，没有游戏在运行时也可以。须在 UI 线程调用。</summary>
+    /// <summary>重新显示被隐藏的面板，没有游戏在运行时也可以。须在 UI 线程调用。</summary>
     public static void Show()
     {
         AppConfig.ShowPerformanceOverlay = true;

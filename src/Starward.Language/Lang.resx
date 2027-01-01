@@ -710,9 +710,6 @@ closing the program during decompression will cause game file corruption.</value
   <data name="MainPage_ClickTheRightMouseButtonOnTheGameIconOnTheLeft" xml:space="preserve">
     <value>Click the right mouse button on the game icon on the left.</value>
   </data>
-  <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
-    <value>Global hotkeys</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>Launcher</value>
   </data>
@@ -5699,6 +5696,12 @@ Repository:</value>
   </data>
   <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
     <value>Do the same on the controller again to stop</value>
+  </data>
+  <data name="ScreenRecord_StopInTrayMenu" xml:space="preserve">
+    <value>You can stop it from the tray menu</value>
+  </data>
+  <data name="ScreenRecord_StopRecording" xml:space="preserve">
+    <value>Stop Recording</value>
   </data>
   <data name="InstantReplay_TurnedOff" xml:space="preserve">
     <value>Not enabled yet. You can turn it on in Settings.</value>

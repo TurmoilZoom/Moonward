@@ -651,9 +651,6 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
   <data name="MainPage_ClickTheRightMouseButtonOnTheGameIconOnTheLeft" xml:space="preserve">
     <value>Haga clic con el botón derecho del mouse en el icono del juego a la izquierda.</value>
   </data>
-  <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
-    <value>Atajos globales</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>Iniciador</value>
   </data>
@@ -5610,6 +5607,12 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
     <value>Repite la misma acción en el mando para detener</value>
+  </data>
+  <data name="ScreenRecord_StopInTrayMenu" xml:space="preserve">
+    <value>Puedes detenerla desde el menú de la bandeja del sistema</value>
+  </data>
+  <data name="ScreenRecord_StopRecording" xml:space="preserve">
+    <value>Detener la grabación</value>
   </data>
   <data name="InstantReplay_TurnedOff" xml:space="preserve">
     <value>Aún no está activada. Puedes activarla en Ajustes.</value>

@@ -1,6 +1,5 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Dispatching;
-using Starward.Features.GamepadControl;
 using Starward.Features.Overlay;
 using Starward.Features.Screenshot;
 using Starward.Features.Setting;
@@ -17,7 +16,7 @@ namespace Starward.Features.ScreenRecord;
 
 
 /// <summary>
-/// 「即时回放」：开启后，游戏运行期间一直在后台录制，只在内存里保留最近一段，按下快捷键才保存为文件。
+/// 「即时回放」：开启后，游戏运行期间一直在后台录制，只在内存里保留最近一段，用快捷键、手柄按键或托盘菜单才保存为文件。
 /// 默认关闭，因为要持续占用显卡编码器和内存。与手动录屏互不影响，可以同时进行。
 /// </summary>
 internal sealed class InstantReplayService
@@ -76,10 +75,6 @@ internal sealed class InstantReplayService
 
     /// <summary>功能是否开启，与快捷键的启用状态是同一项。</summary>
     private static bool IsEnabled => HotkeyManager.IsEnabled(HotkeyManager.InstantReplay.Id);
-
-
-    /// <summary>有没有办法保存。快捷键被用户删掉、手柄上也没有设置时，录了也没用。</summary>
-    private static bool CanSave => HotkeyManager.InstantReplay.Key != 0 || GamepadController.IsActionMapped(GamepadButtonAction.InstantReplay);
 
 
     /// <summary>录制用到的设置，改动后要重新开始才生效。关掉麦克风尤其要立即生效。</summary>
@@ -186,7 +181,7 @@ internal sealed class InstantReplayService
 
             RunningGame? game = RunningGameService.GetLatestActiveGame();
             nint hwnd = game?.WindowHandle ?? 0;
-            SIZE size = CanSave ? GetClientSize(hwnd) : default;
+            SIZE size = GetClientSize(hwnd);
             if (_session?.Recorder is WindowRecorder recorder)
             {
                 if (recorder.Error is Exception error)
@@ -295,7 +290,7 @@ internal sealed class InstantReplayService
 
 
     /// <summary>
-    /// 快捷键与手柄按键入口：把缓冲的内容保存为文件。须在 UI 线程调用；上一次还没保存完时忽略。
+    /// 快捷键、手柄按键和托盘菜单的入口：把缓冲的内容保存为文件。须在 UI 线程调用；上一次还没保存完时忽略。
     /// </summary>
     public static async void Save()
     {
@@ -308,7 +303,7 @@ internal sealed class InstantReplayService
         {
             if (!IsEnabled)
             {
-                // 关闭时快捷键已注销，只有手柄按键会走到这里
+                // 关闭时快捷键已注销，但手柄按键和托盘菜单仍会走到这里
                 _logger.LogInformation("Instant replay is requested but it is turned off.");
                 ScreenRecordService.ShowState(gameWindow, HotkeyInfoState.Error, Lang.InstantReplay_InstantReplay, Lang.InstantReplay_TurnedOff);
                 return;

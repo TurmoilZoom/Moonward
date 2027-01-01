@@ -8899,15 +8899,6 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Global hotkeys 的本地化字符串。
-        /// </summary>
-        public static string SystemTrayWindow_GlobalHotkey {
-            get {
-                return ResourceManager.GetString("SystemTrayWindow_GlobalHotkey", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 Launcher 的本地化字符串。
         /// </summary>
         public static string MainPage_Launcer {
@@ -16498,6 +16489,24 @@ namespace Starward.Language {
         public static string ScreenRecord_RepeatOnControllerToStop {
             get {
                 return ResourceManager.GetString("ScreenRecord_RepeatOnControllerToStop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 You can stop it from the tray menu 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecord_StopInTrayMenu {
+            get {
+                return ResourceManager.GetString("ScreenRecord_StopInTrayMenu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Stop Recording 的本地化字符串。
+        /// </summary>
+        public static string ScreenRecord_StopRecording {
+            get {
+                return ResourceManager.GetString("ScreenRecord_StopRecording", resourceCulture);
             }
         }
         

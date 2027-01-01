@@ -1,4 +1,3 @@
-using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.UI.Dispatching;
 using Serilog;
 using Starward.Features.PerformanceOverlay;
@@ -81,7 +80,7 @@ internal static class HotkeyManager
 
 
     /// <summary>
-    /// 指定热键是否启用（系统托盘菜单和快捷键设置页可逐个切换）。关闭时不向系统注册它，但按键配置保留。
+    /// 指定热键是否启用（可在快捷键设置页逐个切换）。关闭时不向系统注册它，但按键配置保留。
     /// </summary>
     /// <param name="id">热键 Id，见 <see cref="GetHotkeyInfo"/>。</param>
     public static bool IsEnabled(int id)
@@ -186,8 +185,7 @@ internal static class HotkeyManager
 
 
     /// <summary>
-    /// 单独启用/禁用某个全局热键：打开则按其已保存的按键注册，关闭则注销。配置随即持久化，
-    /// 并发送 <see cref="HotkeyEnabledChangedMessage"/>。须在 UI 线程调用。
+    /// 单独启用/禁用某个全局热键：打开则按其已保存的按键注册，关闭则注销。配置随即持久化。须在 UI 线程调用。
     /// </summary>
     /// <param name="id">热键 Id，见 <see cref="GetHotkeyInfo"/>。</param>
     /// <param name="enabled">是否启用。</param>
@@ -227,7 +225,6 @@ internal static class HotkeyManager
         {
             Log.Error(ex, "Toggle hotkey {name} to {enabled}", info.ConfigSetting, enabled);
         }
-        WeakReferenceMessenger.Default.Send(new HotkeyEnabledChangedMessage(id));
     }
 
 

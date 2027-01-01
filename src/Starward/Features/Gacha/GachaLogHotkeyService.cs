@@ -35,7 +35,7 @@ internal sealed class GachaLogHotkeyService
 
 
     /// <summary>
-    /// 快捷键入口。须在 UI 线程调用；上一次还没完成时只把提示窗重新亮出来，不重复请求。
+    /// 快捷键和托盘菜单的入口。须在 UI 线程调用；上一次还没完成时只把提示窗重新亮出来，不重复请求。
     /// </summary>
     public static async void Update()
     {

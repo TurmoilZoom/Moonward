@@ -650,9 +650,6 @@
   <data name="MainPage_ClickTheRightMouseButtonOnTheGameIconOnTheLeft" xml:space="preserve">
     <value>กดคลิ๊กขวาที่ไอคอนของเกมด้านซ้าย</value>
   </data>
-  <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
-    <value>ปุ่มลัดส่วนกลาง</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>ตัวเริ่มเกม</value>
   </data>
@@ -5604,6 +5601,12 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
     <value>ทำแบบเดิมบนคอนโทรลเลอร์อีกครั้งเพื่อหยุด</value>
+  </data>
+  <data name="ScreenRecord_StopInTrayMenu" xml:space="preserve">
+    <value>หยุดได้จากเมนูในถาดระบบ</value>
+  </data>
+  <data name="ScreenRecord_StopRecording" xml:space="preserve">
+    <value>หยุดบันทึกวิดีโอ</value>
   </data>
   <data name="InstantReplay_TurnedOff" xml:space="preserve">
     <value>ยังไม่ได้เปิดใช้ เปิดได้ในการตั้งค่า</value>

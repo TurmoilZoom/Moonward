@@ -1,4 +1,3 @@
-using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -42,20 +41,6 @@ public sealed partial class HotkeySetting : PageBase
 
 
 
-    protected override void OnLoaded()
-    {
-        // 本页开着时也可能在托盘菜单里切换
-        WeakReferenceMessenger.Default.Register<HotkeyEnabledChangedMessage>(this, (_, message) => RefreshRow(message.HotkeyId));
-    }
-
-
-    protected override void OnUnloaded()
-    {
-        WeakReferenceMessenger.Default.UnregisterAll(this);
-    }
-
-
-
     /// <summary>
     /// 按当前配置刷新一行的开关、按键（含冲突警告）和说明。
     /// </summary>
@@ -65,7 +50,6 @@ public sealed partial class HotkeySetting : PageBase
         try
         {
             var (input, toggleSwitch, card) = _rows.First(x => x.Input.HotkeyId == hotkeyId);
-            // 与配置一致时赋值不会触发 Toggled；触发了 SetEnabled 也会因状态相同直接返回
             toggleSwitch.IsOn = HotkeyManager.IsEnabled(hotkeyId);
             HotkeyManager.InitializeHotkeyInput(input);
             card.Description = GetDescription(hotkeyId);
@@ -102,7 +86,7 @@ public sealed partial class HotkeySetting : PageBase
 
 
     /// <summary>
-    /// 切换启用开关：立即注册或注销对应的快捷键，这一行随 <see cref="HotkeyEnabledChangedMessage"/> 刷新。
+    /// 切换启用开关：立即注册或注销对应的快捷键，并刷新这一行。
     /// </summary>
     /// <param name="sender">被切换的开关。</param>
     /// <param name="e">事件参数（未使用）。</param>
@@ -111,7 +95,13 @@ public sealed partial class HotkeySetting : PageBase
         try
         {
             var (input, toggleSwitch, _) = _rows.First(x => ReferenceEquals(x.Switch, sender));
+            if (toggleSwitch.IsOn == HotkeyManager.IsEnabled(input.HotkeyId))
+            {
+                // 打开页面时给开关赋初值也会触发
+                return;
+            }
             HotkeyManager.SetEnabled(input.HotkeyId, toggleSwitch.IsOn);
+            RefreshRow(input.HotkeyId);
         }
         catch (Exception ex)
         {

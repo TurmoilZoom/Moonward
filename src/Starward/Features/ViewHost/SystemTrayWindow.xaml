@@ -6,10 +6,8 @@
              xmlns:lang="using:Starward.Language"
              xmlns:local="using:Starward.Features.ViewHost"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:sc="using:Starward.Controls"
              xmlns:sf="using:Starward.Frameworks"
              Title="StarwardTrayMenu"
-             x:DefaultBindMode="OneWay"
              Closed="WindowEx_Closed"
              mc:Ignorable="d">
 
@@ -20,450 +18,47 @@
                         RightClickCommand="{x:Bind ShowCommand}"
                         ToolTipText="Moonward" />
 
-        <!--  窗口比菜单大：按展开「全局快捷键」后的大小预留，多出的部分透明。看得见的是下面这层描边和它上面的菜单内容，
-              两者的位置由代码用同一个 Margin 指定；亚克力由窗口背景按相同范围显示。  -->
-        <Border x:Name="Border_Menu"
-                BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}"
-                BorderThickness="1"
-                CornerRadius="8">
-            <!--  系统不支持亚克力时的底色  -->
-            <Border x:Name="Border_SolidBackground"
-                    Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
-                    Visibility="Collapsed" />
-        </Border>
+        <!--  系统不支持亚克力时的底色  -->
+        <Border x:Name="Border_SolidBackground"
+                Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+                Visibility="Collapsed" />
 
-        <!--  靠底：展开和收起时标题行离底边的距离相同，在屏幕上才不会动  -->
-        <StackPanel x:Name="StackPanel_Menu"
-                    Padding="8"
-                    VerticalAlignment="Bottom">
+        <StackPanel Padding="8">
 
-            <Button Height="36"
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Left"
-                    Command="{x:Bind ShowMainWindowCommand}"
-                    Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
-                <StackPanel Orientation="Horizontal" Spacing="12">
-                    <FontIcon HorizontalAlignment="Center"
-                              FontSize="16"
-                              Glyph="&#xE80F;" />
-                    <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.MainPage_Launcer}" />
-                </StackPanel>
-            </Button>
-            <Button Height="36"
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Left"
-                    Command="{x:Bind CheckUpdateCommand}"
-                    Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
-                <StackPanel Orientation="Horizontal" Spacing="12">
-                    <!--  检查期间图标原地换成转圈：两者叠在同一格并只切 Opacity（不切 Visibility），
-                          保证内容尺寸恒定 —— 托盘窗口的尺寸只在 Show() 时按内容量一次，中途变大就会被窗口边界裁掉。  -->
-                    <Grid VerticalAlignment="Center">
-                        <FontIcon FontSize="16"
-                                  Glyph="&#xE752;"
-                                  Opacity="{x:Bind ToOpacityHiddenWhen(CheckUpdateCommand.IsRunning)}" />
-                        <ProgressRing Width="16"
-                                      Height="16"
-                                      IsActive="{x:Bind CheckUpdateCommand.IsRunning}"
-                                      Opacity="{x:Bind ToOpacityVisibleWhen(CheckUpdateCommand.IsRunning)}" />
-                    </Grid>
-                    <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.SettingPage_CheckForUpdate}" />
-                </StackPanel>
-            </Button>
-            <!--  全局快捷键：平时收起，点下面的标题行展开。列表放在标题行上方而不是下方：菜单底边贴着任务栏，
-                  展开时窗口只能向上长；标题行若在列表上方会跟着上移，光标随即落到「即时回放」上，连点两下就误开了后台录制。
-                  放在上方则标题行在屏幕上不动，原地再点一次即可收起。  -->
-            <StackPanel x:Name="StackPanel_Hotkeys" Visibility="Collapsed">
-                <Rectangle Height="1"
-                           Margin="4"
-                           Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
-                <Button Height="36"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Stretch"
-                        Command="{x:Bind ToggleShowMainWindowHotkeyCommand}"
-                        Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <!--  状态灯：绿=已开启、红=已关闭。外圈淡色底 + 内圈实心点，两套叠放靠 Visibility 互斥；
-                              颜色一律 ThemeResource，才能跟随托盘按系统深浅色设置的 RequestedTheme。  -->
-                        <Grid Grid.Column="0"
-                              Width="16"
-                              Height="16"
-                              VerticalAlignment="Center">
-                            <Ellipse Width="16"
-                                     Height="16"
-                                     Fill="{ThemeResource SystemFillColorSuccessBrush}"
-                                     Opacity="0.2"
-                                     Visibility="{x:Bind ToVisibility(ShowMainWindowHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="8"
-                                     Height="8"
-                                     Fill="{ThemeResource SystemFillColorSuccessBrush}"
-                                     Visibility="{x:Bind ToVisibility(ShowMainWindowHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="16"
-                                     Height="16"
-                                     Fill="{ThemeResource SystemFillColorCriticalBrush}"
-                                     Opacity="0.2"
-                                     Visibility="{x:Bind ToVisibilityReversed(ShowMainWindowHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="8"
-                                     Height="8"
-                                     Fill="{ThemeResource SystemFillColorCriticalBrush}"
-                                     Visibility="{x:Bind ToVisibilityReversed(ShowMainWindowHotkeyEnabled), Mode=OneWay}" />
-                        </Grid>
-                        <TextBlock Grid.Column="1"
-                                   VerticalAlignment="Center"
-                                   Text="{x:Bind lang:Lang.HotkeySetting_OpenMainWindow}" />
-                        <!--  行尾：键帽（当前按键组合）；关闭时整体淡化。  -->
-                        <StackPanel Grid.Column="2"
-                                    Margin="16,0,0,0"
-                                    VerticalAlignment="Center"
-                                    Opacity="{x:Bind ToOpacity(ShowMainWindowHotkeyEnabled), Mode=OneWay}"
-                                    Orientation="Horizontal"
-                                    Spacing="6">
-                            <Border Padding="6,1"
-                                    VerticalAlignment="Center"
-                                    Background="{ThemeResource ControlFillColorDefaultBrush}"
-                                    BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="4">
-                                <TextBlock FontSize="11"
-                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                           Text="{x:Bind ShowMainWindowHotkeyText, Mode=OneWay}" />
-                            </Border>
-                        </StackPanel>
-                    </Grid>
-                </Button>
-                <Button Height="36"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Stretch"
-                        Command="{x:Bind ToggleScreenshotHotkeyCommand}"
-                        Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <!--  状态灯：绿=已开启、红=已关闭。外圈淡色底 + 内圈实心点，两套叠放靠 Visibility 互斥；
-                              颜色一律 ThemeResource，才能跟随托盘按系统深浅色设置的 RequestedTheme。  -->
-                        <Grid Grid.Column="0"
-                              Width="16"
-                              Height="16"
-                              VerticalAlignment="Center">
-                            <Ellipse Width="16"
-                                     Height="16"
-                                     Fill="{ThemeResource SystemFillColorSuccessBrush}"
-                                     Opacity="0.2"
-                                     Visibility="{x:Bind ToVisibility(ScreenshotHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="8"
-                                     Height="8"
-                                     Fill="{ThemeResource SystemFillColorSuccessBrush}"
-                                     Visibility="{x:Bind ToVisibility(ScreenshotHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="16"
-                                     Height="16"
-                                     Fill="{ThemeResource SystemFillColorCriticalBrush}"
-                                     Opacity="0.2"
-                                     Visibility="{x:Bind ToVisibilityReversed(ScreenshotHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="8"
-                                     Height="8"
-                                     Fill="{ThemeResource SystemFillColorCriticalBrush}"
-                                     Visibility="{x:Bind ToVisibilityReversed(ScreenshotHotkeyEnabled), Mode=OneWay}" />
-                        </Grid>
-                        <TextBlock Grid.Column="1"
-                                   VerticalAlignment="Center"
-                                   Text="{x:Bind lang:Lang.MainPage_GameScreenshot}" />
-                        <!--  行尾：键帽，同上一行。  -->
-                        <StackPanel Grid.Column="2"
-                                    Margin="16,0,0,0"
-                                    VerticalAlignment="Center"
-                                    Opacity="{x:Bind ToOpacity(ScreenshotHotkeyEnabled), Mode=OneWay}"
-                                    Orientation="Horizontal"
-                                    Spacing="6">
-                            <Border Padding="6,1"
-                                    VerticalAlignment="Center"
-                                    Background="{ThemeResource ControlFillColorDefaultBrush}"
-                                    BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="4">
-                                <TextBlock FontSize="11"
-                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                           Text="{x:Bind ScreenshotHotkeyText, Mode=OneWay}" />
-                            </Border>
-                        </StackPanel>
-                    </Grid>
-                </Button>
-                <Button Height="36"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Stretch"
-                        Command="{x:Bind ToggleUpdateGachaLogHotkeyCommand}"
-                        Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <!--  状态灯，同上一行。  -->
-                        <Grid Grid.Column="0"
-                              Width="16"
-                              Height="16"
-                              VerticalAlignment="Center">
-                            <Ellipse Width="16"
-                                     Height="16"
-                                     Fill="{ThemeResource SystemFillColorSuccessBrush}"
-                                     Opacity="0.2"
-                                     Visibility="{x:Bind ToVisibility(UpdateGachaLogHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="8"
-                                     Height="8"
-                                     Fill="{ThemeResource SystemFillColorSuccessBrush}"
-                                     Visibility="{x:Bind ToVisibility(UpdateGachaLogHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="16"
-                                     Height="16"
-                                     Fill="{ThemeResource SystemFillColorCriticalBrush}"
-                                     Opacity="0.2"
-                                     Visibility="{x:Bind ToVisibilityReversed(UpdateGachaLogHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="8"
-                                     Height="8"
-                                     Fill="{ThemeResource SystemFillColorCriticalBrush}"
-                                     Visibility="{x:Bind ToVisibilityReversed(UpdateGachaLogHotkeyEnabled), Mode=OneWay}" />
-                        </Grid>
-                        <TextBlock Grid.Column="1"
-                                   VerticalAlignment="Center"
-                                   Text="{x:Bind lang:Lang.HotkeySetting_UpdateGachaLog}" />
-                        <!--  行尾：键帽，同上一行。  -->
-                        <StackPanel Grid.Column="2"
-                                    Margin="16,0,0,0"
-                                    VerticalAlignment="Center"
-                                    Opacity="{x:Bind ToOpacity(UpdateGachaLogHotkeyEnabled), Mode=OneWay}"
-                                    Orientation="Horizontal"
-                                    Spacing="6">
-                            <Border Padding="6,1"
-                                    VerticalAlignment="Center"
-                                    Background="{ThemeResource ControlFillColorDefaultBrush}"
-                                    BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="4">
-                                <TextBlock FontSize="11"
-                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                           Text="{x:Bind UpdateGachaLogHotkeyText, Mode=OneWay}" />
-                            </Border>
-                        </StackPanel>
-                    </Grid>
-                </Button>
-                <Button Height="36"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Stretch"
-                        Command="{x:Bind ToggleScreenRecordHotkeyCommand}"
-                        Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <!--  状态灯，同上一行。  -->
-                        <Grid Grid.Column="0"
-                              Width="16"
-                              Height="16"
-                              VerticalAlignment="Center">
-                            <Ellipse Width="16"
-                                     Height="16"
-                                     Fill="{ThemeResource SystemFillColorSuccessBrush}"
-                                     Opacity="0.2"
-                                     Visibility="{x:Bind ToVisibility(ScreenRecordHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="8"
-                                     Height="8"
-                                     Fill="{ThemeResource SystemFillColorSuccessBrush}"
-                                     Visibility="{x:Bind ToVisibility(ScreenRecordHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="16"
-                                     Height="16"
-                                     Fill="{ThemeResource SystemFillColorCriticalBrush}"
-                                     Opacity="0.2"
-                                     Visibility="{x:Bind ToVisibilityReversed(ScreenRecordHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="8"
-                                     Height="8"
-                                     Fill="{ThemeResource SystemFillColorCriticalBrush}"
-                                     Visibility="{x:Bind ToVisibilityReversed(ScreenRecordHotkeyEnabled), Mode=OneWay}" />
-                        </Grid>
-                        <TextBlock Grid.Column="1"
-                                   VerticalAlignment="Center"
-                                   Text="{x:Bind lang:Lang.ScreenRecord_GameRecording}" />
-                        <!--  行尾：键帽，同上一行。  -->
-                        <StackPanel Grid.Column="2"
-                                    Margin="16,0,0,0"
-                                    VerticalAlignment="Center"
-                                    Opacity="{x:Bind ToOpacity(ScreenRecordHotkeyEnabled), Mode=OneWay}"
-                                    Orientation="Horizontal"
-                                    Spacing="6">
-                            <Border Padding="6,1"
-                                    VerticalAlignment="Center"
-                                    Background="{ThemeResource ControlFillColorDefaultBrush}"
-                                    BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="4">
-                                <TextBlock FontSize="11"
-                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                           Text="{x:Bind ScreenRecordHotkeyText, Mode=OneWay}" />
-                            </Border>
-                        </StackPanel>
-                    </Grid>
-                </Button>
-                <Button Height="36"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Stretch"
-                        Command="{x:Bind ToggleInstantReplayHotkeyCommand}"
-                        Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <!--  状态灯，同上一行。  -->
-                        <Grid Grid.Column="0"
-                              Width="16"
-                              Height="16"
-                              VerticalAlignment="Center">
-                            <Ellipse Width="16"
-                                     Height="16"
-                                     Fill="{ThemeResource SystemFillColorSuccessBrush}"
-                                     Opacity="0.2"
-                                     Visibility="{x:Bind ToVisibility(InstantReplayHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="8"
-                                     Height="8"
-                                     Fill="{ThemeResource SystemFillColorSuccessBrush}"
-                                     Visibility="{x:Bind ToVisibility(InstantReplayHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="16"
-                                     Height="16"
-                                     Fill="{ThemeResource SystemFillColorCriticalBrush}"
-                                     Opacity="0.2"
-                                     Visibility="{x:Bind ToVisibilityReversed(InstantReplayHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="8"
-                                     Height="8"
-                                     Fill="{ThemeResource SystemFillColorCriticalBrush}"
-                                     Visibility="{x:Bind ToVisibilityReversed(InstantReplayHotkeyEnabled), Mode=OneWay}" />
-                        </Grid>
-                        <TextBlock Grid.Column="1"
-                                   VerticalAlignment="Center"
-                                   Text="{x:Bind lang:Lang.InstantReplay_InstantReplay}" />
-                        <!--  行尾：键帽，同上一行。  -->
-                        <StackPanel Grid.Column="2"
-                                    Margin="16,0,0,0"
-                                    VerticalAlignment="Center"
-                                    Opacity="{x:Bind ToOpacity(InstantReplayHotkeyEnabled), Mode=OneWay}"
-                                    Orientation="Horizontal"
-                                    Spacing="6">
-                            <Border Padding="6,1"
-                                    VerticalAlignment="Center"
-                                    Background="{ThemeResource ControlFillColorDefaultBrush}"
-                                    BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="4">
-                                <TextBlock FontSize="11"
-                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                           Text="{x:Bind InstantReplayHotkeyText, Mode=OneWay}" />
-                            </Border>
-                        </StackPanel>
-                    </Grid>
-                </Button>
-                <!--  性能监控  -->
-                <Button Height="36"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Stretch"
-                        Command="{x:Bind TogglePerformanceOverlayHotkeyCommand}"
-                        Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <!--  状态灯，同上一行。  -->
-                        <Grid Grid.Column="0"
-                              Width="16"
-                              Height="16"
-                              VerticalAlignment="Center">
-                            <Ellipse Width="16"
-                                     Height="16"
-                                     Fill="{ThemeResource SystemFillColorSuccessBrush}"
-                                     Opacity="0.2"
-                                     Visibility="{x:Bind ToVisibility(PerformanceOverlayHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="8"
-                                     Height="8"
-                                     Fill="{ThemeResource SystemFillColorSuccessBrush}"
-                                     Visibility="{x:Bind ToVisibility(PerformanceOverlayHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="16"
-                                     Height="16"
-                                     Fill="{ThemeResource SystemFillColorCriticalBrush}"
-                                     Opacity="0.2"
-                                     Visibility="{x:Bind ToVisibilityReversed(PerformanceOverlayHotkeyEnabled), Mode=OneWay}" />
-                            <Ellipse Width="8"
-                                     Height="8"
-                                     Fill="{ThemeResource SystemFillColorCriticalBrush}"
-                                     Visibility="{x:Bind ToVisibilityReversed(PerformanceOverlayHotkeyEnabled), Mode=OneWay}" />
-                        </Grid>
-                        <TextBlock Grid.Column="1"
-                                   VerticalAlignment="Center"
-                                   Text="{x:Bind lang:Lang.PerformanceOverlay_PerformanceMonitor}" />
-                        <!--  行尾：键帽，同上一行。  -->
-                        <StackPanel Grid.Column="2"
-                                    Margin="16,0,0,0"
-                                    VerticalAlignment="Center"
-                                    Opacity="{x:Bind ToOpacity(PerformanceOverlayHotkeyEnabled), Mode=OneWay}"
-                                    Orientation="Horizontal"
-                                    Spacing="6">
-                            <Border Padding="6,1"
-                                    VerticalAlignment="Center"
-                                    Background="{ThemeResource ControlFillColorDefaultBrush}"
-                                    BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="4">
-                                <TextBlock FontSize="11"
-                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                           Text="{x:Bind PerformanceOverlayHotkeyText, Mode=OneWay}" />
-                            </Border>
-                        </StackPanel>
-                    </Grid>
-                </Button>
-            </StackPanel>
-            <Button Height="36"
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Stretch"
-                    Command="{x:Bind ToggleHotkeyGroupCommand}"
-                    Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
-                <Grid ColumnSpacing="12">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <FontIcon FontSize="16" Glyph="&#xEDA7;" />
-                    <TextBlock Grid.Column="1"
-                               VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SystemTrayWindow_GlobalHotkey}" />
-                    <!--  箭头指向点击后列表移动的方向：收起时朝上，展开时朝下  -->
-                    <FontIcon x:Name="FontIcon_HotkeyGroupChevron"
-                              Grid.Column="2"
-                              Margin="16,0,0,0"
-                              FontSize="12"
-                              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                              Glyph="&#xE70E;" />
-                </Grid>
-            </Button>
-            <Button Height="36"
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Left"
-                    Command="{x:Bind ExitCommand}"
-                    Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
-                <StackPanel Orientation="Horizontal" Spacing="12">
-                    <FontIcon HorizontalAlignment="Center"
-                              FontSize="16"
-                              Glyph="&#xE7E8;" />
-                    <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.Common_Exit}" />
-                </StackPanel>
-            </Button>
+            <local:SystemTrayMenuButton x:Name="Button_ShowMainWindow"
+                                        Command="{x:Bind ShowMainWindowCommand}"
+                                        Glyph="&#xE80F;"
+                                        Text="{x:Bind lang:Lang.MainPage_Launcer}" />
+            <local:SystemTrayMenuButton Command="{x:Bind CheckUpdateCommand}"
+                                        Glyph="&#xE752;"
+                                        IsBusy="{x:Bind CheckUpdateCommand.IsRunning, Mode=OneWay}"
+                                        Text="{x:Bind lang:Lang.SettingPage_CheckForUpdate}" />
+
+            <!--  与快捷键效果相同，点一下就执行。这里不放开关：功能的启用和改键在「设置 → 快捷键」，性能监控面板的显示和隐藏用快捷键切换  -->
+            <Rectangle Height="1"
+                       Margin="4"
+                       Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+            <local:SystemTrayMenuButton x:Name="Button_Screenshot"
+                                        Command="{x:Bind CaptureScreenshotCommand}"
+                                        Glyph="&#xE91B;"
+                                        Text="{x:Bind lang:Lang.MainPage_GameScreenshot}" />
+            <local:SystemTrayMenuButton x:Name="Button_UpdateGachaLog"
+                                        Command="{x:Bind UpdateGachaLogCommand}"
+                                        Glyph="&#xF4A5;"
+                                        Text="{x:Bind lang:Lang.HotkeySetting_UpdateGachaLog}" />
+            <!--  图标和名称随是否正在录屏变化，由代码设置  -->
+            <local:SystemTrayMenuButton x:Name="Button_ScreenRecord" Command="{x:Bind ToggleScreenRecordCommand}" />
+            <local:SystemTrayMenuButton x:Name="Button_InstantReplay"
+                                        Command="{x:Bind SaveInstantReplayCommand}"
+                                        Glyph="&#xE81C;"
+                                        Text="{x:Bind lang:Lang.InstantReplay_InstantReplay}" />
+            <Rectangle Height="1"
+                       Margin="4"
+                       Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+
+            <local:SystemTrayMenuButton Command="{x:Bind ExitCommand}"
+                                        Glyph="&#xE7E8;"
+                                        Text="{x:Bind lang:Lang.Common_Exit}" />
 
         </StackPanel>
     </Grid>

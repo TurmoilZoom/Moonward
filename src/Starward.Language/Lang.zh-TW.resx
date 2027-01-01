@@ -651,9 +651,6 @@
   <data name="MainPage_ClickTheRightMouseButtonOnTheGameIconOnTheLeft" xml:space="preserve">
     <value>在左側的遊戲圖示點選滑鼠右鍵。</value>
   </data>
-  <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
-    <value>全域快速鍵</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>啟動器</value>
   </data>
@@ -2740,7 +2737,7 @@
     <value>備份截圖失敗</value>
   </data>
   <data name="ScreenCaptureInfoWindow_ScreenshotFailed" xml:space="preserve">
-    <value>備份截圖失敗</value>
+    <value>截圖失敗</value>
   </data>
   <data name="ScreenCaptureInfoWindow_CheckTheLogForMoreInformation" xml:space="preserve">
     <value>查看日誌了解更多信息</value>
@@ -5610,6 +5607,12 @@
   </data>
   <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
     <value>在手把上重複剛才的操作即可停止</value>
+  </data>
+  <data name="ScreenRecord_StopInTrayMenu" xml:space="preserve">
+    <value>可在系統工作列選單中停止</value>
+  </data>
+  <data name="ScreenRecord_StopRecording" xml:space="preserve">
+    <value>停止錄影</value>
   </data>
   <data name="InstantReplay_TurnedOff" xml:space="preserve">
     <value>尚未啟用，可在設定中開啟</value>

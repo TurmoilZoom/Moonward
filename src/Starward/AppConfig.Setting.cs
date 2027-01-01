@@ -600,7 +600,7 @@ public static partial class AppConfig
     }
 
     /// <summary>
-    /// 「显示主窗口」快捷键是否启用，可在系统托盘菜单和快捷键设置页里随时切换。
+    /// 「显示主窗口」快捷键是否启用，可在快捷键设置页里随时切换。
     /// 关闭后不向系统注册该热键，但按键配置仍保留，重新打开即按原键恢复。
     /// </summary>
     public static bool EnableShowMainWindowHotkey
@@ -610,7 +610,7 @@ public static partial class AppConfig
     }
 
     /// <summary>
-    /// 「游戏截图」快捷键是否启用，可在系统托盘菜单和快捷键设置页里随时切换。
+    /// 「游戏截图」快捷键是否启用，可在快捷键设置页里随时切换。
     /// 关闭后不向系统注册该热键，但按键配置仍保留，重新打开即按原键恢复。
     /// </summary>
     public static bool EnableScreenshotCaptureHotkey
@@ -629,7 +629,7 @@ public static partial class AppConfig
     }
 
     /// <summary>
-    /// 「更新抽卡记录」快捷键是否启用，可在系统托盘菜单和快捷键设置页里随时切换。
+    /// 「更新抽卡记录」快捷键是否启用，可在快捷键设置页里随时切换。
     /// </summary>
     public static bool EnableUpdateGachaLogHotkey
     {
@@ -638,7 +638,7 @@ public static partial class AppConfig
     }
 
     /// <summary>
-    /// 「游戏录屏」快捷键是否启用，可在系统托盘菜单和快捷键设置页里随时切换。
+    /// 「游戏录屏」快捷键是否启用，可在快捷键设置页里随时切换。
     /// </summary>
     public static bool EnableScreenRecordHotkey
     {

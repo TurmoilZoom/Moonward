@@ -651,9 +651,6 @@
   <data name="MainPage_ClickTheRightMouseButtonOnTheGameIconOnTheLeft" xml:space="preserve">
     <value>ゲームアイコンをマウスの右クリックでメニューが表示されます。</value>
   </data>
-  <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
-    <value>グローバルホットキー</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>ランチャー</value>
   </data>
@@ -5609,6 +5606,12 @@
   </data>
   <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
     <value>コントローラーで同じ操作をもう一度行うと停止します</value>
+  </data>
+  <data name="ScreenRecord_StopInTrayMenu" xml:space="preserve">
+    <value>システムトレイのメニューから停止できます</value>
+  </data>
+  <data name="ScreenRecord_StopRecording" xml:space="preserve">
+    <value>録画を停止</value>
   </data>
   <data name="InstantReplay_TurnedOff" xml:space="preserve">
     <value>まだ有効になっていません。設定で有効にできます</value>

@@ -650,9 +650,6 @@
   <data name="MainPage_ClickTheRightMouseButtonOnTheGameIconOnTheLeft" xml:space="preserve">
     <value>係左邊嘅游戲 icon 撳一下滑鼠右鍵。</value>
   </data>
-  <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
-    <value>全域快速鍵</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>啟動器</value>
   </data>
@@ -5609,6 +5606,12 @@
   </data>
   <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
     <value>喺手掣上重複頭先嘅操作就會停止</value>
+  </data>
+  <data name="ScreenRecord_StopInTrayMenu" xml:space="preserve">
+    <value>可以喺系統工作列選單度停止</value>
+  </data>
+  <data name="ScreenRecord_StopRecording" xml:space="preserve">
+    <value>停止錄影</value>
   </data>
   <data name="InstantReplay_TurnedOff" xml:space="preserve">
     <value>尚未啟用，可以喺設定度開啟</value>

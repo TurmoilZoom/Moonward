@@ -651,9 +651,6 @@
   <data name="MainPage_ClickTheRightMouseButtonOnTheGameIconOnTheLeft" xml:space="preserve">
     <value>Щелкните правой кнопкой мыши по иконке игры слева.</value>
   </data>
-  <data name="SystemTrayWindow_GlobalHotkey" xml:space="preserve">
-    <value>Глобальные горячие клавиши</value>
-  </data>
   <data name="MainPage_Launcer" xml:space="preserve">
     <value>Лаунчер</value>
   </data>
@@ -5610,6 +5607,12 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="ScreenRecord_RepeatOnControllerToStop" xml:space="preserve">
     <value>Чтобы остановить, повторите то же действие на контроллере</value>
+  </data>
+  <data name="ScreenRecord_StopInTrayMenu" xml:space="preserve">
+    <value>Остановить можно через меню в области уведомлений</value>
+  </data>
+  <data name="ScreenRecord_StopRecording" xml:space="preserve">
+    <value>Остановить запись</value>
   </data>
   <data name="InstantReplay_TurnedOff" xml:space="preserve">
     <value>Ещё не включён. Его можно включить в настройках.</value>
