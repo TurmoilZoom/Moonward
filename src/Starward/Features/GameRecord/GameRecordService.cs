@@ -1441,8 +1441,9 @@ internal class GameRecordService
     public List<SimulatedUniverseRecordBasic> GetSimulatedUniverseRecordBasics(GameRecordRole role)
     {
         using var dapper = DatabaseService.CreateConnection();
+        // 官方重新编过周期号，新周期的编号可能比旧周期小，不能只按编号排序
         return dapper.Query<SimulatedUniverseRecordBasic>("""
-            SELECT ScheduleId, FinishCount, ScheduleBegin, ScheduleEnd FROM StarRailSimulatedUniverseRecord WHERE Uid=@Uid ORDER BY ScheduleId DESC;
+            SELECT ScheduleId, FinishCount, ScheduleBegin, ScheduleEnd FROM StarRailSimulatedUniverseRecord WHERE Uid=@Uid ORDER BY ScheduleBegin DESC, ScheduleId DESC;
             """, new { role.Uid }).ToList();
     }
 
