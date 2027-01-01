@@ -69,6 +69,9 @@ internal sealed class PerformanceOverlayService
     /// <summary>用来得知预览的窗口移动了，没有预览时为 null。</summary>
     private static AppWindow? _previewAppWindow;
 
+    /// <summary>上一次检查时面板是不是用来预览的。</summary>
+    private static bool _wasPreviewing;
+
     private static bool _isCheckQueued;
 
     /// <summary>监听前台窗口的变化，只在定时器运行时有。</summary>
@@ -90,6 +93,10 @@ internal sealed class PerformanceOverlayService
 
     /// <summary>功能已开启、没有被快捷键隐藏，而且有游戏在运行。</summary>
     private static bool ShouldShowInGame => IsEnabled && AppConfig.ShowPerformanceOverlay && RunningGameService.GetRunningGameCount() > 0;
+
+
+    /// <summary>预览的窗口在前台，面板现在显示在它上面，而不是游戏上。</summary>
+    private static bool IsPreviewing => _previewWindow != 0 && User32.GetForegroundWindow() == _previewWindow;
 
 
     /// <summary>功能是否开启，与快捷键的启用状态是同一项。</summary>
@@ -311,13 +318,29 @@ internal sealed class PerformanceOverlayService
             {
                 _ = SampleAsync();
             }
-            if (_snapshot is not null)
+            bool isPreviewing = IsPreviewing;
+            if (isPreviewing != _wasPreviewing)
             {
+                _wasPreviewing = isPreviewing;
+                // 曲线里可能有预览用的示例帧率，不能带到游戏上
+                _window?.HideOverlay();
+            }
+            if (_snapshot is PerformanceSnapshot snapshot)
+            {
+                if (isPreviewing)
+                {
+                    // 帧率要从游戏读取，预览时一般没有游戏在运行。不补上的话，只勾选了帧率时预览什么都不显示
+                    snapshot = snapshot with
+                    {
+                        FrameRate = snapshot.FrameRate ?? PerformanceOverlaySample.Snapshot.FrameRate,
+                        FrameRateLow = snapshot.FrameRateLow ?? PerformanceOverlaySample.Snapshot.FrameRateLow,
+                    };
+                }
                 if (_window?.AppWindow is null)
                 {
                     _window = new PerformanceOverlayWindow();
                 }
-                _window.Update(_snapshot, client, scale, backgroundGame);
+                _window.Update(snapshot, client, scale, backgroundGame);
             }
         }
         catch (Exception ex)
@@ -340,7 +363,7 @@ internal sealed class PerformanceOverlayService
         scale = 1;
         backgroundGame = 0;
         nint hwnd = 0;
-        if (_previewWindow != 0 && User32.GetForegroundWindow() == _previewWindow)
+        if (IsPreviewing)
         {
             hwnd = _previewWindow;
         }

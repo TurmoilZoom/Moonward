@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Starward.Features.PerformanceOverlay;
 
-/// <summary>设置页预览样式用的数值，固定不变，不同样式之间才好比较。</summary>
+/// <summary>设置页预览样式用的数值，固定不变，不同样式之间才好比较。把面板预览在窗口上时，读不到的帧率也用它。</summary>
 internal static class PerformanceOverlaySample
 {
 
