@@ -34,7 +34,7 @@
                                         IsBusy="{x:Bind CheckUpdateCommand.IsRunning, Mode=OneWay}"
                                         Text="{x:Bind lang:Lang.SettingPage_CheckForUpdate}" />
 
-            <!--  与快捷键效果相同，点一下就执行。这里不放开关：功能的启用和改键在「设置 → 快捷键」，性能监控面板的显示和隐藏用快捷键切换  -->
+            <!--  与快捷键效果相同，点一下就执行。这里不放开关：功能的启用和改键在「设置 → 键盘快捷键」，性能监控在它自己的设置页  -->
             <Rectangle Height="1"
                        Margin="4"
                        Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />

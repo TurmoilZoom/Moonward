@@ -5727,12 +5727,6 @@
   <data name="PerformanceOverlay_EnableDescription" xml:space="preserve">
     <value>グラフィックカード、プロセッサ、メモリの状態をゲーム画面の上にリアルタイムで表示します。スクリーンショットや録画には映りません</value>
   </data>
-  <data name="PerformanceOverlay_Shortcut" xml:space="preserve">
-    <value>表示・非表示のショートカット</value>
-  </data>
-  <data name="PerformanceOverlay_ShortcutDescription" xml:space="preserve">
-    <value>ゲーム中にパネルを一時的に隠したり、再び表示したりします</value>
-  </data>
   <data name="PerformanceOverlay_Style" xml:space="preserve">
     <value>スタイル</value>
   </data>
@@ -6147,15 +6141,6 @@
   </data>
   <data name="PerformanceOverlay_MaxCore" xml:space="preserve">
     <value>コア</value>
-  </data>
-  <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
-    <value>• {0}：パネルの表示・非表示を切り替えます。先に「{0}」ページで有効にしてください。</value>
-  </data>
-  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
-    <value>ショートカットまたはゲームパッドのボタンでパネルが非表示になっているため、ゲーム中は表示されません</value>
-  </data>
-  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
-    <value>再表示</value>
   </data>
   <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
     <value>フレームレート</value>

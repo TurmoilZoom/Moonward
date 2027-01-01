@@ -45,13 +45,6 @@ internal static class HotkeyManager
 
 
     /// <summary>
-    /// 性能监控：临时显示或隐藏游戏画面上的面板。
-    /// 默认关闭：它的启用状态同时是整个功能的开关，见 <see cref="PerformanceOverlayService"/>。
-    /// </summary>
-    public static HotkeyInfo PerformanceOverlay { get; private set; } = new HotkeyInfo(nameof(AppConfig.PerformanceOverlayHotkey), nameof(AppConfig.EnablePerformanceOverlay), 44449, User32.HotKeyModifiers.MOD_ALT, User32.VK.VK_P, defaultEnabled: false);
-
-
-    /// <summary>
     /// 承载全局热键的窗口句柄。由 <see cref="Initialize"/> 一次性设定为系统托盘窗口，
     /// 之后设置页改键也一律注册到它上面。
     /// <para>
@@ -73,7 +66,7 @@ internal static class HotkeyManager
 
 
     /// <summary>全部全局热键，供初始化遍历。</summary>
-    private static HotkeyInfo[] AllHotkeys => [ShowMainWindow, ScreenshotCapture, UpdateGachaLog, ScreenRecord, InstantReplay, PerformanceOverlay];
+    private static HotkeyInfo[] AllHotkeys => [ShowMainWindow, ScreenshotCapture, UpdateGachaLog, ScreenRecord, InstantReplay];
 
 
     /// <summary>
@@ -187,15 +180,6 @@ internal static class HotkeyManager
             if (id == InstantReplay.Id)
             {
                 InstantReplayService.Update();
-            }
-            else if (id == PerformanceOverlay.Id)
-            {
-                if (enabled)
-                {
-                    // 关掉功能前可能用快捷键隐藏过，重新打开时要看得到
-                    AppConfig.ShowPerformanceOverlay = true;
-                }
-                PerformanceOverlayService.Update();
             }
         }
         catch (Exception ex)
@@ -518,7 +502,6 @@ internal static class HotkeyManager
             44446 => UpdateGachaLog,
             44447 => ScreenRecord,
             44448 => InstantReplay,
-            44449 => PerformanceOverlay,
             _ => null,
         };
     }

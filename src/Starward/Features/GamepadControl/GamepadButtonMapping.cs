@@ -1,7 +1,9 @@
+using System;
+
 namespace Starward.Features.GamepadControl;
 
 
-/// <summary>手柄按键可以触发的动作。数值保存在设置里，不能改动。</summary>
+/// <summary>手柄按键可以触发的动作。数值保存在设置里，不能改动；5 曾是性能监控，已移除，不能再分配给别的动作。</summary>
 internal enum GamepadButtonAction
 {
     None = 0,
@@ -9,7 +11,6 @@ internal enum GamepadButtonAction
     KeyboardKeys = 2,
     ScreenRecord = 3,
     InstantReplay = 4,
-    PerformanceOverlay = 5,
 }
 
 
@@ -37,7 +38,12 @@ internal sealed class GamepadButtonMapping(string actionSetting, string keysSett
     /// <summary>动作。</summary>
     public GamepadButtonAction Action
     {
-        get => (GamepadButtonAction)AppConfig.GetValue(0, actionSetting);
+        get
+        {
+            var action = (GamepadButtonAction)AppConfig.GetValue(0, actionSetting);
+            // 设置里可能存着已移除的动作，不当作无操作的话，导航键会被接管却什么都不做
+            return Enum.IsDefined(action) ? action : GamepadButtonAction.None;
+        }
         set => AppConfig.SetValue((int)value, actionSetting);
     }
 

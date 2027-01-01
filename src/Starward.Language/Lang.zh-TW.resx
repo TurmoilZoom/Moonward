@@ -5728,12 +5728,6 @@
   <data name="PerformanceOverlay_EnableDescription" xml:space="preserve">
     <value>在遊戲畫面上即時顯示顯示卡、處理器和記憶體的狀態，不會出現在截圖和影片中</value>
   </data>
-  <data name="PerformanceOverlay_Shortcut" xml:space="preserve">
-    <value>顯示／隱藏快捷鍵</value>
-  </data>
-  <data name="PerformanceOverlay_ShortcutDescription" xml:space="preserve">
-    <value>在遊戲中暫時隱藏面板，或重新顯示</value>
-  </data>
   <data name="PerformanceOverlay_Style" xml:space="preserve">
     <value>樣式</value>
   </data>
@@ -6148,15 +6142,6 @@
   </data>
   <data name="PerformanceOverlay_MaxCore" xml:space="preserve">
     <value>單核</value>
-  </data>
-  <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
-    <value>• {0}：顯示或隱藏面板，需要先在「{0}」頁面啟用。</value>
-  </data>
-  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
-    <value>面板已被快捷鍵或手把按鍵隱藏，在遊戲中不會顯示</value>
-  </data>
-  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
-    <value>重新顯示</value>
   </data>
   <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
     <value>幀率</value>

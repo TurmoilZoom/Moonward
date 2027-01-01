@@ -1,9 +1,7 @@
-using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Starward.Features.Overlay;
-using Starward.Features.Setting;
 using System;
 using System.Threading.Tasks;
 using Vanara.PInvoke;
@@ -91,20 +89,25 @@ internal sealed class PerformanceOverlayService
     public static PerformanceOverlayStyle? EditingStyle { get; set; }
 
 
-    /// <summary>功能已开启、没有被快捷键隐藏，而且有游戏在运行。</summary>
-    private static bool ShouldShowInGame => IsEnabled && AppConfig.ShowPerformanceOverlay && RunningGameService.GetRunningGameCount() > 0;
+    /// <summary>功能已开启，而且有游戏在运行。</summary>
+    private static bool ShouldShowInGame => IsEnabled && RunningGameService.GetRunningGameCount() > 0;
 
 
     /// <summary>预览的窗口在前台，面板现在显示在它上面，而不是游戏上。</summary>
     private static bool IsPreviewing => _previewWindow != 0 && User32.GetForegroundWindow() == _previewWindow;
 
 
-    /// <summary>功能是否开启，与快捷键的启用状态是同一项。</summary>
-    private static bool IsEnabled => HotkeyManager.IsEnabled(HotkeyManager.PerformanceOverlay.Id);
+    /// <summary>功能是否开启。</summary>
+    public static bool IsEnabled => AppConfig.EnablePerformanceOverlay;
 
 
-    /// <summary>功能已开启，但面板被快捷键或手柄按键隐藏了。这个状态会一直保留，下次启动游戏也不显示。</summary>
-    public static bool IsHidden => IsEnabled && !AppConfig.ShowPerformanceOverlay;
+    /// <summary>开启或关闭功能，立即生效。须在 UI 线程调用。</summary>
+    /// <param name="enabled">是否开启。</param>
+    public static void SetEnabled(bool enabled)
+    {
+        AppConfig.EnablePerformanceOverlay = enabled;
+        Update();
+    }
 
 
     /// <summary>
@@ -112,7 +115,6 @@ internal sealed class PerformanceOverlayService
     /// </summary>
     public static void Update()
     {
-        WeakReferenceMessenger.Default.Send(new PerformanceOverlayStateChangedMessage());
         if (_previewWindow == 0 && !ShouldShowInGame)
         {
             Stop();
@@ -144,27 +146,6 @@ internal sealed class PerformanceOverlayService
         {
             _timer.Interval = interval;
         }
-    }
-
-
-    /// <summary>快捷键和手柄按键的入口：显示或隐藏面板，状态会记住。须在 UI 线程调用。</summary>
-    public static void Toggle()
-    {
-        // 手柄按键在功能关闭、没有游戏时也会触发，那时看不到变化，不能悄悄改掉状态
-        if (!IsEnabled || RunningGameService.GetRunningGameCount() == 0)
-        {
-            return;
-        }
-        AppConfig.ShowPerformanceOverlay = !AppConfig.ShowPerformanceOverlay;
-        Update();
-    }
-
-
-    /// <summary>重新显示被隐藏的面板，没有游戏在运行时也可以。须在 UI 线程调用。</summary>
-    public static void Show()
-    {
-        AppConfig.ShowPerformanceOverlay = true;
-        Update();
     }
 
 

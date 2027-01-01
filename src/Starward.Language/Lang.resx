@@ -2930,7 +2930,7 @@ Repository:</value>
     <value>Only while a game is running</value>
   </data>
   <data name="HotkeySetting_FeatureSwitchDescription" xml:space="preserve">
-    <value>Each switch controls the whole feature, not just its shortcut</value>
+    <value>The switch controls the whole feature, not just its shortcut</value>
   </data>
   <data name="HotkeySetting_UpdateGachaLog" xml:space="preserve">
     <value>Update Gacha Records</value>
@@ -5817,12 +5817,6 @@ Repository:</value>
   <data name="PerformanceOverlay_EnableDescription" xml:space="preserve">
     <value>Shows live graphics card, processor and memory status over the game; it does not appear in screenshots or recordings</value>
   </data>
-  <data name="PerformanceOverlay_Shortcut" xml:space="preserve">
-    <value>Show/Hide Shortcut</value>
-  </data>
-  <data name="PerformanceOverlay_ShortcutDescription" xml:space="preserve">
-    <value>Temporarily hides the panel in the game, or shows it again</value>
-  </data>
   <data name="PerformanceOverlay_Style" xml:space="preserve">
     <value>Style</value>
   </data>
@@ -6237,15 +6231,6 @@ Repository:</value>
   </data>
   <data name="PerformanceOverlay_MaxCore" xml:space="preserve">
     <value>Max Core</value>
-  </data>
-  <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
-    <value>• {0}: shows or hides the panel. It must first be enabled on the “{0}” page.</value>
-  </data>
-  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
-    <value>The panel was hidden with the shortcut or a gamepad button and will not appear in games</value>
-  </data>
-  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
-    <value>Show Again</value>
   </data>
   <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
     <value>Frame Rate</value>

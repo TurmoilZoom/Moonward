@@ -129,24 +129,6 @@
                                       Toggled="ToggleSwitch_Hotkey_Toggled" />
                     </StackPanel>
                 </sc:SettingCard>
-                <!--  性能监控  -->
-                <sc:SettingCard Description="{x:Bind lang:Lang.PerformanceOverlay_EnableDescription}"
-                                Glyph="&#xE9D9;"
-                                Header="{x:Bind lang:Lang.PerformanceOverlay_PerformanceMonitor}">
-                    <StackPanel Orientation="Horizontal" Spacing="16">
-                        <local:HotkeyInput x:Name="HotkeyInput_PerformanceOverlay"
-                                           VerticalAlignment="Center"
-                                           HotkeyDeleted="HotkeyInput_HotkeyDeleted"
-                                           HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
-                                           HotkeyEditing="HotkeyInput_HotkeyEditing"
-                                           HotkeyId="44449" />
-                        <Border Style="{StaticResource HotkeyRowDividerStyle}" />
-                        <ToggleSwitch x:Name="ToggleSwitch_PerformanceOverlay"
-                                      AutomationProperties.Name="{x:Bind lang:Lang.PerformanceOverlay_PerformanceMonitor}"
-                                      Style="{StaticResource SettingCardToggleSwitchStyle}"
-                                      Toggled="ToggleSwitch_Hotkey_Toggled" />
-                    </StackPanel>
-                </sc:SettingCard>
             </StackPanel>
 
             <!--  如果注册单键快捷键 (F1-F12)，需要以管理员权限运行 Starward，否则在游戏中快捷键无法生效。  -->

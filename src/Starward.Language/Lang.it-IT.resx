@@ -5728,12 +5728,6 @@ You are welcome to submit exported data to:</value>
   <data name="PerformanceOverlay_EnableDescription" xml:space="preserve">
     <value>Mostra sopra il gioco lo stato in tempo reale di scheda video, processore e memoria; non compare negli screenshot né nelle registrazioni</value>
   </data>
-  <data name="PerformanceOverlay_Shortcut" xml:space="preserve">
-    <value>Scorciatoia per mostrare o nascondere</value>
-  </data>
-  <data name="PerformanceOverlay_ShortcutDescription" xml:space="preserve">
-    <value>Nasconde temporaneamente il pannello nel gioco o lo mostra di nuovo</value>
-  </data>
   <data name="PerformanceOverlay_Style" xml:space="preserve">
     <value>Stile</value>
   </data>
@@ -6148,15 +6142,6 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="PerformanceOverlay_MaxCore" xml:space="preserve">
     <value>Core</value>
-  </data>
-  <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
-    <value>• {0}: mostra o nasconde il pannello. Va prima attivato nella pagina «{0}».</value>
-  </data>
-  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
-    <value>Il pannello è stato nascosto con la scorciatoia o un pulsante del gamepad e non comparirà nei giochi</value>
-  </data>
-  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
-    <value>Mostra di nuovo</value>
   </data>
   <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
     <value>Frequenza fotogrammi</value>

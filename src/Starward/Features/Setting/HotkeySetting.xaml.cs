@@ -29,7 +29,6 @@ public sealed partial class HotkeySetting : PageBase
             (HotkeyInput_UpdateGachaLog, ToggleSwitch_UpdateGachaLog),
             (HotkeyInput_ScreenRecord, ToggleSwitch_ScreenRecord),
             (HotkeyInput_InstantReplay, ToggleSwitch_InstantReplay),
-            (HotkeyInput_PerformanceOverlay, ToggleSwitch_PerformanceOverlay),
         ];
         foreach (var row in _rows)
         {

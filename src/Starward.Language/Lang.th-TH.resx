@@ -5722,12 +5722,6 @@ You are welcome to submit exported data to:</value>
   <data name="PerformanceOverlay_EnableDescription" xml:space="preserve">
     <value>แสดงสถานะการ์ดจอ โปรเซสเซอร์ และหน่วยความจำแบบเรียลไทม์บนหน้าจอเกม และจะไม่ปรากฏในภาพหน้าจอหรือวิดีโอ</value>
   </data>
-  <data name="PerformanceOverlay_Shortcut" xml:space="preserve">
-    <value>แป้นพิมพ์ลัดแสดง/ซ่อน</value>
-  </data>
-  <data name="PerformanceOverlay_ShortcutDescription" xml:space="preserve">
-    <value>ซ่อนแผงชั่วคราวในเกม หรือแสดงอีกครั้ง</value>
-  </data>
   <data name="PerformanceOverlay_Style" xml:space="preserve">
     <value>สไตล์</value>
   </data>
@@ -6142,15 +6136,6 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="PerformanceOverlay_MaxCore" xml:space="preserve">
     <value>คอร์</value>
-  </data>
-  <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
-    <value>• {0}: แสดงหรือซ่อนแผง ต้องเปิดใช้งานในหน้า “{0}” ก่อน</value>
-  </data>
-  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
-    <value>แผงถูกซ่อนด้วยแป้นพิมพ์ลัดหรือปุ่มเกมแพด จึงจะไม่แสดงในเกม</value>
-  </data>
-  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
-    <value>แสดงอีกครั้ง</value>
   </data>
   <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
     <value>อัตราเฟรม</value>

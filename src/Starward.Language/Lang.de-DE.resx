@@ -5726,12 +5726,6 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   <data name="PerformanceOverlay_EnableDescription" xml:space="preserve">
     <value>Zeigt den aktuellen Zustand von Grafikkarte, Prozessor und Arbeitsspeicher über dem Spiel an; in Screenshots und Aufnahmen nicht zu sehen</value>
   </data>
-  <data name="PerformanceOverlay_Shortcut" xml:space="preserve">
-    <value>Tastenkombination zum Ein-/Ausblenden</value>
-  </data>
-  <data name="PerformanceOverlay_ShortcutDescription" xml:space="preserve">
-    <value>Blendet die Anzeige im Spiel vorübergehend aus oder wieder ein</value>
-  </data>
   <data name="PerformanceOverlay_Style" xml:space="preserve">
     <value>Stil</value>
   </data>
@@ -6146,15 +6140,6 @@ Exportierte Daten gerne an folgendes Repository senden:</value>
   </data>
   <data name="PerformanceOverlay_MaxCore" xml:space="preserve">
     <value>Kern</value>
-  </data>
-  <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
-    <value>• {0}: blendet die Anzeige ein oder aus. Sie muss zuerst auf der Seite „{0}“ aktiviert werden.</value>
-  </data>
-  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
-    <value>Die Anzeige wurde per Tastenkombination oder Gamepad-Taste ausgeblendet und erscheint nicht im Spiel</value>
-  </data>
-  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
-    <value>Wieder einblenden</value>
   </data>
   <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
     <value>Bildrate</value>

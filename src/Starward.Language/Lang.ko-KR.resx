@@ -5728,12 +5728,6 @@
   <data name="PerformanceOverlay_EnableDescription" xml:space="preserve">
     <value>게임 화면 위에 그래픽 카드, 프로세서, 메모리 상태를 실시간으로 표시합니다. 스크린샷과 녹화 영상에는 나타나지 않습니다</value>
   </data>
-  <data name="PerformanceOverlay_Shortcut" xml:space="preserve">
-    <value>표시/숨기기 단축키</value>
-  </data>
-  <data name="PerformanceOverlay_ShortcutDescription" xml:space="preserve">
-    <value>게임 중에 패널을 잠시 숨기거나 다시 표시합니다</value>
-  </data>
   <data name="PerformanceOverlay_Style" xml:space="preserve">
     <value>스타일</value>
   </data>
@@ -6148,15 +6142,6 @@
   </data>
   <data name="PerformanceOverlay_MaxCore" xml:space="preserve">
     <value>코어</value>
-  </data>
-  <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
-    <value>• {0}: 패널을 표시하거나 숨깁니다. 먼저 “{0}” 페이지에서 활성화해야 합니다.</value>
-  </data>
-  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
-    <value>단축키 또는 게임패드 버튼으로 패널을 숨긴 상태라 게임 중에 표시되지 않습니다</value>
-  </data>
-  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
-    <value>다시 표시</value>
   </data>
   <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
     <value>프레임 레이트</value>

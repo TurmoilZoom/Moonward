@@ -5728,12 +5728,6 @@ You are welcome to submit exported data to:</value>
   <data name="PerformanceOverlay_EnableDescription" xml:space="preserve">
     <value>Hiển thị trạng thái card đồ họa, bộ xử lý và bộ nhớ theo thời gian thực trên màn hình game; không xuất hiện trong ảnh chụp và video</value>
   </data>
-  <data name="PerformanceOverlay_Shortcut" xml:space="preserve">
-    <value>Phím tắt hiện/ẩn</value>
-  </data>
-  <data name="PerformanceOverlay_ShortcutDescription" xml:space="preserve">
-    <value>Tạm ẩn bảng trong game hoặc hiện lại</value>
-  </data>
   <data name="PerformanceOverlay_Style" xml:space="preserve">
     <value>Kiểu</value>
   </data>
@@ -6148,15 +6142,6 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="PerformanceOverlay_MaxCore" xml:space="preserve">
     <value>Nhân</value>
-  </data>
-  <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
-    <value>• {0}: hiện hoặc ẩn bảng. Trước tiên cần bật ở trang “{0}”.</value>
-  </data>
-  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
-    <value>Bảng đã bị ẩn bằng phím tắt hoặc nút tay cầm và sẽ không hiện trong game</value>
-  </data>
-  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
-    <value>Hiện lại</value>
   </data>
   <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
     <value>Tốc độ khung hình</value>

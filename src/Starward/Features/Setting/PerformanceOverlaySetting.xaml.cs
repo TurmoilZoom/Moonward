@@ -31,7 +31,6 @@ public sealed partial class PerformanceOverlaySetting : PageBase
     public PerformanceOverlaySetting()
     {
         InitializeComponent();
-        HotkeyManager.InitializeHotkeyInput(HotkeyInput_PerformanceOverlay);
         InitializeItems();
         LoadStyles();
     }
@@ -48,8 +47,6 @@ public sealed partial class PerformanceOverlaySetting : PageBase
                 IsPreviewing = false;
             }
         });
-        // 本页开着时也可能在游戏里按快捷键
-        WeakReferenceMessenger.Default.Register<PerformanceOverlayStateChangedMessage>(this, (_, _) => IsPanelHidden = PerformanceOverlayService.IsHidden);
         RefreshOnlineStyles();
     }
 
@@ -60,51 +57,6 @@ public sealed partial class PerformanceOverlaySetting : PageBase
         IsPreviewing = false;
         PerformanceOverlayService.OnSettingPageClosed(this);
     }
-
-
-    #region Hotkey
-
-
-    private void HotkeyInput_HotkeyEditing(object sender, HotkeyInputEventArg e)
-    {
-        try
-        {
-            HotkeyManager.UnregisterHotkey(e.HotkeyId);
-        }
-        catch { }
-    }
-
-
-    private void HotkeyInput_HotkeyDeleted(object sender, HotkeyInputEventArg e)
-    {
-        try
-        {
-            HotkeyManager.DeleteHotkey(e.HotkeyId);
-        }
-        catch { }
-    }
-
-
-    private void HotkeyInput_HotkeyEditFinished(object sender, HotkeyEditFinishedEventArg e)
-    {
-        try
-        {
-            HotkeyManager.ApplyEditedHotkey((HotkeyInput)sender, e);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Hotkey edit finished");
-            InAppToast.MainWindow?.Error(ex, Lang.HotkeySetting_FailedToRegisterTheShortcutKeys);
-        }
-    }
-
-
-    #endregion
-
-
-
-    /// <summary>页面底部的限制说明。单键快捷键需要管理员权限这一条与其他设置快捷键的页面共用文案。</summary>
-    public string Notes => $"{Lang.PerformanceOverlay_Notes}\n• {Lang.HotkeySetting_SingleKeyShortcutsTips}";
 
 
     /// <summary>「记录每次游戏的硬件数据」的说明，写明在哪里看。</summary>
@@ -124,29 +76,17 @@ public sealed partial class PerformanceOverlaySetting : PageBase
     } = AppConfig.EnablePlayTimeHardware;
 
 
-    /// <summary>功能开关，同时启用或停用它的快捷键。</summary>
+    /// <summary>功能开关，只能在本页切换。</summary>
     public bool IsOverlayEnabled
     {
         get; set
         {
             if (SetProperty(ref field, value))
             {
-                HotkeyManager.SetEnabled(HotkeyManager.PerformanceOverlay.Id, value);
-                // 切换会注册或注销热键，按最新结果刷新冲突警告
-                HotkeyManager.InitializeHotkeyInput(HotkeyInput_PerformanceOverlay);
+                PerformanceOverlayService.SetEnabled(value);
             }
         }
-    } = HotkeyManager.IsEnabled(HotkeyManager.PerformanceOverlay.Id);
-
-
-    /// <summary>面板是否被快捷键或手柄按键隐藏了。开关仍是开着的，不提示的话会以为功能坏了。</summary>
-    public bool IsPanelHidden { get; private set => SetProperty(ref field, value); } = PerformanceOverlayService.IsHidden;
-
-
-    private void Button_ShowPanel_Click(object sender, RoutedEventArgs e)
-    {
-        PerformanceOverlayService.Show();
-    }
+    } = PerformanceOverlayService.IsEnabled;
 
 
     /// <summary>是否正在把面板预览在本窗口上，离开本页时结束，不保存。</summary>

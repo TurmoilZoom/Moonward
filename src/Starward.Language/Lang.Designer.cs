@@ -7050,7 +7050,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Each switch controls the whole feature, not just its shortcut 的本地化字符串。
+        ///   查找类似 The switch controls the whole feature, not just its shortcut 的本地化字符串。
         /// </summary>
         public static string HotkeySetting_FeatureSwitchDescription {
             get {
@@ -16853,24 +16853,6 @@ namespace Starward.Language {
         }
 
         /// <summary>
-        ///   查找类似 Show/Hide Shortcut 的本地化字符串。
-        /// </summary>
-        public static string PerformanceOverlay_Shortcut {
-            get {
-                return ResourceManager.GetString("PerformanceOverlay_Shortcut", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   查找类似 Temporarily hides the panel in the game, or shows it again 的本地化字符串。
-        /// </summary>
-        public static string PerformanceOverlay_ShortcutDescription {
-            get {
-                return ResourceManager.GetString("PerformanceOverlay_ShortcutDescription", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   查找类似 Style 的本地化字符串。
         /// </summary>
         public static string PerformanceOverlay_Style {
@@ -18101,33 +18083,6 @@ namespace Starward.Language {
             }
         }
 
-        /// <summary>
-        ///   查找类似 • {0}: shows or hides the panel. It must first be enabled on the “{0}” page. 的本地化字符串。
-        /// </summary>
-        public static string PerformanceOverlay_GamepadDescription {
-            get {
-                return ResourceManager.GetString("PerformanceOverlay_GamepadDescription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 The panel was hidden with the shortcut or a gamepad button and will not appear in games 的本地化字符串。
-        /// </summary>
-        public static string PerformanceOverlay_HiddenTip {
-            get {
-                return ResourceManager.GetString("PerformanceOverlay_HiddenTip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 Show Again 的本地化字符串。
-        /// </summary>
-        public static string PerformanceOverlay_ShowAgain {
-            get {
-                return ResourceManager.GetString("PerformanceOverlay_ShowAgain", resourceCulture);
-            }
-        }
-        
         /// <summary>
         ///   查找类似 Frame Rate 的本地化字符串。
         /// </summary>

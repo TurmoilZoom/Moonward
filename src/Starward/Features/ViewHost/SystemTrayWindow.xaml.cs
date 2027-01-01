@@ -11,7 +11,6 @@ using Starward.Features.Gacha;
 using Starward.Features.Gacha.ZZZGachaToolbox;
 using Starward.Features.LanTransfer;
 using Starward.Features.Overlay;
-using Starward.Features.PerformanceOverlay;
 using Starward.Features.RedeemCode;
 using Starward.Features.ScreenRecord;
 using Starward.Features.Screenshot;
@@ -447,11 +446,6 @@ public sealed partial class SystemTrayWindow : WindowEx
             {
                 // 保存刚才这段画面
                 InstantReplayService.Save();
-            }
-            else if (wParam == 44449)
-            {
-                // 显示或隐藏性能监控面板
-                PerformanceOverlayService.Toggle();
             }
         }
         else if (uMsg == (uint)User32.WindowMessage.WM_POWERBROADCAST)

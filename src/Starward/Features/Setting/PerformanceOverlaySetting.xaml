@@ -30,14 +30,6 @@
                                   IsOn="{x:Bind IsOverlayEnabled, Mode=TwoWay}"
                                   Style="{StaticResource SettingCardToggleSwitchStyle}" />
                 </sc:SettingCard>
-                <!--  面板被快捷键或手柄按键隐藏了  -->
-                <sc:SettingCard Glyph="&#xED1A;"
-                                Header="{x:Bind lang:Lang.PerformanceOverlay_HiddenTip}"
-                                Visibility="{x:Bind IsPanelHidden}">
-                    <Button Click="Button_ShowPanel_Click"
-                            Content="{x:Bind lang:Lang.PerformanceOverlay_ShowAgain}"
-                            Style="{StaticResource SettingCardActionButtonStyle}" />
-                </sc:SettingCard>
                 <!--  预览  -->
                 <sc:SettingCard Description="{x:Bind lang:Lang.PerformanceOverlay_PreviewDescription}"
                                 Glyph="&#xE7B3;"
@@ -45,17 +37,6 @@
                     <ToggleSwitch AutomationProperties.Name="{x:Bind lang:Lang.PerformanceOverlay_Preview}"
                                   IsOn="{x:Bind IsPreviewing, Mode=TwoWay}"
                                   Style="{StaticResource SettingCardToggleSwitchStyle}" />
-                </sc:SettingCard>
-                <!--  显示 / 隐藏快捷键  -->
-                <sc:SettingCard Description="{x:Bind lang:Lang.PerformanceOverlay_ShortcutDescription}"
-                                Glyph="&#xEDA7;"
-                                Header="{x:Bind lang:Lang.PerformanceOverlay_Shortcut}">
-                    <local:HotkeyInput x:Name="HotkeyInput_PerformanceOverlay"
-                                       VerticalAlignment="Center"
-                                       HotkeyDeleted="HotkeyInput_HotkeyDeleted"
-                                       HotkeyEditFinished="HotkeyInput_HotkeyEditFinished"
-                                       HotkeyEditing="HotkeyInput_HotkeyEditing"
-                                       HotkeyId="44449" />
                 </sc:SettingCard>
                 <!--  样式：上面是当前效果，下面分页列出全部样式，都由代码生成。列表的左右外边距抵消每一项自带的留白，让缩略图与上面的预览两边对齐  -->
                 <Border Style="{StaticResource SettingCardStyle}">
@@ -336,7 +317,7 @@
             <!--  限制说明  -->
             <TextBlock Margin="0,20,0,0"
                        Style="{StaticResource SettingCardDescriptionStyle}"
-                       Text="{x:Bind Notes}" />
+                       Text="{x:Bind lang:Lang.PerformanceOverlay_Notes}" />
 
 
             <!--  游戏时长统计里的硬件数据，与面板无关  -->

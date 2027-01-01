@@ -5728,12 +5728,6 @@ You are welcome to submit exported data to:</value>
   <data name="PerformanceOverlay_EnableDescription" xml:space="preserve">
     <value>Muestra sobre el juego el estado en tiempo real de la tarjeta gráfica, el procesador y la memoria; no aparece en las capturas ni en las grabaciones</value>
   </data>
-  <data name="PerformanceOverlay_Shortcut" xml:space="preserve">
-    <value>Método abreviado para mostrar u ocultar</value>
-  </data>
-  <data name="PerformanceOverlay_ShortcutDescription" xml:space="preserve">
-    <value>Oculta temporalmente el panel en el juego o vuelve a mostrarlo</value>
-  </data>
   <data name="PerformanceOverlay_Style" xml:space="preserve">
     <value>Estilo</value>
   </data>
@@ -6148,15 +6142,6 @@ You are welcome to submit exported data to:</value>
   </data>
   <data name="PerformanceOverlay_MaxCore" xml:space="preserve">
     <value>Núcleo</value>
-  </data>
-  <data name="PerformanceOverlay_GamepadDescription" xml:space="preserve">
-    <value>• {0}: muestra u oculta el panel. Primero hay que activarlo en la página «{0}».</value>
-  </data>
-  <data name="PerformanceOverlay_HiddenTip" xml:space="preserve">
-    <value>El panel se ocultó con el método abreviado o un botón del mando y no aparecerá en los juegos</value>
-  </data>
-  <data name="PerformanceOverlay_ShowAgain" xml:space="preserve">
-    <value>Volver a mostrar</value>
   </data>
   <data name="PerformanceOverlay_FrameRate" xml:space="preserve">
     <value>Fotogramas por segundo</value>

@@ -647,7 +647,7 @@ public static partial class AppConfig
     }
 
     /// <summary>
-    /// 是否开启「性能监控」，也决定它的快捷键是否启用。
+    /// 是否开启「性能监控」，只在它的设置页切换。
     /// </summary>
     public static bool EnablePerformanceOverlay
     {
@@ -702,25 +702,6 @@ public static partial class AppConfig
     {
         // Alt + B
         get => GetValue("1+66");
-        set => SetValue(value);
-    }
-
-    /// <summary>
-    /// 性能监控的快捷键
-    /// </summary>
-    public static string? PerformanceOverlayHotkey
-    {
-        // Alt + P
-        get => GetValue("1+80");
-        set => SetValue(value);
-    }
-
-    /// <summary>
-    /// 「性能监控」开启后，面板当前是显示还是被快捷键临时隐藏
-    /// </summary>
-    public static bool ShowPerformanceOverlay
-    {
-        get => GetValue(true);
         set => SetValue(value);
     }
 
