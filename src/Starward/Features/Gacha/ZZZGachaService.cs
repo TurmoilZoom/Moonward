@@ -321,8 +321,9 @@ internal class ZZZGachaService : GachaLogService
         var all = dapper.Query<ZZZGachaItem>($"SELECT * FROM {GachaTableName} WHERE Uid = @uid ORDER BY Id;", new { uid }, t).ToList();
         long minRealId = all.Where(x => !ZZZGachaGapFiller.IsFillRecord(x.Id, x.Count)).Select(x => x.Id).DefaultIfEmpty(100_000_000_000_000_000).Min();
         TimeSpan fallbackOffset = GetServerUtcOffset(role.Region);
+        // 从其他工具导入的记录可能没有类型，跳过空值，避免补全出来的记录类型也是空的
         var itemTypeById = dapper.Query<(long ItemId, string ItemType)>(
-            $"SELECT ItemId, ItemType FROM {GachaTableName} WHERE ItemId != 0 AND Count != 0 GROUP BY ItemId;", transaction: t)
+            $"SELECT ItemId, ItemType FROM {GachaTableName} WHERE ItemId != 0 AND Count != 0 AND ItemType != '' GROUP BY ItemId;", transaction: t)
             .ToDictionary(x => x.ItemId, x => x.ItemType);
 
         var lines = new List<string>();

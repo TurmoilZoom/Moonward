@@ -861,6 +861,39 @@ internal class UIGFGachaService
     };
 
 
+    /// <summary>
+    /// 把记录里缺少的名称、类型、语言补成空字符串。
+    /// 这几个字段在 UIGF 中可以省略，但抽卡表的名称和类型列不允许为 null，直接写入会让整批记录回滚。
+    /// </summary>
+    /// <param name="item">即将写入的记录，直接在原对象上修改。</param>
+    private static void NormalizeOptionalText(GachaLogItem item)
+    {
+        if (string.IsNullOrWhiteSpace(item.Name))
+        {
+            item.Name = "";
+        }
+        if (string.IsNullOrWhiteSpace(item.ItemType))
+        {
+            item.ItemType = "";
+        }
+        if (string.IsNullOrWhiteSpace(item.Lang))
+        {
+            item.Lang = "";
+        }
+    }
+
+
+    /// <summary>
+    /// 生成写入用的 SQL 表达式：文件里有值就用文件的，为空则保留本地同一条记录（物品也相同）已有的值，都没有时为空字符串。
+    /// 名称虽然会在导入后按物品 Id 回写，但图鉴未收录的物品或断网时补不回来，所以也要保留。
+    /// </summary>
+    /// <param name="table">抽卡记录表名。</param>
+    /// <param name="column">文本列名，与参数同名。</param>
+    /// <returns>可直接放进 <c>VALUES</c> 的表达式。</returns>
+    private static string KeepLocalIfEmpty(string table, string column) =>
+        $"COALESCE(NULLIF(@{column}, ''), (SELECT {column} FROM {table} WHERE Uid = @Uid AND Id = @Id AND ItemId = @ItemId), '')";
+
+
 
     private string ImportForGenshin(GachaUidArchiveDisplay archive)
     {
@@ -902,14 +935,17 @@ internal class UIGFGachaService
             {
                 throw new UIGF4ImportException(archive.Game, archive.Uid, string.Format(Lang.UIGFGachaService_UidMismatchDetectedExpected0ButFound1, archive.Uid, clone.Uid));
             }
+            NormalizeOptionalText(clone);
             clone.Time = item.Time.AddHours(archive.Timezone);
             list.Add(clone);
         }
         using var dapper = DatabaseService.CreateConnection();
         using var t = dapper.BeginTransaction();
-        var affect = dapper.Execute("""
+        var affect = dapper.Execute($"""
             INSERT OR REPLACE INTO GenshinGachaItem (Uid, Id, Name, Time, ItemId, ItemType, RankType, GachaType, Count, Lang)
-            VALUES (@Uid, @Id, @Name, @Time, @ItemId, @ItemType, @RankType, @GachaType, @Count, @Lang);
+            VALUES (@Uid, @Id, {KeepLocalIfEmpty("GenshinGachaItem", "Name")}, @Time, @ItemId,
+                {KeepLocalIfEmpty("GenshinGachaItem", "ItemType")}, @RankType, @GachaType, @Count,
+                {KeepLocalIfEmpty("GenshinGachaItem", "Lang")});
             """, list, t);
         t.Commit();
         _logger.LogInformation("Imported {count} gacha records for {game}.", affect, archive.Game);
@@ -962,14 +998,17 @@ internal class UIGFGachaService
             {
                 throw new UIGF4ImportException(archive.Game, archive.Uid, string.Format(Lang.UIGFGachaService_UidMismatchDetectedExpected0ButFound1, archive.Uid, clone.Uid));
             }
+            NormalizeOptionalText(clone);
             clone.Time = item.Time.AddHours(archive.Timezone);
             list.Add(clone);
         }
         using var dapper = DatabaseService.CreateConnection();
         using var t = dapper.BeginTransaction();
-        var affect = dapper.Execute("""
+        var affect = dapper.Execute($"""
             INSERT OR REPLACE INTO StarRailGachaItem (Uid, Id, Name, Time, ItemId, ItemType, RankType, GachaType, GachaId, Count, Lang)
-            VALUES (@Uid, @Id, @Name, @Time, @ItemId, @ItemType, @RankType, @GachaType, @GachaId, @Count, @Lang);
+            VALUES (@Uid, @Id, {KeepLocalIfEmpty("StarRailGachaItem", "Name")}, @Time, @ItemId,
+                {KeepLocalIfEmpty("StarRailGachaItem", "ItemType")}, @RankType, @GachaType, @GachaId, @Count,
+                {KeepLocalIfEmpty("StarRailGachaItem", "Lang")});
             """, list, t);
         t.Commit();
         _logger.LogInformation("Imported {count} gacha records for {game}.", affect, archive.Game);
@@ -1025,6 +1064,7 @@ internal class UIGFGachaService
             {
                 throw new UIGF4ImportException(archive.Game, archive.Uid, string.Format(Lang.UIGFGachaService_UidMismatchDetectedExpected0ButFound1, archive.Uid, clone.Uid));
             }
+            NormalizeOptionalText(clone);
             clone.Time = item.Time.AddHours(archive.Timezone);
             list.Add(clone);
         }
@@ -1032,9 +1072,11 @@ internal class UIGFGachaService
         using var t = dapper.BeginTransaction();
         // 导入的老记录插进已补全的历史时，该频段补全记录会重复计数，先删掉
         int removedFill = ZZZGachaService.RemoveFillRecordsInvalidatedBy(dapper, t, list);
-        var affect = dapper.Execute("""
+        var affect = dapper.Execute($"""
             INSERT OR REPLACE INTO ZZZGachaItem (Uid, Id, Name, Time, ItemId, ItemType, RankType, GachaType, Count, Lang)
-            VALUES (@Uid, @Id, @Name, @Time, @ItemId, @ItemType, @RankType, @GachaType, @Count, @Lang);
+            VALUES (@Uid, @Id, {KeepLocalIfEmpty("ZZZGachaItem", "Name")}, @Time, @ItemId,
+                {KeepLocalIfEmpty("ZZZGachaItem", "ItemType")}, @RankType, @GachaType, @Count,
+                {KeepLocalIfEmpty("ZZZGachaItem", "Lang")});
             """, list, t);
         t.Commit();
         _logger.LogInformation("Imported {count} gacha records for {game}, skipped {skipped} fill placeholders, removed {removed} local fill records.", affect, archive.Game, skippedPlaceholders, removedFill);
