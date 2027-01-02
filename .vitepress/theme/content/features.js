@@ -196,7 +196,6 @@ export const featureGroups = [
       },
       {
         id: 'performance',
-        keys: ['Alt+P'],
         name: { zh: '性能监控', en: 'Performance overlay' },
         desc: {
           zh: '在画面上显示帧率、1% Low，以及显卡、处理器和内存的状态，不会出现在截图和录像里。显示帧率要先用管理员权限授权一次，其他项目不需要。',
@@ -207,8 +206,8 @@ export const featureGroups = [
         id: 'gamepad',
         name: { zh: '手柄按键', en: 'Gamepad buttons' },
         desc: {
-          zh: '用导航键和分享键截图、录屏、保存即时回放，或触发指定的键盘按键。导航键的单击、双击和长按可以分别设置。',
-          en: 'Use the guide and share buttons to take screenshots, record, save a replay, or trigger a key. Press, double-press, and hold on the guide button can each do something different.',
+          zh: '用导航键和分享键截图、录屏、保存即时回放，或触发指定的键盘按键。导航键的单击和长按可以分别设置。',
+          en: 'Use the guide and share buttons to take screenshots, record, save a replay, or trigger a key. Pressing and holding the guide button can do different things.',
         },
       },
     ],
