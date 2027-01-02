@@ -30,7 +30,7 @@ npm start
 | 更新日志、下载链接 | 不用改，构建时从 GitHub Releases 生成 |
 | 顶栏、侧栏、搜索、页面元信息 | `.vitepress/config.mjs` |
 | 颜色、字体、按钮 | `.vitepress/theme/styles/base.css` |
-| 首页的功能卡片 | `.vitepress/theme/components/FeatureCards.vue`。每张一句话配一个醒目的元素，不放软件界面的截图、仿制图和照片；数字都是示例 |
+| 首页的功能卡片 | `.vitepress/theme/components/FeatureCards.vue`（排列和局域网那张）；启动配置、快捷键、抽卡、性能监控、启动链接、多区服共用文件各在 `SetupsCard.vue`、`HotkeyCard.vue`、`PityCard.vue`、`PerformanceCard.vue`、`LinkBuilder.vue`、`ShareCard.vue`。样式从简：同一种平涂底色，标题在上、一个画面在下，不用渐变、投影和立体效果，颜色只有墨色和一点琥珀色。不放软件界面的截图、仿制图和照片，数字都是示例 |
 | 滚动动效 | 首屏和结尾在 `HomePage.vue`：滚动位置经 `lib/follow.js` 变平滑后写进 `--p`、`--q`，CSS 动画按它们定格，所以滚轮一格一格地滚也是连贯的。卡片浮现在 `lib/reveal.js`。屏幕太矮或系统关了动画时是静态布局，改动时两种都要看 |
 | 首页的月亮 | `.vitepress/theme/components/MoonCanvas.vue`（打光）、`lib/moon.js`（月相），贴图由 `scripts/moon-texture.py` 生成 |
 

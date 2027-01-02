@@ -20,12 +20,12 @@ export const hero = {
   ],
 }
 
-/** 链接生成器的选项；game_biz 与 docs/UrlProtocol.md 一致。 */
+/** 启动链接卡片。game_biz 与 docs/UrlProtocol.md 一致。 */
 export const linkGames = [
-  { id: 'hk4e', name: { zh: '原神', en: 'Genshin Impact' }, servers: ['cn', 'global', 'bilibili'] },
-  { id: 'hkrpg', name: { zh: '崩坏：星穹铁道', en: 'Honkai: Star Rail' }, servers: ['cn', 'global', 'bilibili'] },
-  { id: 'nap', name: { zh: '绝区零', en: 'Zenless Zone Zero' }, servers: ['cn', 'global', 'bilibili'] },
-  { id: 'bh3', name: { zh: '崩坏3', en: 'Honkai Impact 3rd' }, servers: ['cn', 'global'] },
+  { id: 'nap', name: { zh: '绝区零', en: 'Zenless' }, servers: ['cn', 'global', 'bilibili'] },
+  { id: 'hkrpg', name: { zh: '星穹铁道', en: 'Star Rail' }, servers: ['cn', 'global', 'bilibili'] },
+  { id: 'hk4e', name: { zh: '原神', en: 'Genshin' }, servers: ['cn', 'global', 'bilibili'] },
+  { id: 'bh3', name: { zh: '崩坏3', en: 'Honkai 3rd' }, servers: ['cn', 'global'] },
 ]
 
 export const linkServers = {
@@ -35,71 +35,117 @@ export const linkServers = {
 }
 
 export const linkProfiles = [
-  { id: '', name: { zh: '跟随软件设置', en: 'Follow app setting' } },
-  { id: 'none', name: { zh: '不使用配置', en: 'No setup' } },
   { id: 'config1', name: { zh: '配置文件 1', en: 'Setup 1' } },
   { id: 'config2', name: { zh: '配置文件 2', en: 'Setup 2' } },
+  { id: 'none', name: { zh: '不使用配置', en: 'No setup' } },
 ]
 
-/** 首页的功能卡片。每张一句话，配一个醒目的元素；里面的数字都是示例。 */
+export const link = {
+  title: { zh: '拼一条启动链接', en: 'Build a launch link' },
+  desc: {
+    zh: '划线的部分点一下就换。先在 Moonward\u00a0设置里打开「URL\u00a0协\u2060议」，链接才会生效。',
+    en: 'Click an underlined part to change it. Links work once “URL protocol” is turned on in Moonward.',
+  },
+  fields: {
+    game: { zh: '游戏', en: 'Game' },
+    server: { zh: '区服', en: 'Server' },
+    profile: { zh: '启动配置', en: 'Setup' },
+  },
+  /** 读给屏幕阅读器的按钮名称 */
+  change: (field, value) => ({ zh: `${field}：${value}，换一个`, en: `${field}: ${value}. Change` }),
+  open: { zh: '打开', en: 'Open' },
+  copy: { zh: '复制链接', en: 'Copy link' },
+  copied: { zh: '已复制', en: 'Copied' },
+}
+
+/** 首页的功能卡片。每张只有标题、一两句话和一个画面；里面的数字都是示例。 */
 export const cards = {
   title: { zh: '它能帮你做这些', en: 'What it takes care of' },
   setups: {
     title: { zh: '每套配置都是\u200b一个桌面图标', en: 'Every setup gets its own icon' },
     desc: {
-      zh: '账号、启动参数和启动程序存成一套，双击图标就按这一套进游戏。',
-      en: 'Save the account, launch options, and launcher as one setup, then double-click its icon to play with it.',
+      zh: '账号、启动参数和启动程序存成一套，双击就按这套进游戏。',
+      en: 'Save the account, launch options, and launcher as one setup, then double-click its icon to play.',
     },
+    /** 每套存的三样：账号、启动参数、启动程序 */
     icons: [
-      { game: 'hk4e', name: { zh: '大号', en: 'Main' } },
-      { game: 'hk4e', name: { zh: '小号', en: 'Alt' } },
-      { game: 'hkrpg', name: { zh: '国际服', en: 'Global' } },
-      { game: 'nap', name: { zh: 'DX12', en: 'DX12' } },
+      {
+        game: 'hk4e',
+        name: { zh: '大号', en: 'Main' },
+        account: { zh: '大号', en: 'Main' },
+        args: { zh: '全屏', en: 'Fullscreen' },
+        program: { zh: '游戏本体', en: 'The game' },
+      },
+      {
+        game: 'hkrpg',
+        name: { zh: '国际服', en: 'Global' },
+        account: { zh: '国际服', en: 'Global' },
+        args: { zh: '无边框', en: 'Borderless' },
+        program: { zh: '游戏本体', en: 'The game' },
+      },
+      {
+        game: 'nap',
+        name: { zh: 'DX12', en: 'DX12' },
+        account: { zh: '大号', en: 'Main' },
+        args: { zh: 'DX12', en: 'DX12' },
+        program: { zh: '游戏本体', en: 'The game' },
+      },
+      {
+        game: 'hk4e',
+        name: { zh: '小号', en: 'Alt' },
+        account: { zh: '小号', en: 'Alt' },
+        args: { zh: '窗口化', en: 'Windowed' },
+        program: { zh: '自选程序', en: 'Your tool' },
+      },
     ],
   },
   lan: {
-    game: 'hkrpg',
+    /** 和旁边启动配置里的图标错开 */
+    game: 'bh3',
     from: { zh: '另一台电脑', en: 'Other PC' },
     to: { zh: '这台电脑', en: 'This PC' },
     title: { zh: '另一台电脑有，\u200b就不用再下载', en: 'Download once, play on both PCs' },
     desc: {
-      zh: '点一下局域网里的那台电脑就能连接，把游戏传过来。中途断开，接上后继续传。',
-      en: 'Click the other PC on your network to connect, then copy the game over. If the connection drops, it resumes.',
+      zh: '点一下局域网里的那台电脑，把游戏传过来。断开了接着传。',
+      en: 'Click the other PC on your network and copy the game over. It resumes if the connection drops.',
     },
   },
   gacha: {
-    pulled: 62,
-    pity: 90,
-    unit: { zh: '抽，距离上一个五星', en: 'pulls since the last 5-star' },
+    /** 一开始的示例：已抽次数、下一个五星在第几抽（之后随机） */
+    pulled: 72,
+    first: 78,
+    pull: { zh: '试试手气', en: 'Pull 10' },
+    left: (n) => ({ zh: `最多再 ${n} 抽`, en: `${n} to pity` }),
+    hit: { zh: '抽出了五星', en: '5-star' },
     title: { zh: '离保底还有多远，\u200b一眼看到', en: 'See how close pity is' },
     desc: {
-      zh: '每个卡池的平均抽数和不歪概率也有统计，还能导出一张分享图。',
-      en: 'Each pool also shows average pulls and 50/50 win rate, and exports as an image to share.',
+      zh: '抽得越多，月亮越圆，满月就是 90 抽保底。',
+      en: 'The moon fills as you pull. Full means pity at 90.',
     },
   },
   performance: {
-    fps: 117,
-    low: 84,
+    /** 帧率曲线由 PerformanceCard.vue 算出来 */
     temperature: 68,
     title: { zh: '帧率和温度，\u200b显示在游戏画面上', en: 'Frame rate and temperature, in game' },
     desc: {
-      zh: '显卡、处理器和内存的状态也能一起显示，不会出现在截图和录像里。',
-      en: 'GPU, CPU, and memory readings can join them. None of it appears in screenshots or recordings.',
+      zh: '处理器和内存的状态也能一起显示，不会出现在截图和录像里。',
+      en: 'CPU and memory readings can join them. None of it appears in screenshots or recordings.',
     },
   },
-  background: {
-    title: { zh: '背景换成\u200b自己的图片或视频', en: 'Your own image or video behind it' },
+  share: {
+    /** 两个区服分开装和共用文件时的总大小，GB */
+    apart: 204,
+    shared: 103,
+    servers: [{ zh: '国服', en: 'China' }, { zh: '国际服', en: 'Global' }],
+    total: { zh: '两个区服合计', en: 'for both servers' },
+    saved: (gb) => ({ zh: `省下 ${gb} GB`, en: `${gb} GB saved` }),
+    join: { zh: '共用文件', en: 'Share files' },
+    split: { zh: '分开存放', en: 'Keep separate' },
+    title: { zh: '多装一个区服，\u200b几乎不占空间', en: 'A second server, almost no extra space' },
     desc: {
-      zh: '绝区零还可以用好感壁纸和满影画，每次随机换一张。',
-      en: 'For Zenless, Trust wallpapers and Mindscape art can shuffle too.',
+      zh: '同一个游戏装在同一个磁盘，两个区服就能共用文件。已经分开装的也能合并。',
+      en: 'Two servers of one game on the same drive can share files. Separate installs can be merged too.',
     },
-    /** 点一下就换上的几种天色，颜色在 FeatureCards.vue */
-    skies: [
-      { id: 'dawn', name: { zh: '清晨', en: 'Dawn' } },
-      { id: 'day', name: { zh: '白天', en: 'Day' } },
-      { id: 'dusk', name: { zh: '黄昏', en: 'Dusk' } },
-      { id: 'night', name: { zh: '夜晚', en: 'Night' } },
-    ],
   },
 }
 
@@ -149,40 +195,25 @@ export const tray = {
 export const keys = {
   title: { zh: '在游戏里直接按', en: 'Press it in game' },
   lead: {
-    zh: '不用切回 Moonward\u00a0窗口，每个快捷键都可以改。',
-    en: 'No need to switch back to Moonward, and every shortcut can be rebound.',
+    zh: '不用切回 Moonward\u00a0窗口，按键都可以改。即时回放要先在设置里打开。',
+    en: 'No need to switch back to Moonward, and every shortcut can be rebound. Turn on instant replay in settings first.',
   },
   items: [
     {
       key: 'D',
       title: { zh: '截图', en: 'Screenshot' },
-      desc: { zh: '保存当前画面，在图库里按日期查看。', en: 'Saves the frame; browse shots by date.' },
     },
     {
       key: 'G',
       title: { zh: '更新抽卡记录', en: 'Update gacha history' },
-      desc: {
-        zh: '打开游戏内的抽卡记录页再按，结果显示在屏幕右侧。',
-        en: 'Open the in-game history page, press it, and the result appears at the right edge.',
-      },
     },
     {
       key: 'V',
       title: { zh: '录屏', en: 'Record' },
-      desc: { zh: '只录游戏窗口，再按一次停止。', en: 'Records only the game window. Press again to stop.' },
     },
     {
       key: 'B',
       title: { zh: '即时回放', en: 'Instant replay' },
-      desc: { zh: '把刚才的 15 秒到 5 分钟存成录像。', en: 'Saves the last 15 seconds to 5 minutes.' },
-    },
-    {
-      key: 'P',
-      title: { zh: '性能监控', en: 'Performance overlay' },
-      desc: {
-        zh: '在画面上显示帧率，以及显卡、处理器和内存的状态。',
-        en: 'Shows the frame rate plus GPU, CPU, and memory readings on screen.',
-      },
     },
   ],
 }

@@ -1,177 +1,144 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
-import { linkGames, linkProfiles, linkServers } from '../content/home'
+/**
+ * 启动链接卡片：链接本身就是画面，带下划线的三段点一下就翻到下一个值。
+ * 「打开」是真的链接，装了 Moonward 的电脑会直接启动游戏。
+ */
+import { computed, nextTick, onUnmounted, reactive, ref } from 'vue'
+import { link as copy, linkGames, linkProfiles, linkServers } from '../content/home'
 import { useT } from '../lib/i18n'
+import { play } from '../lib/motion'
 
 const { t } = useT()
+const picked = reactive({ game: 0, server: 0, profile: 0 })
+const game = computed(() => linkGames[picked.game])
+const server = computed(() => game.value.servers[picked.server])
+const profile = computed(() => linkProfiles[picked.profile])
 
-const gameId = ref('hk4e')
-const server = ref('cn')
-const profile = ref('config1')
-const uid = ref('')
-const copied = ref(false)
+/** 可以换的三段，text 是链接里的原文 */
+const parts = computed(() => [
+  { id: 'game', text: game.value.id, name: game.value.name },
+  { id: 'server', text: `_${server.value}`, name: linkServers[server.value] },
+  { id: 'profile', text: `?profile=${profile.value.id}`, name: profile.value.name },
+])
+const url = computed(() => `moonward://startgame/${parts.value.map((p) => p.text).join('')}`)
 
-const game = computed(() => linkGames.find((g) => g.id === gameId.value))
-
-watch(game, (g) => {
-  if (!g.servers.includes(server.value)) server.value = 'cn'
-})
-
-// 按 UID 登录只有国服可用（见 docs/UrlProtocol.md），其他区服不写进链接
-const uidUsable = computed(() => server.value === 'cn')
-
-const link = computed(() => {
-  const q = new URLSearchParams()
-  if (profile.value) q.set('profile', profile.value)
-  if (uidUsable.value && uid.value) q.set('uid', uid.value)
-  const qs = q.toString()
-  return `moonward://startgame/${gameId.value}_${server.value}${qs ? `?${qs}` : ''}`
-})
-
-function onUid(e) {
-  uid.value = e.target.value.replace(/\D/g, '').slice(0, 10)
-  e.target.value = uid.value
+function step(id) {
+  const { length } = { game: linkGames, server: game.value.servers, profile: linkProfiles }[id]
+  picked[id] = (picked[id] + 1) % length
+  // 崩坏3 没有 B 服
+  if (picked.server >= game.value.servers.length) picked.server = 0
 }
 
-async function copy() {
+/** 旧的往上翻走，新的从下面翻上来 */
+async function swap(id, e) {
+  const part = e.currentTarget
+  const text = part.firstElementChild
+  await play(text, [{ translate: '0 0', opacity: 1 }, { translate: '0 -60%', opacity: 0 }], { duration: 120, easing: 'ease-in' })
+  const before = part.offsetWidth
+  step(id)
+  await nextTick()
+  if (!part.isConnected) return
+  play(part, [{ width: `${before}px` }, { width: `${part.offsetWidth}px` }], { duration: 220, easing: 'ease-out' })
+  play(text, [{ translate: '0 60%', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 220, easing: 'ease-out' })
+}
+
+const copied = ref(false)
+let timer = 0
+async function copyLink() {
   try {
-    await navigator.clipboard.writeText(link.value)
+    await navigator.clipboard.writeText(url.value)
     copied.value = true
-    setTimeout(() => (copied.value = false), 1800)
+    clearTimeout(timer)
+    timer = setTimeout(() => (copied.value = false), 1800)
   } catch {
-    /* 剪贴板不可用时，链接文字本身可以选中复制 */
+    /* 剪贴板不可用时，还可以在「打开」上右键复制链接 */
   }
 }
+onUnmounted(() => clearTimeout(timer))
 </script>
 
 <template>
-  <div class="builder">
-    <h3>{{ t({ zh: '拼一条启动链接', en: 'Build a launch link' }) }}</h3>
-    <div class="fields">
-      <label>
-        <span>{{ t({ zh: '游戏', en: 'Game' }) }}</span>
-        <select v-model="gameId">
-          <option v-for="g in linkGames" :key="g.id" :value="g.id">{{ t(g.name) }}</option>
-        </select>
-      </label>
-      <label>
-        <span>{{ t({ zh: '区服', en: 'Server' }) }}</span>
-        <select v-model="server">
-          <option v-for="s in game.servers" :key="s" :value="s">{{ t(linkServers[s]) }}</option>
-        </select>
-      </label>
-      <label>
-        <span>{{ t({ zh: '启动配置', en: 'Setup' }) }}</span>
-        <select v-model="profile">
-          <option v-for="p in linkProfiles" :key="p.id" :value="p.id">{{ t(p.name) }}</option>
-        </select>
-      </label>
-      <label>
-        <span>{{ t({ zh: '登录账号 UID（仅国服）', en: 'Account UID (CN only)' }) }}</span>
-        <input
-          :value="uid"
-          inputmode="numeric"
-          autocomplete="off"
-          :disabled="!uidUsable"
-          :placeholder="t({ zh: '可不填', en: 'Optional' })"
-          @input="onUid"
-        />
-      </label>
+  <article>
+    <div class="text">
+      <h3>{{ t(copy.title) }}</h3>
+      <p>{{ t(copy.desc) }}</p>
     </div>
-    <div class="result">
-      <code>{{ link }}</code>
-      <button type="button" @click="copy">
-        {{ copied ? t({ zh: '已复制', en: 'Copied' }) : t({ zh: '复制', en: 'Copy' }) }}
+    <div class="link">
+      <span class="fixed">moonward://<wbr />startgame/</span><wbr />
+      <button
+        v-for="p in parts"
+        :key="p.id"
+        type="button"
+        :aria-label="t(copy.change(t(copy.fields[p.id]), t(p.name)))"
+        @click="swap(p.id, $event)"
+      >
+        <span>{{ p.text }}</span>
       </button>
     </div>
-    <p class="hint">
-      {{
-        t({
-          zh: '先在 Moonward 设置里打开「URL 协议」，链接才会生效。',
-          en: 'Links work once “URL protocol” is turned on in Moonward settings.',
-        })
-      }}
-    </p>
-  </div>
+    <div class="acts">
+      <a :href="url">{{ t(copy.open) }}</a>
+      <button type="button" @click="copyLink">{{ t(copied ? copy.copied : copy.copy) }}</button>
+    </div>
+    <p class="visually-hidden" role="status">{{ url }}</p>
+  </article>
 </template>
 
 <style scoped>
-/* 外边距、圆角跟首页卡片走，见 FeatureCards.vue */
-.builder {
-  background: var(--mw-surface);
-  box-shadow: inset 0 0 0 1px var(--mw-line);
+article {
+  container-type: inline-size;
 }
-h3 {
-  margin: 0;
-  font-size: clamp(1.4rem, 2vw, 1.75rem);
-  line-height: 1.32;
-  letter-spacing: -0.01em;
-  font-weight: 700;
+.link {
+  display: flex;
+  flex-wrap: wrap;
+  font: 500 clamp(17px, 3.35cqi, 23px) / 1.9 var(--vp-font-family-mono);
+  /* 「://」不要连成一个字形 */
+  font-variant-ligatures: none;
+  color: var(--mw-ink);
 }
-.fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin: 24px 0;
-}
-label span {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 13px;
+.fixed {
   color: var(--mw-ink-2);
 }
-select,
-input {
-  width: 100%;
-  height: 42px;
-  padding: 0 12px;
-  border: 1px solid var(--mw-line-strong);
-  border-radius: 6px;
-  background: var(--mw-bg);
-  color: var(--mw-ink);
-  font-size: 15px;
+.link button {
+  overflow: hidden;
+  white-space: nowrap;
+  font: inherit;
+  box-shadow: inset 0 -2px var(--accent);
+  transition: background-color 0.15s;
 }
-select {
-  appearance: auto;
+.link button + button {
+  margin-left: 3px;
 }
-input:disabled {
-  opacity: 0.5;
+.link button:hover {
+  background: var(--faint);
 }
-.result {
+.link button span {
+  display: block;
+}
+.acts {
   display: flex;
   align-items: center;
-  gap: 12px;
-  /* 卡片被旁边撑高时，链接和提示一起靠底 */
-  margin-top: auto;
-  padding: 8px 8px 8px 14px;
-  border-radius: 6px;
-  background: var(--mw-night);
-  color: var(--mw-moon);
+  gap: 8px;
 }
-.result code {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  font-family: var(--vp-font-family-mono);
-  font-size: 13.5px;
-  line-height: 1.5;
-}
-.result button {
-  flex: none;
-  min-width: 68px;
-  height: 36px;
-  border-radius: 5px;
-  background: var(--mw-moon);
-  color: var(--mw-night);
-  font-size: 14px;
+.acts > * {
+  padding: 7px 20px;
+  border-radius: 19px;
+  font-size: 15px;
   font-weight: 600;
+  line-height: 24px;
+  transition: background-color 0.15s;
 }
-.hint {
-  margin: 12px 0 0;
-  font-size: 13px;
-  color: var(--mw-ink-2);
+.acts a {
+  background: var(--act);
+  color: var(--act-ink);
 }
-@media (max-width: 480px) {
-  .fields { grid-template-columns: 1fr; }
+.acts a:hover {
+  background: var(--act-hover);
+}
+.acts button:hover {
+  background: var(--faint);
+}
+/* 窄屏上固定的开头单独一行，能换的三段连在一起 */
+@media (max-width: 640px) {
+  .fixed { flex-basis: 100%; }
 }
 </style>
